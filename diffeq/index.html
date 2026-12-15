@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ДУ: тренажёр к экзамену</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA the exam ticket as three tabs; problems are ladders whose hints are torn off rung by rung
+   PICTURE per task two ladders, each rung coloured by your result; theorems as a tile grid
+   COLOUR stone ground, white panels, black ink, brick for mistakes; night #171513
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT title, then the two ladders side by side; the open problem in one reading column below */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--panel:light-dark(#ffffff,#221f1c);--soft:light-dark(#5c5853,#a9a39b);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#e8664e);--tint:light-dark(#f3f1ed,#1d1a18);--inv:light-dark(#ffffff,#171513)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{max-width:70ch;margin:0 0 20px;color:var(--soft)}
+.ladders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lad{background:var(--panel);border:1px solid var(--line);padding:16px 18px;position:relative;overflow-x:clip}
+.lad h2{font-size:19px;font-weight:800;margin:0 0 2px}
+.lad .how{margin:0 0 12px;color:var(--soft);font-size:15px}
+.rungs{display:flex;flex-direction:column-reverse;gap:6px}
+.rung{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;width:100%;text-align:left;padding:6px 12px 6px 6px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font:inherit;cursor:pointer;position:relative;overflow-x:clip}
+.rung:hover{border-color:var(--ink)}
+.rung[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.rung .lv{display:grid;place-items:center;height:40px;border:1px solid var(--line);background:var(--panel);font-weight:800;font-size:18px}
+.rung .eq{font-size:15px}
+.rung .st{font-size:14px;color:var(--soft);white-space:nowrap}
+.rung.clean .lv{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.rung.err .lv{background:var(--brick);color:#fff;border-color:var(--brick)}
+.rung.clean .st{color:var(--ink)}
+.rung.err .st{color:var(--brick)}
+.rule{margin:14px 0 0;font-size:14px;color:var(--soft)}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.prob{max-width:860px;margin-top:28px;background:var(--panel);border:1px solid var(--line);padding:clamp(16px,3vw,28px);position:relative;overflow-x:clip}
+.ph{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.ph h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0}
+.ph span{color:var(--soft);font-size:15px}
+.cond{margin:12px 0 4px;padding:12px 16px;background:var(--tint);border-left:3px solid var(--ink)}
+.cond p{margin:0}
+.mode{font-size:15px;color:var(--soft);margin:10px 0 0}
+ol.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;border-top:1px solid var(--line);padding:12px 0 12px 44px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--ink);font-weight:800}
+.sh{font-weight:700;margin:2px 0 4px}
+.why{color:var(--soft);font-size:15px;margin:6px 0 0}
+.hid .body{display:none}
+.reveal.all{margin-top:10px}
+.reveal{min-height:44px;padding:0 16px;border:1px dashed var(--ink);background:transparent;color:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.res{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
+.res b{margin-right:auto}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.btn[aria-pressed=true][data-r=clean]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.btn[aria-pressed=true][data-r=err]{background:var(--brick);color:#fff;border-color:var(--brick)}
+.ref{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1240px;margin-top:28px}
+.ref section{background:var(--panel);border:1px solid var(--line);padding:16px 18px;position:relative;overflow-x:clip}
+.ref h4{margin:0 0 6px;font-size:17px}
+.ref p{margin:6px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
+@media(max-width:760px){.ladders,.ref{grid-template-columns:minmax(0,1fr)}}
+.st2{display:none}
+@media(max-width:600px){ol.steps>li{padding-left:38px}.rung{grid-template-columns:44px minmax(0,1fr);min-height:0}.rung .st{display:none}.st2{display:inline}.rung .lv{font-size:16px}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--ink);margin:0 0 20px}
+.tab{min-height:48px;padding:0 18px;border:1px solid var(--line);border-bottom:none;background:var(--tint);color:var(--ink);font:600 16px "Schibsted Grotesk",sans-serif;cursor:pointer;margin-right:-1px}
+.tab small{display:block;font-weight:400;font-size:13px;color:var(--soft);line-height:1.1}
+.tab[aria-selected=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:var(--inv);opacity:.75}
+.tab{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:6px;padding-bottom:6px}
+[role=tabpanel][hidden]{display:none}
+.thead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-width:860px}
+.tt{min-height:52px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font:800 17px "Schibsted Grotesk",sans-serif;cursor:pointer;position:relative}
+.tt.star::after{content:"★";position:absolute;top:2px;right:5px;font-size:11px}
+.tt.know{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.tt.rep{background:var(--brick);color:#fff;border-color:var(--brick)}
+.tt[aria-current=true]{outline:2px solid var(--ink);outline-offset:1px}
+.stage{border-top:1px solid var(--line);padding:12px 0}
+.stage h4{margin:0 0 6px;font-size:17px}
+.stage .f,.stage ol{margin:6px 0 0}
+.stage ol{padding-left:22px}
+.stage li{margin:4px 0}
+.btn[aria-pressed=true][data-r=know]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.btn[aria-pressed=true][data-r=rep]{background:var(--brick);color:#fff;border-color:var(--brick)}
+.tickets{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px;max-width:860px}
+.tk{background:var(--panel);border:1px solid var(--line);padding:16px 18px;position:relative;overflow-x:clip;display:flex;flex-direction:column;gap:8px}
+.tk h3{margin:0;font-size:18px;font-weight:800}
+.tk .cond{margin:0;flex:1}
+.go{align-self:flex-start}
+.primary{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin-right:5px;vertical-align:-1px}
+@media(max-width:760px){.tickets{grid-template-columns:minmax(0,1fr)}.tab{padding:6px 12px;font-size:15px}}
+</style>
+</head>
+<body><a href="../" style="display:block;padding:10px 16px;font:500 14px system-ui;color:inherit;text-decoration:underline;max-width:1000px;margin:auto">← Все тренажёры</a>
+<div class="wrap">
+<h1>ДУ: тренажёр к экзамену</h1>
+<p class="lead">Билет по словам Беднова (08.12): 1 — однородное уравнение Эйлера, 2 — система 3×3 и её устойчивость по Ляпунову, 3 — одна компактная теорема с доказательством. Упор — на теорию. Задачи решай на бумаге, потом открывай шаги и сверяй. В каждой колонке нижняя задача — полный разбор, остальные решаешь сам; шаги скрыты, открывай их для проверки или если застрял.</p>
+
+<div class="tabs" role="tablist" aria-label="Задачи билета">
+  <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Задача 1<small>уравнение Эйлера</small></button>
+  <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Задача 2<small>система, устойчивость</small></button>
+  <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Задача 3<small>теорема</small></button>
+  <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">Билет<small>все три сразу</small></button>
+</div>
+
+<section role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="ladders">
+  <section class="lad"><h2>Метод Эйлера: замена $x=e^t$</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=x^k$</p><div class="rungs" id="ladA"></div></section>
+  <section class="lad"><h2>Понижение порядка</h2><p class="how">Подобрать $y_1$, второе — по формуле Лиувилля или заменой $y=y_1u$</p><div class="rungs" id="ladB"></div></section>
+</div>
+<article class="prob" id="prob1" aria-live="polite"></article>
+<div class="ref">
+  <section><h4>Способ 1: замена $x=e^t$</h4>
+  <p>$\frac{d}{dx}=\frac1x\frac{d}{dt}$, поэтому $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, и уравнение становится
+  $$\ddot y+(a-1)\dot y+by=f(e^t).$$
+  Корни $\lambda^2+(a-1)\lambda+b=0$ (то же, что $k(k-1)+ak+b=0$ при $y=x^k$):</p>
+  <p>$k_1\ne k_2$ → $x^{k_1},x^{k_2}$; кратный $k$ → $x^k,\ x^k\ln x$; $\alpha\pm i\beta$ → $x^\alpha\cos(\beta\ln x),\ x^\alpha\sin(\beta\ln x)$.</p>
+  </section>
+  <section><h4>Способ 2: понижение порядка (формула Лиувилля)</h4>
+  <p>Привести к $y''+p(x)y'+q(x)y=0$. Тогда $W=Ce^{-\int p\,dx}$, а так как $\left(\frac{y_2}{y_1}\right)'=\frac{W}{y_1^2}$,
+  $$y_2=y_1\int\frac{W}{y_1^2}\,dx.$$</p>
+  <p>Константы интегрирования не нужны: они дают слагаемые, кратные $y_1$. Без формулы: $y=y_1u$, тогда слагаемые с $u$ сокращаются, и $z=u'$ удовлетворяет уравнению первого порядка.</p></section>
+</div>
+
+
+</section>
+
+<section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+<div class="ladders">
+  <section class="lad"><h2>Линейные системы 3×3</h2><p class="how">$\dot X=AX$: корни, векторы, общее решение, устойчивость</p><div class="rungs" id="ladC"></div></section>
+  <section class="lad"><h2>Особые точки и линеаризация</h2><p class="how">Сдвиг в ноль, якобиан, теорема Ляпунова — «возможно, но вряд ли»</p><div class="rungs" id="ladD"></div></section>
+</div>
+<article class="prob" id="prob2" aria-live="polite"></article>
+<div class="ref">
+  <section><h4>Алгоритм для $\dot X=AX$</h4>
+  <p>1) $\det(A-\lambda E)=0$; целые корни ищи среди делителей свободного члена, потом дели многочлен. 2) Для каждого $\lambda$ — вектор из $(A-\lambda E)\mathbf v=0$; одну строку можно выбросить, она следствие остальных. 3) Комплексный $\lambda=\alpha+i\beta$: один вектор $\mathbf a+i\mathbf b$ даёт $e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)$ и $e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t)$. 4) Кратный корень и не хватает векторов — присоединённый: $(A-\lambda E)\mathbf v_1=\mathbf v_0$, решение $e^{\lambda t}(t\mathbf v_0+\mathbf v_1)$.</p></section>
+  <section><h4>Устойчивость нулевого решения</h4>
+  <p>Все $\operatorname{Re}\lambda&lt;0$ — асимптотически устойчиво. Есть $\operatorname{Re}\lambda&gt;0$ — неустойчиво. Все $\operatorname{Re}\lambda\le0$, корни с $\operatorname{Re}\lambda=0$ простые — устойчиво, но не асимптотически (К19).</p>
+  <p>Нелинейная система или равновесие не в нуле: найти особые точки, перенести точку в начало координат, взять линейную часть (якобиан в точке) и применить теорему Ляпунова по первому приближению (К20). При $\operatorname{Re}\lambda=0$ без положительных она ответа не даёт.</p></section>
+</div>
+</section>
+
+<section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+<div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ вероятнее всего</span></div>
+<button class="btn primary" id="rnd">Случайная теорема</button></div>
+<div class="tgrid" id="tgrid"></div>
+<p class="rule" id="tally"></p>
+<article class="prob" id="prob3" aria-live="polite"></article>
+<p class="rule">Все теоремы — из лекций Беднова 1–13, у каждой доказательство в несколько строк. Порядок ответа: точная формулировка с условиями, затем доказательство. ★ — центральные результаты лекций. Полная теория по вопросам СДО — <a href="../diffeq-theory/">«Теория ДУ к экзамену»</a>.</p>
+</section>
+
+<section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+<p class="lead" style="margin-bottom:8px">Случайный билет: задачи без разборов и теорема. Сначала реши всё на бумаге, потом открывай каждую задачу и сверяй.</p>
+<button class="btn primary" id="newt">Новый билет</button>
+<p class="rule" id="bank"></p>
+<div class="tickets" id="tickets"></div>
+</section>
+
+<footer>Все ответы проверены в sympy: подстановкой решений и вычислением собственных значений. Задача C1 — №803 с практики 08.12, D1 — пример с лекции 13, остальные составлены для тренажёра. Отметки хранятся только в этом браузере.</footer>
+</div>
+<div id="thms" hidden>
+<div class="t" data-id="К1" data-star="1" data-src="лекция 2" data-name="Решение линейного уравнения первого порядка">
+<div class="f">Общее решение $y'+p(x)y=q(x)$ при непрерывных $p,q$:
+$$y=e^{-\int p\,dx}\Bigl(\int q\,e^{\int p\,dx}dx+C\Bigr).$$</div>
+<ol class="pf"><li>Однородное $y'=-py$ — с разделяющимися переменными: $y=Ce^{-\int p\,dx}$.</li><li>Вариация постоянной: $y=C(x)e^{-\int p\,dx}$, тогда $y'=C'e^{-\int p}-pCe^{-\int p}$.</li><li>Подстановка: слагаемые с $C$ сокращаются, $C'e^{-\int p}=q$, т. е. $C'=qe^{\int p}$. Интегрируем и подставляем.</li></ol></div>
+
+<div class="t" data-id="К2" data-src="лекция 2" data-name="Уравнение Бернулли сводится к линейному">
+<div class="f">$y'+py=qy^n$, $n\ne0,1$, заменой $z=y^{1-n}$ сводится к линейному $z'+(1-n)pz=(1-n)q$.</div>
+<ol class="pf"><li>При $y\ne0$ делим на $y^n$: $y^{-n}y'+py^{1-n}=q$.</li><li>$z'=(1-n)y^{-n}y'$, поэтому первое слагаемое равно $\frac{z'}{1-n}$; умножаем на $1-n$.</li><li>При $n&gt;0$ отдельно проверить $y\equiv0$ — оно теряется при делении.</li></ol></div>
+
+<div class="t" data-id="К3" data-star="1" data-src="лекция 3" data-name="Единственность решения задачи Коши (Липшиц)">
+<div class="f">Пусть $|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|$. Если $y$ и $z$ — решения $y'=f(x,y)$ с $y(x_0)=z(x_0)$ на $|x-x_0|\le h$, $Lh&lt;1$, то $y\equiv z$.</div>
+<ol class="pf"><li>Оба решения удовлетворяют интегральному уравнению: $y(x)-z(x)=\int_{x_0}^x\bigl(f(t,y)-f(t,z)\bigr)dt$.</li><li>Оценка: $|y-z|\le L|x-x_0|\,\|y-z\|\le Lh\,\|y-z\|$, где $\|\cdot\|$ — максимум на отрезке.</li><li>Значит $(1-Lh)\|y-z\|\le0$, и при $Lh&lt;1$: $\|y-z\|=0$.</li></ol></div>
+
+<div class="t" data-id="К4" data-star="1" data-src="лекция 5" data-name="Структура общего решения неоднородного уравнения">
+<div class="f">Если $y_{\text{ч}}$ — частное решение $L[y]=f$, то все решения — это $y=y_{\text{оо}}+y_{\text{ч}}$, где $y_{\text{оо}}$ — любое решение $L[y]=0$. Принцип суперпозиции: $L[u]=f_1$, $L[v]=f_2$ ⇒ $L[u+v]=f_1+f_2$.</div>
+<ol class="pf"><li>$L$ линеен: $L[y_{\text{оо}}+y_{\text{ч}}]=0+f=f$ — такие функции решения.</li><li>Обратно, для любого решения $y$: $L[y-y_{\text{ч}}]=f-f=0$, т. е. $y-y_{\text{ч}}$ — решение однородного.</li><li>Суперпозиция — та же линейность.</li></ol></div>
+
+<div class="t" data-id="К5" data-src="лекция 5" data-name="Существование фундаментальной системы решений">
+<div class="f">У линейного однородного уравнения порядка $n$ с непрерывными коэффициентами есть $n$ линейно независимых решений.</div>
+<ol class="pf"><li>Фиксируем $x_0$; $y_i$ — решение задачи Коши с данными $\bigl(y_i(x_0),\dots,y_i^{(n-1)}(x_0)\bigr)=e_i$ (существует по теореме Коши).</li><li>Если $\sum C_iy_i\equiv0$, подставим $x_0$ в сумму и её производные до порядка $n-1$: получим $C_i=0$. Иначе: $W(x_0)=\det E=1\ne0$.</li></ol></div>
+
+<div class="t" data-id="К6" data-star="1" data-src="лекция 6" data-name="Линейно зависимые функции имеют W ≡ 0">
+<div class="f">Если $f_1,\dots,f_n$ ($n-1$ раз дифференцируемые) линейно зависимы на $[a,b]$, то $W(f_1,\dots,f_n)\equiv0$ там.</div>
+<ol class="pf"><li>Есть ненулевой набор $C$ с $\sum C_if_i\equiv0$.</li><li>Дифференцируем $n-1$ раз: $\sum C_if_i^{(k)}\equiv0$, $k=0..n-1$.</li><li>В каждой точке столбцы матрицы Вронского связаны нетривиальной комбинацией — определитель равен 0. (Обратное для произвольных функций неверно; для решений ЛОДУ — К7.)</li></ol></div>
+
+<div class="t" data-id="К7" data-star="1" data-src="лекция 6" data-name="Решения ЛОДУ с W(x₀)=0 линейно зависимы">
+<div class="f">Если $y_1,\dots,y_n$ — решения одного ЛОДУ на $(a,b)$ и $W(x_0)=0$ хотя бы в одной точке, то они линейно зависимы. Следствие: вронскиан решений либо $\equiv0$, либо нигде не равен 0.</div>
+<ol class="pf"><li>Система $\sum C_iy_i^{(k)}(x_0)=0$, $k=0..n-1$, имеет определитель $W(x_0)=0$ — есть ненулевое решение $C$.</li><li>$y=\sum C_iy_i$ — решение с нулевыми начальными данными в $x_0$; такое же у $y\equiv0$.</li><li>По единственности $y\equiv0$: нетривиальная комбинация равна нулю.</li></ol></div>
+
+<div class="t" data-id="К8" data-star="1" data-src="лекция 6" data-name="Формула Абеля — Лиувилля">
+<div class="f">Для решений $y''+p_1y'+p_2y=0$: $W'=-p_1W$, т. е.
+$$W(x)=W(x_0)\exp\Bigl(-\int_{x_0}^xp_1(t)\,dt\Bigr).$$</div>
+<ol class="pf"><li>$W=y_1y_2'-y_2y_1'$, $W'=y_1'y_2'+y_1y_2''-y_2'y_1'-y_2y_1''=y_1y_2''-y_2y_1''$.</li><li>Подставляем $y_i''=-p_1y_i'-p_2y_i$: слагаемые с $p_2$ сокращаются, остаётся $-p_1(y_1y_2'-y_2y_1')=-p_1W$.</li><li>Уравнение с разделяющимися переменными — интегрируем.</li></ol></div>
+
+<div class="t" data-id="К9" data-src="лекция 6" data-name="ФСР однозначно определяет уравнение">
+<div class="f">Если ФСР $y_1,\dots,y_n$ удовлетворяет двум уравнениям $y^{(n)}+\sum p_iy^{(n-i)}=0$ и $y^{(n)}+\sum q_iy^{(n-i)}=0$, то $p_i\equiv q_i$.</div>
+<ol class="pf"><li>Вычитаем уравнения для каждого $y_j$: $\sum_i(p_i-q_i)\,y_j^{(n-i)}=0$, $j=1..n$.</li><li>Это однородная система на $p_i-q_i$; её матрица — матрица Вронского с переставленными строками, определитель $\pm W\ne0$. Значит все $p_i-q_i=0$.</li></ol></div>
+
+<div class="t" data-id="К10" data-star="1" data-src="лекции 7–8" data-name="Изображение производной">
+<div class="f">Если $f$ и $f'$ — оригиналы, то $\mathcal L\{f'\}=pF(p)-f(0)$; $\mathcal L\{f''\}=p^2F-pf(0)-f'(0)$.</div>
+<ol class="pf"><li>По частям: $\int_0^\infty f'e^{-pt}dt=\bigl[fe^{-pt}\bigr]_0^\infty+p\int_0^\infty fe^{-pt}dt$.</li><li>При $\operatorname{Re}p&gt;s_0$: $|fe^{-pt}|\le Me^{(s_0-\operatorname{Re}p)t}\to0$, граничный член равен $-f(0)$.</li><li>Для $f''$ применить формулу к $f'$.</li></ol></div>
+
+<div class="t" data-id="К11" data-star="1" data-src="лекции 7–8" data-name="Теоремы смещения и запаздывания">
+<div class="f">Смещение: $\mathcal L\{e^{at}f(t)\}=F(p-a)$. Запаздывание: $\mathcal L\{\eta(t-a)f(t-a)\}=e^{-ap}F(p)$, $a&gt;0$.</div>
+<ol class="pf"><li>Смещение: $\int_0^\infty e^{at}f\,e^{-pt}dt=\int_0^\infty f\,e^{-(p-a)t}dt=F(p-a)$.</li><li>Запаздывание: при $t&lt;a$ подынтегральная функция равна 0; замена $\tau=t-a$: $\int_a^\infty f(t-a)e^{-pt}dt=e^{-ap}\int_0^\infty f(\tau)e^{-p\tau}d\tau$.</li></ol></div>
+
+<div class="t" data-id="К12" data-src="лекция 7" data-name="Изображение интеграла">
+<div class="f">$g(t)=\int_0^tf(\tau)d\tau$ ⇒ $G(p)=\dfrac{F(p)}p$.</div>
+<ol class="pf"><li>$g'=f$, $g(0)=0$.</li><li>По К10: $F=\mathcal L\{g'\}=pG-0$. (На лекции — сменой порядка интегрирования.)</li></ol></div>
+
+<div class="t" data-id="К13" data-star="1" data-src="лекция 8" data-name="Теорема о свёртке">
+<div class="f">$(f*g)(t)=\int_0^tf(\tau)g(t-\tau)d\tau$ ⇒ $\mathcal L\{f*g\}=F(p)G(p)$.</div>
+<ol class="pf"><li>Область интегрирования $0\le\tau\le t&lt;\infty$; меняем порядок: $\int_0^\infty f(\tau)\int_\tau^\infty g(t-\tau)e^{-pt}dt\,d\tau$.</li><li>Во внутреннем интеграле $s=t-\tau$: $e^{-p\tau}\int_0^\infty g(s)e^{-ps}ds=e^{-p\tau}G(p)$.</li><li>Остаётся $G(p)\int_0^\infty f(\tau)e^{-p\tau}d\tau=F\cdot G$.</li></ol></div>
+
+<div class="t" data-id="К14" data-src="лекции 7–8" data-name="Дифференцирование изображения">
+<div class="f">$\mathcal L\{tf(t)\}=-F'(p)$. Следствие: $t^n\to\dfrac{n!}{p^{n+1}}$.</div>
+<ol class="pf"><li>Дифференцируем под знаком интеграла (законно при $\operatorname{Re}p&gt;s_0$): $F'(p)=\int_0^\infty f(t)\,(-t)e^{-pt}dt$.</li><li>Следствие — из $1\to\frac1p$ индукцией.</li></ol></div>
+
+<div class="t" data-id="К15" data-src="лекция 9" data-name="Линейная система: структура решения и W(x₀)=0">
+<div class="f">1) Все решения $\mathbf y'=A(x)\mathbf y+\mathbf v$ — это $\mathbf y_{\text{оо}}+\mathbf y_{\text{ч}}$. 2) Если для $n$ решений однородной системы $W(x_0)=0$, они линейно зависимы.</div>
+<ol class="pf"><li>1) Разность двух решений неоднородной системы решает однородную, и наоборот.</li><li>2) Столбцы $\mathbf y^{(i)}(x_0)$ зависимы: есть ненулевые $C$ с $\sum C_i\mathbf y^{(i)}(x_0)=0$.</li><li>$\sum C_i\mathbf y^{(i)}$ — решение с нулевым начальным условием; по единственности $\equiv0$.</li></ol></div>
+
+<div class="t" data-id="К16" data-star="1" data-src="лекция 10" data-name="Комплексное собственное значение даёт два вещественных решения">
+<div class="f">Если $A$ вещественна и $\mathbf z=\mathbf u+i\mathbf w$ — решение $\dot{\mathbf z}=A\mathbf z$, то $\mathbf u$ и $\mathbf w$ — вещественные решения. Для $\bar\lambda$ собственный вектор $\bar{\mathbf v}$ — второй корень считать не нужно.</div>
+<ol class="pf"><li>$\dot{\mathbf u}+i\dot{\mathbf w}=A\mathbf u+iA\mathbf w$; $A\mathbf u$, $A\mathbf w$ вещественны — приравниваем вещественные и мнимые части.</li><li>Для $\lambda=\alpha+i\beta$, $\mathbf v=\mathbf a+i\mathbf b$: $\mathbf u=e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)$, $\mathbf w=e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t)$.</li><li>Сопряжённый вектор: сопрягаем $(A-\lambda E)\mathbf v=0$, $A$ вещественна: $(A-\bar\lambda E)\bar{\mathbf v}=0$.</li></ol></div>
+
+<div class="t" data-id="К17" data-star="1" data-src="лекция 11" data-name="x = e^{At}x₀ — единственное решение задачи Коши">
+<div class="f">Задача $\dot x=Ax$, $x(0)=x_0$ ($A$ постоянна) имеет единственное решение $x=e^{At}x_0$.</div>
+<ol class="pf"><li>Существование: $\frac d{dt}e^{At}x_0=Ae^{At}x_0$, $x(0)=x_0$.</li><li>Единственность: пусть $y$ — решение, $z=e^{-At}y$. Тогда $\dot z=-Ae^{-At}y+e^{-At}Ay=0$ ($A$ и $e^{-At}$ коммутируют).</li><li>$z\equiv z(0)=x_0$, значит $y=e^{At}x_0$.</li></ol></div>
+
+<div class="t" data-id="К18" data-src="лекция 11" data-name="Сходимость e^{At} и (e^{At})⁻¹ = e^{−At}">
+<div class="f">Ряд $e^{At}=\sum\frac{A^kt^k}{k!}$ сходится равномерно на любом $[-T,T]$, и $(e^{At})^{-1}=e^{-At}$.</div>
+<ol class="pf"><li>$\|A^k\|\le\|A\|^k$, при $|t|\le T$: $\bigl\|\frac{A^kt^k}{k!}\bigr\|\le\frac{(T\|A\|)^k}{k!}$, сумма мажоранты $e^{T\|A\|}$ — признак Вейерштрасса.</li><li>$M(t)=e^{-At}e^{At}$: $\dot M=-Ae^{-At}e^{At}+e^{-At}Ae^{At}=0$, значит $M\equiv M(0)=E$.</li></ol></div>
+
+<div class="t" data-id="К19" data-star="1" data-src="лекции 12–13" data-name="Устойчивость линейной системы по собственным значениям">
+<div class="f">Для $\dot X=AX$: 1) любое решение устойчиво ⇔ устойчиво нулевое; 2) все $\operatorname{Re}\lambda_i&lt;0$ ⇒ нулевое решение асимптотически устойчиво; 3) есть $\operatorname{Re}\lambda&gt;0$ ⇒ неустойчиво.</div>
+<ol class="pf"><li>1) Если $\bar X$ — решение, то $X-\bar X$ — тоже решение; отклонения от $\bar X$ — это решения около нуля, определения совпадают.</li><li>2) Решение $X=e^{At}X_0$; элементы $e^{At}$ — суммы $t^ke^{\lambda t}$ (с $\cos$, $\sin$). Если все $\operatorname{Re}\lambda&lt;-\gamma&lt;0$, то $\|e^{At}\|\le Me^{-\gamma t}$ при $t\ge0$.</li><li>Тогда $\|X(t)\|\le Me^{-\gamma t}\|X_0\|$: для $\varepsilon&gt;0$ берём $\delta=\varepsilon/M$ — устойчивость, и $\|X(t)\|\to0$ — асимптотическая.</li><li>3) Для вещественного $\lambda&gt;0$: $X=\varepsilon e^{\lambda t}\mathbf v$ стартует на расстоянии $\varepsilon\|\mathbf v\|$, сколь угодно малом, и неограниченно растёт. Для $\lambda=\alpha+i\beta$, $\alpha&gt;0$ — то же с $\varepsilon e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)$.</li></ol></div>
+
+<div class="t" data-id="К20" data-src="лекция 13 · только формулировка" data-name="Теорема Ляпунова по первому приближению">
+<div class="f">$\dot X=AX+\Psi(t,X)$, $\Psi=o(\|X\|)$ при $X\to0$ равномерно по $t$. Все $\operatorname{Re}\lambda&lt;0$ ⇒ нулевое решение асимптотически устойчиво; хотя бы одно $\operatorname{Re}\lambda&gt;0$ ⇒ неустойчиво. Корни с $\operatorname{Re}\lambda=0$ и нет положительных — первое приближение ответа не даёт.</div>
+<ol class="pf"><li>Доказательство длинное (через функцию Ляпунова) и на лекции не давалось; в «маленькую теорему» вряд ли попадёт. Формулировка нужна для задачи 2.</li><li>Как применять: особые точки $P=Q=R=0$ → перенос точки в начало координат → линейная часть (якобиан в точке) → знаки $\operatorname{Re}\lambda$.</li></ol></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R=String.raw;
+const P=[
+{id:'A1',tr:'A',rung:1,short:R`$x^2y''-2xy'-4y=0$`,
+ cond:R`$$x^2y''-2xy'-4y=0,\qquad x&gt;0.$$`,
+ steps:[
+ ['Узнать тип',R`При $y''$, $y'$, $y$ стоят $x^2$, $x$, $1$ — однородное уравнение Эйлера. Замена $x=e^t$, $t=\ln x$.`,''],
+ ['Производные в новой переменной',R`$$xy'=\dot y,\qquad x^2y''=\ddot y-\dot y.$$`,R`Откуда: $y'=\frac{dy}{dt}\frac{dt}{dx}=\frac{\dot y}{x}$; $y''=\frac{d}{dx}\Bigl(\frac{\dot y}{x}\Bigr)=\frac{\ddot y-\dot y}{x^2}$ (производная $\dot y$ по $x$ равна $\ddot y/x$). Этот вывод могут спросить.`],
+ [R`Уравнение по $t$`,R`$$\ddot y-\dot y-2\dot y-4y=0\;\Rightarrow\;\ddot y-3\dot y-4y=0.$$`,R`Частая ошибка — забыть $-\dot y$ из $x^2y''$.`],
+ ['Характеристическое уравнение',R`$\lambda^2-3\lambda-4=0$, $\lambda_1=4$, $\lambda_2=-1$: $y=C_1e^{4t}+C_2e^{-t}$.`,''],
+ [R`Вернуться к $x$`,R`$e^{t}=x$: $$y=C_1x^4+\frac{C_2}{x}.$$`,R`Короче: сразу $y=x^k$ даёт то же уравнение $k(k-1)-2k-4=0$, потому что $e^{kt}=x^k$. На экзамене начинай с замены — Беднов называет методом Эйлера именно её.`]]},
+{id:'A2',tr:'A',rung:2,short:R`$x^2y''-3xy'+4y=0$`,
+ cond:R`$$x^2y''-3xy'+4y=0,\qquad x&gt;0.$$`,hide:2,
+ steps:[
+ [R`Замена $x=e^t$`,R`$\ddot y-\dot y-3\dot y+4y=0\;\Rightarrow\;\ddot y-4\dot y+4y=0$.`,''],
+ ['Корни',R`$\lambda^2-4\lambda+4=0$, $\lambda=2$ кратности 2: $y=(C_1+C_2t)e^{2t}$.`,''],
+ [R`Вернуться к $x$`,R`$t=\ln x$, $e^{2t}=x^2$: $$y=x^2(C_1+C_2\ln x).$$`,R`Вот откуда $\ln x$ при кратном корне: это $t$ из $te^{\lambda t}$.`]]},
+{id:'A3',tr:'A',rung:3,short:R`$x^2y''+xy'+9y=0$`,
+ cond:R`$$x^2y''+xy'+9y=0,\qquad x&gt;0.$$`,hide:2,
+ steps:[
+ [R`Замена $x=e^t$`,R`$\ddot y-\dot y+\dot y+9y=0\;\Rightarrow\;\ddot y+9y=0$.`,''],
+ ['Корни',R`$\lambda=\pm3i$: $y=C_1\cos3t+C_2\sin3t$.`,''],
+ [R`Вернуться к $x$`,R`$$y=C_1\cos(3\ln x)+C_2\sin(3\ln x).$$`,'']]},
+{id:'A4',tr:'A',rung:4,short:R`$x^2y''-xy'+5y=0$`,
+ cond:R`$$x^2y''-xy'+5y=0,\qquad x&gt;0.$$`,hide:99,
+ steps:[
+ [R`Замена $x=e^t$`,R`$\ddot y-2\dot y+5y=0$.`,''],
+ ['Корни',R`$\lambda=1\pm2i$: $y=e^{t}(C_1\cos2t+C_2\sin2t)$.`,''],
+ ['Ответ',R`$$y=x\bigl(C_1\cos(2\ln x)+C_2\sin(2\ln x)\bigr).$$`,'']]},
+{id:'A5',tr:'A',rung:4,short:R`$x^3y'''+xy'-y=0$`,
+ cond:R`$$x^3y'''+xy'-y=0,\qquad x&gt;0.$$ Третий порядок — на всякий случай.`,hide:99,
+ steps:[
+ ['Третья производная',R`$x^3y'''=\dddot y-3\ddot y+2\dot y$ (оператор $D(D-1)(D-2)$, где $D=\frac d{dt}$).`,R`Общее правило: $x^ny^{(n)}=D(D-1)\cdots(D-n+1)\,y$.`],
+ [R`Уравнение по $t$`,R`$\dddot y-3\ddot y+2\dot y+\dot y-y=\dddot y-3\ddot y+3\dot y-y=0$, т. е. $(\lambda-1)^3=0$.`,''],
+ ['Корни',R`$\lambda=1$ кратности 3: $y=e^t(C_1+C_2t+C_3t^2)$.`,''],
+ ['Ответ',R`$$y=x\bigl(C_1+C_2\ln x+C_3\ln^2x\bigr).$$`,'']]},
+{id:'B1',tr:'B',rung:1,short:'$x^2y\'\'-2xy\'+2y=0$',
+ cond:'$$x^2y\'\'-2xy\'+2y=0,\\qquad x&gt;0.$$ Решить <b>понижением порядка</b>: подобрать одно решение, второе найти по формуле Лиувилля.',
+ steps:[
+ ['Подобрать $y_1$','Пробуем $y=x$: $0-2x+2x=0$. ✓ Значит $y_1=x$.','Подбирать удобно среди $x^k$: подставь $k=1,2,-1,\\dots$ Если не находится — это уже способ 1.'],
+ ['Нормировать и найти $W$','$y\'\'-\\frac2xy\'+\\frac2{x^2}y=0$, $p=-\\frac2x$. По формуле Абеля — Лиувилля $$W=e^{-\\int p\\,dx}=e^{2\\ln x}=x^2.$$','Константу в $W$ берём равной 1: нужен любой второй независимый $y_2$.'],
+ ['Почему формула для $y_2$','$\\left(\\frac{y_2}{y_1}\\right)\'=\\frac{y_1y_2\'-y_2y_1\'}{y_1^2}=\\frac{W}{y_1^2}$, значит $$y_2=y_1\\int\\frac{W}{y_1^2}dx.$$','Это ключевой ход — его спрашивают «почему».'],
+ ['Найти $y_2$','$$y_2=x\\int\\frac{x^2}{x^2}dx=x^2.$$',''],
+ ['Ответ','$$y=C_1x+C_2x^2.$$','$W=x^2\\ne0$ при $x&gt;0$ — решения независимы (К7).']]},
+{id:'B2',tr:'B',rung:2,short:'$x^2y\'\'+3xy\'+y=0$',
+ cond:'$$x^2y\'\'+3xy\'+y=0,\\qquad x&gt;0.$$ Понижением порядка. Здесь видно, откуда берётся $\\ln x$ при кратном корне.',hide:2,
+ steps:[
+ ['Подобрать $y_1$','$y=x^{-1}$: $2x^{-1}-3x^{-1}+x^{-1}=0$. ✓',''],
+ ['$W$','$p=\\frac3x$, $W=e^{-3\\ln x}=x^{-3}$.',''],
+ ['$y_2$','$$y_2=\\frac1x\\int x^{-3}\\cdot x^2dx=\\frac{\\ln x}{x}.$$','Интеграл $\\int\\frac{dx}x$ — вот и логарифм.'],
+ ['Ответ','$$y=\\frac{C_1+C_2\\ln x}{x}.$$','']]},
+{id:'B3',tr:'B',rung:3,short:'$x^2y\'\'-6y=0$, через $y=y_1u$',
+ cond:'$$x^2y\'\'-6y=0,\\qquad x&gt;0.$$ Понижением порядка <b>заменой</b> $y=y_1u$, $u\'=z$ — без готовой формулы.',hide:3,
+ steps:[
+ ['Подобрать $y_1$','$y=x^3$: $6x^3-6x^3=0$. ✓',''],
+ ['Замена $y=x^3u$','$y\'\'=6xu+6x^2u\'+x^3u\'\'$. Подстановка: $$x^5u\'\'+6x^4u\'=0.$$','Слагаемые с $u$ без производной сокращаются всегда — потому что $y_1$ решение. Это проверка.'],
+ ['Понизить порядок','$z=u\'$: $z\'+\\frac6xz=0$, $z=\\frac{C}{x^6}$.',''],
+ ['Найти $u$','$u=-\\frac{C}{5x^5}+C_2$, $y=x^3u=-\\frac{C}{5x^2}+C_2x^3$.',''],
+ ['Ответ','$$y=\\frac{C_1}{x^2}+C_2x^3.$$','Формула Лиувилля даёт то же: $W=1$, $y_2=x^3\\int x^{-6}dx=-\\frac1{5x^2}$.']]},
+{id:'B4',tr:'B',rung:4,short:'$x^2y\'\'+5xy\'+4y=0$',
+ cond:'$$x^2y\'\'+5xy\'+4y=0,\\qquad x&gt;0.$$ Понижением порядка, любым из двух вариантов.',hide:99,
+ steps:[
+ ['$y_1$','$y=x^{-2}$: $6x^{-2}-10x^{-2}+4x^{-2}=0$. ✓',''],
+ ['$W$','$p=\\frac5x$, $W=x^{-5}$.',''],
+ ['$y_2$','$$y_2=x^{-2}\\int x^{-5}x^4dx=\\frac{\\ln x}{x^2}.$$',''],
+ ['Ответ','$$y=\\frac{C_1+C_2\\ln x}{x^2}.$$','']]}
+];
+const pm=(...rows)=>R`\begin{pmatrix}`+rows.join(R`\\`)+R`\end{pmatrix}`;
+const S=[
+{id:'C1',tr:'C',rung:1,short:R`№803: $\lambda=1,\ \pm i$`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('2&-1&2','1&0&2','-2&1&-1')}.$$ Найти общее решение и исследовать устойчивость нулевого решения. (Практика 08.12.)`,
+ steps:[
+ ['Характеристическое уравнение',R`$$\det(A-\lambda E)=-\lambda^3+\lambda^2-\lambda+1=\lambda^2(1-\lambda)+(1-\lambda)=(1-\lambda)(\lambda^2+1).$$`,R`Ищи целый корень среди делителей свободного члена или группируй.`],
+ ['Корни',R`$\lambda_1=1$, $\lambda_{2,3}=\pm i$.`,''],
+ [R`Вектор для $\lambda=1$`,R`$A-E=${pm('1&-1&2','1&-1&2','-2&1&-2')}$. Первые две строки совпадают — одну отбрасываем. $x-y+2z=0$, $-2x+y-2z=0$; сложив, $x=0$, тогда $y=2z$: $$\mathbf v_1=(0,2,1)^T.$$`,R`Строку можно выбросить, потому что $\det(A-\lambda E)=0$: строки зависимы, одно уравнение — следствие остальных.`],
+ [R`Вектор для $\lambda=i$`,R`Строки 2 и 3 матрицы $A-iE$: $x-iy+2z=0$, $-2x+y-(1+i)z=0$. При $z=-1$: $x=2+iy$, $y(1-2i)=3-i$, $y=1+i$, $x=1+i$: $$\mathbf v=(1+i,\ 1+i,\ -1)^T.$$`,R`Для $-i$ вектор сопряжённый — считать не нужно (К16).`],
+ ['Два вещественных решения',R`$\mathbf v=\mathbf a+i\mathbf b$, $\mathbf a=(1,1,-1)^T$, $\mathbf b=(1,1,0)^T$, $\alpha=0$, $\beta=1$: $\mathbf a\cos t-\mathbf b\sin t$ и $\mathbf a\sin t+\mathbf b\cos t$.`,''],
+ ['Общее решение',R`$$X=C_1e^{t}${pm('0','2','1')}+C_2${pm(R`\cos t-\sin t`,R`\cos t-\sin t`,R`-\cos t`)}+C_3${pm(R`\cos t+\sin t`,R`\cos t+\sin t`,R`-\sin t`)}.$$`,''],
+ ['Устойчивость',R`$\lambda_1=1&gt;0$ ⇒ нулевое решение <b>неустойчиво</b> (К19). Решение $\varepsilon e^{t}(0,2,1)^T$ стартует сколь угодно близко к нулю и уходит на бесконечность.`,R`Для линейной системы это теорема Ляпунова с нулевым остатком $\Psi$.`]]},
+{id:'C2',tr:'C',rung:2,short:R`$\lambda=-1,-2,-3$`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('-2&1&-1','1&-2&1','-1&-1&-2')}.$$ Найти общее решение и исследовать устойчивость нулевого решения.`,hide:3,
+ steps:[
+ ['Характеристическое уравнение',R`$\det(A-\lambda E)=-(\lambda^3+6\lambda^2+11\lambda+6)$. Подбор: $\lambda=-1$ — корень. Деление: $(\lambda+1)(\lambda^2+5\lambda+6)=(\lambda+1)(\lambda+2)(\lambda+3)$.`,''],
+ [R`$\lambda=-1$`,R`$A+E=${pm('-1&1&-1','1&-1&1','-1&-1&-1')}$, строки 1 и 2 пропорциональны. $-x+y-z=0$, $-x-y-z=0$ ⇒ $y=0$, $z=-x$: $\mathbf v_1=(1,0,-1)^T$.`,''],
+ [R`$\lambda=-2$`,R`$A+2E=${pm('0&1&-1','1&0&1','-1&-1&0')}$: $y=z$, $x=-z$: $\mathbf v_2=(-1,1,1)^T$.`,''],
+ [R`$\lambda=-3$`,R`$A+3E=${pm('1&1&-1','1&1&1','-1&-1&1')}$: $z=0$, $y=-x$: $\mathbf v_3=(1,-1,0)^T$.`,''],
+ ['Общее решение',R`$$X=C_1e^{-t}${pm('1','0','-1')}+C_2e^{-2t}${pm('-1','1','1')}+C_3e^{-3t}${pm('1','-1','0')}.$$`,''],
+ ['Устойчивость',R`Все $\lambda&lt;0$ ⇒ <b>асимптотически устойчиво</b>.`,'']]},
+{id:'C3',tr:'C',rung:3,short:R`$\lambda=-1,\ -1\pm i$`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('-1&0&0','1&-1&1','-1&-1&-1')}.$$ Найти общее решение и исследовать устойчивость.`,hide:3,
+ steps:[
+ ['Характеристическое уравнение',R`Раскрываем по первой строке: $(-1-\lambda)\bigl((\lambda+1)^2+1\bigr)=0$.`,R`Строка или столбец с нулями — раскрывай по ней.`],
+ ['Корни',R`$\lambda_1=-1$, $\lambda_{2,3}=-1\pm i$.`,''],
+ [R`$\lambda=-1$`,R`$A+E=${pm('0&0&0','1&0&1','-1&-1&0')}$: $x+z=0$, $x+y=0$: $\mathbf v_1=(1,-1,-1)^T$.`,''],
+ [R`$\lambda=-1+i$`,R`$A-\lambda E=${pm('-i&0&0','1&-i&1','-1&-1&-i')}$: $x=0$, $z=iy$: $\mathbf v=(0,1,i)^T$, $\mathbf a=(0,1,0)^T$, $\mathbf b=(0,0,1)^T$.`,''],
+ ['Общее решение',R`$$X=C_1e^{-t}${pm('1','-1','-1')}+C_2e^{-t}${pm('0',R`\cos t`,R`-\sin t`)}+C_3e^{-t}${pm('0',R`\sin t`,R`\cos t`)}.$$`,''],
+ ['Устойчивость',R`У всех корней $\operatorname{Re}\lambda=-1&lt;0$ ⇒ <b>асимптотически устойчиво</b>.`,'']]},
+{id:'C4',tr:'C',rung:3,short:R`кратный корень, два вектора`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('0&1&1','1&0&1','1&1&0')}.$$ Найти общее решение и исследовать устойчивость.`,hide:3,
+ steps:[
+ ['Характеристическое уравнение',R`$\det(A-\lambda E)=-\lambda^3+3\lambda+2=-(\lambda-2)(\lambda+1)^2$.`,R`Проверь $\lambda=-1$: $1-3+2=0$.`],
+ [R`$\lambda=2$`,R`$A-2E=${pm('-2&1&1','1&-2&1','1&1&-2')}$: $\mathbf v_1=(1,1,1)^T$.`,''],
+ [R`$\lambda=-1$, кратность 2`,R`$A+E$ — три одинаковые строки $(1,1,1)$, ранг 1, остаётся одно уравнение $x+y+z=0$: два независимых вектора $(1,-1,0)^T$, $(1,0,-1)^T$.`,R`Векторов столько же, сколько кратность, — множители $t$ не нужны.`],
+ ['Общее решение',R`$$X=C_1e^{2t}${pm('1','1','1')}+e^{-t}\left(C_2${pm('1','-1','0')}+C_3${pm('1','0','-1')}\right).$$`,''],
+ ['Устойчивость',R`$\lambda=2&gt;0$ ⇒ <b>неустойчиво</b>.`,'']]},
+{id:'C5',tr:'C',rung:4,short:R`кратный корень, один вектор`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('-1&1&0','1&-2&1','0&-1&-1')}.$$ Найти общее решение и исследовать устойчивость.`,hide:99,
+ steps:[
+ ['Характеристическое уравнение',R`$\det(A-\lambda E)=-(\lambda+1)^2(\lambda+2)$.`,''],
+ [R`$\lambda=-2$`,R`$A+2E=${pm('1&1&0','1&0&1','0&-1&1')}$: $\mathbf v_1=(1,-1,-1)^T$.`,''],
+ [R`$\lambda=-1$`,R`$A+E=${pm('0&1&0','1&-1&1','0&-1&0')}$, ранг 2: $y=0$, $x+z=0$ — один вектор $\mathbf v_0=(1,0,-1)^T$. Кратность 2, вектор один — нужен присоединённый.`,''],
+ ['Присоединённый вектор',R`$(A+E)\mathbf v_1=\mathbf v_0$: $y=1$, $x-y+z=0$ ⇒ $\mathbf v_1=(1,1,0)^T$. Решения: $e^{-t}\mathbf v_0$ и $e^{-t}(t\mathbf v_0+\mathbf v_1)$.`,R`Как на лекции: искать $e^{-t}(\boldsymbol\alpha_0+\boldsymbol\alpha_1t)$ и сравнивать коэффициенты — то же самое.`],
+ ['Общее решение',R`$$X=C_1e^{-2t}${pm('1','-1','-1')}+C_2e^{-t}${pm('1','0','-1')}+C_3e^{-t}${pm('t+1','1','-t')}.$$`,''],
+ ['Устойчивость',R`Все $\operatorname{Re}\lambda&lt;0$ ⇒ <b>асимптотически устойчиво</b>; $te^{-t}\to0$, жорданова клетка не мешает.`,'']]},
+{id:'C6',tr:'C',rung:4,short:R`$\lambda=0,\ \pm i$`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('0&-1&1','1&-1&0','-1&0&1')}.$$ Найти общее решение и исследовать устойчивость.`,hide:99,
+ steps:[
+ ['Характеристическое уравнение',R`$\det(A-\lambda E)=-\lambda^3-\lambda=-\lambda(\lambda^2+1)$.`,''],
+ [R`$\lambda=0$`,R`$\mathbf v_1=(1,1,1)^T$.`,''],
+ [R`$\lambda=i$`,R`$\mathbf v=(1-i,\ -i,\ 1)^T$: $\mathbf a=(1,0,1)^T$, $\mathbf b=(-1,-1,0)^T$.`,''],
+ ['Общее решение',R`$$X=C_1${pm('1','1','1')}+C_2${pm(R`\cos t+\sin t`,R`\sin t`,R`\cos t`)}+C_3${pm(R`\sin t-\cos t`,R`-\cos t`,R`\sin t`)}.$$`,''],
+ ['Устойчивость',R`$\operatorname{Re}\lambda\le0$, корни $0$, $\pm i$ простые ⇒ <b>устойчиво, но не асимптотически</b>: решения ограничены, но $C_1(1,1,1)^T$ к нулю не стремится.`,R`Для нелинейной системы с такой линейной частью теорема Ляпунова ответа не даёт.`]]},
+{id:'D1',tr:'D',rung:1,short:R`$\dot x=y,\ \dot y=\sin(x+y)$`,
+ cond:R`$$\dot x=y,\qquad \dot y=\sin(x+y).$$ Исследовать устойчивость всех положений равновесия. (Пример с лекции 13.)`,
+ steps:[
+ ['Особые точки',R`$y=0$, $\sin x=0$: $(\pi k,0)$, $k\in\mathbb Z$.`,''],
+ [R`Точка $(0,0)$`,R`Тейлор: $\sin(x+y)=x+y+o(\|X\|)$. $A=${pm('0&1','1&1')}$, $\lambda^2-\lambda-1=0$, $\lambda=\frac{1\pm\sqrt5}2$ — один корень положительный ⇒ <b>неустойчиво</b> (седло).`,''],
+ [R`Точка $(\pi,0)$: сдвиг`,R`$u=x-\pi$: $\sin(u+\pi+y)=-\sin(u+y)=-(u+y)+o$. $A=${pm('0&1','-1&-1')}$.`,R`Сдвиг нужен, потому что теорема Ляпунова — про нулевое решение. Короче: якобиан в точке, $\partial_x\sin(x+y)=\cos(x+y)=-1$ при $(\pi,0)$ — та же матрица.`],
+ [R`Точка $(\pi,0)$: вывод`,R`$\lambda^2+\lambda+1=0$, $\operatorname{Re}\lambda=-\frac12&lt;0$ ⇒ <b>асимптотически устойчиво</b> (фокус).`,''],
+ ['Все точки',R`Период $2\pi$: $k$ чётное — как $(0,0)$, неустойчиво; $k$ нечётное — как $(\pi,0)$, асимптотически устойчиво.`,'']]},
+{id:'D2',tr:'D',rung:2,short:R`$\dot x=y,\ \dot y=x-x^3-y$`,
+ cond:R`$$\dot x=y,\qquad \dot y=x-x^3-y.$$ Исследовать устойчивость всех положений равновесия.`,hide:2,
+ steps:[
+ ['Особые точки',R`$y=0$, $x(1-x^2)=0$: $(0,0)$, $(1,0)$, $(-1,0)$.`,''],
+ ['Якобиан',R`$J=${pm('0&1','1-3x^2&-1')}$.`,''],
+ [R`$(0,0)$`,R`$J=${pm('0&1','1&-1')}$, $\lambda^2+\lambda-1=0$, $\lambda=\frac{-1\pm\sqrt5}2$, один корень $&gt;0$ ⇒ <b>неустойчиво</b>.`,''],
+ [R`$(\pm1,0)$`,R`$J=${pm('0&1','-2&-1')}$, $\lambda^2+\lambda+2=0$, $\operatorname{Re}\lambda=-\frac12$ ⇒ обе <b>асимптотически устойчивы</b>.`,'']]},
+{id:'D3',tr:'D',rung:3,short:R`линейная с постоянным членом`,
+ cond:R`$$\dot x=-2x+y-z+2,\quad \dot y=x-2y+z,\quad \dot z=-x-y-2z+4.$$ Найти положение равновесия и исследовать его устойчивость.`,hide:3,
+ steps:[
+ ['Положение равновесия',R`Правые части равны нулю: $AX^*=-\mathbf b$, решение $X^*=(1,1,1)^T$. Проверка: $-2+1-1+2=0$, $1-2+1=0$, $-1-1-2+4=0$.`,''],
+ ['Сдвиг',R`$X=X^*+Y$: $\dot Y=AY$ — постоянный член исчез, матрица та же.`,R`У линейной системы сдвиг не меняет $A$, поэтому устойчивость видна по $A$ сразу.`],
+ ['Корни',R`$A$ — из задачи C2: $\lambda=-1,-2,-3$.`,''],
+ ['Вывод',R`Все $\lambda&lt;0$ ⇒ $X^*$ <b>асимптотически устойчиво</b>.`,'']]},
+{id:'D4',tr:'D',rung:4,short:R`$3\times3$, два равновесия`,
+ cond:R`$$\dot x=y,\quad \dot y=z,\quad \dot z=-x-2y-2z+x^2.$$ Исследовать устойчивость всех положений равновесия.`,hide:99,
+ steps:[
+ ['Особые точки',R`$y=z=0$, $x^2-x=0$: $O(0,0,0)$, $P(1,0,0)$.`,''],
+ [R`Точка $O$`,R`$x^2=o(\|X\|)$, $A=${pm('0&1&0','0&0&1','-1&-2&-2')}$, $\det(A-\lambda E)=-(\lambda^3+2\lambda^2+2\lambda+1)=-(\lambda+1)(\lambda^2+\lambda+1)$. Корни $-1$, $\frac{-1\pm i\sqrt3}2$ ⇒ <b>асимптотически устойчиво</b>.`,''],
+ [R`Точка $P$: сдвиг`,R`$u=x-1$: $-x+x^2=-(u+1)+(u+1)^2=u+u^2$. Линейная часть: $\dot u=y$, $\dot y=z$, $\dot z=u-2y-2z$.`,''],
+ [R`Точка $P$: вывод`,R`$\lambda^3+2\lambda^2+2\lambda-1=0$: $f(0)=-1&lt;0$, $f(1)=4&gt;0$ ⇒ есть корень $\lambda\in(0,1)$ ⇒ <b>неустойчиво</b>.`,R`Корни искать не нужно: достаточно одного положительного.`]]}
+];
+const X=[
+{id:'E1',tr:'E',rung:4,short:R`$x^2y''+5xy'+13y=0$`,
+ cond:R`$$x^2y''+5xy'+13y=0,\qquad x&gt;0.$$`,
+ steps:[
+ [R`Замена $x=e^t$`,R`$\ddot y-\dot y+5\dot y+13y=0\;\Rightarrow\;\ddot y+4\dot y+13y=0$.`,''],
+ ['Корни',R`$\lambda=-2\pm3i$: $y=e^{-2t}(C_1\cos3t+C_2\sin3t)$.`,''],
+ ['Ответ',R`$$y=\frac{C_1\cos(3\ln x)+C_2\sin(3\ln x)}{x^2}.$$`,'']]},
+{id:'E2',tr:'E',rung:4,short:R`$x^3y'''-3x^2y''+6xy'-6y=0$`,
+ cond:R`$$x^3y'''-3x^2y''+6xy'-6y=0,\qquad x&gt;0.$$`,
+ steps:[
+ ['Операторы',R`$x^3y'''=D(D-1)(D-2)y$, $x^2y''=D(D-1)y$, $xy'=Dy$, где $D=\frac d{dt}$.`,''],
+ [R`Уравнение по $t$`,R`$D^3-3D^2+2D-3D^2+3D+6D-6=D^3-6D^2+11D-6=(D-1)(D-2)(D-3)$.`,R`Корень $\lambda=1$ подбором, потом деление.`],
+ ['Ответ',R`$$y=C_1x+C_2x^2+C_3x^3.$$`,'']]},
+{id:'E3',tr:'E',rung:4,short:R`$x^2y''-3xy'+3y=0$, понижением порядка`,
+ cond:R`$$x^2y''-3xy'+3y=0,\qquad x&gt;0.$$ Решить <b>понижением порядка</b>.`,
+ steps:[
+ [R`Подобрать $y_1$`,R`$y=x$: $0-3x+3x=0$. ✓`,''],
+ [R`$W$`,R`$p=-\frac3x$, $W=e^{3\ln x}=x^3$.`,''],
+ [R`$y_2$`,R`$$y_2=x\int\frac{x^3}{x^2}dx=\frac{x^3}2,$$ берём $y_2=x^3$.`,''],
+ ['Ответ',R`$$y=C_1x+C_2x^3.$$`,'']]},
+{id:'F1',tr:'F',rung:4,short:R`$3\times3$, вещественные корни`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('1&2&0','0&-1&0','1&1&2')}.$$ Найти общее решение и исследовать устойчивость.`,
+ steps:[
+ ['Характеристическое уравнение',R`Раскрываем по второй строке: $(-1-\lambda)\bigl((1-\lambda)(2-\lambda)\bigr)=0$.`,''],
+ ['Корни и векторы',R`$\lambda=2$: $(0,0,1)^T$; $\lambda=1$: $(1,0,-1)^T$; $\lambda=-1$: $(1,-1,0)^T$.`,''],
+ ['Общее решение',R`$$X=C_1e^{2t}${pm('0','0','1')}+C_2e^{t}${pm('1','0','-1')}+C_3e^{-t}${pm('1','-1','0')}.$$`,''],
+ ['Устойчивость',R`Есть $\lambda&gt;0$ ⇒ <b>неустойчиво</b>.`,'']]},
+{id:'F2',tr:'F',rung:4,short:R`$3\times3$, $\lambda=-1,\ 1\pm2i$`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('-1&0&0','2&1&2','-2&-2&1')}.$$ Найти общее решение и исследовать устойчивость.`,
+ steps:[
+ ['Характеристическое уравнение',R`По первой строке: $(-1-\lambda)\bigl((1-\lambda)^2+4\bigr)=0$: $\lambda=-1$, $1\pm2i$.`,''],
+ [R`$\lambda=-1$`,R`$\mathbf v=(1,-1,0)^T$.`,''],
+ [R`$\lambda=1+2i$`,R`$\mathbf v=(0,-i,1)^T$: $\mathbf a=(0,0,1)^T$, $\mathbf b=(0,-1,0)^T$.`,''],
+ ['Общее решение',R`$$X=C_1e^{-t}${pm('1','-1','0')}+C_2e^{t}${pm('0',R`\sin2t`,R`\cos2t`)}+C_3e^{t}${pm('0',R`-\cos2t`,R`\sin2t`)}.$$`,''],
+ ['Устойчивость',R`$\operatorname{Re}\lambda=1&gt;0$ у пары комплексных ⇒ <b>неустойчиво</b>.`,R`Ловушка: вещественный корень отрицательный, но решает знак $\operatorname{Re}$ у всех корней.`]]},
+{id:'F3',tr:'F',rung:4,short:R`$3\times3$, $\lambda=-2,\ -1\pm2i$`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('-1&0&-2','-2&-2&-1','2&0&-1')}.$$ Найти общее решение и исследовать устойчивость.`,
+ steps:[
+ ['Характеристическое уравнение',R`По второму столбцу: $(-2-\lambda)\bigl((1+\lambda)^2+4\bigr)=0$: $\lambda=-2$, $-1\pm2i$.`,''],
+ [R`$\lambda=-2$`,R`$\mathbf v=(0,1,0)^T$.`,''],
+ [R`$\lambda=-1+2i$`,R`$\mathbf v=(i,-1,1)^T$: $\mathbf a=(0,-1,1)^T$, $\mathbf b=(1,0,0)^T$.`,''],
+ ['Общее решение',R`$$X=C_1e^{-2t}${pm('0','1','0')}+C_2e^{-t}${pm(R`-\sin2t`,R`-\cos2t`,R`\cos2t`)}+C_3e^{-t}${pm(R`\cos2t`,R`-\sin2t`,R`\sin2t`)}.$$`,''],
+ ['Устойчивость',R`Все $\operatorname{Re}\lambda&lt;0$ ⇒ <b>асимптотически устойчиво</b>.`,'']]},
+{id:'F4',tr:'F',rung:4,short:R`$3\times3$, $\lambda=0$ кратный`,
+ cond:R`$$\dot X=AX,\qquad A=${pm('0&-1&1','1&-1&0','1&-1&0')}.$$ Найти общее решение и исследовать устойчивость.`,
+ steps:[
+ ['Характеристическое уравнение',R`$\det(A-\lambda E)=-\lambda^2(\lambda+1)$: $\lambda=0$ (кратность 2), $\lambda=-1$.`,''],
+ [R`$\lambda=-1$`,R`$\mathbf v=(0,1,1)^T$.`,''],
+ [R`$\lambda=0$`,R`$A\mathbf v=0$: ранг $A$ равен 2 — один вектор $\mathbf v_0=(1,1,1)^T$. Присоединённый: $A\mathbf v_1=\mathbf v_0$, $\mathbf v_1=(1,0,1)^T$.`,''],
+ ['Общее решение',R`$$X=C_1${pm('1','1','1')}+C_2${pm('t+1','t','t+1')}+C_3e^{-t}${pm('0','1','1')}.$$`,''],
+ ['Устойчивость',R`$\operatorname{Re}\lambda\le0$, но у $\lambda=0$ жорданова клетка размера 2: решение $t\mathbf v_0+\mathbf v_1$ растёт ⇒ <b>неустойчиво</b>.`,R`Ловушка: положительных корней нет, а система всё равно неустойчива (К19, лекция 13).`]]},
+{id:'F5',tr:'F',rung:4,short:R`нелинейная, два равновесия`,
+ cond:R`$$\dot x=y,\quad \dot y=z,\quad \dot z=-2x-y-2z+2x^2.$$ Исследовать устойчивость всех положений равновесия.`,
+ steps:[
+ ['Особые точки',R`$y=z=0$, $2x(x-1)=0$: $O(0,0,0)$, $P(1,0,0)$.`,''],
+ [R`Точка $O$`,R`Линейная часть: $\lambda^3+2\lambda^2+\lambda+2=(\lambda+2)(\lambda^2+1)$, корни $-2$, $\pm i$.`,''],
+ [R`Точка $O$: вывод`,R`Есть $\operatorname{Re}\lambda=0$ и нет положительных — <b>теорема Ляпунова по первому приближению ответа не даёт</b>.`,R`Это нормальный ответ на экзамене: так и написать, со ссылкой на условие теоремы.`],
+ [R`Точка $P$`,R`$u=x-1$: $-2x+2x^2=2u+2u^2$. Линейная часть $\dot z=2u-y-2z$, $\lambda^3+2\lambda^2+\lambda-2=0$: $f(0)=-2&lt;0$, $f(1)=2&gt;0$ ⇒ есть $\lambda&gt;0$ ⇒ <b>неустойчиво</b>.`,'']]}
+];
+
+const ALL=P.concat(S,X);
+const KIND=p=>p.rung===1?'разбор':'сам';
+const KEY='du-exam-trainer-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+try{const old=JSON.parse(localStorage.getItem('euler-ladder-v2')||'{}');for(const k in old)if(/^[AB]\d$/.test(k)&&!(k in st))st[k]=old[k];}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});};
+const TAB={A:1,B:1,C:2,D:2,E:1,F:2};
+const cur={1:st.c1||'A1',2:st.c2||'C1'};
+const TH=[...document.querySelectorAll('#thms .t')].map(d=>({id:d.dataset.id,name:d.dataset.name,src:d.dataset.src,star:!!d.dataset.star,f:d.querySelector('.f').innerHTML,pf:[...d.querySelectorAll('.pf li')].map(l=>l.innerHTML)}));
+let curT=st.ct||'К1';
+
+const ladder=tr=>{
+  const box=document.getElementById('lad'+tr);
+  box.innerHTML=ALL.filter(p=>p.tr===tr).map(p=>{
+    const r=st[p.id]||'',lab=r==='clean'?'без ошибок':r==='err'?'были ошибки':'не решал';
+    return `<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${p.short}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`;
+  }).join('');
+  math(box);
+};
+const show=n=>{
+  const p=ALL.find(q=>q.id===cur[n]),k=p.steps.length,from=p.rung===1?k:0;
+  const el=document.getElementById('prob'+n);
+  const mode=from===k?'Разбор: прочитай каждый шаг и объясни себе, почему он такой.':'Реши сам на бумаге. Застрял или готово — открывай шаги по одному или все сразу.';
+  el.innerHTML=`<div class="ph"><h3>Задача ${p.id}</h3><span>${KIND(p)}</span></div>
+  <div class="cond">${p.cond}</div><p class="mode">${mode}</p>${from<k?'<button class="reveal all">Открыть все шаги</button>':''}
+  <ol class="steps">${p.steps.map((s,i)=>`<li class="${i>=from?'hid':''}"><div class="sh">${s[0]}</div>${i>=from?'<button class="reveal">Сделал сам — показать шаг</button>':''}<div class="body"><div>${s[1]}</div>${s[2]?'<p class="why">'+s[2]+'</p>':''}</div></li>`).join('')}</ol>
+  <div class="res"><b>Как получилось?</b><button class="btn" data-r="clean" aria-pressed="${st[p.id]==='clean'}">Без ошибок</button><button class="btn" data-r="err" aria-pressed="${st[p.id]==='err'}">Были ошибки</button></div>`;
+  math(el);
+};
+const grid=()=>{
+  const g=document.getElementById('tgrid');
+  g.innerHTML=TH.map(t=>`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`).join('');
+  const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
+  document.getElementById('tally').textContent=`${k} из ${TH.length} знаю`+(r?` · ${r} повторить`:'');
+};
+const showT=()=>{
+  const t=TH.find(x=>x.id===curT),el=document.getElementById('prob3');
+  el.innerHTML=`<div class="ph"><h3>${t.id}. ${t.name}</h3><span>${t.src}</span></div>
+  <p class="mode">Скажи или запиши сам, потом открывай.</p>
+  <div class="stage"><h4>1. Формулировка</h4><button class="reveal" data-k="f">Сформулировал — показать</button><div class="f" hidden>${t.f}</div></div>
+  <div class="stage"><h4>2. Доказательство</h4><button class="reveal" data-k="p">Доказал — показать</button><ol hidden>${t.pf.map(x=>'<li>'+x+'</li>').join('')}</ol></div>
+  <div class="res"><b>Как получилось?</b><button class="btn" data-r="know" aria-pressed="${st[t.id]==='know'}">Знаю</button><button class="btn" data-r="rep" aria-pressed="${st[t.id]==='rep'}">Повторить</button></div>`;
+  math(el);
+};
+const all=()=>{['A','B','C','D'].forEach(ladder);show(1);show(2);grid();showT();};
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const select=(i,focus)=>{
+  tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j;});
+  if(focus)tabs[i].focus();st.tab=i;save();
+};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length,true);}
+});});
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+document.querySelectorAll('.ladders').forEach(L=>L.addEventListener('click',e=>{
+  const b=e.target.closest('.rung');if(!b)return;
+  const n=TAB[ALL.find(p=>p.id===b.dataset.id).tr];
+  cur[n]=b.dataset.id;st['c'+n]=cur[n];save();all();
+  document.getElementById('prob'+n).scrollIntoView({behavior:smooth(),block:'start'});
+}));
+[1,2].forEach(n=>document.getElementById('prob'+n).addEventListener('click',e=>{
+  const r=e.target.closest('.reveal');
+  if(r&&r.classList.contains('all')){r.closest('.prob').querySelectorAll('li.hid').forEach(li=>{li.classList.remove('hid');li.querySelector('.reveal')?.remove();});r.remove();return;}
+  if(r){const box=document.getElementById('prob'+n);r.closest('li').classList.remove('hid');r.remove();if(!box.querySelector('li.hid'))box.querySelector('.reveal.all')?.remove();return;}
+  const b=e.target.closest('.btn');if(!b)return;
+  const id=cur[n];st[id]=st[id]===b.dataset.r?'':b.dataset.r;if(!st[id])delete st[id];
+  save();b.parentElement.querySelectorAll('.btn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===st[id])));
+  ['A','B','C','D'].filter(tr=>TAB[tr]===n).forEach(ladder);
+}));
+document.getElementById('tgrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-t]');if(!b)return;
+  curT=b.dataset.t;st.ct=curT;save();grid();showT();
+  document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});
+});
+const pickT=()=>{
+  const w=TH.filter(t=>t.id!==curT).flatMap(t=>{const s=st[t.id];const n=s==='know'?1:s==='rep'?4:3;return Array(t.star?n+1:n).fill(t);});
+  return w[Math.floor(Math.random()*w.length)];
+};
+document.getElementById('rnd').addEventListener('click',()=>{curT=pickT().id;st.ct=curT;save();grid();showT();});
+document.getElementById('prob3').addEventListener('click',e=>{
+  const r=e.target.closest('.reveal');
+  if(r){r.nextElementSibling.hidden=false;r.remove();return;}
+  const b=e.target.closest('.btn');if(!b)return;
+  st[curT]=st[curT]===b.dataset.r?'':b.dataset.r;if(!st[curT])delete st[curT];
+  save();grid();b.parentElement.querySelectorAll('.btn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===st[curT])));
+});
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const pool=n=>{const c=ALL.filter(p=>TAB[p.tr]===n&&p.rung>1);const fresh=c.filter(p=>!st[p.id]);if(fresh.length)return fresh;const bad=c.filter(p=>st[p.id]==='err');return bad.length?bad:c;};
+const bankInfo=()=>{const c=ALL.filter(p=>p.rung>1),left=c.filter(p=>!st[p.id]).length;document.getElementById('bank').textContent=`Задач без разборов в банке билетов: ${c.length}, ещё не решено: ${left}. Восемь из них (E1–E3, F1–F5) есть только здесь, в лесенках их нет. Билет сначала берёт нерешённые, потом — решённые с ошибками.`;};
+const newTicket=()=>{
+  const e=rand(pool(1)),s=rand(pool(2)),t=pickT();bankInfo();
+  const box=document.getElementById('tickets');
+  box.innerHTML=`<div class="tk"><h3>1. Уравнение Эйлера</h3><div class="cond">${e.cond}</div><button class="btn go" data-go="${e.id}">Открыть разбор</button></div>
+  <div class="tk"><h3>2. Система</h3><div class="cond">${s.cond}</div><button class="btn go" data-go="${s.id}">Открыть разбор</button></div>
+  <div class="tk"><h3>3. Теорема</h3><div class="cond"><b>${t.id}.</b> ${t.name}. Сформулируйте и докажите.</div><button class="btn go" data-gt="${t.id}">Открыть ответ</button></div>`;
+  math(box);
+};
+document.getElementById('newt').addEventListener('click',newTicket);
+document.getElementById('tickets').addEventListener('click',e=>{
+  const b=e.target.closest('.go');if(!b)return;
+  if(b.dataset.gt){curT=b.dataset.gt;st.ct=curT;save();grid();showT();select(2);document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});return;}
+  const p=ALL.find(q=>q.id===b.dataset.go),n=TAB[p.tr];
+  cur[n]=p.id;st['c'+n]=p.id;save();all();select(n-1);
+  document.getElementById('prob'+n).scrollIntoView({behavior:smooth(),block:'start'});
+});
+const boot=()=>{math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();select(st.tab||0);};
+if(window.renderMathInElement)boot();else window.addEventListener('load',boot);
+
+}
+</script>
+</body>
+</html>

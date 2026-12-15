@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scilab: тренажёр к экзамену</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA the exam ticket: one question to say, one program to write at the computer
+   PICTURE tiles coloured by your result; the open item in one reading column below
+   COLOUR stone ground, white panels, black ink, brick for mistakes; night #171513
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk, JetBrains Mono for code
+   LAYOUT title, tabs, tile rows, then the open item */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--panel:light-dark(#ffffff,#221f1c);--soft:light-dark(#5c5853,#a9a39b);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#e8664e);--tint:light-dark(#f3f1ed,#1d1a18);--inv:light-dark(#ffffff,#171513)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{max-width:72ch;margin:0 0 8px;color:var(--soft)}
+#prog{margin:0 0 20px;font-weight:600}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+p code,li code,td code{background:var(--tint);border:1px solid var(--line);padding:0 4px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:0 0 20px}
+.tab{min-height:48px;padding:6px 18px;border:1px solid var(--line);border-bottom:none;background:var(--tint);color:var(--ink);font:600 16px "Schibsted Grotesk",sans-serif;cursor:pointer;margin-right:-1px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.tab small{display:block;font-weight:400;font-size:13px;color:var(--soft);line-height:1.1}
+.tab[aria-selected=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:var(--inv);opacity:.75}
+[role=tabpanel][hidden]{display:none}
+.topic{margin:0 0 14px}
+.topic h2{font-size:17px;font-weight:800;margin:0 0 6px}
+.topic h2 span{font-weight:400;color:var(--soft);font-size:14px;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.tt{min-height:54px;padding:4px 6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:800 17px "Schibsted Grotesk",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.tt small{font-weight:400;font-size:12px;color:var(--soft)}
+.tt:hover{border-color:var(--ink)}
+.tt.ok{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.tt.ok small{color:var(--inv);opacity:.75}
+.tt.bad{background:var(--brick);color:#fff;border-color:var(--brick)}
+.tt.bad small{color:#fff;opacity:.85}
+.tt[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px}
+button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.card{max-width:860px;margin-top:24px;background:var(--panel);border:1px solid var(--line);padding:clamp(16px,3vw,28px);overflow-x:clip}
+.card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0}
+.meta{color:var(--soft);font-size:15px;margin:2px 0 0}
+.cond{margin:12px 0 4px;padding:12px 16px;background:var(--tint);border-left:3px solid var(--ink)}
+.cond p{margin:0}
+.card h4{font-size:16px;margin:18px 0 6px}
+ol.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;border-top:1px solid var(--line);padding:10px 0 10px 44px;position:relative}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--ink);font-weight:800}
+.hid .body{display:none}
+ul.pts{margin:6px 0 0;padding-left:22px}
+ul.pts li{margin:4px 0}
+.say{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--brick);background:var(--tint)}
+pre{margin:8px 0 0;padding:12px 14px;background:var(--tint);border:1px solid var(--line);overflow-x:auto;line-height:1.5;white-space:pre}
+.codebox{position:relative}
+.copy{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.reveal{min-height:44px;padding:0 16px;border:1px dashed var(--ink);background:transparent;color:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer;margin-top:10px}
+.out{margin:12px 0 0}
+.res{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
+.res b{margin-right:auto}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.btn[aria-pressed=true][data-r=ok]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.btn[aria-pressed=true][data-r=bad]{background:var(--brick);color:#fff;border-color:var(--brick)}
+table.cheat{width:100%;max-width:960px;border-collapse:collapse;background:var(--panel);border:1px solid var(--line)}
+table.cheat th,table.cheat td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid var(--line)}
+table.cheat th{width:24%;font-weight:700}
+.tkhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:860px}
+.tkhead p{margin:0;color:var(--soft);flex:1 1 300px}
+.part{font:800 13px "Schibsted Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:24px 0 -14px}
+footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
+@media(max-width:600px){ol.steps>li{padding-left:38px}table.cheat th,table.cheat td{display:block;width:auto}table.cheat td{border-top:none;padding-top:0}}
+</style>
+</head>
+<body><a href="../" style="display:block;padding:10px 16px;font:500 14px system-ui;color:inherit;text-decoration:underline;max-width:1000px;margin:auto">← Все тренажёры</a>
+<div class="wrap">
+<h1>Scilab: тренажёр к экзамену</h1>
+<p class="lead">Экзамен 27.01, 9:00: теория и код, код пишешь за компьютером. Теория — 10 вопросов из СДО: сначала ответь вслух, потом открой ответ. Код — задачи по твоим практическим 1–5 и курсовой: пиши в SciNotes, запускай, сверяй с эталоном. В каждой теме первая задача — полный разбор, остальные решаешь сам; подсказки скрыты. Эталоны проверены в Scilab 2024.0.</p>
+<p id="prog"></p>
+<div class="tabs" role="tablist" aria-label="Разделы">
+  <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Теория<small>10 вопросов СДО</small></button>
+  <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Код<small>задачи и Xcos</small></button>
+  <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Шпаргалка<small>задача → функция</small></button>
+  <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">Билет<small>вопрос + задача</small></button>
+</div>
+<section role="tabpanel" id="p1" aria-labelledby="t1"><div class="grid" id="thgrid"></div><article class="card" id="thcard" aria-live="polite"></article></section>
+<section role="tabpanel" id="p2" aria-labelledby="t2" hidden><div id="topics"></div><article class="card" id="tkcard" aria-live="polite"></article></section>
+<section role="tabpanel" id="p3" aria-labelledby="t3" hidden><table class="cheat" id="cheat"></table></section>
+<section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+<div class="tkhead"><button class="btn primary" id="newticket">Новый билет</button><p>Случайный вопрос и задача: сначала те, что ещё не отмечены, потом с ошибками. Около 40 минут: ответ на вопрос — на бумаге, задача — в Scilab.</p></div>
+<div id="ticket"></div>
+</section>
+<footer>Отметки хранятся в этом браузере. Графические окна в эталонах проверялись без отрисовки; числа в задачах со случайными данными меняются от запуска.</footer>
+</div>
+<script>
+{
+const TH=[
+{id:'В1',q:'Что такое Scilab? Назовите три задачи, которые в нём решают.',
+plan:['Свободный пакет для численных расчётов с собственным языком; основной объект — матрица (аналог MATLAB).','Окружение: консоль, редактор SciNotes, графика, среда Xcos.','Задачи (назови любые три с примером функции):'],
+list:['линейная алгебра: матрицы, определитель, СЛАУ — <code>det</code>, <code>inv</code>, <code>A\\b</code>;','анализ функций: графики, корни, экстремумы — <code>plot</code>, <code>fsolve</code>, <code>optim</code>;','статистика и случайные данные — <code>grand</code>, <code>mean</code>, <code>stdev</code>, <code>histplot</code>;','моделирование динамических систем — <code>syslin</code>, <code>csim</code>, <code>ode</code>, схемы Xcos.'],
+say:'Scilab — бесплатный пакет численных вычислений, где всё — матрицы. В нём решают СЛАУ (<code>x = A\\b</code>), строят графики и ищут корни функций (<code>fsolve</code>), моделируют системы управления (<code>syslin</code> + <code>csim</code> или Xcos).'},
+{id:'В2',q:'Что такое Xcos? Как устроен конструктор блоков?',
+plan:['Xcos — графический редактор и симулятор блочных схем внутри Scilab, для динамических систем (аналог Simulink). Запуск: <code>xcos()</code> или меню «Инструменты → Xcos».','Схема = блоки + связи. Блоки берут из браузера палитр (Вид → Браузер палитр) перетаскиванием.','Палитры: Источники (Sources: STEP_FUNCTION, GENSIN_f, CONST), Приёмники (Sinks: CSCOPE, AFFICH_m, TOWS_c), Непрерывные (Continuous: INTEGRAL_f, CLR, CLSS), Математические операции (GAINBLK_f, BIGSOM_f, SUMMATION), Маршрутизация сигналов (MUX, SPLIT), Источники событий (CLOCK_c).','Связи двух видов: чёрные — сигналы данных (выход → вход), красные — события активации (часы → осциллограф).'],
+say:'Xcos — визуальная среда Scilab: модель собирают из блоков палитр и соединяют линиями; чёрные линии несут сигналы, красные — такты часов. Затем запускают симуляцию и смотрят результат в осциллографе.'},
+{id:'В3',q:'Как запускать Scilab? Какие есть окна или режимы работы?',
+plan:['Режим 1 — интерактивный: команды по одной в консоли, результат сразу. <code>;</code> в конце подавляет вывод.','Режим 2 — сценарий: код пишут в SciNotes (Приложения → SciNotes или <code>scinotes()</code>), сохраняют в файл <code>.sce</code> и запускают F5 / «Выполнить» или <code>exec(\'file.sce\', -1)</code>. Функции — в <code>.sci</code>.','Остальные окна рабочей среды: обозреватель переменных, журнал команд, файловый браузер, графические окна; Xcos — отдельное окно для схем.','Без окон: <code>scilab-cli</code> или <code>scilab -nw</code>.'],
+say:'Можно работать в консоли — построчно, как калькулятор, а можно писать сценарий в SciNotes, сохранять .sce и запускать целиком по F5. Рядом видны переменные и история команд.'},
+{id:'В4',q:'Запишите в Scilab формулу и вектор.',
+plan:['Вектор-строка <code>v = [1 2 3]</code>, столбец <code>w = [1; 2; 3]</code>, с шагом <code>x = 0:0.1:1</code>, равномерно <code>linspace(0, 1, 11)</code>.','Формула над вектором — поэлементные операции с точкой: <code>.*</code>, <code>./</code>, <code>.^</code>. Без точки <code>*</code> — матричное умножение.','Константы: <code>%pi</code>, <code>%e</code>, <code>%i</code>. Функции: <code>sin</code>, <code>exp</code>, <code>sqrt</code>, <code>log</code>.'],
+code:'x = 0:0.1:2*%pi;          // вектор от 0 до 2π с шагом 0.1\ny = exp(-x/2) .* sin(3*x);  // формула: поэлементное умножение\nplot(x, y); xgrid',
+say:'Пишу вектор через двоеточие, а формулу — с точечными операциями, чтобы она считалась для каждого элемента.'},
+{id:'В5',q:'Соберите схему «источник → усилитель → график» из 3–4 блоков.',
+plan:['STEP_FUNCTION (ступенька; можно GENSIN_f — синус) → GAINBLK_f (усилитель, параметр K) → CSCOPE (осциллограф).','CLOCK_c — часы: красная связь в верхний вход CSCOPE; период, например, 0.1 с, без него график не рисуется.','Параметры: в GAINBLK_f K = 5; в CSCOPE Ymin = −1, Ymax = 6, «Refresh period» = времени моделирования.','Моделирование → Установка: конечное время 10 с → Пуск. Ожидание: ступенька высотой 5 с момента 1 с.'],
+say:'Источник даёт сигнал, усилитель умножает его на K, осциллограф показывает, а часы задают, когда осциллограф снимает отсчёты.'},
+{id:'В6',q:'Как идёт симуляция по шагам? Где задаётся время расчёта?',
+plan:['1) собрать схему и соединить все порты; 2) задать параметры блоков; 3) Моделирование → Установка (Simulation → Setup); 4) Моделирование → Пуск (Start); 5) смотреть графическое окно, при необходимости остановить (Stop).','В «Установке»: конечное время интегрирования (Final integration time) — время расчёта; тип решателя (LSodar, CVode BDF/Adams, Рунге–Кутта 4(5), Дорманд–Принс); абсолютная и относительная погрешность; максимальный шаг.','Решатель на каждом шаге вычисляет выходы блоков и интегрирует непрерывные состояния; часы CLOCK_c генерируют события с заданным периодом и начальным временем.','Масштаб по времени в осциллографе — «Refresh period» CSCOPE.'],
+say:'Время расчёта задаю в Моделирование → Установка — поле конечного времени; там же решатель и точность. Пуск — и решатель шаг за шагом считает блоки до конечного времени.'},
+{id:'В7',q:'Как изменить параметры блока?',
+plan:['Двойной щелчок по блоку (или ПКМ → «Параметры блока», Ctrl+B) → диалог → новое значение → OK.','В поле можно писать выражение или имя переменной из контекста: Моделирование → Задать контекст (Set Context), например <code>K = 5; T = 2</code>, а в блоке — <code>K</code>. Меняешь в одном месте — меняется везде.','Оформление: ПКМ → Формат (поворот, отражение, цвет, подпись).','После изменения — снова Пуск; сравнивать удобно, выводя оба сигнала через MUX в один CSCOPE.'],
+say:'Двойной щелчок открывает параметры блока; общие величины лучше вынести в контекст схемы и ссылаться на них по имени.'},
+{id:'В8',q:'Как сохранить модель и не потерять результаты?',
+plan:['Схема: Файл → Сохранить / Сохранить как → <code>.zcos</code> (сжатый) или <code>.xcos</code> (XML). Сценарий — в SciNotes как <code>.sce</code>.','График: в графическом окне Файл → Экспорт (PNG, SVG, PDF) или из кода <code>xs2png(gcf(), "graph.png")</code>.','Изображение схемы: в Xcos Файл → Экспорт.','Числа: блок TOWS_c (To workspace) записывает сигнал в переменную после симуляции (поля <code>.time</code> и <code>.values</code>); затем <code>save("res.sod", "A")</code> или <code>csvWrite(A.values, "res.csv")</code>.','Скриншоты — когда нужен вид окна целиком (для отчёта).'],
+say:'Модель — в .zcos, график — экспортом в PNG, а сами данные — через TOWS_c в рабочую область и затем save или csvWrite.'},
+{id:'В9',q:'Почему симуляция может завершиться ошибкой? Назовите 2–3 причины.',
+plan:['Неподключённый вход или выход блока — Xcos подсвечивает блок и не запускает.','Алгебраическая петля: обратная связь без динамического блока (интегратора, CLR) — выход зависит сам от себя в тот же момент.','Несовпадение размеров сигналов: MUX/сумматор ждёт другое число входов, вектор вместо скаляра.','Неопределённая переменная в параметре блока (нет в контексте).','Решатель не справился: жёсткая система, слишком большой шаг или слишком строгая точность; деление на ноль. Нет часов у CSCOPE — ошибки нет, но график пуст.'],
+say:'Чаще всего: висящий порт, алгебраическая петля в обратной связи и несовпадение размеров сигналов; ещё — переменная параметра не задана в контексте.'},
+{id:'В10',q:'Придумайте простую задачу в Xcos и опишите решение.',
+plan:['Пример: переходная характеристика апериодического звена W(s) = 1/(2s + 1).','Блоки: STEP_FUNCTION → CLR (числитель 1, знаменатель 2*s+1) → CSCOPE, CLOCK_c → CSCOPE (период 0.1). Время 10 с.','Ожидание: экспонента 1 − e^{−t/2}; при t = T = 2 c — 63 % от 1, к 10 с почти 1. Это и есть проверка.','Расширение: замкнуть отрицательной обратной связью через SUMMATION [1;−1] и сравнить; сохранить выход через TOWS_c.'],
+say:'Беру ступеньку, подаю на звено 1/(2s+1), смотрю в осциллографе: экспонента, через постоянную времени 63 %. Совпадение с теорией — проверка модели.'}
+];
+const TOP=[
+{k:'M',name:'Матрицы и СЛАУ',src:'практическая 1'},
+{k:'G',name:'Функции, графики, корни, экстремумы',src:'практическая 2'},
+{k:'S',name:'Случайные величины и статистика',src:'практическая 3'},
+{k:'L',name:'Условия и циклы',src:'практическая 4'},
+{k:'T',name:'Динамические системы скриптом',src:'курсовая, практическая 5'},
+{k:'X',name:'Схемы Xcos',src:'практическая 5, курсовая'}];
+const TK=[
+{id:'M1',ex:1,t:'СЛАУ тремя способами',cond:'Решите систему 2x+y−z=8, −3x−y+2z=−11, −2x+y+2z=−3 левым делением, по Крамеру и через <code>rref</code>. Проверьте невязку.',
+st:['Запиши A — коэффициенты построчно, b — столбец правых частей.','<code>A\\b</code> — основной способ; <code>inv(A)*b</code> — то же явно.','Крамер: в цикле по k заменить k-й столбец A на b, x(k) = det(Ak)/det(A).','<code>rref([A b])</code> — последний столбец и есть решение.','Проверка: <code>A*x − b</code> ≈ 0.'],out:'x = (2, 3, −1) всеми способами, невязка порядка 1e−16.'},
+{id:'M2',t:'Характеристики матрицы',cond:'Для A = [4 −2 7 1; 3 0 5 −6; 8 2 −1 4; −5 9 3 2] найдите определитель, след, размер, транспонированную и обратную, максимумы по столбцам с номерами строк, суммы строк и диагональ.',
+st:['<code>det</code>, <code>trace</code>, <code>size</code>, <code>A\'</code>, <code>inv</code>.','<code>[m, im] = max(A, \'r\')</code> — по столбцам (\'r\' — результат строка), \'c\' — по строкам.','<code>sum(A, \'c\')</code>, <code>diag(A)</code>.'],out:'det = −4963, след = 5, максимумы столбцов 8 9 7 4 в строках 3 4 1 3, суммы строк 10 2 13 9.'},
+{id:'M3',t:'Подматрицы и поэлементные операции',cond:'Составьте матрицу 5×5 из чисел 1…25 по строкам. Выделите строки 2–4 и столбцы 1, 3, 5; удалите 2-й столбец; переставьте строки в обратном порядке. Для v = 2, 5, …, 20 найдите v.^2 и v*v\'.',
+st:['<code>matrix(1:25, 5, 5)\'</code> — matrix заполняет по столбцам, поэтому транспонируем.','<code>A(2:4, [1 3 5])</code>; удалить: <code>C(:, 2) = []</code>; <code>A($:-1:1, :)</code> или явный список строк.','<code>.^</code> — поэлементно; <code>v*v\'</code> — строка на столбец = число.'],out:'B = [6 8 10; 11 13 15; 16 18 20], size(C) = 5 4, v*v\' = 1099.'},
+{id:'G1',ex:1,t:'Функция, график, корни',cond:'Задайте f(x) = x³ − 3x + 1, постройте график на [−2.5; 2.5] с сеткой и подписями, найдите все корни через <code>fsolve</code> и проверьте их.',
+st:['<code>function y = f(x) … endfunction</code>; в формуле <code>.^</code>, чтобы f работала на векторе.','<code>plot</code>, <code>xgrid</code>, <code>xtitle(\'заголовок\', \'x\', \'y\')</code>.','По графику — три пересечения с осью; каждое начальное приближение в <code>fsolve(x0, f)</code>.','Подставь корни обратно: f(корни) ≈ 0.'],out:'корни ≈ −1.879, 0.347, 1.532.'},
+{id:'G2',t:'Экстремумы через optim',cond:'Найдите минимумы и максимум f(x) = x⁴ − 3x² + x.',
+st:['<code>optim</code> ищет минимум функции вида <code>[y, g, ind] = f(x, ind)</code>, где g — производная.','f\'(x) = 4x³ − 6x + 1; начальные точки по графику: −1.5 и 1.','Максимум = минимум функции −f (и производной −f\').','<code>[yopt, xopt] = optim(f, x0)</code> — сначала значение, потом точка.'],out:'минимумы x ≈ −1.301 (y ≈ −3.514) и x ≈ 1.131 (y ≈ −1.070); максимум x ≈ 0.170 (y ≈ 0.084).'},
+{id:'G3',t:'Несколько графиков',cond:'В одном окне: сверху sin x и cos x разными стилями с легендой, снизу e^(−x/2)·sin 3x; x от 0 до 2π с шагом 0.05.',
+st:['<code>subplot(2, 1, 1)</code> — 2 строки, 1 столбец, первая ячейка.','Несколько кривых: <code>plot(x, y1, \'r-\', x, y2, \'b--\')</code>, затем <code>legend</code>.','Новое окно — <code>figure()</code> или <code>scf()</code>; очистить — <code>clf</code>.'],out:'два графика в окне; 126 точек.'},
+{id:'S1',ex:1,t:'Нормальный шум',cond:'Сгенерируйте 1000 значений N(5; 2²). Найдите среднее, СКО, дисперсию, медиану, min и max, постройте гистограмму из 30 столбцов.',
+st:['<code>grand(m, n, \'nor\', mu, sigma)</code> — третий аргумент тип, затем параметры; у \'nor\' — СКО, не дисперсия.','<code>mean</code>, <code>stdev</code>, <code>variance</code>, <code>median</code>.','<code>histplot(30, X)</code> — нормированная гистограмма.'],out:'среднее ≈ 5, СКО ≈ 2 (числа меняются от запуска).'},
+{id:'S2',t:'Сравнить с теорией',cond:'Сгенерируйте 2000 значений равномерного на [2; 8) и экспоненциального со средним 3. Сравните выборочные среднее и дисперсию (СКО) с теоретическими; постройте две гистограммы рядом.',
+st:['<code>\'unf\', a, b</code> — равномерное; теория: (a+b)/2 и (b−a)²/12.','<code>\'exp\', m</code> — экспоненциальное со средним m; у него СКО тоже m.','<code>subplot(1, 2, k)</code> — рядом.'],out:'U: ≈ 5 и ≈ 3; E: ≈ 3 и ≈ 3.'},
+{id:'S3',t:'Корреляция',cond:'X ~ N(0; 1), Y = 2X + шум N(0; 0.5²), Z ~ N(0; 1) независимо (по 500). Найдите ковариацию X и Y и коэффициенты корреляции X–Y и X–Z.',
+st:['<code>cov([X Y])</code> — матрица 2×2, нужен элемент (1,2).','<code>correl(X, Y)</code>.','Ожидание: X–Y близко к 1, X–Z близко к 0.'],out:'cov ≈ 2, correl(X,Y) ≈ 0.97, correl(X,Z) ≈ 0.'},
+{id:'L1',ex:1,t:'Кусочная функция циклом',cond:'Постройте y = x² при x < 0, 2x при 0 ≤ x ≤ 2, 4e^(−(x−2)) при x > 2 на [−4; 6] с шагом 0.1, вычисляя значения в цикле <code>for</code> с <code>if/elseif/else</code>.',
+st:['<code>for x = -4:h:6 … end</code>, счётчик i для индекса массива.','<code>if … then … elseif … then … else … end</code>.','Проверь стыки: в 0 и в 2 функция непрерывна (0 и 4).'],out:'101 точка, y(0) = 0, y(2) = 4.'},
+{id:'L2',t:'while до точности',cond:'Суммируйте ряд Σ 1/n², пока очередное слагаемое не станет меньше 10⁻⁴. Сколько слагаемых, какая сумма, сравните с π²/6.',
+st:['Цикл <code>while a >= 1e-4 … end</code>; a, s, n обновлять внутри.','Следи, чтобы условие проверяло текущее слагаемое, а не прошлое.'],out:'101 слагаемое, сумма ≈ 1.635, π²/6 ≈ 1.645.'},
+{id:'L3',t:'Обработка вектора',cond:'Для v = [3 −7 12 0 5 −2 8 −9 4 6] посчитайте количество и сумму чётных положительных элементов циклом, затем то же без цикла. Найдите индексы отрицательных. Покажите <code>select/case</code>.',
+st:['Чётность — <code>modulo(v(k), 2) == 0</code>; «и» — <code>&</code>, «или» — <code>|</code>.','Без цикла: логическая маска <code>v(v > 0 & modulo(v, 2) == 0)</code>.','<code>find(v < 0)</code> — индексы.'],out:'4 элемента, сумма 30; индексы отрицательных 2 6 8.'},
+{id:'L4',t:'Таблица истинности',cond:'Проверьте циклом, что F = ¬A¬B·D ∨ ¬A·B·C ∨ ¬C¬D совпадает с таблицей из практической 5: (1 1 1 1 0 0 1 0 1 0 0 0 1 0 1 0) при A, B, C, D, перебираемых как двоичный счётчик (A — младший).',
+st:['Вложенные циклы: внешний по D, внутри C, B, A — тогда номер комбинации растёт как в таблице.','Логика: <code>~</code> не, <code>&</code>, <code>|</code>; <code>bool2s</code> переводит %t/%f в 1/0.'],out:'совпадает: T.'},
+{id:'T1',ex:1,t:'Передаточная функция и переходная характеристика',cond:'Задайте W(s) = 4/(s² + 2s + 4), постройте реакцию на единичную ступеньку на [0; 10], найдите полюса, установившееся значение и максимум.',
+st:['<code>s = poly(0, \'s\')</code> — переменная полинома.','<code>syslin(\'c\', num, den)</code> — непрерывная система.','<code>csim(\'step\', t, W)</code> — переходная характеристика; <code>\'impuls\'</code> — импульсная.','Полюса — <code>roots(W.den)</code>; устойчива, если все Re < 0.'],out:'полюса −1 ± 1.732i, h(10) ≈ 1, максимум ≈ 1.163 (перерегулирование 16 %).'},
+{id:'T2',t:'Соединение звеньев и замыкание',cond:'W1 = 5/(0.5s + 1), W2 = 1/s. Соедините последовательно, замкните единичной отрицательной обратной связью, найдите полюса, оцените устойчивость и установившееся значение переходной характеристики.',
+st:['Последовательно — произведение <code>W1*W2</code>; параллельно — сумма.','Отрицательная обратная связь — <code>W /. 1</code> (это W/(1+W)), как в курсовой.','Устойчивость: <code>and(real(roots(Wz.den)) < 0)</code>.'],out:'Wz = 5/(0.5s² + s + 5), полюса −1 ± 3i, устойчива, h → 1.'},
+{id:'T3',t:'Пространство состояний',cond:'Система практической 5: ẋ = Ax + Bu, y = Cx, A = [−3 7 1; −3 −9 −5; 0 0 −1], B = [0; 2; 1], C = [1 2 3], x(0) = 0. Постройте x₁, x₂, x₃ и y при единичной ступеньке, найдите собственные числа A и установившееся y; получите передаточную функцию.',
+st:['<code>syslin(\'c\', A, B, C, D, x0)</code>; D = 0.','<code>[y, x] = csim(\'step\', t, sys)</code> — второй выход даёт состояния.','В установившемся режиме ẋ = 0 → x = −A⁻¹B, y = −CA⁻¹B.','<code>ss2tf(sys)</code> — в передаточную функцию.'],out:'собственные числа −6 ± 3.464i, −1; y → 2.25; W = (7s² + 57s + 108)/(s³ + 13s² + 60s + 48).'},
+{id:'T4',t:'ОДУ через ode',cond:'Решите y″ + 2y′ + 4y = 4, y(0) = y′(0) = 0 на [0; 10] функцией <code>ode</code>, постройте y(t) и сравните с задачей T1.',
+st:['Сведи к системе: z = [y; y′], z′ = [z₂; 4 − 2z₂ − 4z₁].','<code>function dz = rhs(t, z)</code> — сначала t, потом z.','<code>z = ode(z0, t0, t, rhs)</code>; y — первая строка <code>z(1, :)</code>.'],out:'y(10) ≈ 1, максимум ≈ 1.163 — то же, что csim в T1.'},
+{id:'X1',ex:1,t:'Источник → усилитель → осциллограф',cond:'Соберите в Xcos схему: ступенька подаётся на усилитель с K = 5, результат выводится на график; время моделирования 10 с.',
+st:['Блоки: STEP_FUNCTION (Источники), GAINBLK_f (Мат. операции), CSCOPE (Приёмники), CLOCK_c (Источники событий).','Чёрные связи: STEP_FUNCTION → GAINBLK_f → CSCOPE. Красная: CLOCK_c → верхний вход CSCOPE.','Параметры: K = 5; CSCOPE Ymin −1, Ymax 6, Refresh period 10; CLOCK_c период 0.1.','Моделирование → Установка: конечное время 10 → Пуск.'],out:'на графике 0 до t = 1, затем 5.',
+xc:'STEP_FUNCTION ──▶ GAINBLK_f (K = 5) ──▶ CSCOPE\n                                     ▲ (красная)\n                                  CLOCK_c (0.1)\nУстановка: Final time = 10'},
+{id:'X2',t:'ДУ из интеграторов',cond:'Соберите в Xcos y″ + 2y′ + 4y = 4u (u — ступенька) из интеграторов, сумматора и усилителей. Сравните с T1.',
+st:['Вырази старшую производную: y″ = 4u − 2y′ − 4y — это выход сумматора.','Сумматор → INTEGRAL_f → y′ → INTEGRAL_f → y.','Обратные связи: y′ через GAINBLK_f (2), y через GAINBLK_f (4) — в сумматор со знаком минус (BIGSOM_f с [1;−1;−1]).','u: STEP_FUNCTION → GAINBLK_f (4) → первый вход сумматора. y → CSCOPE, часы → CSCOPE.','Начальные условия — параметры интеграторов (0).'],out:'та же кривая, что в T1: максимум ≈ 1.16, к 10 с — 1.',
+xc:'STEP ─▶ ×4 ─▶ BIGSOM_f[1;-1;-1] ─▶ ∫ ──y\'──▶ ∫ ──y──▶ CSCOPE\n                 ▲         ▲          │           │\n                 │         └── ×2 ◀───┘           │\n                 └──────────── ×4 ◀───────────────┘'},
+{id:'X3',t:'Блок CLSS',cond:'Соберите систему T3 одним блоком CLSS и выведите y. Сравните с T3 и со схемой из отдельных блоков (практическая 5).',
+st:['CLSS (Непрерывные): поля A, B, C, D, x0 — ввести матрицы как в Scilab.','STEP_FUNCTION → CLSS → CSCOPE, часы → CSCOPE.','Чтобы видеть x₁, x₂, x₃: C = eye(3), D = [0;0;0], выход — вектор из 3 сигналов в CSCOPE (или MUX с y).'],out:'y растёт к 2.25 без колебаний заметной амплитуды (полюса −1 и −6 ± 3.46i).',
+xc:'STEP_FUNCTION ─▶ CLSS(A,B,C,0,[0;0;0]) ─▶ CSCOPE ◀(красная)─ CLOCK_c'},
+{id:'X4',t:'Логическая схема',cond:'Реализуйте в Xcos F = ¬A¬B·D ∨ ¬A·B·C ∨ ¬C¬D и выведите значения F для всех 16 комбинаций.',
+st:['Входы — четыре блока CONST с векторами из 16 значений (A = [0;1;0;1;…], B = [0;0;1;1;…] и т. д.).','LOGICAL_OP: первое поле — число входов, второе — оператор: 0 AND, 1 OR, 2 NAND, 3 NOR, 4 XOR, 5 NOT (у NOT один вход).','Три конъюнкции → OR с тремя входами → AFFICH_m (размер [16,1]).','Сверь со столбцом таблицы и с L4.'],out:'AFFICH_m показывает 1 1 1 1 0 0 1 0 1 0 0 0 1 0 1 0.',
+xc:'CONST A ─┬─ NOT ─┐\nCONST B ─┼─ NOT ─┼─ AND ─┐\nCONST C ─┼─ NOT ─┼─ AND ─┼─ OR ─▶ AFFICH_m\nCONST D ─┴─ NOT ─┴─ AND ─┘'},
+{id:'X5',t:'Замкнутая система и сохранение данных',cond:'Соберите систему T2 в Xcos: W1 = 5/(0.5s + 1), W2 = 1/s, единичная отрицательная обратная связь. Выход сохраните в рабочую область и постройте из консоли.',
+st:['STEP_FUNCTION → SUMMATION (знаки [1;−1]) → CLR (5 / (0.5*s+1)) → CLR (1 / s) → выход.','Выход через SPLIT: на второй вход SUMMATION, в CSCOPE и в TOWS_c.','TOWS_c: размер буфера (например, 1000), имя переменной (например, y), часы обязательны.','После Пуска в консоли: <code>plot(y.time, y.values)</code>; сохранить — <code>save(\'y.sod\', \'y\')</code>.'],out:'колебательный переход к 1 (полюса −1 ± 3i), совпадает с T2.',
+xc:'STEP ─▶ SUMMATION[1;-1] ─▶ CLR 5/(0.5s+1) ─▶ CLR 1/s ─┬─▶ CSCOPE\n              ▲                                     ├─▶ TOWS_c (y)\n              └─────────────────────────────────────┘\nCLOCK_c ─(красная)─▶ CSCOPE, TOWS_c'}
+];
+const CHEAT=[
+['Вектор, шаг, сетка','<code>a:h:b</code>, <code>linspace(a,b,n)</code>, <code>zeros</code>, <code>ones</code>, <code>eye</code>, <code>rand</code>'],
+['Поэлементно / матрично','<code>.* ./ .^</code> / <code>* / \\ ^</code>, транспонирование <code>\'</code>'],
+['Матрица','<code>det</code>, <code>inv</code>, <code>trace</code>, <code>rank</code>, <code>spec</code> (собств. числа), <code>size</code>, <code>diag</code>'],
+['Строки/столбцы','<code>sum(A,\'r\')</code> — по столбцам, <code>\'c\'</code> — по строкам; так же <code>max</code>, <code>min</code>, <code>prod</code>, <code>mean</code>'],
+['СЛАУ','<code>A\\b</code>, <code>inv(A)*b</code>, <code>rref([A b])</code>, Крамер через <code>det</code>'],
+['Функция','<code>function y = f(x) … endfunction</code>, <code>deff</code>'],
+['График','<code>plot</code>, <code>xgrid</code>, <code>xtitle</code>, <code>legend</code>, <code>subplot</code>, <code>figure</code>/<code>scf</code>, <code>clf</code>, <code>xs2png</code>'],
+['Корень, экстремум','<code>fsolve(x0, f)</code>; <code>[fopt, xopt] = optim(f, x0)</code>, f возвращает [y, g, ind]'],
+['Случайные','<code>grand(m,n,\'nor\',mu,sigma)</code>, <code>\'unf\',a,b</code>, <code>\'exp\',m</code>, <code>\'chi\',k</code>'],
+['Статистика','<code>mean</code>, <code>median</code>, <code>stdev</code>, <code>variance</code>, <code>cov</code>, <code>correl</code>, <code>histplot</code>'],
+['Управление','<code>for</code>, <code>while</code>, <code>if/elseif/else … end</code>, <code>select/case</code>, <code>break</code>; логика <code>& | ~</code>, <code>==</code>, <code>&lt;&gt;</code>'],
+['Полином, система','<code>s = poly(0,\'s\')</code>, <code>roots</code>, <code>syslin(\'c\',N,D)</code> или <code>(\'c\',A,B,C,D,x0)</code>, <code>ss2tf</code>, <code>tf2ss</code>'],
+['Соединения','последовательно <code>W1*W2</code>, параллельно <code>W1+W2</code>, обратная связь <code>W /. 1</code>'],
+['Отклик','<code>csim(\'step\',t,W)</code>, <code>\'impuls\'</code>, <code>[y,x]=csim(…)</code>; ОДУ <code>ode(y0,t0,t,f)</code>'],
+['Вывод, файлы','<code>disp</code>, <code>mprintf</code>, <code>format(n)</code>, <code>exec(\'f.sce\',-1)</code>, <code>save</code>/<code>load</code>, <code>csvWrite</code>'],
+['Константы','<code>%pi</code>, <code>%e</code>, <code>%i</code>, <code>%t</code>/<code>%f</code>, <code>%inf</code>, <code>%eps</code>, последний элемент <code>$</code>'],
+['Блоки Xcos','STEP_FUNCTION, GENSIN_f, CONST — источники; CSCOPE, AFFICH_m, TOWS_c — приёмники; CLOCK_c — часы; GAINBLK_f, BIGSOM_f, SUMMATION, PROD — операции; INTEGRAL_f, CLR, CLSS — непрерывные; MUX, SPLIT — маршрутизация; LOGICAL_OP — логика']
+];
+const CODE={"M1": "// СЛАУ тремя способами и проверка\nA = [2 1 -1; -3 -1 2; -2 1 2];\nb = [8; -11; -3];\nx1 = A\\b;                       // метод обратной матрицы (левое деление)\nx2 = inv(A)*b;                  // то же явно через inv\nD = det(A);\nx3 = zeros(3,1);\nfor k = 1:3\n  Ak = A; Ak(:,k) = b;          // заменить k-й столбец на b\n  x3(k) = det(Ak)/D;            // Крамер\nend\nR = rref([A b]);                // Жордан-Гаусс\nx4 = R(:, $);\ndisp('A\\b =', x1', 'Крамер =', x3', 'rref =', x4')\ndisp('Проверка A*x - b =', (A*x1 - b)')", "M2": "// Характеристики матрицы\nA = [4 -2 7 1; 3 0 5 -6; 8 2 -1 4; -5 9 3 2];\ndisp('det =', det(A), 'след =', trace(A), 'размер =', size(A))\ndisp('A^T =', A')\ndisp('обратная =', inv(A))\n[m, im] = max(A, 'r');          // максимум по столбцам и номера строк\ndisp('максимумы столбцов =', m, 'в строках', im)\ndisp('суммы строк =', sum(A, 'c')')\ndisp('диагональ =', diag(A)')", "M3": "// Подматрицы и поэлементные операции\nA = matrix(1:25, 5, 5)';        // 1..25 по строкам\nB = A(2:4, [1 3 5]);            // строки 2-4, столбцы 1,3,5\nC = A; C(:, 2) = [];            // удалить 2-й столбец\nD = A([5 4 3 2 1], :);          // строки в обратном порядке\nv = 2:3:20;                     // вектор с шагом\ndisp('B =', B, 'size(C) =', size(C), 'D(1,:) =', D(1,:))\ndisp('v =', v, 'v.^2 =', v.^2, 'v*v'' =', v*v')", "G1": "// Функция, график, корни (fsolve)\nfunction y = f(x)\n  y = x.^3 - 3*x + 1;\nendfunction\nx = -2.5:0.01:2.5;\nplot(x, f(x)); xgrid; xtitle('f(x) = x^3 - 3x + 1', 'x', 'y')\n// по графику три корня около -1.9, 0.3, 1.5\nr = [fsolve(-1.9, f), fsolve(0.3, f), fsolve(1.5, f)];\ndisp('корни =', r, 'f(корни) =', f(r))", "G2": "// Минимум и максимум (optim) — функция возвращает значение и производную\nfunction [y, g, ind] = fmin(x, ind)\n  y = x.^4 - 3*x.^2 + x;\n  g = 4*x.^3 - 6*x + 1;\nendfunction\nfunction [y, g, ind] = fmax(x, ind)     // максимум = минимум от -f\n  y = -(x.^4 - 3*x.^2 + x);\n  g = -(4*x.^3 - 6*x + 1);\nendfunction\n[y1, x1] = optim(fmin, -1.5);\n[y2, x2] = optim(fmin, 1);\n[y3, x3] = optim(fmax, 0);\ndisp('минимумы: x =', [x1 x2], 'y =', [y1 y2])\ndisp('максимум: x =', x3, 'y =', -y3)", "G3": "// Несколько графиков: subplot, стиль линий\nx = 0:0.05:2*%pi;\nsubplot(2, 1, 1)\nplot(x, sin(x), 'r-', x, cos(x), 'b--')\nxgrid; xtitle('sin и cos', 'x', 'y')\nlegend('sin', 'cos')\nsubplot(2, 1, 2)\nplot(x, exp(-x/2).*sin(3*x), 'k')\nxgrid; xtitle('затухающие колебания', 'x', 'y')\ndisp('точек:', length(x))", "S1": "// Нормальный шум: характеристики и гистограмма\nX = grand(1000, 1, 'nor', 5, 2);       // mu = 5, sigma = 2\ndisp('среднее =', mean(X), 'СКО =', stdev(X), 'дисперсия =', variance(X))\ndisp('медиана =', median(X), 'min/max =', [min(X) max(X)])\nhistplot(30, X); xtitle('N(5, 2^2)', 'x', 'плотность')", "S2": "// Равномерное и экспоненциальное: сравнить с теорией\nU = grand(2000, 1, 'unf', 2, 8);       // равномерное на [2, 8)\nE = grand(2000, 1, 'exp', 3);          // экспоненциальное, среднее 3\ndisp('U: среднее', mean(U), 'теория', (2+8)/2, 'дисперсия', variance(U), 'теория', (8-2)^2/12)\ndisp('E: среднее', mean(E), 'теория', 3, 'СКО', stdev(E), 'теория', 3)\nsubplot(1,2,1); histplot(25, U); xtitle('равномерное')\nsubplot(1,2,2); histplot(25, E); xtitle('экспоненциальное')", "S3": "// Корреляция зависимых и независимых величин\nX = grand(500, 1, 'nor', 0, 1);\nY = 2*X + grand(500, 1, 'nor', 0, 0.5); // зависит от X\nZ = grand(500, 1, 'nor', 0, 1);         // не зависит\nC = cov([X Y]);\ndisp('cov(X,Y) =', C(1,2), 'correl(X,Y) =', correl(X, Y), 'correl(X,Z) =', correl(X, Z))", "L1": "// Кусочная функция циклом for и условием if\nh = 0.1; i = 1;\nfor x = -4:h:6\n  if x < 0 then\n    y(i) = x^2;\n  elseif x <= 2 then\n    y(i) = 2*x;\n  else\n    y(i) = 4*exp(-(x-2));\n  end\n  xs(i) = x; i = i + 1;\nend\nplot(xs, y); xgrid; xtitle('кусочная функция', 'x', 'y')\ndisp('число точек', length(y), 'y(x=0) =', y(41), 'y(x=2) =', y(61))", "L2": "// while: сумма ряда 1/n^2 до точности 1e-4\ns = 0; n = 1; a = 1;\nwhile a >= 1e-4\n  a = 1/n^2;\n  s = s + a;\n  n = n + 1;\nend\ndisp('слагаемых', n-1, 'сумма', s, 'pi^2/6 =', %pi^2/6)", "L3": "// Обработка вектора: подсчёт и выбор элементов\nv = [3 -7 12 0 5 -2 8 -9 4 6];\ncnt = 0; s = 0;\nfor k = 1:length(v)\n  if v(k) > 0 & modulo(v(k), 2) == 0 then\n    cnt = cnt + 1; s = s + v(k);\n  end\nend\ndisp('чётных положительных', cnt, 'их сумма', s)\n// то же без цикла\nw = v(v > 0 & modulo(v, 2) == 0);\ndisp('find/логическая маска:', w, 'индексы', find(v < 0))\n// select/case\nfor d = [1 3 7]\n  select d\n  case 1 then disp('один')\n  case 3 then disp('три')\n  else disp('другое')\n  end\nend", "L4": "// Таблица истинности F = ¬A¬B D ∨ ¬A B C ∨ ¬C ¬D (практическая 5, вариант 27)\nF0 = [1 1 1 1 0 0 1 0 1 0 0 0 1 0 1 0];   // значения из задания\nok = %t; k = 1;\nfor D = 0:1\n  for C = 0:1\n    for B = 0:1\n      for A = 0:1\n        F = (~A & ~B & D) | (~A & B & C) | (~C & ~D);\n        if bool2s(F) <> F0(k) then ok = %f; end\n        k = k + 1;\n      end\n    end\n  end\nend\ndisp('упрощённая формула совпадает с таблицей:', ok)", "T1": "// Передаточная функция и переходная характеристика\ns = poly(0, 's');\nW = syslin('c', 4, s^2 + 2*s + 4);     // W(s) = 4/(s^2+2s+4)\nt = 0:0.01:10;\nh = csim('step', t, W);                // реакция на единичный скачок\nplot(t, h); xgrid; xtitle('переходная характеристика', 't', 'h(t)')\ndisp('полюса =', roots(W.den), 'h(10) =', h($), 'максимум =', max(h))", "T2": "// Соединения звеньев и устойчивость замкнутой системы\ns = poly(0, 's');\nW1 = syslin('c', 5, 0.5*s + 1);        // апериодическое\nW2 = syslin('c', 1, s);                // интегрирующее\nW = W1*W2;                             // последовательное соединение\nWz = W /. 1;                           // единичная отрицательная обратная связь\ndisp(Wz)\np = roots(Wz.den);\ndisp('полюса =', p, 'устойчива:', and(real(p) < 0))\nh = csim('step', 0:0.01:8, Wz);\ndisp('установившееся значение', h($))", "T3": "// Модель в пространстве состояний (как блок CLSS в практической 5)\nA = [-3 7 1; -3 -9 -5; 0 0 -1];\nB = [0; 2; 1];\nC = [1 2 3];\nsys = syslin('c', A, B, C, 0, [0; 0; 0]);   // D = 0, x(0) = 0\nt = 0:0.01:6;\n[y, x] = csim('step', t, sys);              // y — выход, x — состояния\nplot(t, x', t, y, 'k'); xgrid; legend('x1', 'x2', 'x3', 'y')\ndisp('собственные числа A =', spec(A)')\ndisp('y(6) =', y($), 'теория -C*inv(A)*B =', -C*inv(A)*B)\nW = ss2tf(sys);                             // та же система как передаточная функция\ndisp(W)", "T4": "// ОДУ через ode: y'' + 2y' + 4y = 4, y(0) = 0, y'(0) = 0\nfunction dz = rhs(t, z)       // z = [y; y']\n  dz = [z(2); 4 - 2*z(2) - 4*z(1)];\nendfunction\nt = 0:0.01:10;\nz = ode([0; 0], 0, t, rhs);\nplot(t, z(1,:)); xgrid; xtitle('y(t)', 't', 'y')\ndisp('y(10) =', z(1,$), 'максимум =', max(z(1,:)))\n// сравни с csim для 4/(s^2+2s+4) из задачи про syslin — совпадает"};
+
+const KEY='scilab-exam-trainer-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.th=S.th||{};S.tk=S.tk||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const kind=t=>t.ex?'разбор':'сам';
+const label=(st,ok,bad)=>st==='ok'?ok:st==='bad'?bad:'';
+function prog(){
+  const k=TH.filter(q=>S.th[q.id]==='ok').length,c=TK.filter(t=>S.tk[t.id]==='ok').length;
+  $('prog').textContent=`Теория: знаю ${k} из ${TH.length} · Код: написал сам ${c} из ${TK.length}`;
+}
+function codeBox(txt){
+  return `<div class="codebox"><pre>${esc(txt)}</pre><button class="copy" type="button">Копировать</button></div>`;
+}
+function wire(box){
+  box.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{
+    const t=b.previousElementSibling.textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Скопировано'},()=>{
+      const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделено'});
+    setTimeout(()=>b.textContent='Копировать',1500);
+  });
+  box.querySelectorAll('.reveal[data-show]').forEach(b=>b.onclick=()=>{
+    const el=box.querySelector(b.dataset.show);el.hidden=false;b.remove();
+  });
+  box.querySelectorAll('ol.steps>li.hid').forEach(li=>{
+    li.querySelector('.reveal').onclick=()=>{li.classList.remove('hid');li.querySelector('.reveal').remove();
+      if(!box.querySelector('ol.steps>li.hid')){const a=box.querySelector('.reveal.all');if(a)a.remove()}};
+  });
+  const all=box.querySelector('.reveal.all');
+  if(all)all.onclick=()=>{box.querySelectorAll('ol.steps>li.hid').forEach(li=>{li.classList.remove('hid');const r=li.querySelector('.reveal');if(r)r.remove()});all.remove()};
+}
+function resRow(kindKey,id,okT,badT){
+  const st=S[kindKey][id];
+  return `<div class="res"><b>Как получилось?</b><button class="btn" data-r="ok" aria-pressed="${st==='ok'}">${okT}</button><button class="btn" data-r="bad" aria-pressed="${st==='bad'}">${badT}</button></div>`;
+}
+function wireRes(box,kindKey,id,after){
+  box.querySelectorAll('.res .btn').forEach(b=>b.onclick=()=>{
+    const r=b.dataset.r;S[kindKey][id]=S[kindKey][id]===r?undefined:r;save();
+    box.querySelectorAll('.res .btn').forEach(x=>x.setAttribute('aria-pressed',S[kindKey][id]===x.dataset.r));
+    after();
+  });
+}
+/* theory */
+let curQ=TH[0].id;
+function thGrid(){
+  $('thgrid').innerHTML=TH.map(q=>{const st=S.th[q.id];
+    return `<button class="tt ${st||''}" data-id="${q.id}" aria-current="${q.id===curQ}">${q.id}<small>${label(st,'знаю','повторить')||'&nbsp;'}</small></button>`}).join('');
+  $('thgrid').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curQ=b.dataset.id;thGrid();renderQ($('thcard'),curQ)});
+}
+function renderQ(box,id){
+  const q=TH.find(x=>x.id===id);
+  box.innerHTML=`<h3>${q.id}. ${q.q}</h3><p class="meta">Теория · вопрос из списка на сессию в СДО</p>
+  <button class="reveal" data-show=".ans">Показать ответ</button>
+  <div class="ans" hidden><h4>План ответа</h4><ul class="pts">${q.plan.map(p=>`<li>${p}</li>`).join('')}${q.list?q.list.map(p=>`<li style="margin-left:18px">${p}</li>`).join(''):''}</ul>
+  ${q.code?`<h4>Пример</h4>${codeBox(q.code)}`:''}
+  <p class="say"><b>Скажи так:</b> ${q.say}</p></div>
+  ${resRow('th',id,'Знаю','Повторить')}`;
+  wire(box);wireRes(box,'th',id,()=>{thGrid();prog()});
+}
+/* code */
+let curT=TK[0].id;
+function tkGrid(){
+  $('topics').innerHTML=TOP.map(tp=>`<section class="topic"><h2>${tp.name}<span>${tp.src}</span></h2><div class="grid">${
+    TK.filter(t=>t.id[0]===tp.k).map(t=>{const st=S.tk[t.id];
+      return `<button class="tt ${st||''}" data-id="${t.id}" aria-current="${t.id===curT}">${t.id}<small>${kind(t)}${st?' · '+label(st,'сам','ошибка'):''}</small></button>`}).join('')
+  }</div></section>`).join('');
+  $('topics').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curT=b.dataset.id;tkGrid();renderT($('tkcard'),curT);$('tkcard').scrollIntoView({behavior:'smooth',block:'start'})});
+}
+function renderT(box,id){
+  const t=TK.find(x=>x.id===id),tp=TOP.find(p=>p.k===t.id[0]),ex=!!t.ex,isX=t.id[0]==='X';
+  const steps=t.st.map(s=>ex?`<li><div class="body">${s}</div></li>`:`<li class="hid"><button class="reveal">Открыть подсказку</button><div class="body">${s}</div></li>`).join('');
+  const ref=isX?`<h4>Схема</h4><pre>${esc(t.xc)}</pre>`:`<h4>Эталон</h4>${codeBox(CODE[t.id])}`;
+  box.innerHTML=`<h3>${t.id}. ${t.t}</h3><p class="meta">${tp.name} · ${tp.src} · ${ex?'полный разбор':'решаешь сам'}</p>
+  <div class="cond"><p>${t.cond}</p></div>
+  <h4>${ex?'Ход решения':'Подсказки'}</h4><ol class="steps">${steps}</ol>
+  ${ex?'':'<button class="reveal all">Открыть все подсказки</button>'}
+  ${ex?ref:`<button class="reveal" data-show=".refbox">${isX?'Показать схему':'Показать эталон'}</button><div class="refbox" hidden>${ref}</div>`}
+  <p class="out"><b>Должно получиться:</b> ${t.out}</p>
+  ${resRow('tk',id,ex?'Повторил сам':'Написал сам','С ошибкой')}`;
+  wire(box);wireRes(box,'tk',id,()=>{tkGrid();prog()});
+}
+/* cheat */
+$('cheat').innerHTML=CHEAT.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');
+/* ticket */
+function pick(arr,st){
+  const w=x=>!st[x.id]?3:st[x.id]==='bad'?2:1;
+  const tot=arr.reduce((a,x)=>a+w(x),0);let r=Math.random()*tot;
+  for(const x of arr){r-=w(x);if(r<0)return x}return arr[arr.length-1];
+}
+function ticket(){
+  const q=pick(TH,S.th),t=pick(TK.filter(x=>!x.ex),S.tk);
+  $('ticket').innerHTML=`<p class="part">Вопрос</p><article class="card" id="tq"></article><p class="part">Задача</p><article class="card" id="tt"></article>`;
+  renderQ($('tq'),q.id);renderT($('tt'),t.id);
+}
+$('newticket').onclick=ticket;
+/* tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function sel(tab){tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on});
+  if(tab.id==='t4'&&!$('ticket').innerHTML)ticket();}
+tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();sel(n)}}});
+sel(tabs[0]);
+thGrid();renderQ($('thcard'),curQ);tkGrid();renderT($('tkcard'),curT);prog();
+
+}
+</script>
+</body>
+</html>
