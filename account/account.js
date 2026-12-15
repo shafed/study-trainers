@@ -3,8 +3,8 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const CONFIG="trainers-cloud-config-v1", SESSION="trainers-cloud-session-v1", BASE="trainers-cloud-base-v1";
-const KEYS=["du-exam-trainer-v1","euler-ladder-v2","du-learning-v3","du-theory-v1","matan-exam-trainer-2027-v1","ee-exam-trainer-v1","scilab-exam-trainer-v1","asds-credit-2026-v1","asds-credit-2026-quiz-v2"];
-const labels={"du-exam-trainer-v1":"ДУ: отметки","euler-ladder-v2":"ДУ: старые отметки","du-learning-v3":"ДУ: попытки, ошибки и настройки","du-theory-v1":"ДУ: теория","matan-exam-trainer-2027-v1":"Математический анализ","ee-exam-trainer-v1":"Электротехника","scilab-exam-trainer-v1":"Scilab","asds-credit-2026-v1":"АиСД: устный ответ","asds-credit-2026-quiz-v2":"АиСД: квиз"};
+const KEYS=["trainers-journal-v1","du-exam-trainer-v1","euler-ladder-v2","du-learning-v3","du-theory-v1","matan-exam-trainer-2027-v1","ee-exam-trainer-v1","scilab-exam-trainer-v1","asds-credit-2026-v1","asds-credit-2026-quiz-v2"];
+const labels={"trainers-journal-v1":"Журналы ошибок: электротехника, Scilab и АиСД","du-exam-trainer-v1":"ДУ: отметки","euler-ladder-v2":"ДУ: старые отметки","du-learning-v3":"ДУ: попытки, ошибки и настройки","du-theory-v1":"ДУ: теория","matan-exam-trainer-2027-v1":"Математический анализ","ee-exam-trainer-v1":"Электротехника","scilab-exam-trainer-v1":"Scilab","asds-credit-2026-v1":"АиСД: устный ответ","asds-credit-2026-quiz-v2":"АиСД: квиз"};
 const read=(store,k,fallback)=>{try{return JSON.parse(store.getItem(k))??fallback}catch{return fallback}};
 const allowed=k=>KEYS.includes(k)||/^du-draft-[\wа-яёА-ЯЁ.:_-]+$/u.test(k);
 const plain=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);

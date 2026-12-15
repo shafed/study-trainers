@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scilab: тренажёр к экзамену</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
+<link rel="stylesheet" href="../shared/theme.css"><style>
 /* VOICE everyday study tool, calm and exact
    IDEA the exam ticket: one question to say, one program to write at the computer
    PICTURE tiles coloured by your result; the open item in one reading column below
    COLOUR stone ground, white panels, black ink, brick for mistakes; night #171513
    TYPE Schibsted Grotesk 800 + Schibsted Grotesk, JetBrains Mono for code
    LAYOUT title, tabs, tile rows, then the open item */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--panel:light-dark(#ffffff,#221f1c);--soft:light-dark(#5c5853,#a9a39b);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#e8664e);--tint:light-dark(#f3f1ed,#1d1a18);--inv:light-dark(#ffffff,#171513)}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
@@ -74,7 +74,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 @media(max-width:600px){ol.steps>li{padding-left:38px}table.cheat th,table.cheat td{display:block;width:auto}table.cheat td{border-top:none;padding-top:0}}
 </style>
 </head>
-<body><nav aria-label="Навигация по тренажёрам" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1000px;margin:8px auto;padding:0 12px"><a href="../" style="display:block;padding:10px 16px;font:500 14px system-ui;color:inherit;text-decoration:underline;max-width:1000px;margin:0">← Все тренажёры</a><a href="../account/" style="display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font:500 14px system-ui">Аккаунт и синхронизация</a></nav>
+<body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>Scilab: тренажёр к экзамену</h1>
 <p class="lead">Экзамен 27.01, 9:00: теория и код, код пишешь за компьютером. Теория — 10 вопросов из СДО: сначала ответь вслух, потом открой ответ. Код — задачи по твоим практическим 1–5 и курсовой: пиши в SciNotes, запускай, сверяй с эталоном. В каждой теме первая задача — полный разбор, остальные решаешь сам; подсказки скрыты. Эталоны проверены в Scilab 2024.0.</p>
@@ -94,6 +94,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 </section>
 <footer>Отметки хранятся в этом браузере. Графические окна в эталонах проверялись без отрисовки; числа в задачах со случайными данными меняются от запуска.</footer>
 </div>
+<script src="../shared/study.js"></script>
 <script>
 {
 const TH=[
@@ -267,7 +268,7 @@ function renderQ(box,id){
   ${q.code?`<h4>Пример</h4>${codeBox(q.code)}`:''}
   <p class="say"><b>Скажи так:</b> ${q.say}</p></div>
   ${resRow('th',id,'Знаю','Повторить')}`;
-  wire(box);wireRes(box,'th',id,()=>{thGrid();prog()});
+  wire(box);wireRes(box,'th',id,()=>{thGrid();prog()});TrainerShared.mountJournal(box,'scilab:theory:'+id);
 }
 /* code */
 let curT=TK[0].id;
@@ -289,7 +290,7 @@ function renderT(box,id){
   ${ex?ref:`<button class="reveal" data-show=".refbox">${isX?'Показать схему':'Показать эталон'}</button><div class="refbox" hidden>${ref}</div>`}
   <p class="out"><b>Должно получиться:</b> ${t.out}</p>
   ${resRow('tk',id,ex?'Повторил сам':'Написал сам','С ошибкой')}`;
-  wire(box);wireRes(box,'tk',id,()=>{tkGrid();prog()});
+  wire(box);wireRes(box,'tk',id,()=>{tkGrid();prog()});TrainerShared.mountJournal(box,'scilab:task:'+id);
 }
 /* cheat */
 $('cheat').innerHTML=CHEAT.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('');

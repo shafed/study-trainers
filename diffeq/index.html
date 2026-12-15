@@ -6,14 +6,14 @@
 <title>ДУ: тренажёр к экзамену</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<style>
+<link rel="stylesheet" href="../shared/theme.css"><style>
 /* VOICE everyday study tool, calm and exact
    IDEA the exam ticket as three tabs; problems are ladders whose hints are torn off rung by rung
    PICTURE per task two ladders, each rung coloured by your result; theorems as a tile grid
    COLOUR stone ground, white panels, black ink, brick for mistakes; night #171513
    TYPE Schibsted Grotesk 800 + Schibsted Grotesk
    LAYOUT title, then the two ladders side by side; the open problem in one reading column below */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--panel:light-dark(#ffffff,#221f1c);--soft:light-dark(#5c5853,#a9a39b);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#e8664e);--tint:light-dark(#f3f1ed,#1d1a18);--inv:light-dark(#ffffff,#171513)}
+
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -103,7 +103,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .enhance{max-width:860px;margin-top:16px}.u-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.u-btn{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}.u-btn[aria-pressed=true]{background:var(--ink);color:var(--inv)}.u-btn:disabled{opacity:.5;cursor:default}.u-stagebar{gap:4px}.u-stagebar .u-btn{font-size:14px}.u-details{border-top:1px solid var(--line);padding:10px 0;margin-top:8px}.u-details summary{cursor:pointer;font-weight:700;min-height:34px}.u-details>div{padding:8px 0}.enhance textarea,.enhance select,.enhance input:not([type=checkbox]),#broadSelect{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px;max-width:100%}.enhance textarea{display:block;width:100%;min-height:100px;margin:6px 0;resize:vertical}.u-label{display:block;margin:10px 0}.u-label select,.u-label input{display:block;width:100%}.u-step,.u-notes,.u-grade,.u-related{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.u-entry{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.u-entry p{white-space:pre-wrap;margin:4px 0}.u-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.u-metrics>div{background:var(--panel);border:1px solid var(--line);padding:12px}.u-metrics b{display:block;font-size:26px}.u-metrics small{display:block;color:var(--soft)}.u-order{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:4px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.u-order button{min-height:40px}.u-voice-status,.u-answer-status,.u-result{color:var(--soft)}.math-lines .katex-display{margin:.5em 0}.math-lines{margin:.7em 0}.u-work .katex-display,.prob .katex-display{max-width:100%;overflow-x:auto}.scroll{overflow-x:auto}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.note{border-left:3px solid var(--brick);padding-left:10px;color:var(--soft)}.u-notes{overflow-wrap:anywhere}#hintBody{padding:8px 0}#importProgress{display:block;font-size:13px;width:210px}#theorySource{display:none!important}
 </style>
 </head>
-<body><nav aria-label="Навигация по тренажёрам" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1000px;margin:8px auto;padding:0 12px"><a href="../" style="display:block;padding:10px 16px;font:500 14px system-ui;color:inherit;text-decoration:underline;max-width:1000px;margin:0">← Все тренажёры</a><a href="../account/" style="display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:6px;color:inherit;text-decoration:none;font:500 14px system-ui">Аккаунт и синхронизация</a></nav>
+<body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
 <p class="lead">Билет по словам Беднова (08.12): 1 — однородное уравнение Эйлера, 2 — система 3×3 и её устойчивость по Ляпунову, 3 — одна компактная теорема с доказательством. Упор — на теорию. Задачи решай на бумаге, потом открывай шаги и сверяй. В каждой колонке нижняя задача — полный разбор, остальные решаешь сам; шаги скрыты, открывай их для проверки или если застрял.</p>
@@ -747,6 +747,7 @@ $$W(x)=W(x_0)\exp\Bigl(-\int_{x_0}^xp_1(t)\,dt\Bigr).$$</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../shared/study.js"></script>
 <script>
 {
 const R=String.raw;
@@ -1122,7 +1123,7 @@ function event(kind,id,payload={}){const e={key:uid(),kind,id,time:Date.now(),..
 const events=()=>Object.values(data.events).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
 const history=(id,kind)=>events().filter(e=>e.id===id&&(!kind||e.kind===kind));
 const dimensions={statement:'Формулировка',meaning:'Смысл',idea:'Идея',structure:'Структура',reason:'Обоснование переходов',proof:'Доказательство',recall:'Отсроченное воспроизведение',problem:'Решение',theory:'Теоретический вопрос'};
-const intervals=[15/1440,1,3,7,14,30];
+const intervals=TrainerShared.intervals.map(ms=>ms/86400000);
 function stats(id,dim){let stage=-1,due=0,last=null,streak=0,delayed=false;for(const e of history(id,'attempt').filter(e=>e.dim===dim)){const old=last;if(e.grade===2&&e.hints===0){stage=Math.min(stage+1,intervals.length-1);streak++;if(old&&old.grade===2&&old.hints===0&&e.time-old.time>=7*86400000)delayed=true;}else{stage=e.grade===0?-1:Math.max(-1,stage-1);streak=0;delayed=false;}due=e.time+(stage<0?15/1440:intervals[stage])*86400000;last=e;}return {last,due,stage,streak,delayed};}
 function level(id){const s=stats(id,'statement').last,i=stats(id,'idea').last,p=stats(id,'proof');if(!s||s.grade!==2||s.hints)return 0;if(!i||i.grade!==2||i.hints)return 1;if(id==='К20'||!p.last||p.last.grade===0)return 2;if(p.last.grade!==2||p.last.hints)return 3;return p.delayed?5:4;}
 const notes=id=>{const es=events(),removed=new Set(es.filter(e=>e.kind==='noteDelete').map(e=>e.noteKey)),closed=new Set(es.filter(e=>e.kind==='noteClose').map(e=>e.noteKey));return es.filter(e=>e.kind==='note'&&(!id||e.id===id)&&!removed.has(e.key)).map(e=>({...e,closed:closed.has(e.key)}));};
@@ -1135,10 +1136,10 @@ const btn=(text,action,attrs='')=>`<button type="button" class="u-btn" data-act=
 const details=(title,body)=>`<details class="u-details"><summary>${title}</summary><div>${body}</div></details>`;
 const ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 const dlabel=(id,d)=>{const a=stats(id,d);return !a.last?'не проверено':`${['ошибка','с помощью','самостоятельно'][a.last.grade]} · ${a.due<=Date.now()?'пора повторить':new Date(a.due).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}`;};
-let speech=null;
-function dictate(target,status,button){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status.textContent='Браузер не поддерживает распознавание. Используйте диктовку клавиатуры или введите текст.';return}if(speech){speech.stop();return}try{const r=new SR();speech=r;r.lang='ru-RU';r.continuous=false;r.interimResults=false;status.textContent='Запрашиваю микрофон…';button.textContent='Остановить';r.onstart=()=>status.textContent='Говорите…';r.onresult=e=>{const txt=Array.from(e.results).filter(x=>x.isFinal).map(x=>x[0].transcript).join(' ');if(txt)target.value+=(target.value?' ':'')+txt;target.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='Текст добавлен; проверьте его.'};r.onerror=e=>status.textContent='Распознавание недоступно: '+e.error+'. Введите текст вручную.';r.onend=()=>{speech=null;button.textContent='Диктовать';if(status.textContent==='Говорите…')status.textContent='Запись завершена.'};r.start()}catch(e){speech=null;button.textContent='Диктовать';status.textContent='Не удалось запустить микрофон.'}}
-function noteMarkup(id){const list=notes(id);return `<section class="u-notes enhance"><h4>Журнал ошибок · ${list.filter(n=>!n.closed).length} открытых</h4><label>Что именно не получилось?<textarea class="u-note-input" placeholder="Например: выбрал неверную замену; перепутал знак при λ…"></textarea></label><div class="u-row">${btn('Диктовать','voice-note')}${btn('Сохранить ошибку','note-save')}</div><small class="u-voice-status" role="status">Диктовка зависит от браузера; аудио может обрабатываться его сервисом.</small><div class="u-note-list">${noteList(id)}</div></section>`;}
-function noteList(id){return notes(id).map(n=>`<div class="u-entry"><small>${new Date(n.time).toLocaleDateString('ru-RU')} · ${n.closed?'исправлена':'открыта'}</small><p>${esc(n.text)}</p>${n.closed?'':btn('Закрыть после повтора','note-close',`data-key="${esc(n.key)}"`)} ${btn('Удалить','note-delete',`data-key="${esc(n.key)}"`)}</div>`).join('')||'<p class="mode">Пока нет записей.</p>';}
+
+function dictate(target,status,button){TrainerShared.dictate(target,button,status,{continuous:false})}
+function noteMarkup(id){return TrainerShared.journalMarkup(notes(id),{mode:"diffeq"})}
+function noteList(id){return TrainerShared.journalEntries(notes(id),{mode:"diffeq"})}
 function wireNotes(box,id){const el=box.querySelector('.u-notes');if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const t=el.querySelector('textarea');if(b.dataset.act==='voice-note'){dictate(t,el.querySelector('.u-voice-status'),b);return}if(b.dataset.act==='note-save'){const text=t.value.trim();if(!text)return;event('note',id,{text});t.value='';}else if(b.dataset.act==='note-close'){if(!confirm('Вы самостоятельно исправили эту ошибку без подсказки?'))return;event('noteClose',id,{noteKey:b.dataset.key});}else if(b.dataset.act==='note-delete'){if(!confirm('Удалить запись?'))return;event('noteDelete',id,{noteKey:b.dataset.key});}else return;el.querySelector('.u-note-list').innerHTML=noteList(id);el.querySelector('h4').textContent=`Журнал ошибок · ${notes(id).filter(n=>!n.closed).length} открытых`;refreshDashboard();});}
 const draftKey=id=>'du-draft-'+id;
 function draft(id){return read(draftKey(id),'');}
