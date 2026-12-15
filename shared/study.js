@@ -5,23 +5,80 @@ const KEY="trainers-journal-v1";
 const INTERVALS=Object.freeze([900000,86400000,259200000,604800000,1209600000,2592000000]);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
-let speech=null;
+let speech=null, worker=null;
+const voiceWorkerUrl=new URL("voice-worker.js",document.currentScript.src);
+const preferLocal=new WeakSet();
+function appendSpeech(target,text){
+ if(!target.isConnected||!text.trim())return false;
+ target.value+=(target.value?" ":"")+text.trim();
+ target.dispatchEvent(new Event("input",{bubbles:true}));return true;
+}
+function keyboardFallback(target,status,message){
+ status.textContent=message+" Откройте сайт в Chrome или используйте микрофон клавиатуры.";
+ target.focus();
+}
+async function transcribeLocal(audio,status){
+ if(!worker)worker=new Worker(voiceWorkerUrl,{type:"module"});
+ const w=worker;
+ return new Promise((resolve,reject)=>{
+  const finish=(error,text)=>{clearTimeout(timer);w.onmessage=null;w.onerror=null;if(error){w.terminate();if(worker===w)worker=null;reject(error)}else resolve(text)};
+  const timer=setTimeout(()=>finish(new Error("Превышено время распознавания")),300000);
+  w.onmessage=e=>{const m=e.data;if(m.type==="status")status.textContent=m.text;else if(m.type==="done")finish(null,m.text);else if(m.type==="error")finish(new Error(m.text))};
+  w.onerror=()=>finish(new Error("Не удалось загрузить модель"));
+  try{w.postMessage({audio},[audio.buffer])}catch(e){finish(e)}
+ });
+}
+async function localDictate(target,button,status){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!(window.AudioContext||window.webkitAudioContext)||!window.Worker){
+  keyboardFallback(target,status,"Этот браузер не предоставляет доступ к записи звука.");return;
+ }
+ const original=button.textContent;
+ let stream,rec,timer,context,cancelled=false;
+ const session={stop(){if(rec?.state==="recording"){rec.stop()}else if(!rec){cancelled=true;finish("Запись отменена.")}}};
+ function finish(message){clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());if(context)context.close().catch(()=>{});if(speech===session){speech=null;button.textContent=original;status.textContent=message}}
+ speech=session;button.textContent="Отменить";status.textContent="Разрешите микрофон. При первом распознавании загрузится модель Whisper.";
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(cancelled||!target.isConnected){finish("Запись отменена.");return}
+  context=new (window.AudioContext||window.webkitAudioContext)();
+  rec=new MediaRecorder(stream);const chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onerror=()=>{cancelled=true;finish("Ошибка записи. Попробуйте снова.")};
+  rec.onstop=async()=>{
+   clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());
+   if(cancelled||!target.isConnected){finish("Запись отменена.");return}
+   button.textContent="Распознаю…";status.textContent="Подготовка записи…";
+   try{
+    if(!chunks.length){finish("Нет записи. Попробуйте снова.");return}
+    const data=await new Blob(chunks,{type:rec.mimeType}).arrayBuffer();
+    const decoded=await context.decodeAudioData(data);
+    const offline=new OfflineAudioContext(1,Math.max(1,Math.ceil(decoded.duration*16000)),16000);
+    const source=offline.createBufferSource();source.buffer=decoded;source.connect(offline.destination);source.start();
+    const samples=(await offline.startRendering()).getChannelData(0);
+    const text=await transcribeLocal(samples,status);
+    finish(appendSpeech(target,text)?"Текст добавлен; проверьте его.":"Речь не распознана или поле закрыто.");
+   }catch(e){finish("Локальная диктовка не удалась: "+e.message+". Попробуйте снова или используйте микрофон клавиатуры.")}
+  };
+  rec.start();button.textContent="Остановить";status.textContent="Говорите… Нажмите «Остановить» для распознавания (до 2 минут).";
+  timer=setTimeout(()=>{if(rec.state==="recording")rec.stop()},120000);
+ }catch(e){finish("Микрофон недоступен: "+e.message+". Проверьте разрешения.");if(target.isConnected)target.focus()}
+}
 function dictate(target,button,status,{continuous=true}={}){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status.textContent="Распознавание недоступно. Используйте диктовку клавиатуры или введите текст.";return}
  if(speech){try{speech.stop()}catch{}return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR||preferLocal.has(target)){localDictate(target,button,status);return}
  const original=button.textContent;
  try{
   const rec=new SR();speech=rec;rec.lang="ru-RU";rec.continuous=continuous;rec.interimResults=false;
   button.textContent="Остановить";status.textContent="Запрашиваю микрофон…";
   rec.onstart=()=>{status.textContent="Говорите…"};
-  rec.onresult=e=>{if(!target.isConnected){try{rec.stop()}catch{}return}const words=[];for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)words.push(e.results[i][0].transcript);if(words.length){target.value+=(target.value?" ":"")+words.join(" ");target.dispatchEvent(new Event("input",{bubbles:true}));status.textContent="Текст добавлен; проверьте его."}};
-  rec.onerror=e=>{status.textContent="Распознавание недоступно: "+e.error+". Введите текст вручную."};
-  rec.onend=()=>{if(speech===rec)speech=null;button.textContent=original;if(status.textContent==="Говорите…")status.textContent="Запись завершена."};
+  rec.onresult=e=>{if(!target.isConnected){try{rec.stop()}catch{}return}const words=[];for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)words.push(e.results[i][0].transcript);if(words.length&&appendSpeech(target,words.join(" ")))status.textContent="Текст добавлен; проверьте его."};
+  rec.onerror=e=>{if(e.error==="aborted"){status.textContent="Запись отменена.";return}preferLocal.add(target);status.textContent="Системное распознавание: "+e.error+". Нажмите «Диктовать» ещё раз для локального Whisper."};
+  rec.onend=()=>{if(speech===rec)speech=null;button.textContent=original;if(status.textContent==="Говорите…"||status.textContent==="Запрашиваю микрофон…")status.textContent="Запись завершена."};
   rec.start();
- }catch{speech=null;button.textContent=original;status.textContent="Не удалось запустить микрофон."}
+ }catch{speech=null;button.textContent=original;preferLocal.add(target);status.textContent="Системное распознавание недоступно. Нажмите ещё раз для локального Whisper."}
 }
-const notice="Диктовка зависит от браузера; аудио может обрабатываться его сервисом.";
+const notice="Если распознавание браузера недоступно, используется локальный Whisper. При первом запуске нужна загрузка модели. Системная диктовка может использовать сервис браузера.";
 function buttons(mode,scope){
  if(mode==="matan")return {voice:'data-voice="note"',save:'data-note-save="'+esc(scope)+'"',close:k=>'data-note-close="'+esc(k)+'"',del:k=>'data-note-delete="'+esc(k)+'"'};
  return {voice:'data-act="voice-note"',save:'data-act="note-save"',close:k=>'data-act="note-close" data-key="'+esc(k)+'"',del:k=>'data-act="note-delete" data-key="'+esc(k)+'"'};
