@@ -11,3 +11,11 @@ Six study trainers cover Mathematical Analysis, Electrical Engineering, Differen
 - `shared/study.js`: dictation, error-journal rendering, journal storage for electrical engineering, Scilab and Java, and review intervals.
 - Existing Differential Equations and Mathematical Analysis progress formats and scheduling algorithms are intentionally preserved. Their journal adapters render the same shared component. The account exports and synchronizes the new journal key alongside the old keys.
 - The glossary remains a reference, not a scored trainer. The legacy Differential Equations theory URL redirects to the unified trainer.
+
+## Google sign-in deployment
+
+1. In the shared Supabase project, run `account/setup.sql`. The table policies restrict cloud progress to its owner.
+2. In Google Auth Platform, create a Web OAuth client. Add `https://shafed.github.io` as an authorized JavaScript origin and the callback shown by the Supabase Google provider as an authorized redirect URI. To make sign-in available to everyone with a Google account, use an external audience and publish the OAuth app when it is ready.
+3. Enable Google under Supabase Authentication and enter the Google client ID and secret there. Add `https://shafed.github.io/study-trainers/account/?google_callback=1` to the Supabase redirect allowlist.
+4. Before enabling the shared account, users of a previous personal cloud should sync that cloud to the browser or export a backup. Set `data-url` and `data-key` on `account-config` in `account/index.html` to the shared Supabase project URL and publishable key. Only the public key belongs in the site.
+5. Check Google sign-in on the deployed site, then confirm that a second browser can download the same Google account’s progress.
