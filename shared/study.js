@@ -6,8 +6,8 @@ const INTERVALS=Object.freeze([900000,86400000,259200000,604800000,1209600000,25
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
 let speech=null, worker=null;
-const voiceWorkerUrl=new URL("voice-worker.js",document.currentScript.src);
-const preferLocal=new WeakSet();
+const voiceWorkerUrl=new URL("voice-worker.js?v=3",document.currentScript.src);
+let preferLocal=false;
 function appendSpeech(target,text){
  if(!target.isConnected||!text.trim())return false;
  target.value+=(target.value?" ":"")+text.trim();
@@ -66,17 +66,18 @@ async function localDictate(target,button,status){
 function dictate(target,button,status,{continuous=true}={}){
  if(speech){try{speech.stop()}catch{}return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR||preferLocal.has(target)){localDictate(target,button,status);return}
+ if(!SR||preferLocal){localDictate(target,button,status);return}
  const original=button.textContent;
  try{
+  let fallback=false,received=false;
   const rec=new SR();speech=rec;rec.lang="ru-RU";rec.continuous=continuous;rec.interimResults=false;
   button.textContent="Остановить";status.textContent="Запрашиваю микрофон…";
   rec.onstart=()=>{status.textContent="Говорите…"};
-  rec.onresult=e=>{if(!target.isConnected){try{rec.stop()}catch{}return}const words=[];for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)words.push(e.results[i][0].transcript);if(words.length&&appendSpeech(target,words.join(" ")))status.textContent="Текст добавлен; проверьте его."};
-  rec.onerror=e=>{if(e.error==="aborted"){status.textContent="Запись отменена.";return}preferLocal.add(target);status.textContent="Системное распознавание: "+e.error+". Нажмите «Диктовать» ещё раз для локального Whisper."};
-  rec.onend=()=>{if(speech===rec)speech=null;button.textContent=original;if(status.textContent==="Говорите…"||status.textContent==="Запрашиваю микрофон…")status.textContent="Запись завершена."};
+  rec.onresult=e=>{if(!target.isConnected){try{rec.stop()}catch{}return}const words=[];for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)words.push(e.results[i][0].transcript);if(words.length&&appendSpeech(target,words.join(" "))){received=true;status.textContent="Текст добавлен; проверьте его."}};
+  rec.onerror=e=>{if(e.error==="aborted"){status.textContent="Запись отменена.";return}preferLocal=true;fallback=!received&&target.isConnected&&e.error!=="no-speech";status.textContent="Системное распознавание: "+e.error+". "+(fallback?"Переключаюсь на Whisper…":"Следующая диктовка будет локальной.")};
+  rec.onend=()=>{if(speech===rec)speech=null;button.textContent=original;if(fallback&&target.isConnected){localDictate(target,button,status);return}if(status.textContent==="Говорите…"||status.textContent==="Запрашиваю микрофон…")status.textContent="Запись завершена."};
   rec.start();
- }catch{speech=null;button.textContent=original;preferLocal.add(target);status.textContent="Системное распознавание недоступно. Нажмите ещё раз для локального Whisper."}
+ }catch{speech=null;button.textContent=original;preferLocal=true;localDictate(target,button,status)}
 }
 const notice="Если распознавание браузера недоступно, используется локальный Whisper. При первом запуске нужна загрузка модели. Системная диктовка может использовать сервис браузера.";
 function buttons(mode,scope){
