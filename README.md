@@ -17,5 +17,14 @@ Six study trainers cover Mathematical Analysis, Electrical Engineering, Differen
 1. In the shared Supabase project, run `account/setup.sql`. The table policies restrict cloud progress to its owner.
 2. In Google Auth Platform, create a Web OAuth client. Add `https://shafed.github.io` as an authorized JavaScript origin and the callback shown by the Supabase Google provider as an authorized redirect URI. To make sign-in available to everyone with a Google account, use an external audience and publish the OAuth app when it is ready.
 3. Enable Google under Supabase Authentication and enter the Google client ID and secret there. Add `https://shafed.github.io/study-trainers/account/?google_callback=1` to the Supabase redirect allowlist.
-4. Before enabling the shared account, users of a previous personal cloud should sync that cloud to the browser or export a backup. Set `data-url` and `data-key` on `account-config` in `account/index.html` to the shared Supabase project URL and publishable key. Only the public key belongs in the site.
+4. Before migrating to a different project, users should sync their previous cloud to the browser or export a backup. Set the shared project URL and publishable key in `shared/sync.js`. Only the public key belongs in the site.
 5. Check Google sign-in on the deployed site, then confirm that a second browser can download the same Google account’s progress.
+
+## Automatic progress sync
+
+Sign in on the account page once in each browser. Trainers pull on open and
+after reconnecting, and upload locally saved progress after a short delay.
+Background sync leaves conflicting versions untouched. Resolve them on the
+account page using the manual sync button. A trainer that receives updated
+progress mid-session offers to refresh without automatically clearing an open
+exercise. The glossary has no progress to sync.

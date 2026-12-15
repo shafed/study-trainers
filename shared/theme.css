@@ -18,3 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans
 .trainer-journal .trainer-entry{border-bottom:1px solid var(--line);padding:8px 0}
 .trainer-journal .trainer-entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
 .trainer-journal small{color:var(--soft)}
+
+.trainer-sync-status{max-width:1180px;margin:0 auto 12px;padding:0 12px;font:14px/1.5 system-ui,sans-serif}
+.trainer-sync-status a,.trainer-sync-status button{margin-inline-start:.6em;color:inherit}
+.trainer-sync-status button{font:inherit;min-height:44px}

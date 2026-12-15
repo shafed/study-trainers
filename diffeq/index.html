@@ -750,8 +750,17 @@ $$W(x)=W(x_0)\exp\Bigl(-\int_{x_0}^xp_1(t)\,dt\Bigr).$$</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script src="../shared/study.js"></script>
+<script src="../shared/sync.js?v=1"></script>
+<script src="../shared/study.js?v=2"></script>
 <script>
+(async () => {
+const trainerStorage = window.TrainerSync ?? localStorage;
+try {
+  await window.TrainerSync?.start();
+} catch (error) {
+  console.warn("Trainer sync unavailable", error);
+}
+
 {
 const R=String.raw;
 const P=[
@@ -962,9 +971,9 @@ const neutralTile=p=>p.rung===1?p.short:(p.tr==='C'||p.tr==='F'&&p.id!=='F5')?'�
 const KIND=p=>p.rung===1?'разбор':'сам';
 const KEY='du-exam-trainer-v1';
 let st={};
-try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
-try{const old=JSON.parse(localStorage.getItem('euler-ladder-v2')||'{}');for(const k in old)if(/^[AB]\d$/.test(k)&&!(k in st))st[k]=old[k];}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+try{st=JSON.parse(trainerStorage.getItem(KEY)||'{}')}catch(e){st={}}
+try{const old=JSON.parse(trainerStorage.getItem('euler-ladder-v2')||'{}');for(const k in old)if(/^[AB]\d$/.test(k)&&!(k in st))st[k]=old[k];}catch(e){}
+const save=()=>{try{trainerStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});};
 const TAB={A:1,B:1,C:2,D:2,E:1,F:2};
 const cur={1:st.c1||'B1',2:st.c2||'C1'};
@@ -1086,14 +1095,14 @@ const CONTENT={
 }
 ;
 const EKEY='du-learning-v3';
-const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))||def}catch{return def}};
+const read=(k,def)=>{try{return JSON.parse(trainerStorage.getItem(k))||def}catch{return def}};
 const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
 let data=read(EKEY,{events:{},settings:{date:'2027-01-23',minutes:30}});
 if(!data.events||typeof data.events!=='object')data.events={};
 data.settings={date:'2027-01-23',minutes:30,...data.settings};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const persist=()=>{try{localStorage.setItem(EKEY,JSON.stringify(data));return true}catch{const e=$('storeStatus');if(e)e.textContent='Не удалось сохранить в браузере — экспортируйте файл.';return false}};
+const persist=()=>{try{trainerStorage.setItem(EKEY,JSON.stringify(data));return true}catch{const e=$('storeStatus');if(e)e.textContent='Не удалось сохранить в браузере — экспортируйте файл.';return false}};
 function event(kind,id,payload={}){const e={key:uid(),kind,id,time:Date.now(),...payload};data.events[e.key]=e;persist();return e;}
 const events=()=>Object.values(data.events).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
 const history=(id,kind)=>events().filter(e=>e.id===id&&(!kind||e.kind===kind));
@@ -1118,7 +1127,7 @@ function noteList(id){return TrainerShared.journalEntries(notes(id),{mode:"diffe
 function wireNotes(box,id){const el=box.querySelector('.u-notes');if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const t=el.querySelector('textarea');if(b.dataset.act==='voice-note'){dictate(t,el.querySelector('.u-voice-status'),b);return}if(b.dataset.act==='note-save'){const text=t.value.trim();if(!text)return;event('note',id,{text});t.value='';}else if(b.dataset.act==='note-close'){if(!confirm('Вы самостоятельно исправили эту ошибку без подсказки?'))return;event('noteClose',id,{noteKey:b.dataset.key});}else if(b.dataset.act==='note-delete'){if(!confirm('Удалить запись?'))return;event('noteDelete',id,{noteKey:b.dataset.key});}else return;el.querySelector('.u-note-list').innerHTML=noteList(id);el.querySelector('h4').textContent=`Журнал ошибок · ${notes(id).filter(n=>!n.closed).length} открытых`;refreshDashboard();});}
 const draftKey=id=>'du-draft-'+id;
 function draft(id){return read(draftKey(id),'');}
-function saveDraft(id,value){try{localStorage.setItem(draftKey(id),JSON.stringify(value))}catch{}}
+function saveDraft(id,value){try{trainerStorage.setItem(draftKey(id),JSON.stringify(value))}catch{}}
 function answerBox(id,placeholder='Запишите ответ или воспроизведите его устно на бумаге.'){return `<label class="u-label">Мой ответ<textarea class="u-answer" data-draft="${esc(id)}" placeholder="${esc(placeholder)}">${esc(draft(id))}</textarea></label><div class="u-row">${btn('Диктовать ответ','voice-answer')}<small class="u-answer-status" role="status"></small></div>`;}
 function grading(dim){return `<div class="u-grade"><small>Самооценка после сверки (не автоматическая математическая проверка)</small><div class="u-row">${btn('Не получилось','grade','data-grade="0"')}${btn('С подсказкой','grade','data-grade="1"')}${btn('Самостоятельно','grade','data-grade="2"')}</div><label><input type="checkbox" class="u-confirm"> Я действительно воспроизвёл материал до просмотра эталона</label><p class="u-result" role="status"></p></div>`;}
 let mode='learn',stage=0,reviewDim=null,attemptHints=0,examLocked=true;
@@ -1176,14 +1185,16 @@ function dueItems(){return items.flatMap(i=>{const dims=i.kind==='theorem'?['sta
 function refreshDashboard(){if(!$('dash'))return;const due=dueItems(),known=TH.filter(t=>t.id!=='К20'&&level(t.id)>=4).length,delayed=TH.filter(t=>level(t.id)===5).length,ns=notes().filter(n=>!n.closed),total=TH.length-1;const days=Math.ceil((new Date(data.settings.date+'T23:59:59')-Date.now())/86400000),minutes=Math.max(5,+data.settings.minutes||30);let remaining=minutes,plan=[];for(const x of due){const cost=x.dim==='proof'?8:x.dim==='problem'?12:4;if(cost<=remaining){plan.push(x);remaining-=cost;}if(remaining<4)break;}const taskLine=x=>`<div class="u-entry"><span>${esc(x.id)} · ${dimensions[x.dim]}</span> <small>${x.stat.last?'повтор':'новое'}</small> ${btn('Открыть','dash-jump',`data-id="${esc(x.id)}" data-dim="${x.dim}"`)}</div>`;$('dash').innerHTML=`<div class="u-metrics"><div><b>${known}/${total}</b><small>Доказал самостоятельно (самооценка)</small></div><div><b>${delayed}</b><small>Повторил спустя ≥7 дней</small></div><div><b>${due.length}</b><small>В очереди, включая новое</small></div><div><b>${ns.length}</b><small>Открытых ошибок</small></div></div><h3>План на сегодня</h3><p>${days>0?`До экзамена: ${days} дн.`:'Дата экзамена наступила или прошла.'} ${days>=0&&days<=7?'Интенсивный режим: сначала слабые места и ключевые теоремы.':''} Бюджет ${minutes} мин; оценки времени приблизительны.</p>${plan.map(taskLine).join('')||'<p>Нет задач, помещающихся в выбранное время.</p>'}<h3>Открытые ошибки</h3>${ns.map(n=>`<div class="u-entry"><b>${esc(n.id)}</b> · ${esc(n.text)} ${btn('Повторить','dash-jump',`data-id="${esc(n.id)}"`)}</div>`).join('')||'<p>Нет открытых ошибок.</p>'}<h3>Освоение теорем</h3>${TH.map(t=>`<details class="u-details"><summary>${t.id} · ${esc(t.name)} · уровень ${level(t.id)}</summary><div>${Object.keys(dimensions).filter(d=>!['problem','theory','recall'].includes(d)&&(t.id!=='К20'||d!=='proof')).map(d=>`<p>${dimensions[d]}: ${dlabel(t.id,d)}</p>`).join('')}${btn('Открыть','dash-jump',`data-id="${t.id}"`)}</div></details>`).join('')}<h3>Последние попытки</h3>${events().filter(e=>e.kind==='attempt').slice(-12).reverse().map(e=>`<p class="mode">${new Date(e.time).toLocaleString('ru-RU')} · ${esc(e.id)} · ${dimensions[e.dim]} · ${['ошибка','с помощью','сам'][e.grade]}</p>`).join('')||'<p>Нет попыток.</p>'}`;}
 function initExtra(){const legacy=read('du-theory-v1',{});for(const t of TH){const v=legacy['k'+t.id.slice(1)];if(!(t.id in st)&&['know','rep'].includes(v))st[t.id]=v;}save();grid();const selectQ=$('broadSelect');selectQ.innerHTML=broad.map(q=>`<option value="${q.id}">${q.id} · ${esc(q.title.replace(/<[^>]*>/g,''))}</option>`).join('');selectQ.onchange=()=>{curQ=selectQ.value;showBroad()};$('dash').onclick=e=>{const b=e.target.closest('[data-act="dash-jump"]');if(b)jump(b.dataset.id,b.dataset.dim)};$('examDate').value=data.settings.date;$('dailyMinutes').value=data.settings.minutes;for(const i of [$('examDate'),$('dailyMinutes')])i.onchange=()=>{data.settings.date=$('examDate').value||'2027-01-23';data.settings.minutes=Math.min(240,Math.max(5,+$('dailyMinutes').value||30));data.settings.updated=Date.now();persist();refreshDashboard()};showBroad();refreshDashboard();initSync();}
 function snapshot(){return {version:3,events:data.events,settings:data.settings,legacy:{...st},theoryLegacy:read('du-theory-v1',{})};}
-function mergeSnapshot(obj){if(!obj||obj.version!==3||!obj.events||typeof obj.events!=='object')throw Error('Неверный формат резервной копии');for(const [k,e] of Object.entries(obj.events)){if(e&&typeof e==='object'&&typeof e.key==='string'&&k===e.key&&typeof e.id==='string'&&Number.isFinite(e.time)&&['attempt','note','noteClose','noteDelete'].includes(e.kind)&&!Object.hasOwn(data.events,k)){if(e.kind==='attempt'&&(!Object.hasOwn(dimensions,e.dim)||![0,1,2].includes(e.grade)))continue;if(e.kind==='note'&&typeof e.text!=='string')continue;Object.defineProperty(data.events,k,{value:e,writable:true,enumerable:true,configurable:true});}}if(obj.settings&&Number(obj.settings.updated||0)>Number(data.settings.updated||0))data.settings={...data.settings,...obj.settings};for(const [k,v] of Object.entries(obj.legacy||{}))if(items.some(i=>i.id===k)&&!(k in st)&&['clean','err','know','rep'].includes(v))st[k]=v;const old=read('du-theory-v1',{});for(const [k,v] of Object.entries(obj.theoryLegacy||{}))if(/^(k?\d+)$/.test(k)&&!(k in old)&&['know','rep'].includes(v))old[k]=v;try{localStorage.setItem('du-theory-v1',JSON.stringify(old))}catch{}save();persist();}
+function mergeSnapshot(obj){if(!obj||obj.version!==3||!obj.events||typeof obj.events!=='object')throw Error('Неверный формат резервной копии');for(const [k,e] of Object.entries(obj.events)){if(e&&typeof e==='object'&&typeof e.key==='string'&&k===e.key&&typeof e.id==='string'&&Number.isFinite(e.time)&&['attempt','note','noteClose','noteDelete'].includes(e.kind)&&!Object.hasOwn(data.events,k)){if(e.kind==='attempt'&&(!Object.hasOwn(dimensions,e.dim)||![0,1,2].includes(e.grade)))continue;if(e.kind==='note'&&typeof e.text!=='string')continue;Object.defineProperty(data.events,k,{value:e,writable:true,enumerable:true,configurable:true});}}if(obj.settings&&Number(obj.settings.updated||0)>Number(data.settings.updated||0))data.settings={...data.settings,...obj.settings};for(const [k,v] of Object.entries(obj.legacy||{}))if(items.some(i=>i.id===k)&&!(k in st)&&['clean','err','know','rep'].includes(v))st[k]=v;const old=read('du-theory-v1',{});for(const [k,v] of Object.entries(obj.theoryLegacy||{}))if(/^(k?\d+)$/.test(k)&&!(k in old)&&['know','rep'].includes(v))old[k]=v;try{trainerStorage.setItem('du-theory-v1',JSON.stringify(old))}catch{}save();persist();}
 function initSync(){$('exportProgress').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='du-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$('importProgress').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;mergeSnapshot(JSON.parse(await f.text()));all();showBroad();refreshDashboard();$('storeStatus').textContent='Прогресс объединён.'}catch(err){$('storeStatus').textContent=err.message}finally{e.target.value=''}};
 }
 
 const boot=()=>{if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.querySelector('.lead').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:Math.min(tabs.length-1,Math.max(0,+st.tab||0)));};
-if(window.renderMathInElement)boot();else window.addEventListener('load',boot);
+if(window.renderMathInElement||document.readyState==='complete')boot();else window.addEventListener('load',boot);
 
 }
+
+})();
 </script>
 </body>
 </html>
