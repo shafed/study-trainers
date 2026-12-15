@@ -50,7 +50,8 @@ ol.steps>li{counter-increment:s;border-top:1px solid var(--line);padding:12px 0 
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--ink);font-weight:800}
 .sh{font-weight:700;margin:2px 0 4px}
 .why{color:var(--soft);font-size:15px;margin:6px 0 0}
-.hid .body{display:none}
+.hid .body,.hid .answer-heading{display:none}
+.steps li:not(.hid) .neutral-heading{display:none}
 .reveal.all{margin-top:10px}
 .reveal{min-height:44px;padding:0 16px;border:1px dashed var(--ink);background:transparent;color:var(--ink);font:500 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
 .res{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:2px solid var(--ink)}
@@ -98,9 +99,11 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft)}
 .legend i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);margin-right:5px;vertical-align:-1px}
 @media(max-width:760px){.tickets{grid-template-columns:minmax(0,1fr)}.tab{padding:6px 12px;font-size:15px}}
+
+.enhance{max-width:860px;margin-top:16px}.u-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.u-btn{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}.u-btn[aria-pressed=true]{background:var(--ink);color:var(--inv)}.u-btn:disabled{opacity:.5;cursor:default}.u-stagebar{gap:4px}.u-stagebar .u-btn{font-size:14px}.u-details{border-top:1px solid var(--line);padding:10px 0;margin-top:8px}.u-details summary{cursor:pointer;font-weight:700;min-height:34px}.u-details>div{padding:8px 0}.enhance textarea,.enhance select,.enhance input:not([type=checkbox]),#broadSelect{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px;max-width:100%}.enhance textarea{display:block;width:100%;min-height:100px;margin:6px 0;resize:vertical}.u-label{display:block;margin:10px 0}.u-label select,.u-label input{display:block;width:100%}.u-step,.u-notes,.u-grade,.u-related{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}.u-entry{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.u-entry p{white-space:pre-wrap;margin:4px 0}.u-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.u-metrics>div{background:var(--panel);border:1px solid var(--line);padding:12px}.u-metrics b{display:block;font-size:26px}.u-metrics small{display:block;color:var(--soft)}.u-order{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:4px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.u-order button{min-height:40px}.u-voice-status,.u-answer-status,.u-result{color:var(--soft)}.math-lines .katex-display{margin:.5em 0}.math-lines{margin:.7em 0}.u-work .katex-display,.prob .katex-display{max-width:100%;overflow-x:auto}.scroll{overflow-x:auto}table{border-collapse:collapse;max-width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.note{border-left:3px solid var(--brick);padding-left:10px;color:var(--soft)}.u-notes{overflow-wrap:anywhere}#hintBody{padding:8px 0}#importProgress{display:block;font-size:13px;width:210px}#theorySource{display:none!important}
 </style>
 </head>
-<body><a href="../" style="display:block;padding:10px 16px;font:500 14px system-ui;color:inherit;text-decoration:underline;max-width:1000px;margin:auto">← Все тренажёры</a>
+<body>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
 <p class="lead">Билет по словам Беднова (08.12): 1 — однородное уравнение Эйлера, 2 — система 3×3 и её устойчивость по Ляпунову, 3 — одна компактная теорема с доказательством. Упор — на теорию. Задачи решай на бумаге, потом открывай шаги и сверяй. В каждой колонке нижняя задача — полный разбор, остальные решаешь сам; шаги скрыты, открывай их для проверки или если застрял.</p>
@@ -110,6 +113,8 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
   <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Задача 2<small>система, устойчивость</small></button>
   <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Задача 3<small>теорема</small></button>
   <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">Билет<small>все три сразу</small></button>
+  <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false">Вся теория<small>вопросы СДО</small></button>
+  <button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false">Прогресс<small>план, ошибки, синхронизация</small></button>
 </div>
 
 <section role="tabpanel" id="p1" aria-labelledby="t1">
@@ -144,18 +149,18 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
   <section><h4>Алгоритм для $\dot X=AX$</h4>
   <p>1) $\det(A-\lambda E)=0$; целые корни ищи среди делителей свободного члена, потом дели многочлен. 2) Для каждого $\lambda$ — вектор из $(A-\lambda E)\mathbf v=0$; одну строку можно выбросить, она следствие остальных. 3) Комплексный $\lambda=\alpha+i\beta$: один вектор $\mathbf a+i\mathbf b$ даёт $e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)$ и $e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t)$. 4) Кратный корень и не хватает векторов — присоединённый: $(A-\lambda E)\mathbf v_1=\mathbf v_0$, решение $e^{\lambda t}(t\mathbf v_0+\mathbf v_1)$.</p></section>
   <section><h4>Устойчивость нулевого решения</h4>
-  <p>Все $\operatorname{Re}\lambda&lt;0$ — асимптотически устойчиво. Есть $\operatorname{Re}\lambda&gt;0$ — неустойчиво. Все $\operatorname{Re}\lambda\le0$, корни с $\operatorname{Re}\lambda=0$ простые — устойчиво, но не асимптотически (К19).</p>
+  <p>Все $\operatorname{Re}\lambda&lt;0$ — асимптотически устойчиво. Есть $\operatorname{Re}\lambda&gt;0$ — неустойчиво. Все $\operatorname{Re}\lambda\le0$, жордановы клетки для корней с $\operatorname{Re}\lambda=0$ имеют размер 1 — устойчиво, но не асимптотически (К19).</p>
   <p>Нелинейная система или равновесие не в нуле: найти особые точки, перенести точку в начало координат, взять линейную часть (якобиан в точке) и применить теорему Ляпунова по первому приближению (К20). При $\operatorname{Re}\lambda=0$ без положительных она ответа не даёт.</p></section>
 </div>
 </section>
 
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-<div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ вероятнее всего</span></div>
+<div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ ключевые результаты</span></div>
 <button class="btn primary" id="rnd">Случайная теорема</button></div>
 <div class="tgrid" id="tgrid"></div>
 <p class="rule" id="tally"></p>
 <article class="prob" id="prob3" aria-live="polite"></article>
-<p class="rule">Все теоремы — из лекций Беднова 1–13, у каждой доказательство в несколько строк. Порядок ответа: точная формулировка с условиями, затем доказательство. ★ — центральные результаты лекций. Полная теория по вопросам СДО — <a href="../diffeq-theory/">«Теория ДУ к экзамену»</a>.</p>
+<p class="rule">Компактные теоремы из лекций Беднова 1–13; К20 — только формулировка. Порядок ответа: точная формулировка с условиями, затем доказательство. ★ — центральные результаты лекций. Полная теория по вопросам СДО — во вкладке «Вся теория».</p>
 </section>
 
 <section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
@@ -165,8 +170,497 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 <div class="tickets" id="tickets"></div>
 </section>
 
-<footer>Все ответы проверены в sympy: подстановкой решений и вычислением собственных значений. Задача C1 — №803 с практики 08.12, D1 — пример с лекции 13, остальные составлены для тренажёра. Отметки хранятся только в этом браузере.</footer>
+<section role="tabpanel" id="p5" aria-labelledby="t5" hidden><p class="lead">Все исходные вопросы, включая пометки о материале вне конспектов. Компактные теоремы находятся во вкладке «Задача 3».</p><label class="u-label">Выбрать вопрос <select id="broadSelect"></select></label><article class="prob" id="broadCard"></article></section>
+<section role="tabpanel" id="p6" aria-labelledby="t6" hidden><div class="enhance"><div class="u-row"><label>Дата экзамена <input id="examDate" type="date"></label><label>Минут в день <input id="dailyMinutes" type="number" min="5" max="240"></label></div><div id="dash"></div><h3>Перенос прогресса</h3><div class="u-row"><button class="u-btn" id="exportProgress">Экспорт JSON</button><label class="u-btn">Импорт JSON <input id="importProgress" type="file" accept="application/json,.json"></label></div><p id="storeStatus" role="status">Локальная работа без регистрации.</p>
+<details class="u-details" id="cloudPanel"><summary>Необязательная облачная синхронизация (Supabase)</summary><div><p>Требуется ваш настроенный проект Supabase (таблица и политики доступа — в <a href="du_sync_setup.sql" download>файле du_sync_setup.sql</a>). Без настройки работает локальный режим. При входе локальные записи объединяются с облачными. Используйте отдельный браузерный профиль для другого пользователя. После изменений нажмите «Синхронизировать». Пароль не сохраняется.</p><label class="u-label">URL проекта<input id="cloudUrl" type="url" placeholder="https://…supabase.co"></label><label class="u-label">Публичный ключ<input id="cloudKey" type="text" placeholder="publishable / anon key"></label><label class="u-label">Email<input id="cloudEmail" type="email" autocomplete="email"></label><label class="u-label">Пароль<input id="cloudPassword" type="password" autocomplete="current-password"></label><div class="u-row"><button class="u-btn" data-cloud="signup">Регистрация</button><button class="u-btn" data-cloud="login">Войти</button><button class="u-btn" data-cloud="sync">Синхронизировать</button><button class="u-btn" data-cloud="logout">Выйти</button></div><p id="cloudStatus" role="status">Облачный проект не подключён.</p></div></details><details class="u-details"><summary>Промпт для обновления тренажёра</summary><div><p>Скопируйте этот промпт и приложите текущий HTML к следующему запросу.</p><textarea id="updatePrompt" readonly rows="12">Проанализируй существующий HTML-тренажёр ДУ, сохрани исходные задачи, эталоны, идентификаторы, ссылки на источники и совместимость прогресса. Обновляй только нужные части. Обучение: предпосылки, смысл, условия, формулировка, идея, логический скелет, разбор шагов, восстановление, самостоятельное доказательство, вопросы экзаменатора. Дай сначала воспроизвести самому, потом минимальную подсказку. Не подменяй строгость интуицией. В самостоятельных задачах скрывай ответы в заголовках, карточках, списках и билетах: используй обозначения λ₁, λ₂, λ₃ вместо численных корней; не раскрывай кратность, тип корней, особые точки и готовую подстановку. Исходные заголовки показывай после раскрытия соответствующего шага. Форматируй системы через cases, последовательные преобразования через aligned; каждый переход с объяснением, без длинной цепочки формул в строку. Сохраняй журнал ошибок по ID, историю попыток, интервальное повторение, локальный режим, экспорт/импорт и необязательную синхронизацию. Диктовка — с явным запуском и ручным редактированием. Не выдавай самооценку за математическую проверку. Не придумывай отсутствующие доказательства. Сверяй новые материалы с СДО и конспектами, отделяй дополнения. Проверь в браузере формулы, все режимы, мобильную ширину, импорт/экспорт, сохранение прогресса, совместимость старых данных. Укажи непроверенное и ограничения.</textarea></div></details></div></section>
+<footer>В исходном тренажёре указана проверка ответов в SymPy. Новые пояснения — дополнение к исходным материалам. Задача C1 — №803 с практики 08.12, D1 — пример с лекции 13, остальные составлены для тренажёра. Прогресс сохраняется локально; перенос и необязательная облачная синхронизация — во вкладке «Прогресс».</footer>
 </div>
+<div id="theorySource" hidden><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Линейное первого порядка" id="qk1">
+<header><span class="num">К1</span><h4>Общее решение линейного уравнения первого порядка</h4><span class="tags">лекция 2</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Формула решения $y'+p(x)y=q(x)$.</li><li>Выведи её вариацией постоянной.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Общее решение $y'+p(x)y=q(x)$ при непрерывных $p,q$:
+$$y=e^{-\int p\,dx}\Bigl(\int q\,e^{\int p\,dx}dx+C\Bigr).$$</p>
+<p><b>Доказательство.</b> Однородное $y'=-py$ — с разделяющимися переменными: $y=Ce^{-\int p\,dx}$. Ищем решение неоднородного в виде $y=C(x)e^{-\int p\,dx}$. Тогда $y'=C'e^{-\int p}-pCe^{-\int p}$, и при подстановке слагаемые с $C$ сокращаются: $C'e^{-\int p}=q$, т. е. $C'=qe^{\int p}$. Интегрируем и подставляем.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Бернулли" id="qk2">
+<header><span class="num">К2</span><h4>Уравнение Бернулли сводится к линейному</h4><span class="tags">лекция 2</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Какая замена и почему получается линейное уравнение?</li><li>Какое решение теряется?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> $y'+py=qy^n$, $n\ne0,1$, заменой $z=y^{1-n}$ сводится к линейному $z'+(1-n)pz=(1-n)q$.</p>
+<p><b>Доказательство.</b> При $y\ne0$ делим на $y^n$: $y^{-n}y'+py^{1-n}=q$. Так как $z'=(1-n)y^{-n}y'$, первое слагаемое равно $\frac{z'}{1-n}$; умножаем на $1-n$. При $n&gt;0$ отдельно проверить $y\equiv0$ — оно теряется при делении.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Единственность задачи Коши" id="qk3">
+<header><span class="num">К3</span><h4>Единственность решения задачи Коши при условии Липшица</h4><span class="tags">лекция 3</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Условия и как устроена оценка.</li><li>Где нужно $Lh&lt;1$?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Пусть $|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|$ (например, $|f_y|\le L$). Если $y$ и $z$ — решения $y'=f(x,y)$ с $y(x_0)=z(x_0)$ на $|x-x_0|\le h$, где $Lh&lt;1$, то $y\equiv z$.</p>
+<p><b>Доказательство.</b> Оба решения удовлетворяют интегральному уравнению, поэтому $y(x)-z(x)=\int_{x_0}^x\bigl(f(t,y)-f(t,z)\bigr)dt$. Отсюда $|y-z|\le L|x-x_0|\,\|y-z\|\le Lh\,\|y-z\|$, где $\|\cdot\|$ — максимум на отрезке. Значит $(1-Lh)\|y-z\|\le0$, и при $Lh&lt;1$ получаем $\|y-z\|=0$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Структура общего решения" id="qk4">
+<header><span class="num">К4</span><h4>Структура общего решения линейного неоднородного уравнения. Суперпозиция</h4><span class="tags">лекция 5</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Сформулируй и докажи в обе стороны.</li><li>Принцип суперпозиции.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Если $y_{\text{ч}}$ — частное решение $L[y]=f$, то все решения имеют вид $y=y_{\text{оо}}+y_{\text{ч}}$, где $y_{\text{оо}}$ — любое решение $L[y]=0$.</p>
+<p><b>Доказательство.</b> $L$ линеен: $L[y_{\text{оо}}+y_{\text{ч}}]=0+f=f$. Обратно, для любого решения $y$: $L[y-y_{\text{ч}}]=f-f=0$, т. е. $y-y_{\text{ч}}$ — решение однородного.</p>
+<p><b>Суперпозиция.</b> $L[u]=f_1$, $L[v]=f_2$ ⇒ $L[u+v]=f_1+f_2$ — по линейности.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Существование ФСР" id="qk5">
+<header><span class="num">К5</span><h4>Существование фундаментальной системы решений</h4><span class="tags">лекция 5</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Какие начальные данные выбрать?</li><li>Почему решения независимы?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> У линейного однородного уравнения порядка $n$ с непрерывными коэффициентами есть $n$ линейно независимых решений.</p>
+<p><b>Доказательство.</b> Фиксируем $x_0$ и берём решения $y_i$ задач Коши с данными $\bigl(y_i(x_0),\dots,y_i^{(n-1)}(x_0)\bigr)=e_i$ — единица на $i$-м месте; они существуют по теореме Коши. Если $\sum C_iy_i\equiv0$, то, подставив $x_0$ в эту сумму и в её производные до порядка $n-1$, получаем $C_i=0$ для каждого $i$. (Иначе: $W(x_0)=\det I=1\ne0$.)</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Зависимость ⇒ W≡0" id="qk6">
+<header><span class="num">К6</span><h4>Линейно зависимые функции имеют $W\equiv0$</h4><span class="tags">лекция 6</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Докажи. Верно ли обратное для произвольных функций?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Если $f_1,\dots,f_n$ ($n-1$ раз дифференцируемые) линейно зависимы на $[a,b]$, то $W(f_1,\dots,f_n)\equiv0$ там.</p>
+<p><b>Доказательство.</b> Есть ненулевой набор $C$ с $\sum C_if_i\equiv0$. Дифференцируя $n-1$ раз, получаем $\sum C_if_i^{(k)}\equiv0$, $k=0..n-1$: в каждой точке столбцы матрицы Вронского связаны одной и той же нетривиальной комбинацией, определитель равен нулю.</p>
+<p class="note">Обратное для произвольных функций неверно; для решений одного ЛОДУ верно — это К7.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="W(x0)=0 ⇒ зависимы" id="qk7">
+<header><span class="num">К7</span><h4>Решения ЛОДУ с $W(x_0)=0$ линейно зависимы</h4><span class="tags">лекция 6</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Где используется теорема единственности?</li><li>Какое следствие про нули $W$?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Если $y_1,\dots,y_n$ — решения одного ЛОДУ на $(a,b)$ и $W(x_0)=0$ хотя бы в одной точке, то они линейно зависимы.</p>
+<p><b>Доказательство.</b> Однородная система $\sum C_iy_i^{(k)}(x_0)=0$, $k=0..n-1$, имеет определитель $W(x_0)=0$, значит есть ненулевое решение $C$. Функция $y=\sum C_iy_i$ — решение с нулевыми начальными данными в $x_0$; таково же $y\equiv0$. По единственности $y\equiv0$ — нетривиальная комбинация равна нулю.</p>
+<p><b>Следствие.</b> Вронскиан решений либо тождественно равен нулю, либо не обращается в нуль нигде.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Формула Абеля — Лиувилля" id="qk8">
+<header><span class="num">К8</span><h4>Формула Абеля — Лиувилля</h4><span class="tags">лекция 6</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Запиши формулу и докажи для $n=2$.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Для решений $y''+p_1y'+p_2y=0$ (и вообще для порядка $n$): $W'=-p_1W$, т. е.
+$$W(x)=W(x_0)\exp\Bigl(-\int_{x_0}^xp_1(t)\,dt\Bigr).$$</p>
+<p><b>Доказательство ($n=2$).</b> $W=y_1y_2'-y_2y_1'$, $W'=y_1'y_2'+y_1y_2''-y_2'y_1'-y_2y_1''=y_1y_2''-y_2y_1''$. Подставляем $y_i''=-p_1y_i'-p_2y_i$: слагаемые с $p_2$ сокращаются, остаётся $-p_1(y_1y_2'-y_2y_1')=-p_1W$. Это уравнение с разделяющимися переменными.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="ФСР определяет уравнение" id="qk9">
+<header><span class="num">К9</span><h4>ФСР однозначно определяет коэффициенты уравнения</h4><span class="tags">лекция 6</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Какую систему получаем и почему её определитель не нуль?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Если ФСР $y_1,\dots,y_n$ удовлетворяет двум уравнениям $y^{(n)}+\sum p_iy^{(n-i)}=0$ и $y^{(n)}+\sum q_iy^{(n-i)}=0$, то $p_i\equiv q_i$.</p>
+<p><b>Доказательство.</b> Вычитая уравнения для каждого $y_j$: $\sum_i(p_i-q_i)\,y_j^{(n-i)}=0$, $j=1..n$. Это однородная линейная система на $p_i-q_i$; её матрица — матрица Вронского с переставленными строками, определитель $\pm W\ne0$. Значит все $p_i-q_i=0$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Изображение производной" id="qk10">
+<header><span class="num">К10</span><h4>Изображение производной</h4><span class="tags">лекции 7–8</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Выведи $\mathcal L\{f'\}$, затем $\mathcal L\{f''\}$.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Если $f$ и $f'$ — оригиналы, то $\mathcal L\{f'\}=pF(p)-f(0)$; $\mathcal L\{f''\}=p^2F-pf(0)-f'(0)$.</p>
+<p><b>Доказательство.</b> По частям: $\int_0^\infty f'e^{-pt}dt=\bigl[fe^{-pt}\bigr]_0^\infty+p\int_0^\infty fe^{-pt}dt$. При $\operatorname{Re}p&gt;s_0$ имеем $|fe^{-pt}|\le Me^{(s_0-\operatorname{Re}p)t}\to0$, поэтому граничный член равен $-f(0)$. Для $f''$ применить формулу к $f'$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Смещение и запаздывание" id="qk11">
+<header><span class="num">К11</span><h4>Теоремы смещения и запаздывания</h4><span class="tags">лекции 7–8</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Формулы и замена в интеграле для каждой.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Смещение:</b> $\mathcal L\{e^{at}f(t)\}=F(p-a)$. Доказательство: $\int_0^\infty e^{at}f\,e^{-pt}dt=\int_0^\infty f\,e^{-(p-a)t}dt=F(p-a)$.</p>
+<p><b>Запаздывание:</b> $\mathcal L\{\eta(t-a)f(t-a)\}=e^{-ap}F(p)$, $a&gt;0$. Доказательство: при $t&lt;a$ подынтегральная функция равна нулю, затем замена $\tau=t-a$:
+$$\int_a^\infty f(t-a)e^{-pt}dt=e^{-ap}\int_0^\infty f(\tau)e^{-p\tau}d\tau.$$</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Изображение интеграла" id="qk12">
+<header><span class="num">К12</span><h4>Изображение интеграла от оригинала</h4><span class="tags">лекция 7</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Докажи двумя способами: через К10 и сменой порядка.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> $g(t)=\int_0^tf(\tau)d\tau$ ⇒ $G(p)=\frac{F(p)}p$.</p>
+<p><b>Доказательство.</b> $g'=f$, $g(0)=0$. По К10: $F=\mathcal L\{g'\}=pG-0$. (На лекции — сменой порядка интегрирования: $\int_0^\infty e^{-pt}\!\int_0^tf\,d\tau\,dt=\int_0^\infty f(\tau)\!\int_\tau^\infty e^{-pt}dt\,d\tau=\int_0^\infty f(\tau)\frac{e^{-p\tau}}p d\tau$.)</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Теорема о свёртке" id="qk13">
+<header><span class="num">К13</span><h4>Теорема о свёртке</h4><span class="tags">лекция 8</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Определение свёртки и смена порядка интегрирования.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)d\tau$ ⇒ $\mathcal L\{f*g\}=F(p)G(p)$.</p>
+<p><b>Доказательство.</b> Область $0\le\tau\le t&lt;\infty$; меняем порядок интегрирования, затем $s=t-\tau$:
+$$\int_0^\infty\!\! e^{-pt}\!\int_0^t\! f(\tau)g(t-\tau)d\tau\,dt=\int_0^\infty\!\! f(\tau)e^{-p\tau}\!\int_\tau^\infty\! g(t-\tau)e^{-p(t-\tau)}dt\,d\tau=F\cdot G.$$</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Дифференцирование изображения" id="qk14">
+<header><span class="num">К14</span><h4>Дифференцирование изображения</h4><span class="tags">лекции 7–8</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Формула и вывод; что следует для $t^n$?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> $\mathcal L\{tf(t)\}=-F'(p)$.</p>
+<p><b>Доказательство.</b> Дифференцируем под знаком интеграла (законно в $\operatorname{Re}p&gt;s_0$): $F'(p)=\int_0^\infty f(t)\,(-t)e^{-pt}dt$. Следствие: из $1\to\frac1p$ получаем $t^n\to\frac{n!}{p^{n+1}}$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Решения линейной системы" id="qk15">
+<header><span class="num">К15</span><h4>Линейная система: структура решения и $W(x_0)=0$</h4><span class="tags">лекция 9</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Почему $\mathbf y=\mathbf y_{\text{оо}}+\mathbf y_{\text{ч}}$?</li><li>Докажи: $W(x_0)=0$ ⇒ решения зависимы.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема 1.</b> Все решения $\mathbf y'=A(x)\mathbf y+\mathbf v$ — это $\mathbf y_{\text{оо}}+\mathbf y_{\text{ч}}$. <i>Доказательство:</i> разность двух решений неоднородной системы решает однородную, и наоборот.</p>
+<p><b>Теорема 2.</b> Если для $n$ решений однородной системы $W(x_0)=0$, они линейно зависимы. <i>Доказательство:</i> столбцы $\mathbf y^{(i)}(x_0)$ зависимы — есть ненулевые $C$ с $\sum C_i\mathbf y^{(i)}(x_0)=0$. Комбинация $\sum C_i\mathbf y^{(i)}$ — решение с нулевым начальным условием, по единственности $\equiv0$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Комплексный корень → два решения" id="qk16">
+<header><span class="num">К16</span><h4>Комплексное собственное значение даёт два вещественных решения</h4><span class="tags">лекция 10</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Почему $\operatorname{Re}$ и $\operatorname{Im}$ комплексного решения — тоже решения?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Если $A$ вещественна и $\mathbf z(t)=\mathbf u(t)+i\mathbf w(t)$ — решение $\dot{\mathbf z}=A\mathbf z$, то $\mathbf u$ и $\mathbf w$ — вещественные решения.</p>
+<p><b>Доказательство.</b> $\dot{\mathbf u}+i\dot{\mathbf w}=A\mathbf u+iA\mathbf w$; так как $A\mathbf u$, $A\mathbf w$ вещественны, приравниваем вещественные и мнимые части. Для $\lambda=\alpha+i\beta$, $\mathbf v=\mathbf a+i\mathbf b$: $\mathbf u=e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)$, $\mathbf w=e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t)$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Задача Коши через e^{At}" id="qk17">
+<header><span class="num">К17</span><h4>$x=e^{At}x_0$ — единственное решение задачи Коши</h4><span class="tags">лекция 11</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Существование — подстановкой. Единственность — через какую функцию?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> Задача $\dot x=Ax$, $x(0)=x_0$ ($A$ постоянна) имеет единственное решение $x=e^{At}x_0$.</p>
+<p><b>Доказательство.</b> Существование: $\frac d{dt}e^{At}x_0=Ae^{At}x_0$, $x(0)=x_0$. Единственность: пусть $y$ — решение, $z=e^{-At}y$. Тогда $\dot z=-Ae^{-At}y+e^{-At}Ay=0$ ($A$ и $e^{-At}$ коммутируют), так что $z\equiv z(0)=x_0$ и $y=e^{At}x_0$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Обратимость e^{At}, сходимость" id="qk18">
+<header><span class="num">К18</span><h4>Сходимость ряда $e^{At}$ и $(e^{At})^{-1}=e^{-At}$</h4><span class="tags">лекция 11</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Какая мажоранта?</li><li>Какую функцию дифференцируем для обратимости?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Сходимость.</b> Для субмультипликативной нормы $\|A^k\|\le\|A\|^k$, при $|t|\le T$: $\bigl\|\frac{A^kt^k}{k!}\bigr\|\le\frac{(T\|A\|)^k}{k!}$, а $\sum\frac{(T\|A\|)^k}{k!}=e^{T\|A\|}$. По признаку Вейерштрасса ряд сходится равномерно на $[-T,T]$.</p>
+<p><b>Обратимость.</b> $M(t)=e^{-At}e^{At}$: $\dot M=-Ae^{-At}e^{At}+e^{-At}Ae^{At}=0$, значит $M\equiv M(0)=I$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-star="1" data-t="Устойчивость линейной системы" id="qk19">
+<header><span class="num">К19</span><h4>Устойчивость линейной системы по собственным значениям</h4><span class="tags">лекции 12–13</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Почему для линейной системы достаточно исследовать нулевое решение?</li><li>Критерий по $\operatorname{Re}\lambda$; почему $\operatorname{Re}\lambda&gt;0$ даёт неустойчивость?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Лемма.</b> Для $\dot X=AX$ любое решение $\bar X$ устойчиво тогда и только тогда, когда устойчиво нулевое: разность $X-\bar X$ — снова решение, и отклонения от $\bar X$ — это решения около нуля.</p>
+<p><b>Теорема.</b> Все $\operatorname{Re}\lambda_i&lt;0$ ⇒ нулевое решение асимптотически устойчиво; есть $\operatorname{Re}\lambda&gt;0$ ⇒ неустойчиво; все $\operatorname{Re}\lambda\le0$ и корни с $\operatorname{Re}\lambda=0$ дают жордановы клетки размера 1 ⇒ устойчиво, но не асимптотически.</p>
+<p><b>Доказательство.</b> Решение $X=e^{At}X_0$; элементы $e^{At}$ — суммы $t^ke^{\lambda t}$ (с $\cos$, $\sin$). Если все $\operatorname{Re}\lambda&lt;-\gamma&lt;0$, то $\|e^{At}\|\le Me^{-\gamma t}$ при $t\ge0$, и $\|X(t)\|\le Me^{-\gamma t}\|X_0\|$: для $\varepsilon&gt;0$ берём $\delta=\varepsilon/M$ — устойчивость, а $\|X(t)\|\to0$ — асимптотическая. Неустойчивость при вещественном $\lambda&gt;0$: решение $\varepsilon e^{\lambda t}\mathbf v$ начинается на расстоянии $\varepsilon\|\mathbf v\|$, сколь угодно малом, и неограниченно растёт.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="K" data-src="lec" data-t="Ляпунов по первому приближению" id="qk20">
+<header><span class="num">К20</span><h4>Теорема Ляпунова об устойчивости по первому приближению</h4><span class="tags">лекция 13 · только формулировка</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Условия на остаток, два вывода, когда теорема молчит.</li><li>Как линеаризовать в особой точке $(x_0,y_0)$?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Теорема.</b> $\dot X=AX+\Psi(t,X)$, $\Psi=o(\|X\|)$ при $X\to0$ (равномерно по $t$). Если все собственные значения $A$ имеют $\operatorname{Re}\lambda&lt;0$ — нулевое решение асимптотически устойчиво; если хотя бы одно $\operatorname{Re}\lambda&gt;0$ — неустойчиво. При корнях с $\operatorname{Re}\lambda=0$ и без положительных первое приближение ничего не решает.</p>
+<p><b>Как применять.</b> Найти особые точки $P=Q=0$; перенести начало в точку; разложить по Тейлору до линейных членов (матрица $A$ — якобиан в точке); посчитать $\lambda$. Пример лекции: $\dot x=y$, $\dot y=\sin(x+y)$ — в $(\pi k,0)$ при чётном $k$ седло (неустойчиво), при нечётном — устойчивый фокус.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="A" data-src="lec" data-t="Основные понятия" id="q1">
+<header><span class="num">1</span><h4>Основные понятия. Задача Коши. Разделяющиеся переменные</h4><span class="tags">СДО №1 · лекция 1</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Что такое порядок ДУ, решение, интегральная кривая?</li><li>Чем общее решение отличается от общего интеграла?</li><li>Как решить $y'=f(x)g(y)$ и какие решения можно потерять?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>ДУ порядка $n$</b>: $F(x,y,y',\dots,y^{(n)})=0$; порядок — старшая производная. Нормальный вид: $y^{(n)}=f(x,y,\dots,y^{(n-1)})$.</p>
+<p><b>Решение</b> на интервале $I$ — функция $y=\varphi(x)$, $n$ раз дифференцируемая на $I$ и обращающая уравнение в тождество. Её график — <b>интегральная кривая</b>.</p>
+<p><b>Общее решение</b> — семейство $y=\varphi(x,C_1,\dots,C_n)$, из которого подбором постоянных получается решение любой задачи Коши в области, где выполнены условия теоремы существования. <b>Общий интеграл</b> — то же семейство, заданное неявно: $\Phi(x,y,C_1,\dots,C_n)=0$.</p>
+<p><b>Задача Коши</b> для $y'=f(x,y)$: найти решение с $y(x_0)=y_0$. Для порядка $n$ задают $y(x_0),y'(x_0),\dots,y^{(n-1)}(x_0)$.</p>
+<p><b>Задачи, приводящие к ДУ</b> (пример из лекции): свободное падение $ma=-mg\Rightarrow y''=-g$, $y=-\frac{gt^2}2+C_1t+C_2$ — две постоянные у уравнения второго порядка.</p>
+<p><b>Разделяющиеся переменные</b>: $y'=f(x)g(y)$. При $g(y)\ne0$: $\int\frac{dy}{g(y)}=\int f(x)\,dx+C$. Корни $g(y)=0$ дают решения $y\equiv y^*$, которые деление теряет: проверить отдельно.</p>
+<p class="note">Пример неединственности из лекции: $y'=3\sqrt[3]{y^2}$, $y(2)=0$ — подходят и $y=(x-2)^3$, и $y\equiv0$, потому что $f_y=2y^{-1/3}$ разрывна при $y=0$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="A" data-src="lec" data-t="Методы первого порядка" id="q2">
+<header><span class="num">2</span><h4>Методы решения уравнений первого порядка. Геометрический смысл</h4><span class="tags">СДО №2 · лекции 1–2, практика 1</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Какая замена для однородного уравнения, для Бернулли?</li><li>Формула решения линейного уравнения — выведи вариацией.</li><li>Что такое поле направлений и изоклина? Как найти ортогональные траектории?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<div class="scroll"><table>
+<tr><th>Тип</th><th>Как узнать</th><th>Что делать</th></tr>
+<tr><td>Однородное</td><td>$y'=g(y/x)$; $M,N$ однородны одной степени</td><td>$y=tx$, $y'=t+xt'$ → разделяющиеся</td></tr>
+<tr><td>Приводимое к однородному</td><td>$y'=f\!\left(\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}\right)$</td><td>прямые пересекаются — перенос в точку пересечения; параллельны — $z=a_2x+b_2y$</td></tr>
+<tr><td>Линейное</td><td>$y'+p(x)y=q(x)$</td><td>$y=Ce^{-\int p}$, затем $C\to C(x)$</td></tr>
+<tr><td>Бернулли</td><td>$y'+py=qy^n$, $n\ne0,1$</td><td>$z=y^{1-n}$ → линейное; $y\equiv0$ проверить</td></tr>
+<tr><td>В полных дифференциалах</td><td>$M\,dx+N\,dy=0$, $M_y=N_x$</td><td>$U_x=M$, $U_y=N$, ответ $U=C$</td></tr>
+</table></div>
+<p><b>Линейное, вывод</b>: подставив $y=C(x)e^{-\int p\,dx}$, получаем $C'e^{-\int p}=q$, откуда
+$$y=e^{-\int p\,dx}\Bigl(\int q\,e^{\int p\,dx}dx+C\Bigr).$$</p>
+<p><b>Геометрия</b>: уравнение $y'=f(x,y)$ задаёт в каждой точке наклон касательной $\tan\alpha=f(x,y)$ — это <b>поле направлений</b>; решение — кривая, касающаяся поля в каждой точке. <b>Изоклина</b> — линия $f(x,y)=k$, на ней наклон один и тот же; по изоклинам строят интегральные кривые от руки.</p>
+<p><b>Геометрические задачи</b>: условие на касательную или нормаль записывают через $y'$. Ортогональные траектории семейства: составить ДУ семейства, заменить $y'$ на $-1/y'$, решить.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="A" data-src="lec" data-star="1" data-t="Существование и единственность" id="q3">
+<header><span class="num">3</span><h4>Теорема существования и единственности решения задачи Коши</h4><span class="tags">СДО №3 · лекция 3 · <b>★ доказательство целиком</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Сформулируй теорему: какие условия на $f$, где существует решение?</li><li>Как перейти к интегральному уравнению и как строятся приближения Пикара?</li><li>Откуда условие $Lh&lt;1$? Как доказать сходимость и единственность?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<h5>Формулировка</h5>
+<p>Пусть в прямоугольнике $G=\{|x-x_0|\le a,\ |y-y_0|\le b\}$ функция $f(x,y)$ непрерывна и удовлетворяет условию Липшица по $y$: $|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|$ (достаточно $|f_y|\le L$ — по теореме Лагранжа). Тогда на некотором отрезке $[x_0-h,x_0+h]$ задача $y'=f(x,y)$, $y(x_0)=y_0$ имеет ровно одно решение. Теорема <b>локальная</b>.</p>
+<h5>Доказательство</h5>
+<ol>
+<li><b>Интегральное уравнение.</b> Задача Коши равносильна $y(x)=y_0+\int_{x_0}^x f(t,y(t))\,dt$ для непрерывных $y$.</li>
+<li><b>Приближения Пикара:</b> $y_0(x)\equiv y_0$, $\;y_{n+1}(x)=y_0+\int_{x_0}^x f(t,y_n(t))\,dt$. Чтобы графики не выходили из $G$, берут $h\le\min(a,\,b/M)$, где $M=\max_G|f|$: тогда $|y_{n+1}-y_0|\le Mh\le b$. <span class="note">В конспекте этого условия нет, но без него оценка Липшица неприменима.</span></li>
+<li><b>Сжатие.</b> $|y_{n+1}-y_n|\le\int|f(t,y_n)-f(t,y_{n-1})|\,dt\le L h\,\|y_n-y_{n-1}\|$. Выберем ещё $h$ так, что $q=Lh&lt;1$: $\|y_{n+1}-y_n\|\le q^n\|y_1-y_0\|$.</li>
+<li><b>Сходимость.</b> $y_n=y_0+\sum_{k=1}^{n}(y_k-y_{k-1})$ — частичная сумма ряда, мажорируемого геометрическим $\sum q^k$. По признаку Вейерштрасса $y_n\rightrightarrows y$, предел непрерывен.</li>
+<li><b>Предел — решение.</b> $|f(t,y_n)-f(t,y)|\le L|y_n-y|\rightrightarrows0$, значит в формуле Пикара можно перейти к пределу: $y=y_0+\int_{x_0}^x f(t,y)\,dt$.</li>
+<li><b>Единственность.</b> Если $y,z$ — два решения, то $\|y-z\|\le Lh\|y-z\|$, т. е. $(1-Lh)\|y-z\|\le0$, и при $Lh&lt;1$ получаем $y\equiv z$.</li>
+</ol>
+<p class="note">Пример из лекции: $y'=x^2+y^2$, $y(0)=0$: $y_1=\frac{x^3}3$, $y_2=\frac{x^3}3+\frac{x^7}{63}$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="A" data-src="out" data-t="Непродолжаемые решения" id="q4">
+<header><span class="num">4</span><h4>Глобальная единственность. Непродолжаемые решения</h4><span class="tags">СДО №4 · <b>вне конспектов</b>: на лекции 3 только идея продолжения</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Чем глобальная единственность отличается от локальной?</li><li>Что такое непродолжаемое решение и всегда ли оно есть?</li><li>Как ведёт себя непродолжаемое решение у концов интервала?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Глобальная единственность.</b> Пусть $f$ и $f_y$ непрерывны в области $D$. Если два решения задачи Коши с одной начальной точкой определены на интервалах $I_1$ и $I_2$, они совпадают на всём $I_1\cap I_2$.</p>
+<p><i>Идея доказательства:</i> множество точек из $I_1\cap I_2$, где решения совпадают, непусто (там $x_0$), замкнуто (решения непрерывны) и открыто (в каждой такой точке работает локальная единственность). Интервал связен, значит это весь $I_1\cap I_2$.</p>
+<p><b>Продолжение.</b> Решение на $J\supset I$ — продолжение решения на $I$, если на $I$ они совпадают. <b>Непродолжаемое</b> (максимальное) решение не имеет продолжения на больший интервал.</p>
+<p><b>Теорема.</b> При тех же условиях для каждой точки $(x_0,y_0)\in D$ существует единственное непродолжаемое решение; любое другое решение этой задачи — его сужение. <i>Идея:</i> объединить все решения задачи — по глобальной единственности они согласованы.</p>
+<p><b>Характеризация (без доказательства).</b> Если непродолжаемое решение определено на $(\alpha,\beta)$, то при $x\to\beta-0$ (и $x\to\alpha+0$) его график выходит из любого компакта $K\subset D$: уходит к границе области или в бесконечность.</p>
+<p class="note">Пример: $y'=y^2$, $y(0)=1$. Здесь $D=\mathbb R^2$, но решение $y=\frac1{1-x}$ непродолжаемо на $(-\infty,1)$: при $x\to1$ оно уходит в бесконечность.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="A" data-src="lec" data-t="Нормальная система" id="q5">
+<header><span class="num">5</span><h4>Нормальная система. Теоремы существования и единственности. Следствия для уравнения порядка $n$</h4><span class="tags">СДО №5 · лекции 4 и 9</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Запиши нормальную систему и задачу Коши для неё.</li><li>Какие условия дают существование и единственность?</li><li>Как свести уравнение порядка $n$ к системе и что из этого следует?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Нормальная система</b>: $y_i'=f_i(x,y_1,\dots,y_n)$, $i=1..n$, или $\mathbf y'=\mathbf f(x,\mathbf y)$. Задача Коши: $\mathbf y(x_0)=\mathbf y^0$ — $n$ чисел.</p>
+<p><b>Теорема.</b> Если $f_i$ и $\partial f_i/\partial y_j$ непрерывны в окрестности $(x_0,\mathbf y^0)$, то на некотором $[x_0-h,x_0+h]$ решение существует и единственно. Доказательство — то же, что в билете 3, с нормой вектора вместо модуля: ограниченность $\partial f_i/\partial y_j$ даёт условие Липшица по $\mathbf y$.</p>
+<p><b>Сведение уравнения к системе.</b> Для $y^{(n)}=f(x,y,\dots,y^{(n-1)})$ положим $z_1=y,\ z_2=y',\dots,z_n=y^{(n-1)}$:
+$$z_1'=z_2,\ \dots,\ z_{n-1}'=z_n,\ z_n'=f(x,z_1,\dots,z_n).$$</p>
+<p><b>Следствие (теорема Коши для порядка $n$, лекция 4).</b> Если $f$ и $\partial f/\partial y,\dots,\partial f/\partial y^{(n-1)}$ непрерывны около начальной точки, задача с $n$ условиями $y^{(k)}(x_0)=y_k$, $k=0..n-1$, локально имеет единственное решение.</p>
+<p>Наоборот, нормальную систему дифференцированием и исключением неизвестных обычно сводят к одному уравнению порядка $n$ (лекция 9) — так решают задачу 2 билета.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="A" data-src="lec" data-t="Понижение порядка" id="q6">
+<header><span class="num">6</span><h4>Методы понижения порядка</h4><span class="tags">СДО №6 · лекция 4</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Три типа уравнений и замена для каждого.</li><li>Выведи $y''=p\frac{dp}{dy}$.</li><li>Какие решения теряются при делении на $p$?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<div class="scroll"><table>
+<tr><th>Вид</th><th>Замена</th><th>Новый порядок</th></tr>
+<tr><td>$y^{(n)}=f(x)$</td><td>интегрировать $n$ раз</td><td>—</td></tr>
+<tr><td>Нет $y,\dots,y^{(k-1)}$: $F(x,y^{(k)},\dots,y^{(n)})=0$</td><td>$p(x)=y^{(k)}$</td><td>$n-k$</td></tr>
+<tr><td>Нет $x$: $F(y,y',\dots,y^{(n)})=0$</td><td>$y'=p(y)$, $y''=p\,\frac{dp}{dy}$</td><td>$n-1$</td></tr>
+</table></div>
+<p><b>Вывод</b>: $y''=\frac{d}{dx}p(y(x))=\frac{dp}{dy}\cdot y'=p\frac{dp}{dy}$ по правилу цепочки.</p>
+<p>После решения уравнения для $p$ возвращаются к $y$: в первом случае $k$ интегрирований, во втором — решить $y'=p(y)$ с разделением переменных.</p>
+<p class="note">Из журнала ошибок (№2875): при делении на $p$ теряется $p=0$, т. е. $y\equiv\text{const}$; проверить отдельно.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="B" data-src="mix" data-t="Линейное уравнение, оператор" id="q7">
+<header><span class="num">7</span><h4>Линейное уравнение порядка $n$. Продолжение решений. Линейный оператор</h4><span class="tags">СДО №7 · лекция 5; теорема о продолжении — <b>вне конспектов</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Запиши уравнение и оператор $L$. Что значит линейность $L$?</li><li>На каком интервале существует решение задачи Коши для линейного уравнения?</li><li>Почему для нелинейных уравнений так не бывает?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>$L[y]=y^{(n)}+p_1(x)y^{(n-1)}+\dots+p_n(x)y=f(x)$, коэффициенты и $f$ непрерывны на $(a,b)$. При $f\equiv0$ уравнение однородное.</p>
+<p><b>Линейность</b>: $L[\alpha u+\beta v]=\alpha L[u]+\beta L[v]$ — производная суммы равна сумме производных. Отсюда: линейная комбинация решений однородного уравнения — снова решение.</p>
+<p><b>Теорема о продолжении.</b> Для любого $x_0\in(a,b)$ и любых начальных данных решение задачи Коши существует и единственно <b>на всём</b> $(a,b)$, а не только около $x_0$.</p>
+<p><i>Идея:</i> на любом отрезке $[\alpha,\beta]\subset(a,b)$ правая часть системы $\mathbf z'=A(x)\mathbf z+\mathbf f$ удовлетворяет условию Липшица с одной константой $L$ для всех $\mathbf z$ (не только в прямоугольнике). Для итераций Пикара тогда $\|\mathbf z_{n+1}-\mathbf z_n\|\le M\frac{L^n|x-x_0|^n}{n!}$, а ряд $\sum\frac{(L(\beta-\alpha))^n}{n!}$ сходится без условия $Lh&lt;1$. Решение не может «уйти в бесконечность» внутри интервала.</p>
+<p class="note">Контраст: $y'=y^2$ (билет 4) — нелинейное, решение взрывается при $x\to1$, хотя $f$ хороша везде.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="B" data-src="lec" data-star="1" data-t="Вронскиан, ФСР" id="q8">
+<header><span class="num">8</span><h4>Определитель Вронского. Формула Лиувилля. ФСР и общее решение однородного уравнения</h4><span class="tags">СДО №8 · лекции 5–6 · <b>★ доказательство целиком</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Определи $W$. Что следует из линейной зависимости функций?</li><li>Почему для решений одного уравнения $W(x_0)=0$ влечёт зависимость?</li><li>Выведи формулу Лиувилля для $n=2$.</li><li>Докажи, что $\sum C_iy_i$ — общее решение.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>$W(y_1,\dots,y_n)(x)=\det\bigl(y_j^{(i-1)}(x)\bigr)_{i,j=1}^n$ — строки: функции, первые производные, …, производные порядка $n-1$.</p>
+<h5>1. Зависимые функции ⇒ $W\equiv0$</h5>
+<p>Если $\sum C_iy_i\equiv0$ с ненулевым набором $C$, продифференцируем $n-1$ раз: столбцы $W$ связаны той же комбинацией, определитель нулевой в каждой точке. Обратное для произвольных функций неверно.</p>
+<h5>2. Для решений одного уравнения: $W(x_0)=0$ ⇒ зависимы</h5>
+<p>Система $\sum C_iy_i^{(k)}(x_0)=0$, $k=0..n-1$, имеет определитель $W(x_0)=0$, значит есть ненулевое решение $C$. Функция $y=\sum C_iy_i$ — решение с нулевыми начальными данными, как и $y\equiv0$. По единственности задачи Коши $y\equiv0$. <b>Итог:</b> $W$ решений либо $\equiv0$, либо нигде не равен нулю.</p>
+<h5>3. Формула Лиувилля (Абеля)</h5>
+<p>Для $n=2$: $W=y_1y_2'-y_2y_1'$, $W'=y_1y_2''-y_2y_1''$. Подставляем $y''=-p_1y'-p_2y$: слагаемые с $p_2$ сокращаются, остаётся $W'=-p_1(y_1y_2'-y_2y_1')=-p_1W$. Значит
+$$W(x)=W(x_0)\exp\Bigl(-\int_{x_0}^x p_1(t)\,dt\Bigr).$$
+Для любого $n$: при дифференцировании определителя по строкам ненулевой остаётся только последняя строка, в ней подставляем уравнение — выживает $-p_1W$.</p>
+<h5>4. ФСР существует</h5>
+<p>Возьмём решения $y_i$ с начальными данными $(y_i(x_0),\dots,y_i^{(n-1)}(x_0))=e_i$ (единица на месте $i$). Тогда $W(x_0)=\det I=1\ne0$ — они независимы.</p>
+<h5>5. Множество решений — пространство размерности $n$; общее решение</h5>
+<p>Пусть $y_1..y_n$ — ФСР, $y$ — любое решение. Подберём $C$ из системы $\sum C_iy_i^{(k)}(x_0)=y^{(k)}(x_0)$: её определитель $W(x_0)\ne0$, решение единственно. Тогда $\sum C_iy_i$ и $y$ имеют одинаковые начальные данные и совпадают по единственности. Значит $y_{\text{оо}}=C_1y_1+\dots+C_ny_n$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="B" data-src="lec" data-star="1" data-t="Неоднородное, вариация" id="q9">
+<header><span class="num">9</span><h4>Неоднородное уравнение: структура решения, суперпозиция, вариация постоянных</h4><span class="tags">СДО №9 · лекция 5 · <b>★ доказательство целиком</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Почему $y_{\text{он}}=y_{\text{оо}}+y_{\text{ч}}$? Докажи в обе стороны.</li><li>Сформулируй принцип суперпозиции.</li><li>Выведи систему для $C_1',C_2'$ при $n=2$ и реши её.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<h5>Структура</h5>
+<p>Если $L[y_{\text{ч}}]=f$, то $L[y_{\text{оо}}+y_{\text{ч}}]=0+f$ — это решение. Наоборот, для любого решения $y$: $L[y-y_{\text{ч}}]=f-f=0$, значит $y-y_{\text{ч}}=\sum C_iy_i$ (билет 8).</p>
+<h5>Суперпозиция</h5>
+<p>Если $L[u]=f_1$, $L[v]=f_2$, то $L[u+v]=f_1+f_2$. Сложную правую часть разбивают на слагаемые и ищут частные решения по отдельности.</p>
+<h5>Вариация постоянных, $n=2$</h5>
+<p>Уравнение сначала делим на коэффициент при $y''$: $y''+p(x)y'+q(x)y=f(x)$. Ищем $y=C_1(x)y_1+C_2(x)y_2$.</p>
+<p>$y'=C_1y_1'+C_2y_2'+\underbrace{(C_1'y_1+C_2'y_2)}_{=0\ \text{требуем}}$ — так в $y''$ не появятся $C''$. Тогда $y''=C_1y_1''+C_2y_2''+C_1'y_1'+C_2'y_2'$. Подставляем: слагаемые с $C_1,C_2$ дают $C_1L[y_1]+C_2L[y_2]=0$, остаётся
+$$\begin{cases}C_1'y_1+C_2'y_2=0,\\ C_1'y_1'+C_2'y_2'=f(x).\end{cases}$$
+Определитель — $W\ne0$, по Крамеру $C_1'=-\frac{y_2f}{W}$, $C_2'=\frac{y_1f}{W}$. Интегрируем; постоянные интегрирования дают $y_{\text{оо}}$.</p>
+<p>Для порядка $n$: первые $n-1$ уравнений системы $\sum C_i'y_i^{(k)}=0$, $k=0..n-2$, последнее $\sum C_i'y_i^{(n-1)}=f$.</p>
+<p class="note">Из журнала (№2974): в правой части системы стоит $f$ <b>после</b> деления на коэффициент при $y''$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="B" data-src="mix" data-t="Постоянные коэффициенты" id="q10">
+<header><span class="num">10</span><h4>Однородные уравнения с постоянными коэффициентами. Комплексные решения, комплексная экспонента</h4><span class="tags">СДО №10 · лекция 6; свойства экспоненты — общие знания</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Что даёт подстановка $y=e^{\lambda x}$?</li><li>Как дифференцировать комплексную функцию вещественного аргумента?</li><li>Почему вещественная и мнимая части комплексного решения — тоже решения?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>$L[y]=y^{(n)}+a_1y^{(n-1)}+\dots+a_ny$, $a_i\in\mathbb R$; <b>характеристический многочлен</b> $P(\lambda)=\lambda^n+a_1\lambda^{n-1}+\dots+a_n$. Так как $(e^{\lambda x})^{(k)}=\lambda^ke^{\lambda x}$,
+$$L[e^{\lambda x}]=P(\lambda)e^{\lambda x},$$
+и $e^{\lambda x}$ — решение тогда и только тогда, когда $P(\lambda)=0$.</p>
+<p><b>Комплексные функции</b> $z(x)=u(x)+iv(x)$: производная $z'=u'+iv'$, правила те же, что для вещественных.</p>
+<p><b>Комплексная экспонента</b>: $e^{(\alpha+i\beta)x}=e^{\alpha x}(\cos\beta x+i\sin\beta x)$. Свойства: $e^{\lambda_1x}e^{\lambda_2x}=e^{(\lambda_1+\lambda_2)x}$, $(e^{\lambda x})'=\lambda e^{\lambda x}$ для комплексного $\lambda$ (проверяется дифференцированием $e^{\alpha x}\cos\beta x$ и $e^{\alpha x}\sin\beta x$).</p>
+<p><b>Вещественные решения из комплексных.</b> Если коэффициенты вещественны и $L[u+iv]=0$, то $L[u]+iL[v]=0$, а $L[u],L[v]$ вещественны — оба равны нулю.</p>
+<p><b>Случай $n=2$</b> (лекция 6): различные вещественные $\lambda_{1,2}$ — $C_1e^{\lambda_1x}+C_2e^{\lambda_2x}$; $\alpha\pm i\beta$ — $e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$; кратный $\lambda$ — $(C_1+C_2x)e^{\lambda x}$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="B" data-src="out" data-t="L на x^m e^{λx}" id="q11">
+<header><span class="num">11</span><h4>Действие оператора на $x^me^{\lambda x}$. Все комплексные решения</h4><span class="tags">СДО №11 · <b>вне конспектов</b>: лекция 6 только начинает этот случай</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Формула для $L[e^{\lambda x}u(x)]$.</li><li>Почему при корне кратности $r$ решениями будут $x^me^{\lambda x}$, $m&lt;r$?</li><li>Сколько функций получится и почему это ФСР?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Формула смещения.</b> По формуле Лейбница $(e^{\lambda x}u)^{(k)}=e^{\lambda x}\sum_j\binom kj\lambda^{k-j}u^{(j)}$. Собирая по $u^{(j)}$:
+$$L[e^{\lambda x}u]=e^{\lambda x}\sum_{j=0}^{n}\frac{P^{(j)}(\lambda)}{j!}\,u^{(j)}(x).$$</p>
+<p><b>Кратный корень.</b> Если $\lambda_0$ — корень кратности $r$, то $P(\lambda_0)=P'(\lambda_0)=\dots=P^{(r-1)}(\lambda_0)=0$. Для $u=x^m$, $m&lt;r$, производные $u^{(j)}$ отличны от нуля лишь при $j\le m&lt;r$, а там $P^{(j)}(\lambda_0)=0$. Значит $L[x^me^{\lambda_0x}]=0$.</p>
+<p><b>Множество комплексных решений.</b> Пусть $\lambda_1,\dots,\lambda_s$ — различные корни кратностей $r_1,\dots,r_s$, $\sum r_j=n$. Функции $x^me^{\lambda_jx}$, $0\le m&lt;r_j$ — ровно $n$ решений; они линейно независимы (без доказательства или через то, что квазимногочлены с разными показателями не сокращаются) — это ФСР, общее комплексное решение
+$$y=\sum_j e^{\lambda_jx}Q_j(x),\quad \deg Q_j&lt;r_j.$$</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="B" data-src="mix" data-t="Квазимногочлен справа" id="q12">
+<header><span class="num">12</span><h4>Вещественные решения. Квазимногочлен в правой части</h4><span class="tags">СДО №12 · лекция 7 (резонанс), практика 1 §6; теорема — <b>вне конспектов</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Вещественная ФСР при корнях $\alpha\pm i\beta$ кратности $r$.</li><li>В каком виде искать частное решение для $e^{\gamma x}Q_m(x)$? Что такое $s$?</li><li>Что такое резонанс и откуда множитель $x$?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Вещественная ФСР.</b> Комплексные корни идут парами $\alpha\pm i\beta$. Паре кратности $r$ вместо $x^me^{(\alpha\pm i\beta)x}$ берут их вещественные и мнимые части:
+$$x^me^{\alpha x}\cos\beta x,\quad x^me^{\alpha x}\sin\beta x,\qquad m=0..r-1.$$
+Вещественному корню $\lambda$ кратности $r$ — $x^me^{\lambda x}$. Всего снова $n$ функций.</p>
+<p><b>Теорема о квазимногочлене.</b> Если $f(x)=e^{\gamma x}Q_m(x)$ ($Q_m$ — многочлен степени $m$, $\gamma$ может быть комплексным), то существует частное решение
+$$y_{\text{ч}}=x^se^{\gamma x}R_m(x),$$
+где $s$ — кратность $\gamma$ как корня $P$ ($s=0$, если не корень), $\deg R_m\le m$.</p>
+<p><i>Идея доказательства:</i> по формуле смещения (билет 11) $L[e^{\gamma x}x^sR]=e^{\gamma x}\sum_{j\ge s}\frac{P^{(j)}(\gamma)}{j!}(x^sR)^{(j)}$; первый член $\frac{P^{(s)}(\gamma)}{s!}(x^sR)^{(s)}$ — многочлен той же степени $m$ с ненулевым старшим коэффициентом. Сравнивая коэффициенты сверху вниз, получаем треугольную систему с ненулевой диагональю — она разрешима.</p>
+<p><b>Вещественная форма.</b> $f=e^{\alpha x}(Q_1\cos\beta x+Q_2\sin\beta x)$ ⇒ $y_{\text{ч}}=x^se^{\alpha x}(R\cos\beta x+S\sin\beta x)$, $\deg R,S\le\max\deg Q_i$, $s$ — кратность $\alpha+i\beta$.</p>
+<p><b>Резонанс</b> (лекция 7): $\ddot x+\omega_0^2x=\frac{C_0}m\cos\omega t$. При $\omega=\omega_0$ число $i\omega_0$ — корень, $s=1$: $x_*=t(A\cos\omega_0t+B\sin\omega_0t)$, амплитуда растёт линейно.</p>
+<p class="note">Из журнала: у $\sin$ и $\cos$ свои многочлены $R$ и $S$, а не общий.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="C" data-src="lec" data-t="Оригинал и изображение" id="q13">
+<header><span class="num">13</span><h4>Оригинал, показатель роста. Преобразование Лапласа. Смещение и запаздывание</h4><span class="tags">СДО №13 · лекции 7–8</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Три условия на оригинал. Что такое показатель роста?</li><li>Где определено изображение и куда стремится при $p\to+\infty$?</li><li>Докажи теоремы смещения и запаздывания.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Оригинал</b> $f(t)$: (1) $f(t)=0$ при $t&lt;0$; (2) кусочно непрерывна; (3) $|f(t)|\le Me^{s_0t}$. Наименьшее такое $s_0$ (точная нижняя грань) — <b>показатель роста</b>.</p>
+<p><b>Изображение</b>: $F(p)=\int_0^\infty f(t)e^{-pt}\,dt$. При $\operatorname{Re}p&gt;s_0$ интеграл сходится абсолютно:
+$$|F(p)|\le M\int_0^\infty e^{(s_0-\operatorname{Re}p)t}dt=\frac{M}{\operatorname{Re}p-s_0}.$$
+Отсюда $F(p)\to0$ при $\operatorname{Re}p\to+\infty$. В полуплоскости $\operatorname{Re}p&gt;s_0$ функция $F$ аналитична.</p>
+<p><b>Свойства</b> (все — заменой в интеграле):</p>
+<ul>
+<li>линейность: $\alpha f+\beta g\ \to\ \alpha F+\beta G$;</li>
+<li>подобие: $f(at)\ \to\ \frac1aF(\frac pa)$, $a&gt;0$;</li>
+<li><b>смещение</b>: $e^{at}f(t)\ \to\ F(p-a)$, так как $\int f\,e^{at}e^{-pt}dt=\int f\,e^{-(p-a)t}dt$;</li>
+<li><b>запаздывание</b>: $\eta(t-a)f(t-a)\ \to\ e^{-ap}F(p)$, $a&gt;0$: замена $\tau=t-a$ даёт $\int_a^\infty f(t-a)e^{-pt}dt=e^{-ap}\int_0^\infty f(\tau)e^{-p\tau}d\tau$.</li>
+</ul>
+<p><b>Предельные теоремы:</b> $\lim_{p\to+\infty}pF(p)=f(0+)$ (начальное значение); если существует $\lim_{t\to\infty}f(t)$, то он равен $\lim_{p\to0+}pF(p)$ (конечное значение).</p>
+<p class="note">В конспекте лекции 7 вторая теорема подписана как «о начальном значении» — это перепутано: при $p\to0$ получается значение на бесконечности.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="C" data-src="lec" data-t="Свёртка, операторный метод" id="q14">
+<header><span class="num">14</span><h4>Дифференцирование оригинала и изображения. Свёртка. Таблица. Операторный метод</h4><span class="tags">СДО №14 · лекция 8</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Выведи $\mathcal L\{f'\}$ и $\mathcal L\{f''\}$.</li><li>Определение свёртки и теорема о её изображении — с доказательством.</li><li>Схема решения задачи Коши операторным методом; формула Дюамеля.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Дифференцирование оригинала</b> (по частям): $\int_0^\infty f'e^{-pt}dt=[fe^{-pt}]_0^\infty+p\int_0^\infty fe^{-pt}dt=pF-f(0)$. Повторяя:
+$$f^{(n)}\ \to\ p^nF-p^{n-1}f(0)-\dots-f^{(n-1)}(0).$$</p>
+<p><b>Дифференцирование изображения</b>: $F'(p)=\int(-t)f(t)e^{-pt}dt$, т. е. $tf(t)\to-F'(p)$; отсюда $t^n\to\frac{n!}{p^{n+1}}$.</p>
+<p><b>Свёртка</b>: $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)\,d\tau$. <b>Теорема</b>: $f*g\to F(p)G(p)$. Доказательство — смена порядка интегрирования:
+$$\int_0^\infty e^{-pt}\!\int_0^t f(\tau)g(t-\tau)d\tau\,dt=\int_0^\infty f(\tau)e^{-p\tau}\!\int_\tau^\infty g(t-\tau)e^{-p(t-\tau)}dt\,d\tau=FG.$$</p>
+<div class="scroll"><table>
+<tr><th>$f(t)$</th><th>$F(p)$</th><th>$f(t)$</th><th>$F(p)$</th></tr>
+<tr><td>$1$</td><td>$\frac1p$</td><td>$e^{\lambda t}$</td><td>$\frac1{p-\lambda}$</td></tr>
+<tr><td>$t^n$</td><td>$\frac{n!}{p^{n+1}}$</td><td>$t^ne^{\lambda t}$</td><td>$\frac{n!}{(p-\lambda)^{n+1}}$</td></tr>
+<tr><td>$\sin\omega t$</td><td>$\frac{\omega}{p^2+\omega^2}$</td><td>$\cos\omega t$</td><td>$\frac{p}{p^2+\omega^2}$</td></tr>
+<tr><td>$e^{\lambda t}\sin\omega t$</td><td>$\frac{\omega}{(p-\lambda)^2+\omega^2}$</td><td>$e^{\lambda t}\cos\omega t$</td><td>$\frac{p-\lambda}{(p-\lambda)^2+\omega^2}$</td></tr>
+</table></div>
+<p><b>Операторный метод.</b> Для $x''+a_1x'+a_0x=f$, $x(0)=x_0$, $x'(0)=x_1$: переходим к изображениям, получаем алгебраическое уравнение
+$$X(p)=\frac{F(p)+px_0+x_1+a_1x_0}{p^2+a_1p+a_0},$$
+раскладываем на простые дроби и по таблице возвращаемся к $x(t)$.</p>
+<p><b>Формула Дюамеля</b> (задача 3 типового расчёта): пусть $z$ решает ту же задачу с правой частью $1$ и нулевыми условиями, $Z=\frac1{pP(p)}$. Тогда при нулевых условиях $Y=\frac{F}{P}=pZF$, и
+$$y(t)=\int_0^t z'(t-\tau)f(\tau)\,d\tau\quad(\text{так как }z(0)=0).$$</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="D" data-src="out" data-star="1" data-t="Теорема Штурма" id="q15">
+<header><span class="num">15</span><h4>Нули решений уравнения второго порядка. Теорема Штурма</h4><span class="tags">СДО №15 · <b>вне конспектов</b> · ★ доказательство короткое</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Почему нули нетривиального решения простые и их конечно на отрезке?</li><li>Теорема о перемежаемости нулей — формулировка и доказательство через $W$.</li><li>Теорема сравнения — формулировка.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>Рассматривают $y''+q(x)y=0$. Любое $y''+p y'+qy=0$ приводится к этому виду заменой $y=u\,e^{-\frac12\int p\,dx}$ — нули $y$ и $u$ совпадают.</p>
+<p><b>Нули простые и изолированные.</b> Если $y(x_0)=y'(x_0)=0$, то $y\equiv0$ по единственности. Если бы на $[a,b]$ нулей было бесконечно много, у них была бы предельная точка $x^*$; там $y(x^*)=0$, а по теореме Ролля между соседними нулями есть нули $y'$, сходящиеся к $x^*$, так что $y'(x^*)=0$ — значит $y\equiv0$.</p>
+<h5>Теорема Штурма о перемежаемости</h5>
+<p>Нули двух линейно независимых решений $y_1,y_2$ чередуются: между соседними нулями $y_1$ лежит ровно один нуль $y_2$.</p>
+<p><i>Доказательство.</i> $W=y_1y_2'-y_2y_1'$ не обращается в нуль и сохраняет знак. В соседних нулях $a&lt;b$ функции $y_1$: $W(a)=-y_2(a)y_1'(a)$, $W(b)=-y_2(b)y_1'(b)$. Нули простые и соседние, поэтому $y_1'(a)$ и $y_1'(b)$ разных знаков. $W(a)$ и $W(b)$ одного знака ⇒ $y_2(a)$ и $y_2(b)$ разных знаков ⇒ между ними есть нуль $y_2$. Двух нулей быть не может: тогда, поменяв роли, между ними нашёлся бы нуль $y_1$.</p>
+<h5>Теорема сравнения</h5>
+<p>Пусть $y''+q_1y=0$, $z''+q_2z=0$ и $q_2\ge q_1$, $q_2\not\equiv q_1$. Тогда между двумя соседними нулями $y$ есть нуль $z$. <i>Идея:</i> $(y'z-yz')'=(q_2-q_1)yz$; интегрируя по $[a,b]$ при $y,z&gt;0$ внутри, слева получаем $\le0$, справа $&gt;0$ — противоречие.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="D" data-src="out" data-t="Кнезер, краевые задачи" id="q16">
+<header><span class="num">16</span><h4>Следствия из теоремы Штурма. Теорема Кнезера. Краевые задачи, теорема об альтернативе</h4><span class="tags">СДО №16 · <b>вне конспектов</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Сколько нулей у решения при $q\le0$? Оценка расстояния между нулями.</li><li>Теорема Кнезера: при каком условии решения колеблются?</li><li>Что такое корректная краевая задача? Сформулируй альтернативу.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p><b>Следствия.</b> (1) Если $q(x)\le0$, нетривиальное решение $y''+qy=0$ имеет не больше одного нуля: сравниваем с $z''=0$, у которого есть решение $z\equiv1$ без нулей. (2) Если $m^2\le q(x)\le M^2$, расстояние $d$ между соседними нулями: $\frac\pi M\le d\le\frac\pi m$ — сравнение с $z''+m^2z=0$ и $z''+M^2z=0$, у которых нули через $\pi/m$ и $\pi/M$.</p>
+<p><b>Теорема Кнезера.</b> Для $y''+q(x)y=0$ на $[x_0,\infty)$: если $x^2q(x)\le\frac14$ при больших $x$, решения имеют конечное число нулей (не колеблются); если $x^2q(x)\ge\frac14+\varepsilon$, каждое решение имеет бесконечно много нулей. <i>Идея:</i> сравнение с уравнением Эйлера $y''+\frac c{x^2}y=0$: оно решается через $y=x^k$, $k(k-1)+c=0$, и корни комплексные (решения $\sqrt x\cos(\beta\ln x)$ колеблются) ровно при $c&gt;\frac14$.</p>
+<p><b>Краевая задача</b>: $y''+p y'+qy=f$ на $[a,b]$, условия на обоих концах: $\alpha_1y(a)+\beta_1y'(a)=A$, $\alpha_2y(b)+\beta_2y'(b)=B$. <b>Корректная</b> — имеет единственное решение при любых $f,A,B$.</p>
+<p><b>Теорема об альтернативе.</b> Либо однородная задача ($f=0$, $A=B=0$) имеет только нулевое решение, и тогда неоднородная однозначно разрешима при любых $f,A,B$; либо у однородной есть ненулевое решение, и тогда неоднородная либо не имеет решений, либо имеет бесконечно много.</p>
+<p><i>Доказательство:</i> $y=C_1y_1+C_2y_2+y_{\text{ч}}$; краевые условия — линейная система $2\times2$ на $C_1,C_2$, её матрица от $f,A,B$ не зависит. Определитель $\ne0$ ⇔ однородная задача имеет только нулевое решение.</p>
+<p class="note">Пример: $y''+y=0$, $y(0)=y(\pi)=0$ имеет решение $\sin x$. Для $y''+y=1$ с теми же условиями: $y=C_1\cos x+C_2\sin x+1$, $y(0)=0\Rightarrow C_1=-1$, $y(\pi)=2\ne0$ — решений нет.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="E" data-src="lec" data-t="Линейные системы" id="q17">
+<header><span class="num">17</span><h4>Линейные системы: ФСР, определитель Вронского, вариация постоянных</h4><span class="tags">лекция 9</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Структура общего решения однородной и неоднородной системы.</li><li>Почему $W(x_0)=0$ влечёт зависимость решений?</li><li>Какую систему дают $C_i'$ в вариации?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>Система $\mathbf y'=A(x)\mathbf y+\mathbf v(x)$ (на лекции знак при $A$ другой: $\mathbf y'+A\mathbf y=\mathbf v$ — суть та же). Линейная комбинация решений однородной системы — решение.</p>
+<p><b>Вронскиан</b> $n$ решений — определитель матрицы, столбцы которой — эти решения. Зависимы ⇒ $W\equiv0$. Если $W(x_0)=0$, есть ненулевые $C$ с $\sum C_i\mathbf y^{(i)}(x_0)=0$; эта комбинация — решение с нулевым начальным условием, по единственности $\equiv0$. Итог: $n$ независимых решений — <b>ФСР</b>, $W\ne0$ всюду, общее решение $\mathbf y_{\text{оо}}=\sum C_i\mathbf y^{(i)}$.</p>
+<p><b>Неоднородная</b>: $\mathbf y=\mathbf y_{\text{оо}}+\mathbf y_{\text{ч}}$ (подстановкой).</p>
+<p><b>Вариация</b>: $\mathbf y_{\text{ч}}=\sum C_i(x)\mathbf y^{(i)}$. После подстановки слагаемые с $C_i$ сокращаются, остаётся $\sum C_i'\mathbf y^{(i)}=\mathbf v$ — линейная система с определителем $W\ne0$. В матричной записи $\Phi\,\mathbf C'=\mathbf v$, где $\Phi$ — фундаментальная матрица.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="E" data-src="lec" data-t="Системы с постоянными коэффициентами" id="q18">
+<header><span class="num">18</span><h4>Системы с постоянными коэффициентами: собственные значения, комплексные и кратные корни</h4><span class="tags">лекция 10 · это же метод задачи 2 билета</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Откуда $\det(A-\lambda I)=0$?</li><li>Как из комплексного $\lambda$ получить два вещественных решения?</li><li>Что делать при кратном корне с одним собственным вектором?</li><li>Как решить систему исключением?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>Ищем $\mathbf y=e^{\lambda x}\mathbf v$: подстановка в $\mathbf y'=A\mathbf y$ даёт $(A-\lambda I)\mathbf v=0$, ненулевой $\mathbf v$ есть при $\det(A-\lambda I)=0$.</p>
+<p><b>Различные вещественные</b>: $\mathbf y=\sum C_ie^{\lambda_ix}\mathbf v_i$.</p>
+<p><b>Комплексные</b> $\lambda=\alpha+i\beta$, $\mathbf v=\mathbf a+i\mathbf b$: вещественная и мнимая части $e^{\lambda x}\mathbf v$:
+$$e^{\alpha x}(\mathbf a\cos\beta x-\mathbf b\sin\beta x),\quad e^{\alpha x}(\mathbf a\sin\beta x+\mathbf b\cos\beta x).$$
+Сопряжённый корень новых решений не даёт.</p>
+<p><b>Кратный корень</b> $\lambda$ с одним собственным вектором $\mathbf v_0$: присоединённый $\mathbf v_1$ из $(A-\lambda I)\mathbf v_1=\mathbf v_0$; решения $e^{\lambda x}\mathbf v_0$ и $e^{\lambda x}(x\mathbf v_0+\mathbf v_1)$. Либо подставить $\mathbf y=e^{\lambda x}(\boldsymbol\alpha_0+\boldsymbol\alpha_1x)$ и сравнить коэффициенты.</p>
+<p><b>Исключение</b> (часто быстрее на экзамене): пример лекции $y'=y+2z$, $z'=4y+3z$. Из первого $z=\frac{y'-y}2$, подставляем во второе: $y''-4y'-5y=0$, $\lambda=5,-1$; затем $z$ — из выражения через $y$, без новых постоянных.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="E" data-src="lec" data-star="1" data-t="Матричная экспонента" id="q19">
+<header><span class="num">19</span><h4>Матричная экспонента. Задача Коши $\dot x=Ax$</h4><span class="tags">лекция 11 · <b>★ доказательство целиком</b></span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Определение $e^{At}$; почему ряд сходится?</li><li>Пять–семь свойств; формула Лиувилля — Остроградского.</li><li>Докажи: $x=e^{At}x_0$ — единственное решение задачи Коши.</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>$e^{At}=\sum_{k\ge0}\frac{A^kt^k}{k!}$, $A^0=I$.</p>
+<p><b>Сходимость</b>: для субмультипликативной нормы $\|A^k\|\le\|A\|^k$, при $|t|\le T$: $\bigl\|\frac{A^kt^k}{k!}\bigr\|\le\frac{(T\|A\|)^k}{k!}$, мажоранта сходится к $e^{T\|A\|}$. По Вейерштрассу ряд сходится равномерно на каждом отрезке, его можно почленно дифференцировать.</p>
+<p><b>Свойства</b>: $\frac d{dt}e^{At}=Ae^{At}=e^{At}A$; $e^{A(t+s)}=e^{At}e^{As}$; $(e^{At})^{-1}=e^{-At}$; $e^{A+B}=e^Ae^B$ при $AB=BA$; $e^{P^{-1}APt}=P^{-1}e^{At}P$; $e^{\operatorname{diag}(d_i)}=\operatorname{diag}(e^{d_i})$; $\det e^{At}=e^{t\operatorname{tr}A}$.</p>
+<p><b>Обратимость</b>: $M=e^{-At}e^{At}$, $\dot M=-Ae^{-At}e^{At}+e^{-At}Ae^{At}=0$, $M\equiv M(0)=I$.</p>
+<h5>Теорема</h5>
+<p>Задача $\dot x=Ax$, $x(0)=x_0$ имеет единственное решение $x=e^{At}x_0$.</p>
+<p><b>Существование</b>: $\frac d{dt}(e^{At}x_0)=Ae^{At}x_0$, $x(0)=Ix_0=x_0$.</p>
+<p><b>Единственность</b>: пусть $y$ — решение, $z=e^{-At}y$. Тогда $\dot z=-Ae^{-At}y+e^{-At}Ay=0$ (матрицы коммутируют), $z\equiv z(0)=x_0$, $y=e^{At}x_0$.</p>
+<p><b>Через Лаплас</b>: $pY-x_0=AY$, $Y=(pI-A)^{-1}x_0$, значит $e^{At}\leftrightarrow(pI-A)^{-1}$.</p>
+<p class="note">Общие знания, на лекции не было: для $\dot x=Ax+f(t)$ решение $x=e^{At}x_0+\int_0^te^{A(t-s)}f(s)\,ds$ — это вариация постоянных в матричной форме.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="E" data-src="lec" data-t="Фазовые портреты, устойчивость" id="q20">
+<header><span class="num">20</span><h4>Особые точки на плоскости. Устойчивость по Ляпунову</h4><span class="tags">лекции 12–13</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Классифицируй особую точку по собственным значениям.</li><li>Определения устойчивости и асимптотической устойчивости.</li><li>Когда нулевое решение линейной системы асимптотически устойчиво?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>$\dot x=ax+by$, $\dot y=cx+dy$, $\det A\ne0$ ⇒ единственная особая точка $(0,0)$.</p>
+<div class="scroll"><table>
+<tr><th>Собственные значения</th><th>Точка</th><th>Устойчивость</th></tr>
+<tr><td>вещественные, одного знака</td><td>узел</td><td>оба $&lt;0$ — асимпт. устойчив; $&gt;0$ — неустойчив</td></tr>
+<tr><td>вещественные, разных знаков</td><td>седло</td><td>неустойчиво</td></tr>
+<tr><td>$\alpha\pm i\beta$, $\alpha\ne0$</td><td>фокус</td><td>$\alpha&lt;0$ — асимпт. устойчив; $\alpha&gt;0$ — неустойчив</td></tr>
+<tr><td>$\pm i\beta$</td><td>центр</td><td>устойчив, но не асимптотически</td></tr>
+<tr><td>$\lambda_1=\lambda_2$, два собственных вектора</td><td>дикритический узел</td><td>по знаку $\lambda$</td></tr>
+<tr><td>$\lambda_1=\lambda_2$, один вектор</td><td>вырожденный узел</td><td>по знаку $\lambda$</td></tr>
+</table></div>
+<p><b>Устойчивость по Ляпунову</b>: $\forall\varepsilon&gt;0\ \exists\delta&gt;0$: $\|x(t_0)-\bar x(t_0)\|&lt;\delta\Rightarrow\|x(t)-\bar x(t)\|&lt;\varepsilon$ при всех $t\ge t_0$. <b>Асимптотическая</b>: устойчиво и, кроме того, $\|x(t)-\bar x(t)\|\to0$ при $t\to\infty$ для всех достаточно близких начальных данных.</p>
+<p><b>Линейная система</b> $\dot x=Ax$: асимптотически устойчива ⇔ все $\operatorname{Re}\lambda_i&lt;0$; неустойчива, если есть $\operatorname{Re}\lambda&gt;0$; при $\operatorname{Re}\lambda\le0$ устойчива (не асимптотически), если корни с $\operatorname{Re}\lambda=0$ не дают жордановых клеток размера больше 1.</p>
+<p><b>Задача 2 билета (система 3×3).</b> Найти $\lambda_{1,2,3}$, общее решение, затем вывод об устойчивости нулевого решения по знакам $\operatorname{Re}\lambda$ (К19). Если система нелинейная — особые точки, линеаризация (якобиан), теорема Ляпунова по первому приближению (К20). Пример с практики 08.12, №803: $\det(A-\lambda E)=-(\lambda-1)(\lambda^2+1)$, корень $\lambda=1&gt;0$ — нулевое решение неустойчиво.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article><article class="q" data-b="E" data-src="mix" data-t="Уравнение Эйлера" id="q21">
+<header><span class="num">21</span><h4>Однородное уравнение Эйлера — задача 1 билета</h4><span class="tags">алгоритм; понижение порядка — лекция 4, Лиувилль — лекция 6</span></header>
+<div class="recall"><p>Вспомни сам</p><ol><li>Замена $x=e^t$: во что переходят $xy'$ и $x^2y''$, какое уравнение получается? Решения при кратном и комплексных корнях?</li><li>Как то же сделать понижением порядка: найти одно решение, второе — через формулу Лиувилля?</li></ol></div>
+<details class="ans"><summary>Ответ</summary>
+<p>$x^2y''+axy'+by=0$, $x&gt;0$ (при $x&lt;0$ заменить $x$ на $|x|$). На экзамене правой части нет.</p>
+<p><b>Способ 1 (метод Эйлера, так его называет Беднов).</b> Замена $x=e^t$: $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, получаем уравнение с постоянными коэффициентами $\ddot y+(a-1)\dot y+by=0$. Решения $e^{\lambda t}=x^\lambda$; короче — сразу $y=x^k$, уравнение на $k$ то же.</p>
+<div class="scroll"><table>
+<tr><th>Корни</th><th>Решения по $x$</th></tr>
+<tr><td>$k_1\ne k_2$ вещественные</td><td>$x^{k_1},\ x^{k_2}$</td></tr>
+<tr><td>$k$ кратный</td><td>$x^k,\ x^k\ln x$</td></tr>
+<tr><td>$\alpha\pm i\beta$</td><td>$x^\alpha\cos(\beta\ln x),\ x^\alpha\sin(\beta\ln x)$</td></tr>
+</table></div>
+<p><b>Способ 2 (понижение порядка).</b> Найти одно решение $y_1=x^{k_1}$ подбором, затем второе по формуле Лиувилля (следствие К8): делим на $x^2$, $p_1=\frac ax$, $W=x^{-a}$,
+$$y_2=y_1\int\frac{W}{y_1^2}\,dx=x^{k_1}\int x^{-a-2k_1}dx.$$
+Эквивалентно: $y=y_1u$ и $u'=z$ — уравнение первого порядка на $z$. Пример: $x^2y''-xy'+y=0$, $y_1=x$, $W=x$, $y_2=x\int\frac{dx}x=x\ln x$.</p>
+</details>
+<div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
+</article></div>
 <div id="thms" hidden>
 <div class="t" data-id="К1" data-star="1" data-src="лекция 2" data-name="Решение линейного уравнения первого порядка">
 <div class="f">Общее решение $y'+p(x)y=q(x)$ при непрерывных $p,q$:
@@ -328,8 +822,8 @@ const S=[
  steps:[
  ['Характеристическое уравнение',R`$$\det(A-\lambda E)=-\lambda^3+\lambda^2-\lambda+1=\lambda^2(1-\lambda)+(1-\lambda)=(1-\lambda)(\lambda^2+1).$$`,R`Ищи целый корень среди делителей свободного члена или группируй.`],
  ['Корни',R`$\lambda_1=1$, $\lambda_{2,3}=\pm i$.`,''],
- [R`Вектор для $\lambda=1$`,R`$A-E=${pm('1&-1&2','1&-1&2','-2&1&-2')}$. Первые две строки совпадают — одну отбрасываем. $x-y+2z=0$, $-2x+y-2z=0$; сложив, $x=0$, тогда $y=2z$: $$\mathbf v_1=(0,2,1)^T.$$`,R`Строку можно выбросить, потому что $\det(A-\lambda E)=0$: строки зависимы, одно уравнение — следствие остальных.`],
- [R`Вектор для $\lambda=i$`,R`Строки 2 и 3 матрицы $A-iE$: $x-iy+2z=0$, $-2x+y-(1+i)z=0$. При $z=-1$: $x=2+iy$, $y(1-2i)=3-i$, $y=1+i$, $x=1+i$: $$\mathbf v=(1+i,\ 1+i,\ -1)^T.$$`,R`Для $-i$ вектор сопряжённый — считать не нужно (К16).`],
+ [R`Вектор для $\lambda=1$`,R`Записываем систему $(A-E)\mathbf v=0$: $$A-E=${pm('1&-1&2','1&-1&2','-2&1&-2')}.$$ Первые две строки одинаковы; оставим одну из них. $$\begin{cases}x-y+2z=0,\\-2x+y-2z=0.\end{cases}$$ Складываем уравнения, чтобы исключить $y$ и $z$: $$\begin{aligned}-x&=0,\\x&=0.\end{aligned}$$ Подставляем в первое уравнение: $$\begin{aligned}-y+2z&=0,\\y&=2z.\end{aligned}$$ Выбираем свободный параметр $z=1$, чтобы получить ненулевой вектор: $$\mathbf v_1=(0,2,1)^T.$$`,R`Здесь можно отбросить именно одну из двух одинаковых строк. Нулевой определитель сам по себе не означает, что можно отбросить любую строку.`],
+ [R`Вектор для $\lambda=i$`,R`Решаем $(A-iE)\mathbf v=0$. Используем вторую и третью независимые строки: $$\begin{cases}x-iy+2z=0,\\-2x+y-(1+i)z=0.\end{cases}$$ Выбираем $z=-1$ (свободный параметр). Тогда $$\begin{cases}x-iy=2,\\-2x+y=-1-i.\end{cases}$$ Из первого уравнения выражаем $x$: $$x=2+iy.$$ Подставляем во второе: $$\begin{aligned}-2(2+iy)+y&=-1-i,\\-4+(1-2i)y&=-1-i,\\(1-2i)y&=3-i.\end{aligned}$$ Делим на $1-2i$, умножая числитель и знаменатель на сопряжённое: $$\begin{aligned}y&=\frac{3-i}{1-2i}\\&=\frac{(3-i)(1+2i)}{5}\\&=1+i.\end{aligned}$$ Возвращаемся к $x$: $$\begin{aligned}x&=2+i(1+i)\\&=1+i.\end{aligned}$$ Получаем $$\mathbf v=(1+i,\ 1+i,\ -1)^T.$$ Проверка: подставляем в исходную систему из трёх строк $(A-iE)\mathbf v=0$.`,R`Для $-i$ вектор сопряжённый — считать не нужно (К16).`],
  ['Два вещественных решения',R`$\mathbf v=\mathbf a+i\mathbf b$, $\mathbf a=(1,1,-1)^T$, $\mathbf b=(1,1,0)^T$, $\alpha=0$, $\beta=1$: $\mathbf a\cos t-\mathbf b\sin t$ и $\mathbf a\sin t+\mathbf b\cos t$.`,''],
  ['Общее решение',R`$$X=C_1e^{t}${pm('0','2','1')}+C_2${pm(R`\cos t-\sin t`,R`\cos t-\sin t`,R`-\cos t`)}+C_3${pm(R`\cos t+\sin t`,R`\cos t+\sin t`,R`-\sin t`)}.$$`,''],
  ['Устойчивость',R`$\lambda_1=1&gt;0$ ⇒ нулевое решение <b>неустойчиво</b> (К19). Решение $\varepsilon e^{t}(0,2,1)^T$ стартует сколь угодно близко к нулю и уходит на бесконечность.`,R`Для линейной системы это теорема Ляпунова с нулевым остатком $\Psi$.`]]},
@@ -467,6 +961,29 @@ const X=[
 ];
 
 const ALL=P.concat(S,X);
+const neutralStepLabels={
+ A2:['Преобразование уравнения','Корни','Вернуться к исходной переменной'],
+ A3:['Преобразование уравнения','Корни','Вернуться к исходной переменной'],
+ A4:['Преобразование уравнения','Корни','Ответ'],
+ A5:['Преобразование производной','Уравнение в новой переменной','Корни','Ответ'],
+ B3:['Найти $y_1$','Выполнить замену','Понизить порядок','Найти $u$','Ответ'],
+ C2:['Характеристическое уравнение','Вектор для $\\lambda_1$','Вектор для $\\lambda_2$','Вектор для $\\lambda_3$','Общее решение','Устойчивость'],
+ C3:['Характеристическое уравнение','Корни','Вектор для $\\lambda_1$','Вектор для $\\lambda_2$','Общее решение','Устойчивость'],
+ C4:['Характеристическое уравнение','Решения для $\\lambda_1$','Решения для $\\lambda_2$','Общее решение','Устойчивость'],
+ C5:['Характеристическое уравнение','Решения для $\\lambda_1$','Решения для $\\lambda_2$','Следующий шаг','Общее решение','Устойчивость'],
+ C6:['Характеристическое уравнение','Вектор для $\\lambda_1$','Вектор для $\\lambda_2$','Общее решение','Устойчивость'],
+ D2:['Особые точки','Якобиан','Исследование равновесий: шаг 1','Исследование равновесий: шаг 2'],
+ D4:['Особые точки','Исследование равновесий: шаг 1','Исследование равновесий: шаг 2','Вывод'],
+ E1:['Преобразование уравнения','Корни','Ответ'],
+ F2:['Характеристическое уравнение','Вектор для $\\lambda_1$','Вектор для $\\lambda_2$','Общее решение','Устойчивость'],
+ F3:['Характеристическое уравнение','Вектор для $\\lambda_1$','Вектор для $\\lambda_2$','Общее решение','Устойчивость'],
+ F4:['Характеристическое уравнение','Решения для $\\lambda_1$','Решения для $\\lambda_2$','Общее решение','Устойчивость'],
+ F5:['Особые точки','Исследование равновесий: шаг 1','Промежуточный вывод','Исследование равновесий: шаг 2']
+};
+const safeHeadings=new Set(['Корни','Характеристическое уравнение','Общее решение','Устойчивость','Ответ','Подобрать $y_1$','$W$','$y_1$','$y_2$','Особые точки','Якобиан','Положение равновесия','Сдвиг','Вывод','Операторы','Уравнение по $t$','Корни и векторы']);
+const neutralHeading=(p,i)=>neutralStepLabels[p.id]?.[i]??(safeHeadings.has(p.steps[i][0])?p.steps[i][0]:'Шаг решения '+(i+1));
+const neutralTile=p=>p.rung===1?p.short:(p.tr==='C'||p.tr==='F'&&p.id!=='F5')?'Линейная система 3×3':p.id==='D4'||p.id==='F5'?'Нелинейная система 3×3':p.short;
+
 const KIND=p=>p.rung===1?'разбор':'сам';
 const KEY='du-exam-trainer-v1';
 let st={};
@@ -483,35 +1000,38 @@ const ladder=tr=>{
   const box=document.getElementById('lad'+tr);
   box.innerHTML=ALL.filter(p=>p.tr===tr).map(p=>{
     const r=st[p.id]||'',lab=r==='clean'?'без ошибок':r==='err'?'были ошибки':'не решал';
-    return `<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${p.short}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`;
+    return `<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${neutralTile(p)}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`;
   }).join('');
   math(box);
 };
+
+function readable(text){
+  // Only process inline formula runs outside existing display math and HTML tags.
+  return text.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$(?:(?:\s*[,;]\s*)\$[^$\n]+\$)+/g,run=>{
+    if(run.startsWith('$$'))return run;
+    const parts=[...run.matchAll(/\$([^$]+)\$/g)].map(m=>m[1]);
+    if(parts.length<2||!parts.every(s=>/[=<>]|\\(?:le|ge|ne|to|Rightarrow|implies)/.test(s)))return run;
+    return '<div class="math-lines">'+parts.map(s=>'$$'+s+'$$').join('')+'</div>';
+  });
+}
+
 const show=n=>{
   const p=ALL.find(q=>q.id===cur[n]),k=p.steps.length,from=p.rung===1?k:0;
   const el=document.getElementById('prob'+n);
   const mode=from===k?'Разбор: прочитай каждый шаг и объясни себе, почему он такой.':'Реши сам на бумаге. Застрял или готово — открывай шаги по одному или все сразу.';
   el.innerHTML=`<div class="ph"><h3>Задача ${p.id}</h3><span>${KIND(p)}</span></div>
   <div class="cond">${p.cond}</div><p class="mode">${mode}</p>${from<k?'<button class="reveal all">Открыть все шаги</button>':''}
-  <ol class="steps">${p.steps.map((s,i)=>`<li class="${i>=from?'hid':''}"><div class="sh">${s[0]}</div>${i>=from?'<button class="reveal">Сделал сам — показать шаг</button>':''}<div class="body"><div>${s[1]}</div>${s[2]?'<p class="why">'+s[2]+'</p>':''}</div></li>`).join('')}</ol>
+  <ol class="steps">${p.steps.map((s,i)=>`<li class="${i>=from?'hid':''}"><div class="sh"><span class="neutral-heading">${i>=from?neutralHeading(p,i):''}</span><span class="answer-heading">${s[0]}</span></div>${i>=from?'<button class="reveal">Сделал сам — показать шаг</button>':''}<div class="body"><div>${readable(s[1])}</div>${s[2]?'<p class="why">'+s[2]+'</p>':''}</div></li>`).join('')}</ol>
   <div class="res"><b>Как получилось?</b><button class="btn" data-r="clean" aria-pressed="${st[p.id]==='clean'}">Без ошибок</button><button class="btn" data-r="err" aria-pressed="${st[p.id]==='err'}">Были ошибки</button></div>`;
-  math(el);
+  math(el);augmentProblem(el,p);
 };
 const grid=()=>{
   const g=document.getElementById('tgrid');
   g.innerHTML=TH.map(t=>`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`).join('');
   const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
-  document.getElementById('tally').textContent=`${k} из ${TH.length} знаю`+(r?` · ${r} повторить`:'');
+  document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
-const showT=()=>{
-  const t=TH.find(x=>x.id===curT),el=document.getElementById('prob3');
-  el.innerHTML=`<div class="ph"><h3>${t.id}. ${t.name}</h3><span>${t.src}</span></div>
-  <p class="mode">Скажи или запиши сам, потом открывай.</p>
-  <div class="stage"><h4>1. Формулировка</h4><button class="reveal" data-k="f">Сформулировал — показать</button><div class="f" hidden>${t.f}</div></div>
-  <div class="stage"><h4>2. Доказательство</h4><button class="reveal" data-k="p">Доказал — показать</button><ol hidden>${t.pf.map(x=>'<li>'+x+'</li>').join('')}</ol></div>
-  <div class="res"><b>Как получилось?</b><button class="btn" data-r="know" aria-pressed="${st[t.id]==='know'}">Знаю</button><button class="btn" data-r="rep" aria-pressed="${st[t.id]==='rep'}">Повторить</button></div>`;
-  math(el);
-};
+const showT=()=>showEnhancedT();
 const all=()=>{['A','B','C','D'].forEach(ladder);show(1);show(2);grid();showT();};
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const select=(i,focus)=>{
@@ -539,7 +1059,7 @@ document.querySelectorAll('.ladders').forEach(L=>L.addEventListener('click',e=>{
 }));
 document.getElementById('tgrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-t]');if(!b)return;
-  curT=b.dataset.t;st.ct=curT;save();grid();showT();
+  curT=b.dataset.t;mode='learn';stage=0;st.ct=curT;save();grid();showT();
   document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});
 });
 const pickT=()=>{
@@ -547,18 +1067,11 @@ const pickT=()=>{
   return w[Math.floor(Math.random()*w.length)];
 };
 document.getElementById('rnd').addEventListener('click',()=>{curT=pickT().id;st.ct=curT;save();grid();showT();});
-document.getElementById('prob3').addEventListener('click',e=>{
-  const r=e.target.closest('.reveal');
-  if(r){r.nextElementSibling.hidden=false;r.remove();return;}
-  const b=e.target.closest('.btn');if(!b)return;
-  st[curT]=st[curT]===b.dataset.r?'':b.dataset.r;if(!st[curT])delete st[curT];
-  save();grid();b.parentElement.querySelectorAll('.btn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.r===st[curT])));
-});
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 const pool=n=>{const c=ALL.filter(p=>TAB[p.tr]===n&&p.rung>1);const fresh=c.filter(p=>!st[p.id]);if(fresh.length)return fresh;const bad=c.filter(p=>st[p.id]==='err');return bad.length?bad:c;};
 const bankInfo=()=>{const c=ALL.filter(p=>p.rung>1),left=c.filter(p=>!st[p.id]).length;document.getElementById('bank').textContent=`Задач без разборов в банке билетов: ${c.length}, ещё не решено: ${left}. Восемь из них (E1–E3, F1–F5) есть только здесь, в лесенках их нет. Билет сначала берёт нерешённые, потом — решённые с ошибками.`;};
 const newTicket=()=>{
-  const e=rand(pool(1)),s=rand(pool(2)),t=pickT();bankInfo();
+  const e=rand(pool(1)),s=rand(pool(2)),t=rand(TH.filter(t=>t.id!=='К20'));bankInfo();
   const box=document.getElementById('tickets');
   box.innerHTML=`<div class="tk"><h3>1. Уравнение Эйлера</h3><div class="cond">${e.cond}</div><button class="btn go" data-go="${e.id}">Открыть разбор</button></div>
   <div class="tk"><h3>2. Система</h3><div class="cond">${s.cond}</div><button class="btn go" data-go="${s.id}">Открыть разбор</button></div>
@@ -568,12 +1081,114 @@ const newTicket=()=>{
 document.getElementById('newt').addEventListener('click',newTicket);
 document.getElementById('tickets').addEventListener('click',e=>{
   const b=e.target.closest('.go');if(!b)return;
-  if(b.dataset.gt){curT=b.dataset.gt;st.ct=curT;save();grid();showT();select(2);document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});return;}
+  if(b.dataset.gt){curT=b.dataset.gt;mode='exam';st.ct=curT;save();grid();showT();select(2);document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});return;}
   const p=ALL.find(q=>q.id===b.dataset.go),n=TAB[p.tr];
   cur[n]=p.id;st['c'+n]=p.id;save();all();select(n-1);
   document.getElementById('prob'+n).scrollIntoView({behavior:smooth(),block:'start'});
 });
-const boot=()=>{math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();select(st.tab||0);};
+// Enhanced learning layer; original P/S/X and reference theorem markup remain intact.
+const CONTENT={
+"К1":{"pre":"Разделение переменных; правило произведения; первообразная.","idea":"Сначала решаем однородное уравнение; вместо фиксированной константы вводим функцию, которая поглощает правую часть.","conditions":"Непрерывность p и q на общем интервале обеспечивает существование первообразных. Экспонента не обращается в ноль.","example":"$y'+y=1$: $y=1+Ce^{-x}$. При $p=1/x$ интервал не должен пересекать ноль.","sk":["Решить однородное уравнение.","Заменить константу функцией.","Подставить и интегрировать."],"why":["Решение однородного уравнения получается интегрированием $y'/y=-p$; нулевое решение входит при C=0.","Правило произведения даёт два слагаемых; функция C(x) пока неизвестна.","Слагаемые с C сокращаются именно потому, что множитель решает однородное уравнение."],"ask":["Как получить ненулевой множитель из однородного уравнения?","Почему нужно дифференцировать оба множителя?","Как получить уравнение для C′?"],"error":"При вариации постоянной можно оставить C постоянной и всё равно получить произвольную правую часть.","fix":"Если C постоянно, левая часть равна нулю; нужна C(x).","exam":"Почему решение с произвольной постоянной исчерпывает все решения?","deps":[],"app":["Q2","Q9"]},
+"К2":{"pre":"Цепное правило; линейное уравнение первого порядка; допустимость степеней.","idea":"Нелинейная степень превращается в новую переменную, а производная этой степени даёт нужный множитель.","conditions":"Работать на интервале, где степени определены и замена обратима локально, y не равно нулю. n=0 и n=1 уже линейны.","example":"$y'+y=y^2$: $z=1/y$, $z'-z=-1$. Нулевое решение проверяется отдельно.","sk":["Разделить на степень y.","Ввести новую переменную и выразить её производную.","Учесть решения, потерянные при делении."],"why":["После деления степень при p превращается в $y^{1-n}$.","Цепное правило связывает $z'$ с $y^{-n}y'$, поэтому получаем линейность.","Деление на ноль незаконно; исходное уравнение проверяется непосредственно."],"ask":["На что делим и при каком условии?","Какую производную даёт цепное правило?","Какое решение могло исчезнуть?"],"error":"После деления можно забыть о y=0.","fix":"При n>0 и определённой правой части нулевое решение нужно проверить отдельно.","exam":"Что происходит при n=0 и n=1?","deps":["К1"],"app":["Q2"]},
+"К3":{"pre":"Интегральная форма задачи Коши; условие Липшица; максимум непрерывной функции.","idea":"Если два решения стартуют вместе, разность на коротком отрезке не может превосходить долю своего собственного максимума.","conditions":"Оценка Липшица должна действовать вдоль обоих решений; Lh<1 нужно для данного локального доказательства, а не для глобальной единственности вообще.","example":"$y'=3\\sqrt[3]{y^2}$, $y(0)=0$: решения 0 и $x^3$; условие Липшица по y нарушено около нуля.","sk":["Вычесть интегральные уравнения.","Оценить максимальную разность через неё саму.","Использовать строгое сжатие."],"why":["Начальные значения равны и исчезают при вычитании.","Липшицевость оценивает разность подынтегральных функций; длина интервала не больше h.","Неотрицательная величина не может быть меньше своей доли, если она положительна."],"ask":["Почему исчезают начальные значения?","Где используется L?","Почему из оценки следует именно нуль?"],"error":"Из M ≤ Lh M при Lh=1 уже следует M=0.","fix":"При Lh=1 получается тавтология M≤M; нужно Lh<1 или иной аргумент.","exam":"Доказывает ли эта оценка существование решения? Как продолжить единственность на больший интервал?","deps":[],"app":["К7","Q3","Q4"]},
+"К4":{"pre":"Линейный оператор; однородное и неоднородное уравнения.","idea":"Все решения неоднородного уравнения образуют сдвиг пространства решений однородного.","conditions":"Оператор должен быть линейным, а частное решение должно действительно решать ту же неоднородную задачу.","example":"$y'=1$: частное $x$, однородное $C$. Для нелинейного $y'=y^2$ суперпозиция обычно неверна.","sk":["Проверить сумму подстановкой.","Вычесть частное решение из произвольного.","Вывести суперпозицию из линейности."],"why":["Линейность позволяет разделить L от суммы.","Обратное включение доказывает, что ни одного решения не потеряли.","Сумма правых частей соответствует сумме решений, а не обязательно исходной правой части."],"ask":["Что даёт L от суммы?","Почему надо доказать обратное направление?","Как изменяется правая часть при сложении?"],"error":"Сумма двух решений L[y]=f обязательно снова решает L[y]=f.","fix":"Линейность даёт 2f, а разность даёт 0.","exam":"Почему множество решений неоднородного уравнения обычно не является векторным пространством?","deps":[],"app":["К15","Q9"]},
+"К5":{"pre":"Задача Коши порядка n; стандартный базис; линейная независимость.","idea":"Выбираем решения с начальными данными, образующими базис; никакая нетривиальная комбинация не может иметь все начальные данные нулевыми.","conditions":"Нормированное линейное уравнение с непрерывными коэффициентами на интервале; теорема Коши даёт решения на нём.","example":"Для $y''=0$ при x0=0 берём 1 и x, их начальные данные (1,0) и (0,1).","sk":["Выбрать n задач Коши с базисными данными.","Проверить независимость по начальным данным."],"why":["Каждый базисный вектор задаёт допустимую задачу Коши; существование обеспечивает функции.","Дифференцирование комбинации в x0 превращает её в систему с единичной матрицей."],"ask":["Какие данные удобно выбрать?","Почему коэффициенты комбинации равны нулю?"],"error":"Достаточно выбрать n разных решений, они обязательно независимы.","fix":"Разные решения могут быть пропорциональны; нужны независимые начальные данные.","exam":"Почему любые начальные данные можно получить линейной комбинацией ФСР?","deps":["К3"],"app":["К9","Q5","Q8"]},
+"К6":{"pre":"Определение линейной зависимости; определитель Вронского; дифференцирование линейной комбинации.","idea":"Одна и та же зависимость между функциями сохраняется для всех их производных.","conditions":"Коэффициенты линейной комбинации постоянны; нужны производные до n−1. Обратное для произвольных функций неверно.","example":"На (−1,1) функции $x^2$ и $x|x|$ независимы и имеют W=0 всюду: на каждой половине они пропорциональны с разным знаком.","sk":["Записать нетривиальную линейную комбинацию.","Дифференцировать до порядка n−1.","Связать зависимость столбцов с определителем."],"why":["По определению коэффициенты постоянны и не все нулевые.","Постоянные коэффициенты остаются теми же при дифференцировании.","Ненулевой вектор в ядре матрицы означает нулевой определитель."],"ask":["Какие коэффициенты должны быть в комбинации?","Почему коэффициенты не меняются?","Что означает ненулевой вектор ядра?"],"error":"W≡0 всегда означает линейную зависимость любых функций.","fix":"Обратное требует дополнительных условий, например решений одного нормированного ЛОДУ.","exam":"Достаточно ли W(x0)=0 для произвольных функций?","deps":[],"app":["К7","Q8"]},
+"К7":{"pre":"Вронскиан; ядро вырожденной матрицы; линейность; единственность задачи Коши.","idea":"Нулевой W в одной точке позволяет построить ненулевую комбинацию решений с нулевыми начальными данными. Единственность превращает её в нулевую функцию.","conditions":"Все функции решают одно нормированное ЛОДУ порядка n с непрерывными коэффициентами на одном интервале; иначе единственность может не работать.","example":"Функции 1 и x решают $y''=0$, W=1. Функции $x^2$ и $x|x|$ из К6 не дают контрпример для нормированного ЛОДУ.","sk":["Получить ненулевой вектор из ядра Вронскиана.","Построить решение с нулевыми начальными данными.","Применить единственность."],"why":["W(x0)=0 означает, что однородная система имеет ненулевое решение.","Линейность сохраняет принадлежность тому же ЛОДУ.","Нулевое решение имеет те же n начальных данных; единственность даёт тождество."],"ask":["Почему существует ненулевой набор C?","Почему комбинация — тоже решение?","Какой результат исключает ненулевую функцию?"],"error":"Нулевой W в одной точке доказывает зависимость без предположения об общем ЛОДУ.","fix":"Нужна единственность задачи Коши для общего уравнения.","exam":"Почему W решений либо нигде не нуль, либо тождественно нуль?","deps":["К3","К6"],"app":["К9","B1","Q8"]},
+"К8":{"pre":"Вронскиан двух функций; правило произведения; решение линейного уравнения первого порядка.","idea":"Производная W содержит вторые производные. Подстановка уравнения уничтожает слагаемые с p₂ и оставляет только p₁.","conditions":"Два решения одного нормированного линейного однородного уравнения с непрерывными коэффициентами. Формула справедлива и при W(x0)=0; делить на W без оговорки нельзя.","example":"Для $y''-2y'/x+2y/x^2=0$ решения x и $x^2$ дают W=$x^2$ на x>0.","sk":["Дифференцировать определитель Вронского.","Заменить вторые производные по уравнению.","Решить линейное уравнение для W."],"why":["Смешанные слагаемые с первыми производными взаимно сокращаются.","Обе функции удовлетворяют одному уравнению, поэтому члены с p₂ противоположны.","Решение $W'=-p_1W$ через интегрирующий множитель включает W=0."],"ask":["Какие слагаемые сокращаются после дифференцирования?","Почему исчезает p₂?","Как решить для W без деления на W?"],"error":"В формуле W' = −p₂W участвует коэффициент при y.","fix":"После подстановки p₂ сокращается; остаётся p₁ при y′.","exam":"Как из формулы вывести метод понижения порядка и что делать при W(x0)=0?","deps":["К1","К6"],"app":["B1","B2","B3","B4","E3","Q21"]},
+"К9":{"pre":"ФСР; ненулевой Вронскиан решений; однородная линейная система.","idea":"Если одни и те же независимые функции решают оба уравнения, разность коэффициентов попадает в ядро обратимой матрицы.","conditions":"Оба уравнения нормированы, одного порядка и на одном интервале, а общие решения образуют ФСР. Без нормировки коэффициенты определяются лишь с точностью до множителя.","example":"1 и x определяют нормированное $y''=0$. Одно решение 1 не определяет коэффициент при y′.","sk":["Вычесть уравнения на каждой функции ФСР.","Использовать обратимость матрицы коэффициентов."],"why":["Старшие производные сокращаются благодаря нормировке.","Матрица отличается от Вронскиана перестановкой/транспонированием, но невырождена."],"ask":["Что сокращается при вычитании?","Почему система имеет только нулевое решение?"],"error":"Для одного общего решения уже обязаны совпасть все коэффициенты.","fix":"Нужны n независимых решений; иначе матрица может быть вырождена.","exam":"Как восстановить уравнение по ФСР практически?","deps":["К5","К7"],"app":["Q8"]},
+"К10":{"pre":"Определение преобразования Лапласа; интегрирование по частям; экспоненциальный порядок.","idea":"Переносим производную с f на экспоненту, получая множитель p и начальное значение из границы.","conditions":"Нужна достаточная регулярность f (для первой формулы локальная абсолютная непрерывность) и сходимость при достаточно большой Re p. Для второй формулы аналогичные условия на f′, f″.","example":"$f(t)=e^{at}$: $p/(p-a)-1=a/(p-a)$.","sk":["Проинтегрировать по частям.","Вычислить границы при 0 и бесконечности.","Повторить для второй производной."],"why":["Производная $e^{-pt}$ равна $-pe^{-pt}$; минусы дают плюс.","Экспоненциальный рост f подавляется при Re p>s₀, нижняя граница даёт −f(0).","Применение того же результата к f′ вводит f′(0)."],"ask":["Что выбрать за u и dv?","Почему верхняя граница исчезает?","Какой новый граничный член появляется?"],"error":"Образ f′ равен pF без начального члена всегда.","fix":"Только если f(0)=0; вообще нужно вычесть f(0).","exam":"Как вывести формулу для третьей производной?","deps":[],"app":["К12","Q13","Q14"]},
+"К11":{"pre":"Интеграл Лапласа; замена переменной; функция Хевисайда.","idea":"Умножение на экспоненту сдвигает параметр p; сдвиг времени с нулём до момента a даёт экспоненциальный множитель.","conditions":"a>0 для запаздывания, сходимость в соответствующей полуплоскости; Хевисайд выключает сигнал при t<a.","example":"$f=1$: смещение даёт $1/(p-a)$, запаздывание — $e^{-ap}/p$.","sk":["Объединить экспоненты при смещении.","Ограничить интеграл и заменить переменную при запаздывании."],"why":["Показатели складываются, поэтому p заменяется на p−a.","После t=τ+a нижняя граница 0, множитель $e^{-pa}$ не зависит от τ."],"ask":["Как объединяются показатели экспонент?","Зачем нужна функция Хевисайда?"],"error":"Запаздывание f(t−a) всегда даёт F(p−a).","fix":"Сдвиг времени с Хевисайдом даёт $e^{-ap}F(p)$; F(p−a) относится к умножению на $e^{at}$.","exam":"Чем различаются сдвиг по p и сдвиг по t?","deps":[],"app":["Q13","Q14"]},
+"К12":{"pre":"Основная теорема анализа; изображение производной.","idea":"Интегрирование — обратная операция к дифференцированию, а нулевое начальное значение устраняет граничный член.","conditions":"f локально интегрируема, подходящего экспоненциального порядка; работать при достаточно большой Re p, в частности p≠0.","example":"$f=1$: $g=t$, $G=1/p^2$.","sk":["Найти производную и начальное значение g.","Применить формулу изображения производной."],"why":["Интеграл с переменным верхним пределом имеет производную f (в классическом случае).","g(0)=0, поэтому $F=pG$."],"ask":["Чему равны g′ и g(0)?","Почему получается деление на p?"],"error":"Изображение интеграла равно pF.","fix":"Производная умножает на p с поправкой; интеграл от нуля делит на p.","exam":"Как доказать тот же результат сменой порядка интегрирования?","deps":["К10"],"app":["Q14"]},
+"К13":{"pre":"Свёртка; двойной интеграл; теорема Фубини; замена переменной.","idea":"Треугольная область превращается в квадрант при разложении времени на τ и t−τ; интеграл распадается в произведение.","conditions":"Нужна абсолютная сходимость двойного интеграла для перестановки; достаточно локальной интегрируемости и подходящих экспоненциальных оценок при большой Re p.","example":"$1*1=t$, а $1/p\\cdot1/p=1/p^2$.","sk":["Записать область и поменять порядок.","Заменить t−τ новой переменной.","Вынести независимый множитель."],"why":["При фиксированном τ время t пробегает от τ до бесконечности.","Экспонента распадается в произведение, внутренний интеграл равен G.","После выделения G остаётся определение F."],"ask":["Как выглядят пределы после смены порядка?","Что происходит с экспонентой при замене?","Почему внутренний интеграл не зависит от τ?"],"error":"Изображение поточечного произведения f(t)g(t) всегда равно FG.","fix":"FG — изображение свёртки, не поточечного произведения.","exam":"Как обосновать перестановку интегралов и где применяется свёртка?","deps":[],"app":["Q14"]},
+"К14":{"pre":"Дифференцирование под знаком интеграла; экспоненциальный порядок.","idea":"Производная ядра по p вносит множитель −t.","conditions":"Дифференцирование законно внутри полуплоскости сходимости при наличии интегрируемой мажоранты; t может быть поглощено дополнительным экспоненциальным спадом.","example":"$F=1/p$ даёт $\\mathcal L\\{t\\}=1/p^2$.","sk":["Продифференцировать ядро по p.","Применить формулу повторно к степеням t."],"why":["При Re p строго больше показателя роста имеется запас экспоненциального убывания, который доминирует t.","Каждое дифференцирование $p^{-k}$ вносит −k и повышает степень знаменателя."],"ask":["Какая производная у ядра по p?","Как возникает факториал?"],"error":"Изображение tf равно F′(p).","fix":"Знак минус возникает из производной $e^{-pt}$.","exam":"Что нужно для законности дифференцирования под интегралом?","deps":[],"app":["Q13"]},
+"К15":{"pre":"Линейность системы; определитель фундаментальной матрицы; единственность задачи Коши.","idea":"Те же два принципа, что для скалярного ЛОДУ: сдвиг пространства решений и единственность по начальным данным.","conditions":"Матрица A и правая часть непрерывны на общем интервале; решения второй части — одного однородного уравнения.","example":"Для $X'=0$ постоянные базисные векторы дают фундаментальную матрицу I.","sk":["Проверить разность и сумму решений.","Выбрать ненулевой вектор ядра фундаментальной матрицы.","Применить единственность к комбинации."],"why":["Разность уничтожает неоднородную часть, сумма с частным её возвращает.","Нулевой определитель означает зависимость столбцов в начальной точке.","Нулевые начальные данные дают тождественно нулевое решение."],"ask":["Почему разность решает однородную систему?","Как выбрать коэффициенты комбинации?","Что даёт единственность?"],"error":"Зависимость столбцов в одной точке достаточна для любых векторных функций.","fix":"Нужна общая линейная система с единственностью.","exam":"Чем фундаментальная матрица системы отличается от матрицы Вронского скалярного уравнения?","deps":["К4","К7"],"app":["Q17"]},
+"К16":{"pre":"Комплексные числа; собственные векторы; формула Эйлера.","idea":"Вещественная матрица действует отдельно на вещественную и мнимую части; комплексная экспонента даёт синус и косинус.","conditions":"A вещественна; два независимых вещественных решения получаются из собственного вектора для невещественного λ (β≠0).","example":"$A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$: решения $(\\cos t,\\sin t)$ и $(-\\sin t,\\cos t)$.","sk":["Разделить комплексное уравнение на части.","Раскрыть экспоненту с помощью формулы Эйлера.","Сопрячь собственное уравнение."],"why":["Вещественные коэффициенты не смешивают реальные и мнимые части.","Перемножение $(\\cos+i\\sin)(a+ib)$ даёт нужные знаки.","Сопряжение коммутирует с умножением на вещественную матрицу."],"ask":["Почему можно приравнять части?","Какой знак стоит у b sin?","Почему не нужно заново искать сопряжённый вектор?"],"error":"Те же утверждения о вещественной и мнимой частях верны для любой комплексной матрицы A.","fix":"Для комплексной A части смешиваются; вещественность существенна.","exam":"Почему два вещественных решения независимы при β≠0?","deps":[],"app":["C1","C3","F2","F3","Q18"]},
+"К17":{"pre":"Матричная экспонента; её производная и коммутирование с A; правило произведения.","idea":"Экспонента переносит начальный вектор во времени; обратная экспонента убирает эволюцию любого решения.","conditions":"A постоянна; для переменной A(t) простая формула обычно не работает без коммутирования.","example":"Для диагональной $A=\\operatorname{diag}(1,-2)$ матричная экспонента диагональна с $e^t,e^{-2t}$.","sk":["Проверить формулу и начальные данные.","Умножить произвольное решение на обратную экспоненту.","Использовать постоянство результата."],"why":["Почленное дифференцирование степенного ряда даёт $Ae^{At}$; в нуле экспонента I.","A коммутирует со своими степенями, поэтому члены производной сокращаются.","Константа равна начальному вектору; обратная матрица восстанавливает y."],"ask":["Как проверить существование?","Почему производная преобразованного решения ноль?","Как вернуть исходное решение?"],"error":"Для переменной матрицы A(t) всегда достаточно подставить $e^{A(t)t}$.","fix":"Производная не равна A(t)e^{A(t)t} в общем случае.","exam":"Как изменится формула при начальном моменте t₀?","deps":["К18"],"app":["К19","Q19"]},
+"К18":{"pre":"Матричная норма; числовой экспоненциальный ряд; признак Вейерштрасса.","idea":"Матричный ряд контролируется обычной экспонентой, а произведение прямой и обратной экспонент постоянно.","conditions":"A постоянна; норма субмультипликативна. Почленное дифференцирование также обосновывается равномерной сходимостью ряда производных на компактах.","example":"Для нильпотентной $A^2=0$: $e^{At}=I+At$, обратная $I-At$.","sk":["Построить сходящуюся числовую мажоранту.","Продифференцировать произведение экспонент."],"why":["Субмультипликативность даёт оценку каждой степени; мажоранта суммируется.","A коммутирует с обеими экспонентами; производная ноль, начальное значение I."],"ask":["Какая мажоранта не зависит от t?","Почему произведение постоянно и равно I?"],"error":"Для обратимости надо предположить, что сама A обратима.","fix":"Экспонента обратима для любой квадратной A; даже для A=0.","exam":"Почему законно дифференцировать матричный ряд?","deps":[],"app":["К17","Q19"]},
+"К19":{"pre":"Определение устойчивости Ляпунова; матричная экспонента; жордановы блоки.","idea":"Отклонение само решает линейную систему. Экспоненциальное затухание побеждает степенные множители, а рост хотя бы одной моды разрушает устойчивость.","conditions":"A постоянна. На мнимой оси недостаточно знать знак Re λ: необходимы жордановы блоки размера 1; блок большего размера даёт полиномиальный рост.","example":"$A=\\operatorname{diag}(0,-1)$ устойчиво, но не асимптотически; $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ неустойчиво из-за линейного роста.","sk":["Свести отклонения к нулевому решению.","Оценить матричную экспоненту при отрицательных Re.","Выбрать δ и показать стремление к нулю.","Построить растущую моду при положительном Re."],"why":["Линейность даёт уравнение для разности.","Выбираем γ строго меньше минимального модуля отрицательных вещественных частей, чтобы поглотить полиномы.","Оценка верна для всех t≥0, а экспонента убывает к нулю.","Масштабирование делает старт сколь угодно малым, но мода всё равно покидает фиксированную окрестность."],"ask":["Почему отклонения решают ту же систему?","Почему t^k не мешает затуханию?","Как выбрать δ для данного ε?","Как показать неустойчивость через кванторы?"],"error":"Если все Re λ≤0, система всегда устойчива.","fix":"Для Re λ=0 необходимы полупростые собственные значения, иначе полиномиальный рост.","exam":"Что происходит при кратном нулевом корне с двумя независимыми векторами и при одном жордановом блоке?","deps":["К16","К17"],"app":["C1","C5","C6","F4","Q20"]},
+"К20":{"pre":"Линеаризация Тейлора; устойчивость линейной системы; малое o.","idea":"Около равновесия линейная часть определяет устойчивость, если её спектр даёт строгий вывод; пограничные случаи зависят от нелинейных членов.","conditions":"Остаток o(||X||) равномерно по t, обычные условия существования решений; выводы при строгих знаках. Полное доказательство отсутствует в исходнике.","example":"$x'=-x^3$ асимптотически устойчиво, $x'=x^3$ неустойчиво, но линеаризация обеих систем равна нулю.","sk":["Найти равновесие и перенести его в начало.","Выделить якобиан и остаток.","Применить критерий строгих знаков."],"why":[],"ask":[],"error":"Нулевое собственное значение означает устойчивость нелинейной системы.","fix":"При отсутствии положительных Re и наличии нулевых Re первый метод не даёт ответа.","exam":"Что означает равномерное малое o и почему при Re λ=0 вывод невозможен?","deps":["К19"],"app":["D1","F5","Q20"]}
+}
+;
+const EKEY='du-learning-v3';
+const read=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))||def}catch{return def}};
+const uid=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+let data=read(EKEY,{events:{},settings:{date:'2027-01-23',minutes:30}});
+if(!data.events||typeof data.events!=='object')data.events={};
+data.settings={date:'2027-01-23',minutes:30,...data.settings};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const persist=()=>{try{localStorage.setItem(EKEY,JSON.stringify(data));return true}catch{const e=$('storeStatus');if(e)e.textContent='Не удалось сохранить в браузере — экспортируйте файл.';return false}};
+function event(kind,id,payload={}){const e={key:uid(),kind,id,time:Date.now(),...payload};data.events[e.key]=e;persist();return e;}
+const events=()=>Object.values(data.events).sort((a,b)=>a.time-b.time||a.key.localeCompare(b.key));
+const history=(id,kind)=>events().filter(e=>e.id===id&&(!kind||e.kind===kind));
+const dimensions={statement:'Формулировка',meaning:'Смысл',idea:'Идея',structure:'Структура',reason:'Обоснование переходов',proof:'Доказательство',recall:'Отсроченное воспроизведение',problem:'Решение',theory:'Теоретический вопрос'};
+const intervals=[15/1440,1,3,7,14,30];
+function stats(id,dim){let stage=-1,due=0,last=null,streak=0,delayed=false;for(const e of history(id,'attempt').filter(e=>e.dim===dim)){const old=last;if(e.grade===2&&e.hints===0){stage=Math.min(stage+1,intervals.length-1);streak++;if(old&&old.grade===2&&old.hints===0&&e.time-old.time>=7*86400000)delayed=true;}else{stage=e.grade===0?-1:Math.max(-1,stage-1);streak=0;delayed=false;}due=e.time+(stage<0?15/1440:intervals[stage])*86400000;last=e;}return {last,due,stage,streak,delayed};}
+function level(id){const s=stats(id,'statement').last,i=stats(id,'idea').last,p=stats(id,'proof');if(!s||s.grade!==2||s.hints)return 0;if(!i||i.grade!==2||i.hints)return 1;if(id==='К20'||!p.last||p.last.grade===0)return 2;if(p.last.grade!==2||p.last.hints)return 3;return p.delayed?5:4;}
+const notes=id=>{const es=events(),removed=new Set(es.filter(e=>e.kind==='noteDelete').map(e=>e.noteKey)),closed=new Set(es.filter(e=>e.kind==='noteClose').map(e=>e.noteKey));return es.filter(e=>e.kind==='note'&&(!id||e.id===id)&&!removed.has(e.key)).map(e=>({...e,closed:closed.has(e.key)}));};
+const theorySource=[...document.querySelectorAll('#theorySource .q')];
+const broad=theorySource.filter(c=>!c.id.startsWith('qk')).map(c=>({id:'Q'+c.id.slice(1),title:c.querySelector('h4').innerHTML,tags:c.querySelector('.tags').innerHTML,questions:[...c.querySelectorAll('.recall li')].map(x=>x.innerHTML),answer:c.querySelector('details.ans').innerHTML.replace(/<summary[^>]*>.*?<\/summary>/is,''),star:!!c.dataset.star}));
+const fullCompact=id=>theorySource.find(c=>c.id==='qk'+id.slice(1))?.querySelector('details.ans')?.innerHTML.replace(/<summary[^>]*>.*?<\/summary>/is,'')||'';
+const items=[...TH.map(t=>({id:t.id,title:t.name,kind:'theorem',star:t.star})),...broad.map(t=>({id:t.id,title:t.title,kind:'theory',star:t.star})),...ALL.map(p=>({id:p.id,title:neutralTile(p),kind:'problem'}))];
+function label(id){const item=items.find(i=>i.id===id);return item?`${id} · ${item.title}`:id;}
+const btn=(text,action,attrs='')=>`<button type="button" class="u-btn" data-act="${action}" ${attrs}>${text}</button>`;
+const details=(title,body)=>`<details class="u-details"><summary>${title}</summary><div>${body}</div></details>`;
+const ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const dlabel=(id,d)=>{const a=stats(id,d);return !a.last?'не проверено':`${['ошибка','с помощью','самостоятельно'][a.last.grade]} · ${a.due<=Date.now()?'пора повторить':new Date(a.due).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}`;};
+let speech=null;
+function dictate(target,status,button){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status.textContent='Браузер не поддерживает распознавание. Используйте диктовку клавиатуры или введите текст.';return}if(speech){speech.stop();return}try{const r=new SR();speech=r;r.lang='ru-RU';r.continuous=false;r.interimResults=false;status.textContent='Запрашиваю микрофон…';button.textContent='Остановить';r.onstart=()=>status.textContent='Говорите…';r.onresult=e=>{const txt=Array.from(e.results).filter(x=>x.isFinal).map(x=>x[0].transcript).join(' ');if(txt)target.value+=(target.value?' ':'')+txt;target.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='Текст добавлен; проверьте его.'};r.onerror=e=>status.textContent='Распознавание недоступно: '+e.error+'. Введите текст вручную.';r.onend=()=>{speech=null;button.textContent='Диктовать';if(status.textContent==='Говорите…')status.textContent='Запись завершена.'};r.start()}catch(e){speech=null;button.textContent='Диктовать';status.textContent='Не удалось запустить микрофон.'}}
+function noteMarkup(id){const list=notes(id);return `<section class="u-notes enhance"><h4>Журнал ошибок · ${list.filter(n=>!n.closed).length} открытых</h4><label>Что именно не получилось?<textarea class="u-note-input" placeholder="Например: выбрал неверную замену; перепутал знак при λ…"></textarea></label><div class="u-row">${btn('Диктовать','voice-note')}${btn('Сохранить ошибку','note-save')}</div><small class="u-voice-status" role="status">Диктовка зависит от браузера; аудио может обрабатываться его сервисом.</small><div class="u-note-list">${noteList(id)}</div></section>`;}
+function noteList(id){return notes(id).map(n=>`<div class="u-entry"><small>${new Date(n.time).toLocaleDateString('ru-RU')} · ${n.closed?'исправлена':'открыта'}</small><p>${esc(n.text)}</p>${n.closed?'':btn('Закрыть после повтора','note-close',`data-key="${esc(n.key)}"`)} ${btn('Удалить','note-delete',`data-key="${esc(n.key)}"`)}</div>`).join('')||'<p class="mode">Пока нет записей.</p>';}
+function wireNotes(box,id){const el=box.querySelector('.u-notes');if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const t=el.querySelector('textarea');if(b.dataset.act==='voice-note'){dictate(t,el.querySelector('.u-voice-status'),b);return}if(b.dataset.act==='note-save'){const text=t.value.trim();if(!text)return;event('note',id,{text});t.value='';}else if(b.dataset.act==='note-close'){if(!confirm('Вы самостоятельно исправили эту ошибку без подсказки?'))return;event('noteClose',id,{noteKey:b.dataset.key});}else if(b.dataset.act==='note-delete'){if(!confirm('Удалить запись?'))return;event('noteDelete',id,{noteKey:b.dataset.key});}else return;el.querySelector('.u-note-list').innerHTML=noteList(id);el.querySelector('h4').textContent=`Журнал ошибок · ${notes(id).filter(n=>!n.closed).length} открытых`;refreshDashboard();});}
+const draftKey=id=>'du-draft-'+id;
+function draft(id){return read(draftKey(id),'');}
+function saveDraft(id,value){try{localStorage.setItem(draftKey(id),JSON.stringify(value))}catch{}}
+function answerBox(id,placeholder='Запишите ответ или воспроизведите его устно на бумаге.'){return `<label class="u-label">Мой ответ<textarea class="u-answer" data-draft="${esc(id)}" placeholder="${esc(placeholder)}">${esc(draft(id))}</textarea></label><div class="u-row">${btn('Диктовать ответ','voice-answer')}<small class="u-answer-status" role="status"></small></div>`;}
+function grading(dim){return `<div class="u-grade"><small>Самооценка после сверки (не автоматическая математическая проверка)</small><div class="u-row">${btn('Не получилось','grade','data-grade="0"')}${btn('С подсказкой','grade','data-grade="1"')}${btn('Самостоятельно','grade','data-grade="2"')}</div><label><input type="checkbox" class="u-confirm"> Я действительно воспроизвёл материал до просмотра эталона</label><p class="u-result" role="status"></p></div>`;}
+let mode='learn',stage=0,reviewDim=null,attemptHints=0,examLocked=true;
+const stages=['Предпосылки','Смысл','Формулировка','Идея доказательства','Разбор шагов','Восстановление','Самостоятельное доказательство','Вопросы экзаменатора'];
+function stageBody(t,c){const noProof=t.id==='К20',pf=t.pf,stepList=c.sk;
+if(stage===0)return `<p>Проверь, можешь ли объяснить каждый из следующих элементов.</p><p>${c.pre}</p>${answerBox(t.id+':pre')}${details('Связи с материалом',links(c.deps)+links(c.app))}`;
+if(stage===1)return `<p>Объясни своими словами, что утверждается, и зачем нужны условия.</p>${answerBox(t.id+':meaning')}${details('Интуиция и условия',`<p>${c.idea}</p><p>${c.conditions}</p><p>${c.example}</p>`)}${grading('meaning')}`;
+if(stage===2)return `<p>Сформулируй точно: объекты, условия, ограничения, кванторы, вывод.</p>${answerBox(t.id+':statement')}${details('Эталон формулировки',t.f)}${details('Условия и ограничения',c.conditions)}${grading('statement')}`;
+if(stage===3)return `<p>Какой метод ${noProof?'применения':'доказательства'} ты выберешь и почему?</p>${answerBox(t.id+':idea')}${details('Ключевая идея',c.idea)}${details('Логический скелет',ol(stepList))}${grading('idea')}`;
+if(stage===4)return noProof?`<p>Полное доказательство в лекционном материале отсутствует. Разбираем применение.</p>${ol(c.sk)}${details('Эталон',t.f)}`:`<p>Ответь на вопрос перед открытием каждого шага.</p>${pf.map((p,i)=>`<div class="u-step"><b>${i+1}. ${c.ask[i]||'Почему этот переход допустим?'}</b><textarea class="u-step-answer" placeholder="Свой вывод"></textarea>${details('Проверить переход',`<p>${readable(p)}</p><p class="why">${c.why[i]||''}</p>` )}</div>`).join('')}${grading('reason')}`;
+if(stage===5)return `<p>Восстанови порядок шагов, затем объясни их без опоры на текст.</p><div id="orderArea"></div><p>Найди ошибку: ${c.error}</p>${answerBox(t.id+':structure')}${details('Проверить ошибку',c.fix)}${details('Эталонный порядок',ol(c.sk))}${grading('structure')}`;
+if(stage===6)return noProof?`<p>Только формулировка и применение: доказательство не входит в исходную карточку.</p>${answerBox(t.id+':statement')}${details('Эталон',t.f)}${grading('statement')}`:proofBody(t,c,false);
+return `<p>${c.exam}</p>${answerBox(t.id+':reason')}${details('Ориентиры для проверки',`<p>${c.conditions}</p><p>${c.example}</p><p>${c.why.join(' ')}</p>`)}${grading('reason')}`;}
+function links(ids){return ids.length?`<div class="u-row">${ids.map(id=>btn(esc(id),'jump',`data-id="${esc(id)}" title="${esc(label(id).replace(/<[^>]*>/g,''))}"`)).join('')}</div>`:'<p class="mode">Внешние предпосылки перечислены выше.</p>';}
+function proofBody(t,c,exam){if(t.id==='К20')return `<p>Для этой теоремы проверяется формулировка и применение; доказательство отсутствует.</p>${answerBox(t.id+':statement')}${details('Эталон',t.f)}${grading('statement')}`;return `<p>${exam?'Сформулируй и докажи без подсказок. Когда закончишь, открой эталон.':'Воспроизведи доказательство. Если застрял, запрашивай минимальную подсказку.'}</p>${exam?'':details('Показать формулировку',t.f)}${answerBox(t.id+':proof')}${exam?'':`<div class="u-row">${btn('Следующая подсказка','hint')}<small id="hintCount">0 из 6</small></div><div id="hintBody"></div>`}${exam?btn('Завершить ответ и открыть проверку','finish-exam'):'<details class="u-details u-reference"><summary>Сверить полное доказательство</summary>'+t.f+ol(t.pf)+'</details>'}<div id="examResult" ${exam?'hidden':''}>${exam?`<p>${t.f}</p>${ol(t.pf)}<p><b>Дополнительный вопрос:</b> ${c.exam}</p>${answerBox(t.id+':exam-extra')}`:''}${grading('proof')}</div>`;}
+function currentDim(t){if(mode==='review')return reviewDim||'statement';if(mode==='proof'||mode==='exam')return t.id==='К20'?'statement':'proof';if(mode==='socratic')return'reason';if(mode==='errors')return'structure';return ['meaning','meaning','statement','idea','reason','structure',t.id==='К20'?'statement':'proof','reason'][stage];}
+function reviewBody(t,c){const d=reviewDim||'statement';if(d==='proof')return proofBody(t,c,false);const q={statement:'Воспроизведи точную формулировку.',meaning:'Объясни смысл теоремы и роль условий.',idea:'Восстанови ключевую идею доказательства.',structure:'Перечисли логические шаги в правильном порядке.',reason:c.exam}[d]||'Воспроизведи материал.';const ref={statement:t.f,meaning:c.idea+' '+c.conditions,idea:c.idea,structure:ol(c.sk),reason:c.why.join(' ')+' '+c.conditions}[d];return `<p>${q}</p>${answerBox(t.id+':'+d)}${details('Сверить эталон',ref)}${grading(d)}`;}
+function showEnhancedT(){const t=TH.find(x=>x.id===curT)||TH[0],c=CONTENT[t.id],el=$('prob3');if(!c)return;attemptHints=0;examLocked=mode==='exam';const modes=[['learn','Обучение'],['review','Повторение'],['proof','Доказательство'],['errors','Ошибки'],['socratic','Сократ'],['exam','Экзамен']];let body=mode==='learn'?stageBody(t,c):mode==='review'?reviewBody(t,c):mode==='proof'||mode==='exam'?proofBody(t,c,mode==='exam'):mode==='errors'?`<p>Найди и исправь ошибку: ${c.error}</p>${answerBox(t.id+':structure')}${details('Обоснование',c.fix)}${grading('structure')}`:`<p>Отвечай на один вопрос, прежде чем раскрыть ориентир.</p>${(c.ask.length?c.ask:[c.exam]).map((q,i)=>`<div class="u-step"><b>${q}</b><textarea placeholder="Моё объяснение"></textarea>${details('Ориентир',c.why[i]||c.conditions)}</div>`).join('')}${grading('reason')}`;
+el.innerHTML=`<div class="ph"><h3>${t.id}. ${t.name}</h3><span>${t.src}</span></div><p class="mode">Уровень ${level(t.id)} / ${t.id==='К20'?'2 (без доказательства)':'5'} · ${mode==='exam'?'без подсказок':dlabel(t.id,currentDim(t))}</p><div class="u-row enhance" role="group" aria-label="Режим">${modes.map(([m,l])=>btn(l,'mode',`data-mode="${m}" aria-pressed="${mode===m}"`)).join('')}</div>${mode==='learn'?`<div class="u-row enhance u-stagebar">${stages.map((s,i)=>btn(`${i+1}. ${s}`,'stage',`data-stage="${i}" aria-pressed="${i===stage}"`)).join('')}</div>`:''}${mode==='review'?`<label class="u-label">Что повторять <select id="reviewDimension">${Object.keys(dimensions).filter(d=>!['problem','theory','recall'].includes(d)&&(t.id!=='К20'||d!=='proof')).map(d=>`<option value="${d}" ${d===(reviewDim||'statement')?'selected':''}>${dimensions[d]}</option>`).join('')}</select></label>`:''}<div class="enhance u-work">${body}</div>${mode==='learn'?`<div class="u-row enhance">${btn('← Назад','prev',stage===0?'disabled':'')}${btn('Следующий этап →','next',stage===7?'disabled':'')}</div>`:''}${mode!=='exam'?`<div class="enhance">${details('Исходные формулировки и доказательства',`<p>${t.f}</p>${ol(t.pf)}${fullCompact(t.id)}`)}${details('Зависимости и задачи',links(c.deps)+links(c.app))}</div>`:''}${noteMarkup(t.id)}`;
+math(el);wireNotes(el,t.id);wireWork(el,t.id,t,c);if(mode==='learn'&&stage===5)makeOrder(c);}
+function makeOrder(c){const area=$('orderArea');if(!area)return;let order=c.sk.map((_,i)=>i).sort(()=>Math.random()-.5);if(order.every((x,i)=>x===i)&&order.length>1)order.push(order.shift());const draw=()=>{area.innerHTML=order.map((x,i)=>`<div class="u-order"><span>${c.sk[x]}</span><button type="button" data-move="${i}" data-dir="-1" ${i===0?'disabled':''} aria-label="Вверх">↑</button><button type="button" data-move="${i}" data-dir="1" ${i===order.length-1?'disabled':''} aria-label="Вниз">↓</button></div>`).join('')+btn('Проверить порядок','order-check')+'<p id="orderResult" role="status"></p>';math(area)};area.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.move!==undefined){const i=+b.dataset.move,j=i+(+b.dataset.dir);if(j>=0&&j<order.length){[order[i],order[j]]=[order[j],order[i]];draw()}}else if(b.dataset.act==='order-check')$('orderResult').textContent=order.every((x,i)=>x===i)?'Верно. Теперь объясни переходы самостоятельно.':'Порядок не совпадает с эталонным скелетом. Подумай, какой шаг опирается на какой.';};draw();}
+function wireWork(el,id,t,c){const work=el.querySelector('.u-work');let revealed=false,completed=false;const refs=work?.querySelectorAll('details')||[];refs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)revealed=true}));el.querySelectorAll('.u-answer').forEach((a,i)=>a.addEventListener('input',()=>saveDraft(a.dataset.draft,a.value)));el.querySelector('#reviewDimension')?.addEventListener('change',e=>{reviewDim=e.target.value;showEnhancedT()});el.onclick=e=>{const b=e.target.closest('[data-act]');if(!b||b.closest('.u-notes')||b.closest('#orderArea'))return;const a=b.dataset.act;if(a==='jump'){jump(b.dataset.id);return}if(a==='mode'){mode=b.dataset.mode;reviewDim=null;stage=mode==='learn'?0:stage;showEnhancedT();return}if(a==='stage'||a==='prev'||a==='next'){stage=a==='stage'?+b.dataset.stage:Math.max(0,Math.min(7,stage+(a==='next'?1:-1)));showEnhancedT();return}if(a==='voice-answer'){const box=b.closest('.u-row');const ta=box.previousElementSibling?.querySelector('textarea');if(ta)dictate(ta,box.querySelector('small'),b);return}if(a==='hint'&&t){if(attemptHints>=6)return;attemptHints++;const h=[c.idea,c.sk[0],c.sk[Math.min(1,c.sk.length-1)],c.why[Math.min(1,c.why.length-1)]||c.conditions,ol(t.pf.slice(0,Math.max(1,t.pf.length-1))),ol(t.pf)];$('hintBody').innerHTML=h[attemptHints-1];$('hintCount').textContent=`${attemptHints} из 6`;math($('hintBody'));if(attemptHints===6)b.disabled=true;return}if(a==='finish-exam'){examLocked=false;$('examResult').hidden=false;b.disabled=true;return}if(a==='grade'){const g=b.closest('.u-grade'),out=g.querySelector('.u-result'),confirmed=g.querySelector('input').checked;let grade=+b.dataset.grade;if(completed){out.textContent='Попытка уже сохранена. Начните новый этап или повтор.';return}if(grade===2&&!confirmed){out.textContent='Подтвердите самостоятельное воспроизведение.';return}if(mode==='exam'&&examLocked&&t&&t.id!=='К20')return;const hints=attemptHints; // reference may be opened AFTER an independent attempt; user explicitly attests timing
+if(grade===2&&hints>0)grade=1;const d=t?currentDim(t):'theory';event('attempt',id,{dim:d,grade,hints,referenceOpened:revealed,mode:t?mode:'theory'});completed=true;out.textContent=`Записано: ${dlabel(id,d)}${hints?' · подсказок: '+hints:''}`;if(t){st[id]=grade===0?'rep':level(id)>=4?'know':st[id]==='know'?'know':'rep';save();grid();}refreshDashboard();return}};}
+let curQ='Q1';
+function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Сначала ответь на вопросы без конспекта. Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${ol(q.questions)}${answerBox(q.id+':theory')}${details('Исходный ответ',q.answer)}${grading('theory')}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireWork(el,q.id,null,null);}
+function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;st.ct=id;mode=dim?'review':'learn';reviewDim=dim||null;stage=0;save();grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;st['c'+n]=id;save();all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
+function augmentProblem(el,p){el.insertAdjacentHTML('beforeend',noteMarkup(p.id));wireNotes(el,p.id);let hints=0,recorded=false;el.querySelectorAll('.reveal').forEach(b=>b.addEventListener('click',()=>{hints+=b.classList.contains('all')?p.steps.length:1}));el.querySelectorAll('.res [data-r]').forEach(b=>b.addEventListener('click',()=>{if(recorded)return;recorded=true;const grade=b.dataset.r==='clean'?(hints||p.rung===1?1:2):0;event('attempt',p.id,{dim:'problem',grade,hints});refreshDashboard()}));const rel=Object.entries(CONTENT).filter(([id,c])=>c.app.includes(p.id)||((p.tr==='A'||p.tr==='E')&&id==='К8')||((p.tr==='C'||p.tr==='F'||p.tr==='D')&&id==='К19')).map(x=>x[0]);el.insertAdjacentHTML('beforeend',`<div class="enhance u-related"><h4>Связанная теория</h4>${links([...new Set(rel.concat(p.tr==='A'||p.tr==='B'||p.tr==='E'?['Q21']:['Q18','Q20']))])}</div>`);el.querySelector('.u-related').onclick=e=>{const b=e.target.closest('[data-id]');if(b)jump(b.dataset.id)};}
+function dueItems(){return items.flatMap(i=>{const dims=i.kind==='theorem'?['statement','idea',...(i.id==='К20'?[]:['proof'])]:[i.kind];return dims.map(dim=>({id:i.id,dim,stat:stats(i.id,dim),star:i.star}))}).filter(x=>!x.stat.last||x.stat.due<=Date.now()).sort((a,b)=>{const pri=x=> (x.stat.last?.grade===0?0:!x.stat.last?2:1)+(x.star?-.2:0);return pri(a)-pri(b)||a.stat.due-b.stat.due;});}
+function refreshDashboard(){if(!$('dash'))return;const due=dueItems(),known=TH.filter(t=>t.id!=='К20'&&level(t.id)>=4).length,delayed=TH.filter(t=>level(t.id)===5).length,ns=notes().filter(n=>!n.closed),total=TH.length-1;const days=Math.ceil((new Date(data.settings.date+'T23:59:59')-Date.now())/86400000),minutes=Math.max(5,+data.settings.minutes||30);let remaining=minutes,plan=[];for(const x of due){const cost=x.dim==='proof'?8:x.dim==='problem'?12:4;if(cost<=remaining){plan.push(x);remaining-=cost;}if(remaining<4)break;}const taskLine=x=>`<div class="u-entry"><span>${esc(x.id)} · ${dimensions[x.dim]}</span> <small>${x.stat.last?'повтор':'новое'}</small> ${btn('Открыть','dash-jump',`data-id="${esc(x.id)}" data-dim="${x.dim}"`)}</div>`;$('dash').innerHTML=`<div class="u-metrics"><div><b>${known}/${total}</b><small>Доказал самостоятельно (самооценка)</small></div><div><b>${delayed}</b><small>Повторил спустя ≥7 дней</small></div><div><b>${due.length}</b><small>В очереди, включая новое</small></div><div><b>${ns.length}</b><small>Открытых ошибок</small></div></div><h3>План на сегодня</h3><p>${days>0?`До экзамена: ${days} дн.`:'Дата экзамена наступила или прошла.'} ${days>=0&&days<=7?'Интенсивный режим: сначала слабые места и ключевые теоремы.':''} Бюджет ${minutes} мин; оценки времени приблизительны.</p>${plan.map(taskLine).join('')||'<p>Нет задач, помещающихся в выбранное время.</p>'}<h3>Открытые ошибки</h3>${ns.map(n=>`<div class="u-entry"><b>${esc(n.id)}</b> · ${esc(n.text)} ${btn('Повторить','dash-jump',`data-id="${esc(n.id)}"`)}</div>`).join('')||'<p>Нет открытых ошибок.</p>'}<h3>Освоение теорем</h3>${TH.map(t=>`<details class="u-details"><summary>${t.id} · ${esc(t.name)} · уровень ${level(t.id)}</summary><div>${Object.keys(dimensions).filter(d=>!['problem','theory','recall'].includes(d)&&(t.id!=='К20'||d!=='proof')).map(d=>`<p>${dimensions[d]}: ${dlabel(t.id,d)}</p>`).join('')}${btn('Открыть','dash-jump',`data-id="${t.id}"`)}</div></details>`).join('')}<h3>Последние попытки</h3>${events().filter(e=>e.kind==='attempt').slice(-12).reverse().map(e=>`<p class="mode">${new Date(e.time).toLocaleString('ru-RU')} · ${esc(e.id)} · ${dimensions[e.dim]} · ${['ошибка','с помощью','сам'][e.grade]}</p>`).join('')||'<p>Нет попыток.</p>'}`;}
+function initExtra(){const legacy=read('du-theory-v1',{});for(const t of TH){const v=legacy['k'+t.id.slice(1)];if(!(t.id in st)&&['know','rep'].includes(v))st[t.id]=v;}save();grid();const selectQ=$('broadSelect');selectQ.innerHTML=broad.map(q=>`<option value="${q.id}">${q.id} · ${esc(q.title.replace(/<[^>]*>/g,''))}</option>`).join('');selectQ.onchange=()=>{curQ=selectQ.value;showBroad()};$('dash').onclick=e=>{const b=e.target.closest('[data-act="dash-jump"]');if(b)jump(b.dataset.id,b.dataset.dim)};$('examDate').value=data.settings.date;$('dailyMinutes').value=data.settings.minutes;for(const i of [$('examDate'),$('dailyMinutes')])i.onchange=()=>{data.settings.date=$('examDate').value||'2027-01-23';data.settings.minutes=Math.min(240,Math.max(5,+$('dailyMinutes').value||30));data.settings.updated=Date.now();persist();refreshDashboard()};showBroad();refreshDashboard();initSync();}
+function snapshot(){return {version:3,events:data.events,settings:data.settings,legacy:{...st},theoryLegacy:read('du-theory-v1',{})};}
+function mergeSnapshot(obj){if(!obj||obj.version!==3||!obj.events||typeof obj.events!=='object')throw Error('Неверный формат резервной копии');for(const [k,e] of Object.entries(obj.events)){if(e&&typeof e==='object'&&typeof e.key==='string'&&k===e.key&&typeof e.id==='string'&&Number.isFinite(e.time)&&['attempt','note','noteClose','noteDelete'].includes(e.kind)&&!Object.hasOwn(data.events,k)){if(e.kind==='attempt'&&(!Object.hasOwn(dimensions,e.dim)||![0,1,2].includes(e.grade)))continue;if(e.kind==='note'&&typeof e.text!=='string')continue;Object.defineProperty(data.events,k,{value:e,writable:true,enumerable:true,configurable:true});}}if(obj.settings&&Number(obj.settings.updated||0)>Number(data.settings.updated||0))data.settings={...data.settings,...obj.settings};for(const [k,v] of Object.entries(obj.legacy||{}))if(items.some(i=>i.id===k)&&!(k in st)&&['clean','err','know','rep'].includes(v))st[k]=v;const old=read('du-theory-v1',{});for(const [k,v] of Object.entries(obj.theoryLegacy||{}))if(/^(k?\d+)$/.test(k)&&!(k in old)&&['know','rep'].includes(v))old[k]=v;try{localStorage.setItem('du-theory-v1',JSON.stringify(old))}catch{}save();persist();}
+// Optional Supabase REST authentication and per-account per-device snapshots. No external service required for local use.
+let session=null,cloudBusy=false;
+const cfg=()=>({url:$('cloudUrl').value.trim().replace(/\/$/,''),key:$('cloudKey').value.trim()});
+function cloudConfig(){const c=cfg();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(c.url)||!c.key)throw Error('Укажите HTTPS URL проекта Supabase и публичный publishable/anon key.');if(c.key.startsWith('sb_secret_'))throw Error('Секретный ключ использовать нельзя.');try{const role=JSON.parse(atob(c.key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role;if(role==='service_role')throw Error('Секретный ключ использовать нельзя.');}catch(e){if(e.message.includes('Секретный'))throw e}return c;}
+async function request(path,opt={},token){const c=cloudConfig();const resp=await fetch(c.url+path,{...opt,headers:{apikey:c.key,Authorization:'Bearer '+(token||c.key),'Content-Type':'application/json',...(opt.headers||{})}});const raw=await resp.text();let j;try{j=JSON.parse(raw)}catch{j=raw}if(!resp.ok)throw Error(j?.msg||j?.message||j?.error_description||`HTTP ${resp.status}`);return j;}
+const cloudStatus=t=>$('cloudStatus').textContent=t;
+function accountKey(){return 'du-cloud-config-v1';}
+function deviceId(){let d=read('du-device-v1',null);if(!d){d=uid();try{localStorage.setItem('du-device-v1',JSON.stringify(d))}catch{}}return d;}
+async function syncCloud(){if(!session?.access_token)throw Error('Сначала войдите.');if(session.expires_at&&session.expires_at*1000<Date.now()+30000){const r=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});session=r;}const rows=await request('/rest/v1/du_progress?select=payload',{method:'GET'},session.access_token);if(!Array.isArray(rows))throw Error('Не удалось получить облачные записи.');rows.forEach(row=>mergeSnapshot(row.payload));await request('/rest/v1/du_progress?on_conflict=user_id,device_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:session.user.id,device_id:deviceId(),payload:snapshot()})},session.access_token);all();showBroad();refreshDashboard();cloudStatus('Синхронизировано · '+new Date().toLocaleString('ru-RU'));}
+function initSync(){const saved=read(accountKey(),{});$('cloudUrl').value=saved.url||'';$('cloudKey').value=saved.key||'';$('exportProgress').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='du-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$('importProgress').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;mergeSnapshot(JSON.parse(await f.text()));all();showBroad();refreshDashboard();$('storeStatus').textContent='Прогресс объединён.'}catch(err){$('storeStatus').textContent=err.message}finally{e.target.value=''}};
+$('cloudPanel').onclick=async e=>{const b=e.target.closest('[data-cloud]');if(!b||cloudBusy)return;const action=b.dataset.cloud;cloudBusy=true;try{if(action==='logout'){session=null;cloudStatus('Вы вышли. Локальный прогресс сохранён.');return}if(action==='sync'){await syncCloud();return}const c=cloudConfig();const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||password.length<6)throw Error('Введите email и пароль (не менее 6 символов).');try{localStorage.setItem(accountKey(),JSON.stringify(c))}catch{}const path=action==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';const r=await request(path,{method:'POST',body:JSON.stringify({email,password})});$('cloudPassword').value='';if(!r.access_token){cloudStatus('Регистрация отправлена. Подтвердите email и войдите.');return}session=r;cloudStatus('Вход выполнен; синхронизация…');await syncCloud()}catch(err){cloudStatus('Ошибка: '+err.message)}finally{cloudBusy=false}};}
+
+const boot=()=>{if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.querySelector('.lead').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:Math.min(tabs.length-1,Math.max(0,+st.tab||0)));};
 if(window.renderMathInElement)boot();else window.addEventListener('load',boot);
 
 }
