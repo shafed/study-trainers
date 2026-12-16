@@ -263,11 +263,15 @@ function wireRes(box,kindKey,id,after){
   });
 }
 /* theory */
-let curQ=TH[0].id;
+const positionKey='study-position-scilab-v1';
+function readPosition(){try{const p=JSON.parse(localStorage.getItem(positionKey));return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return {}}}
+function savePosition(key,value){try{localStorage.setItem(positionKey,JSON.stringify({...readPosition(),[key]:value}))}catch{}}
+const savedPosition=readPosition();
+let curQ=TH.some(q=>q.id===savedPosition.theory)?savedPosition.theory:TH[0].id;
 function thGrid(){
   $('thgrid').innerHTML=TH.map(q=>{const st=S.th[q.id];
     return `<button class="tt ${st||''}" data-id="${q.id}" aria-current="${q.id===curQ}">${q.id}<small>${label(st,'знаю','повторить')||'&nbsp;'}</small></button>`}).join('');
-  $('thgrid').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curQ=b.dataset.id;thGrid();renderQ($('thcard'),curQ)});
+  $('thgrid').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curQ=b.dataset.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
 }
 function renderQ(box,id){
   const q=TH.find(x=>x.id===id);
@@ -280,13 +284,13 @@ function renderQ(box,id){
   wire(box);wireRes(box,'th',id,()=>{thGrid();prog()});TrainerShared.mountJournal(box,'scilab:theory:'+id);
 }
 /* code */
-let curT=TK[0].id;
+let curT=TK.some(t=>t.id===savedPosition.task)?savedPosition.task:TK[0].id;
 function tkGrid(){
   $('topics').innerHTML=TOP.map(tp=>`<section class="topic"><h2>${tp.name}<span>${tp.src}</span></h2><div class="grid">${
     TK.filter(t=>t.id[0]===tp.k).map(t=>{const st=S.tk[t.id];
       return `<button class="tt ${st||''}" data-id="${t.id}" aria-current="${t.id===curT}">${t.id}<small>${kind(t)}${st?' · '+label(st,'сам','ошибка'):''}</small></button>`}).join('')
   }</div></section>`).join('');
-  $('topics').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curT=b.dataset.id;tkGrid();renderT($('tkcard'),curT);$('tkcard').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('topics').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curT=b.dataset.id;savePosition('task',curT);tkGrid();renderT($('tkcard'),curT);$('tkcard').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 function renderT(box,id){
   const t=TK.find(x=>x.id===id),tp=TOP.find(p=>p.k===t.id[0]),ex=!!t.ex,isX=t.id[0]==='X';
@@ -317,11 +321,11 @@ function ticket(){
 $('newticket').onclick=ticket;
 /* tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function sel(tab){tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on});
+function sel(tab){if(['t1','t2','t3'].includes(tab.id))savePosition('tab',tab.id);tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on});
   if(tab.id==='t4'&&!$('ticket').innerHTML)ticket();}
 tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();sel(n)}}});
 sel(tabs[0]);
-thGrid();renderQ($('thcard'),curQ);tkGrid();renderT($('tkcard'),curT);prog();
+thGrid();renderQ($('thcard'),curQ);tkGrid();renderT($('tkcard'),curT);prog();sel(tabs.find(t=>t.id===savedPosition.tab&&t.id!=='t4')??tabs[0]);
 
 }
 

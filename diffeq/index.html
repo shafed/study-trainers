@@ -1461,7 +1461,12 @@ try{const old=JSON.parse(trainerStorage.getItem('euler-ladder-v2')||'{}');for(co
 const save=()=>{try{trainerStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});};
 const TAB={A:1,B:1,C:2,D:2,E:1,F:2};
-const cur={1:st.c1||'B1',2:st.c2||'C1'};
+const positionKey='study-position-diffeq-v1';
+function readPosition(){try{const p=JSON.parse(localStorage.getItem(positionKey));return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return {}}}
+function savePosition(key,value){try{localStorage.setItem(positionKey,JSON.stringify({...readPosition(),[key]:value}))}catch{}}
+const savedPosition=readPosition();
+const forGroup=(id,n)=>ALL.some(p=>p.id===id&&TAB[p.tr]===n);
+const cur={1:[savedPosition.p1,st.c1,'B1'].find(id=>forGroup(id,1)),2:[savedPosition.p2,st.c2,'C1'].find(id=>forGroup(id,2))};
 const theorySource=[...document.querySelectorAll('#theorySource .q')];
 const TH=theorySource.filter(card=>card.id.startsWith('qk')).map(card=>({
   id:'К'+card.id.slice(2),
@@ -1472,7 +1477,7 @@ const TH=theorySource.filter(card=>card.id.startsWith('qk')).map(card=>({
   idea:card.querySelector('.proof-idea')?.innerHTML||'',
   proof:(card.querySelector('.proof-with-notes')||card.querySelector('.pf')).outerHTML
 }));
-let curT=st.ct||'К1';
+let curT=[savedPosition.theory,st.ct,'К1'].find(id=>TH.some(t=>t.id===id));
 
 const ladder=tr=>{
   const box=document.getElementById('lad'+tr);
@@ -1528,9 +1533,9 @@ document.addEventListener('click',e=>{
 const showT=()=>showEnhancedT();
 const all=()=>{['A','B','C','D'].forEach(ladder);show(1);show(2);grid();showT();};
 const tabs=[...document.querySelectorAll('[role=tab]')];
-const select=(i,focus)=>{
+const select=(i,focus,remember=true)=>{
   tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j;});
-  if(focus)tabs[i].focus();st.tab=i;save();
+  if(focus)tabs[i].focus();if(remember&&i!==3)savePosition('tab',i);
 };
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length,true);}
@@ -1539,7 +1544,7 @@ const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'
 document.querySelectorAll('.ladders').forEach(L=>L.addEventListener('click',e=>{
   const b=e.target.closest('.rung');if(!b)return;
   const n=TAB[ALL.find(p=>p.id===b.dataset.id).tr];
-  cur[n]=b.dataset.id;st['c'+n]=cur[n];save();all();
+  cur[n]=b.dataset.id;savePosition('p'+n,cur[n]);all();
   document.getElementById('prob'+n).scrollIntoView({behavior:smooth(),block:'start'});
 }));
 [1,2].forEach(n=>document.getElementById('prob'+n).addEventListener('click',e=>{
@@ -1552,14 +1557,14 @@ document.querySelectorAll('.ladders').forEach(L=>L.addEventListener('click',e=>{
 }));
 document.getElementById('tgrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-t]');if(!b)return;
-  curT=b.dataset.t;mode='learn';st.ct=curT;save();grid();showT();
+  curT=b.dataset.t;mode='learn';savePosition('theory',curT);grid();showT();
   document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});
 });
 const pickT=()=>{
   const w=TH.filter(t=>t.id!==curT).flatMap(t=>{const s=st[t.id];const n=s==='know'?1:s==='rep'?4:3;return Array(t.star?n+1:n).fill(t);});
   return w[Math.floor(Math.random()*w.length)];
 };
-document.getElementById('rnd').addEventListener('click',()=>{curT=pickT().id;mode='learn';st.ct=curT;save();grid();showT();});
+document.getElementById('rnd').addEventListener('click',()=>{curT=pickT().id;mode='learn';savePosition('theory',curT);grid();showT();});
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 const examPool=n=>ALL.filter(p=>TAB[p.tr]===n&&p.rung>1&&(n!==1||p.tr==='B'||p.id==='E3'));
 const pool=n=>{const c=examPool(n);const fresh=c.filter(p=>!st[p.id]);if(fresh.length)return fresh;const bad=c.filter(p=>st[p.id]==='err');return bad.length?bad:c;};
@@ -1575,9 +1580,9 @@ const newTicket=()=>{
 document.getElementById('newt').addEventListener('click',newTicket);
 document.getElementById('tickets').addEventListener('click',e=>{
   const b=e.target.closest('.go');if(!b)return;
-  if(b.dataset.gt){curT=b.dataset.gt;mode='exam';st.ct=curT;save();grid();showT();select(2);document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});return;}
+  if(b.dataset.gt){curT=b.dataset.gt;mode='exam';grid();showT();select(2,false,false);document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});return;}
   const p=ALL.find(q=>q.id===b.dataset.go),n=TAB[p.tr];
-  cur[n]=p.id;st['c'+n]=p.id;save();all();select(n-1);
+  cur[n]=p.id;all();select(n-1,false,false);
   document.getElementById('prob'+n).scrollIntoView({behavior:smooth(),block:'start'});
 });
 // Enhanced learning layer; original P/S/X and reference theorem markup remain intact.
@@ -1657,9 +1662,9 @@ function wireTheoryAssessment(el,id){
   refreshDashboard();
  };
 }
-let curQ='Q1';
+let curQ=broad.some(q=>q.id===savedPosition.broad)?savedPosition.broad:'Q1';
 function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${details('Ответ',q.answer)}${grading()}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireTheoryAssessment(el,q.id);}
-function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;st.ct=id;mode=dim?'review':'learn';save();grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;st['c'+n]=id;save();all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
+function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
 function wireStepToggles(el){
   const steps=[...el.querySelectorAll('ol.steps>li')], allBtn=el.querySelector('.reveal.all'), revealed=new Set();
   const setOpen=(li,open,i,count)=>{
@@ -1709,7 +1714,7 @@ function links(ids){return ids.length?`<div class="u-row">${ids.map(id=>btn(esc(
 function augmentProblem(el,p){el.insertAdjacentHTML('beforeend',noteMarkup(p.id));wireNotes(el,p.id);const hintCount=wireStepToggles(el);let recorded=false;el.querySelectorAll('.res [data-r]').forEach(b=>b.addEventListener('click',()=>{if(recorded)return;recorded=true;const hints=hintCount();const grade=b.dataset.r==='clean'?(hints||p.rung===1?1:2):0;event('attempt',p.id,{dim:'problem',grade,hints});refreshDashboard()}));const rel=Object.keys(problemTheory).filter(id=>problemTheory[id].includes(p.id)||((p.tr==='C'||p.tr==='F'||p.tr==='D')&&id==='К19'));el.insertAdjacentHTML('beforeend',`<div class="enhance u-related"><h4>Связанная теория</h4>${links([...new Set(rel.concat(p.tr==='A'||p.tr==='B'||p.tr==='E'?['Q21']:['Q18','Q20']))])}</div>`);el.querySelector('.u-related').onclick=e=>{const b=e.target.closest('[data-id]');if(b)jump(b.dataset.id)};}
 function dueItems(){return items.flatMap(i=>{const dims=i.kind==='theorem'?[theoremDim(i.id)]:[i.kind];return dims.map(dim=>({id:i.id,dim,stat:stats(i.id,dim),star:i.star}))}).filter(x=>!x.stat.last||x.stat.due<=Date.now()).sort((a,b)=>{const pri=x=> (x.stat.last?.grade===0?0:!x.stat.last?2:1)+(x.star?-.2:0);return pri(a)-pri(b)||a.stat.due-b.stat.due;});}
 function refreshDashboard(){if(!$('dash'))return;const due=dueItems(),known=TH.filter(t=>t.id!=='К20'&&stats(t.id,'proof').last?.grade===2&&!stats(t.id,'proof').last?.hints).length,delayed=TH.filter(t=>level(t.id)===5).length,ns=notes().filter(n=>!n.closed),total=TH.length-1;const days=Math.ceil((new Date(data.settings.date+'T23:59:59')-Date.now())/86400000),minutes=Math.max(5,+data.settings.minutes||30);let remaining=minutes,plan=[];for(const x of due){const cost=x.dim==='proof'?8:x.dim==='problem'?12:4;if(cost<=remaining){plan.push(x);remaining-=cost;}if(remaining<4)break;}const taskLine=x=>`<div class="u-entry"><span>${esc(x.id)} · ${dimensions[x.dim]}</span> <small>${x.stat.last?'повтор':'новое'}</small> ${btn('Открыть','dash-jump',`data-id="${esc(x.id)}" data-dim="${x.dim}"`)}</div>`;$('dash').innerHTML=`<div class="u-metrics"><div><b>${known}/${total}</b><small>Доказал самостоятельно (самооценка)</small></div><div><b>${delayed}</b><small>Повторил спустя ≥7 дней</small></div><div><b>${due.length}</b><small>В очереди, включая новое</small></div><div><b>${ns.length}</b><small>Открытых ошибок</small></div></div><h3>План на сегодня</h3><p>${days>0?`До экзамена: ${days} дн.`:'Дата экзамена наступила или прошла.'} ${days>=0&&days<=7?'Интенсивный режим: сначала слабые места и ключевые теоремы.':''} Бюджет ${minutes} мин; оценки времени приблизительны.</p>${plan.map(taskLine).join('')||'<p>Нет задач, помещающихся в выбранное время.</p>'}<h3>Открытые ошибки</h3>${ns.map(n=>`<div class="u-entry"><b>${esc(n.id)}</b> · ${esc(n.text)} ${btn('Повторить','dash-jump',`data-id="${esc(n.id)}"`)}</div>`).join('')||'<p>Нет открытых ошибок.</p>'}<h3>Освоение теорем</h3>${TH.map(t=>`<details class="u-details"><summary>${t.id} · ${esc(t.name)} · уровень ${level(t.id)}</summary><div>${[theoremDim(t.id)].map(d=>`<p>${dimensions[d]}: ${dlabel(t.id,d)}</p>`).join('')}${btn('Открыть','dash-jump',`data-id="${t.id}"`)}</div></details>`).join('')}<h3>Последние попытки</h3>${events().filter(e=>e.kind==='attempt').slice(-12).reverse().map(e=>`<p class="mode">${new Date(e.time).toLocaleString('ru-RU')} · ${esc(e.id)} · ${dimensions[e.dim]} · ${['ошибка','с помощью','сам'][e.grade]}</p>`).join('')||'<p>Нет попыток.</p>'}`;}
-function initExtra(){const legacy=read('du-theory-v1',{});for(const t of TH){const v=legacy['k'+t.id.slice(1)];if(!(t.id in st)&&['know','rep'].includes(v))st[t.id]=v;}save();grid();const selectQ=$('broadSelect');selectQ.innerHTML=broad.map(q=>`<option value="${q.id}">${q.id} · ${esc(q.title.replace(/<[^>]*>/g,''))}</option>`).join('');selectQ.onchange=()=>{curQ=selectQ.value;showBroad()};$('dash').onclick=e=>{const b=e.target.closest('[data-act="dash-jump"]');if(b)jump(b.dataset.id,b.dataset.dim)};$('examDate').value=data.settings.date;$('dailyMinutes').value=data.settings.minutes;for(const i of [$('examDate'),$('dailyMinutes')])i.onchange=()=>{data.settings.date=$('examDate').value||'2027-01-23';data.settings.minutes=Math.min(240,Math.max(5,+$('dailyMinutes').value||30));data.settings.updated=Date.now();persist();refreshDashboard()};showBroad();refreshDashboard();initSync();}
+function initExtra(){const legacy=read('du-theory-v1',{});for(const t of TH){const v=legacy['k'+t.id.slice(1)];if(!(t.id in st)&&['know','rep'].includes(v))st[t.id]=v;}save();grid();const selectQ=$('broadSelect');selectQ.innerHTML=broad.map(q=>`<option value="${q.id}">${q.id} · ${esc(q.title.replace(/<[^>]*>/g,''))}</option>`).join('');selectQ.onchange=()=>{curQ=selectQ.value;savePosition('broad',curQ);showBroad()};$('dash').onclick=e=>{const b=e.target.closest('[data-act="dash-jump"]');if(b)jump(b.dataset.id,b.dataset.dim)};$('examDate').value=data.settings.date;$('dailyMinutes').value=data.settings.minutes;for(const i of [$('examDate'),$('dailyMinutes')])i.onchange=()=>{data.settings.date=$('examDate').value||'2027-01-23';data.settings.minutes=Math.min(240,Math.max(5,+$('dailyMinutes').value||30));data.settings.updated=Date.now();persist();refreshDashboard()};showBroad();refreshDashboard();initSync();}
 function snapshot(){return {version:3,events:data.events,settings:data.settings,legacy:{...st},theoryLegacy:read('du-theory-v1',{})};}
 function mergeSnapshot(obj){if(!obj||obj.version!==3||!obj.events||typeof obj.events!=='object')throw Error('Неверный формат резервной копии');for(const [k,e] of Object.entries(obj.events)){if(e&&typeof e==='object'&&typeof e.key==='string'&&k===e.key&&typeof e.id==='string'&&Number.isFinite(e.time)&&['attempt','note','noteClose','noteDelete'].includes(e.kind)&&!Object.hasOwn(data.events,k)){if(e.kind==='attempt'&&(!Object.hasOwn(dimensions,e.dim)||![0,1,2].includes(e.grade)))continue;if(e.kind==='note'&&typeof e.text!=='string')continue;Object.defineProperty(data.events,k,{value:e,writable:true,enumerable:true,configurable:true});}}if(obj.settings&&Number(obj.settings.updated||0)>Number(data.settings.updated||0))data.settings={...data.settings,...obj.settings};for(const [k,v] of Object.entries(obj.legacy||{}))if(items.some(i=>i.id===k)&&!(k in st)&&['clean','err','know','rep'].includes(v))st[k]=v;const old=read('du-theory-v1',{});for(const [k,v] of Object.entries(obj.theoryLegacy||{}))if(/^(k?\d+)$/.test(k)&&!(k in old)&&['know','rep'].includes(v))old[k]=v;try{trainerStorage.setItem('du-theory-v1',JSON.stringify(old))}catch{}save();persist();}
 function initSync(){$('exportProgress').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='du-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$('importProgress').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;mergeSnapshot(JSON.parse(await f.text()));all();showBroad();refreshDashboard();$('storeStatus').textContent='Прогресс объединён.'}catch(err){$('storeStatus').textContent=err.message}finally{e.target.value=''}};
@@ -1727,7 +1732,7 @@ document.addEventListener('click',e=>{
  target.scrollIntoView({block:'start',behavior:smooth()});
 });
 
-const boot=()=>{math(document.getElementById('lemmaSection'));if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.querySelector('.lead').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:Math.min(tabs.length-1,Math.max(0,+st.tab||0)));};
+const boot=()=>{math(document.getElementById('lemmaSection'));if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.querySelector('.lead').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);};
 if(window.renderMathInElement||document.readyState==='complete')boot();else window.addEventListener('load',boot);
 
 }
