@@ -256,7 +256,7 @@ x(t_0)=x_0.
 <ol>
 <li>Вычесть решения с одним начальным условием: $\dot z=A(t)z$, $z(t_0)=0$.</li>
 <li>Проинтегрировать уравнение и оценить норму разности.</li>
-<li>Применить Гронуолла с $C=0$ по обе стороны от $t_0$.</li>
+<li>Применить лемму Гронуолла с $C=0$ по обе стороны от $t_0$: $z\equiv0$, значит, $x\equiv y$.</li>
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
@@ -274,7 +274,7 @@ $$z(t)=\int_{t_0}^{t} A(s)z(s)\,ds.$$
 $$\|z(t)\|\le\int_{t_0}^{t}\|A(s)\|\,\|z(s)\|\,ds.$$
 <p><b>3. По лемме Гронуолла<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: лемма Гронуолла">1</button></sup></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
 $$0\le \|z(t)\|\le 0\cdot\exp\!\left(\int_{t_0}^{t}\|A(s)\|\,ds\right)=0.$$
-<p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: оценка слева от начальной точки">2</button></sup>. Следовательно, $z(t)=0$ для всех $t\in(a,b)$, то есть $x(t)=y(t)$ на всём интервале.</p>
+<p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: оценка слева от начальной точки">2</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
 </div>
 <div class="proof-note-bank" hidden><section data-note="1">
 <h4>Лемма Гронуолла: интегральная форма</h4>
