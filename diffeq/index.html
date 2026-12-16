@@ -105,19 +105,9 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .filippov-ref,.filippov-ref:visited{color:var(--ink);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px;overflow-wrap:anywhere}
 .filippov-ref:hover,.filippov-ref:focus-visible{color:var(--brick)}
 .ph .filippov-ref{font-weight:500}
-.fv-dialog{width:min(96vw,860px);max-height:92dvh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);overflow:auto}
-.fv-dialog::backdrop{background:#0009}
-.fv-header{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2}
-.fv-header strong{flex:1;font-size:16px}
-.fv-close{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
-.fv-pages{display:grid;gap:16px;padding:12px}
-.fv-pages figure{margin:0}
-.fv-pages figcaption{font-size:13px;color:var(--soft);margin-bottom:4px}
-.fv-pages img{display:block;width:100%;height:auto;background:white}
-.fv-pages a{color:var(--ink)}
 .proof-footnote{display:inline;padding:0 3px;border:0;background:transparent;color:var(--soft);font:inherit;font-weight:400;cursor:pointer;text-decoration:none;line-height:1}.proof-footnote:hover,.proof-footnote:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:2px}.proof-footnote:focus-visible{outline:1px solid var(--soft);outline-offset:2px}.proof-note-dialog{width:min(92vw,640px);max-height:85dvh;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:16px;overflow:auto}.proof-note-dialog::backdrop{background:#0009}.proof-note-dialog h4{margin-top:0}.proof-note-dialog .u-btn{float:right;margin-left:12px}.proof-note-dialog .katex-display{overflow-x:auto}
 </style>
-</head>
+<link rel="stylesheet" href="../shared/scan-viewer.css"></head>
 <body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -1477,7 +1467,7 @@ if(window.renderMathInElement||document.readyState==='complete')boot();else wind
 
 })();
 </script>
-<script type="module" src="filippov-viewer.js?v=5"></script>
+<script type="module" src="../shared/scan-viewer.js?v=1"></script>
 <script>
 (()=>{const dialog=document.createElement('dialog');dialog.className='proof-note-dialog';dialog.setAttribute('aria-label','Пояснение к доказательству');dialog.innerHTML='<button type="button" class="u-btn">Закрыть</button><div class="proof-note-content"></div>';document.body.append(dialog);let previous;dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{dialog.querySelector('.proof-note-content').replaceChildren();if(previous?.isConnected)previous.focus()});document.addEventListener('click',e=>{const b=e.target.closest('button[data-proof-note]');if(!b)return;const bank=b.closest('.proof-with-notes')?.querySelector('.proof-note-bank');const note=bank?.querySelector('[data-note="'+b.dataset.proofNote+'"]');if(!note)return;previous=b;const target=dialog.querySelector('.proof-note-content');target.innerHTML=note.innerHTML;if(window.renderMathInElement)window.renderMathInElement(target,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});if(!dialog.open)dialog.showModal();dialog.scrollTop=0;});})();
 </script>
