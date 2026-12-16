@@ -44,29 +44,11 @@ function stats(k,now=Date.now()){let streak=0,level=0,due=0,last=null;for(const 
 function record(kind,id,d,g,used){if(g===2&&used)g=1;study().attempts[uid()]={key:kf(kind,id,d),time:Date.now(),grade:g,hints:used};const ds=kind==="p"?["problem"]:required(T.find(t=>t.n===+id));if(ds.every(d=>stats(kf(kind,id,d)).last?.grade===2))S[kind][id]="ok";else S[kind][id]="bad";save();progress();return g}
 function chunks(s){const out=[];let buf="",inside=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==="$"&&s[i-1]!=="\\")inside=!inside;buf+=c;if(!inside&&/[.!?]/.test(c)&&/\s/.test(s[i+1]||"")&&!/\d\.$/.test(buf)){out.push(buf.trim());buf=""}}if(buf.trim())out.push(buf.trim());return out.filter(Boolean)}
 function pretty(s){return esc(s).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$(?:(?:\s*[,;]\s*)\$[^$\n]+\$)+/g,run=>{if(run.startsWith("$$"))return run;const m=[...run.matchAll(/\$([^$]+)\$/g)];return m.length>1&&m.every(x=>/[=<>]|\\(?:le|ge|ne|to|Rightarrow|implies)/.test(x[1]))?'<div class="math-lines">'+m.map(x=>"$$"+x[1]+"$$").join("")+"</div>":run})}
-const GUIDE={
-2:["Частичные суммы, конечный предел","Связать частичную сумму остатка с исходными частичными суммами.","Почему вычитание фиксированной суммы не меняет сходимость?"],
-3:["Частичные суммы","Выразить член через две соседние частичные суммы.","Достаточно ли стремления общего члена к нулю?"],
-6:["Неотрицательные ряды, ограниченность частичных сумм","Сравнить частичные суммы хвостов.","Зачем нужна неотрицательность?"],
-7:["Прямое сравнение, предел отношения","Получить двустороннюю оценку для больших индексов.","Что меняется при нулевом или бесконечном пределе?"],
-8:["Геометрический ряд, необходимое условие","Разобрать случаи предела меньше и больше единицы.","Почему при пределе 1 признак не решает вопрос?"],
-9:["Геометрический ряд, корень n-й степени","Перевести оценку корня в оценку члена.","Чем отличается от признака Даламбера?"],
-19:["Критерий Коши для равномерной сходимости","Оценить функциональный хвост числовым хвостом.","Почему номер N должен быть общим для всех x?"],
-24:["Радиус сходимости, признак Вейерштрасса","Построить числовую мажоранту на внутреннем отрезке.","Почему нельзя автоматически включить концы?"],
-25:["Радиус, почленные операции","Сохранить радиус и обосновать операцию внутри интервала.","Почему нельзя автоматически дифференцировать на границе?"],
-29:["Ряд Тейлора, остаток, интегрирование","Разделить выводы разложений по способу получения коэффициентов и суммы.","Как доказать равенство функции своему ряду?"],
-31:["Ортогональность, почленное интегрирование","Умножить на базисную функцию и выделить коэффициент.","Откуда множитель при постоянном члене?"],
-32:["Коэффициенты Фурье, ядро Дирихле","Выразить разность частичной суммы и предела через осциллирующий интеграл.","Где нужна гладкость и к чему сходится ряд в точке разрыва?"],
-33:["Фурье периода 2π, замена переменной","Привести интервал к стандартному.","Как изменяется множитель перед интегралом?"],
-34:["Ортогональность, квадрат нормы, полнота","Раскрыть квадрат ошибки и выделить минимум.","Чем отличается Бессель от Парсеваля?"],
-36:["Разделение переменных, краевые и начальные условия","Решить пространственную и временную задачи, определить коэффициенты.","Чем отличаются временные множители для тепла и струны?"]
-};
 function draft(k,ph){return ""}
 
 function dictate(target,b,status){TrainerShared.dictate(target,b,status)}
 function gradeBox(kind,id,d,used){const k=kf(kind,id,d),a=stats(k);return '<div class="study"><b>'+dl[d]+' · уровень '+a.level+'/5</b><p class="muted">Самооценка, не автоматическая проверка. '+(readyToCheck.has(k)?"Самостоятельная попытка зафиксирована. Можно свериться с эталоном.":used?"Подсказка уже открывалась в этой попытке.":"Сначала воспроизведи самостоятельно.")+'</p>'+(!used&&!graded.has(k)&&!readyToCheck.has(k)?'<button class="btn" data-ready="'+esc(k)+'">Закончил сам — теперь сверяюсь</button>':'')+'<label><input type="checkbox" class="attest"> Воспроизвёл самостоятельно до сверки</label><div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-grade="'+kind+':'+id+':'+d+':'+v+'" '+(graded.has(k)?"disabled":"")+'>'+l+'</button>').join("")+'</div><small class="grade-status" role="status">'+(graded.has(k)?"Попытка сохранена. Открой задание заново для новой попытки.":"")+'</small></div>'}
 function noteBox(kind,id){const entries=Object.entries(study().notes).filter(([,n])=>n&&n.kind===kind&&String(n.id)===String(id)&&!n.deleted).sort((a,b)=>b[1].time-a[1].time).map(([key,n])=>({...n,key}));return TrainerShared.journalMarkup(entries,{mode:"matan",scope:kind+":"+id,draft:study().drafts["note:"+kind+":"+id]||""})}
-function hintList(t){const c=chunks(t.p),g=GUIDE[t.n];return [g?.[0]||"Вспомни условия и определения.",g?.[1]||"Выдели ключевой переход.",c[0],c.slice(0,Math.max(1,Math.ceil(c.length/2))).join("\n"),c.slice(0,Math.max(1,c.length-1)).join("\n"),t.p].filter(Boolean)}
 function proofWithNotes(t){
  const notes=t.notes||[];let cursor=0;
  const paras=chunks(t.p).map(part=>{
@@ -221,13 +203,12 @@ const PROOF_IDEAS={
 };
 function showTheory(){
  const t=T.find(x=>x.n===tn);if(!t)return;
- const m=mode(t.n),d=required(t)[0],k=kf("th",t.n,d),a=stats(k),idea=PROOF_IDEAS[t.n],hasProof=d==="proof",hs=hasProof?hintList(t).slice(0,-1):[];
+ const m=mode(t.n),d=required(t)[0],k=kf("th",t.n,d),a=stats(k),idea=PROOF_IDEAS[t.n],hasProof=d==="proof";
  const result=graded.has(k);
  const reveal=(title,body)=>'<details class="study"><summary>'+title+'</summary>'+body+'</details>';
- const hintUI=hasProof?'<div class="study"><button class="btn" data-action="hint" '+(hints>=hs.length||result?"disabled":"")+'>Подсказка ('+hints+'/'+hs.length+')</button>'+hs.slice(0,hints).map((v,i)=>'<p class="hint study-text"><small>Подсказка '+(i+1)+'</small> '+pretty(v)+'</p>').join("")+'</div>':'';
  $('thcard').innerHTML='<div class="tag">Вопрос №'+t.n+' · '+label[m]+'</div><h3>'+esc(t.t)+'</h3>'+sourceMarkup(t)+'<div class="controls"><label for="mode">Требование:</label><select id="mode">'+["unknown","proof","statement"].map(v=>'<option value="'+v+'" '+(m===v?"selected":"")+'>'+label[v]+'</option>').join("")+'</select></div>'+
  reveal("Формулировка",'<div class="answer study-text">'+(t.n===1?"<h4>Числовой ряд</h4><p>Частичная сумма ряда $\\sum_{n=1}^{\\infty}a_n$:</p>\n$$S_N=\\sum_{n=1}^N a_n.$$\n<p>Ряд сходится, если $S_N\\to S\\in\\mathbb R$. Число $S$ называется суммой ряда.</p>\n<h4>Геометрический ряд</h4><p>При $|q|&lt;1$:</p>\n$$1+q+q^2+\\cdots=\\sum_{n=1}^{\\infty}q^{n-1}=\\frac{1}{1-q}.$$\n<h4>Гармонический ряд</h4><p>Ряд расходится:</p>\n$$\\sum_{n=1}^{\\infty}\\frac1n=1+\\frac12+\\frac13+\\cdots$$\n<h4>Пример: телескопический ряд</h4>\n$$\\sum_{n=1}^{\\infty}\\frac1{n(n+1)}=1.$$":pretty(t.s))+'</div>')+
- (hasProof?(idea?reveal("Идея доказательства",'<ol>'+idea.map(step=>'<li>'+pretty(step)+'</li>').join("")+'</ol>'):"")+hintUI+
+ (hasProof?(idea?reveal("Идея доказательства",'<ol>'+idea.map(step=>'<li>'+pretty(step)+'</li>').join("")+'</ol>'):"") +
  reveal("Доказательство",proofWithNotes(t)):"")+
  '<div class="study"><b>Самооценка · уровень '+a.level+'/5</b> <div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-tgrade="'+v+'" '+(result?"disabled":"")+'>'+l+'</button>').join("")+'</div>'+(result?'<p role="status">Попытка сохранена. '+(a.due<=Date.now()?"Пора повторить.":"Следующий повтор: "+new Date(a.due).toLocaleString("ru-RU"))+'</p>':'')+'<button class="btn" data-action="retryth">Новая попытка</button></div>'+noteBox("th",t.n);
  math($('thcard'));
@@ -263,7 +244,6 @@ if(d.dim){dim=d.dim;renderTh();return}
 if(d.order!==undefined){if(!chosen.includes(+d.order))chosen.push(+d.order);renderTh();return}
 if(d.action==="orderreset"){chosen=[];renderTh();return}
 if(d.action==="ordercheck"){$("orderstatus").textContent=chosen.every((v,i)=>v===i)?"Порядок верный. Теперь воспроизведи доказательство без фрагментов.":"Есть нарушение порядка исходного текста. Попробуй ещё раз.";return}
-if(d.action==="hint"){hints++;renderTh();return}
  if(d.action==="retryth"){resetTheory();renderTh();return}
  if(d.tgrade!==undefined){const t=T.find(x=>x.n===tn),dd=required(t)[0],k=kf("th",tn,dd);if(graded.has(k))return;record("th",tn,dd,+d.tgrade,hints);graded.add(k);renderThMap();renderTh();return}
 if(d.action==="endexam"){strict=false;readyToCheck.add(kf("th",tn,"proof"));renderTh();return}
