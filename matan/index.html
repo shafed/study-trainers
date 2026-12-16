@@ -75,12 +75,12 @@ function proofWithNotes(t){
   for(const [i,n] of notes.entries())if(n.at>begin&&n.at<=end){html+=pretty(t.p.slice(p,n.at))+'<sup><button type="button" class="proof-footnote" data-proof-note="'+(i+1)+'" aria-label="'+esc(n.title)+'">'+(i+1)+'</button></sup>';p=n.at}
   return '<p class="study-text">'+html+pretty(t.p.slice(p,end))+'</p>';
  }).join('');
- const text=n=>typeof n.body==='string'?'<p>'+pretty(n.body)+'</p>':(Array.isArray(n.body)?n.body:[n.body]).map(id=>{const a=T.find(q=>q.n===id);return a?'<p><b>№ '+id+'. '+esc(a.t)+'</b></p><p>'+pretty(a.s)+'</p>':''}).join('');
+ const text=n=>typeof n.body==='string'?'<p>'+pretty(n.body)+'</p>':(Array.isArray(n.body)?n.body:[n.body]).map(id=>{const a=T.find(q=>q.n===id);return a?'<p><b>№ '+id+'. '+esc(a.t)+'</b></p><p>'+pretty(a.s)+'</p>'+sourceMarkup(a):''}).join('');
  return '<div class="proof-with-notes">'+paras+(notes.length?'<div class="proof-note-bank" hidden>'+notes.map((n,i)=>'<section data-note="'+(i+1)+'"><h4>'+esc(n.title)+'</h4>'+text(n)+'</section>').join('')+'</div>':'')+'</div><p class="muted">Объясни, почему допустим каждый переход.</p>';
 }
 function sourceMarkup(t){
  const refs=t.refs||[],scan=refs.filter(r=>r[2]),other=refs.filter(r=>!r[2]);
- const short=label=>label.replace(/, т\. \d+(?: \(\d{4}\))?/g,'').replace(/, Краткий курс/g,'').replace(/ \(\d{4}\)/g,'').replace(/, с\. [\d–, ]+(?=\s*(?:\(|$|;))/g,'').trim();
+ const short=label=>label.replace(/, т\. \d+(?: \(\d{4}\))?/g,'').replace(/, Краткий курс/g,'').replace(/ \(\d{4}\)/g,'').replace(/, с\. [\d–, ]+(?=\s*(?:\(|$|;))/g,' ').replace(/\s+;/g,';').replace(/\s+/g,' ').trim();
  const label=scan.map(r=>short(r[1])).join(' · ');
  return refs.length?'<p class="source"><b>Источник:</b> '+(scan.length?'<a class="matan-scan-ref" href="'+esc(scan[0][0])+'" data-scan-group="'+esc(JSON.stringify(scan))+'" title="'+esc(scan.map(r=>r[1]).join(' · '))+'">'+esc(label)+'</a>':'')+(other.length?(scan.length?' · ':'')+other.map(r=>'<a class="matan-scan-ref" href="'+esc(r[0])+'" target="_blank" rel="noopener noreferrer">'+esc(r[1])+'</a>').join(' · '):'')+'</p>':'';
 }
@@ -90,13 +90,12 @@ function showTheory(){
  const result=graded.has(k);
  const reveal=(title,body)=>'<details class="study"><summary>'+title+'</summary>'+body+'</details>';
  const hintUI=hasProof?'<div class="study"><button class="btn" data-action="hint" '+(hints>=hs.length||result?"disabled":"")+'>Подсказка ('+hints+'/'+hs.length+')</button>'+hs.slice(0,hints).map((v,i)=>'<p class="hint study-text"><small>Подсказка '+(i+1)+'</small> '+pretty(v)+'</p>').join("")+'</div>':'';
- $('thcard').innerHTML='<div class="tag">Вопрос №'+t.n+' · '+label[m]+'</div><h3>'+esc(t.t)+'</h3><div class="controls"><label for="mode">Требование:</label><select id="mode">'+["unknown","proof","statement"].map(v=>'<option value="'+v+'" '+(m===v?"selected":"")+'>'+label[v]+'</option>').join("")+'</select></div><p>Сначала попробуй '+(hasProof?"сформулировать и доказать":"сформулировать")+' на бумаге или устно. Если не знаешь материал, изучи эталон, затем начни новую попытку.</p>'+
+ $('thcard').innerHTML='<div class="tag">Вопрос №'+t.n+' · '+label[m]+'</div><h3>'+esc(t.t)+'</h3>'+sourceMarkup(t)+'<div class="controls"><label for="mode">Требование:</label><select id="mode">'+["unknown","proof","statement"].map(v=>'<option value="'+v+'" '+(m===v?"selected":"")+'>'+label[v]+'</option>').join("")+'</select></div><p>Сначала попробуй '+(hasProof?"сформулировать и доказать":"сформулировать")+' на бумаге или устно. Если не знаешь материал, изучи эталон, затем начни новую попытку.</p>'+
  reveal("Формулировка",'<div class="answer study-text">'+pretty(t.s)+'</div>')+
  (hasProof?reveal("Смысл и идея доказательства",'<p>'+pretty(g?.[0]||"Условия и определения из формулировки.")+'</p><p>'+pretty(g?.[1]||"Выдели ключевой переход.")+'</p>')+hintUI+
  reveal("Доказательство",proofWithNotes(t))+
  (g?.[2]?reveal("Дополнительный вопрос",'<p>'+esc(g[2])+'</p>'):""):"")+
  (t.extra?reveal("Дополнение",'<p>'+pretty(t.extra)+'</p>'):"")+
- sourceMarkup(t)+
  '<div class="study"><b>Самооценка · уровень '+a.level+'/5</b><p class="muted">Оцени весь ответ после сверки. «Самостоятельно» — только если полностью воспроизвёл до просмотра эталона и без подсказок.</p><div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-tgrade="'+v+'" '+(result?"disabled":"")+'>'+l+'</button>').join("")+'</div>'+(result?'<p role="status">Попытка сохранена. '+(a.due<=Date.now()?"Пора повторить.":"Следующий повтор: "+new Date(a.due).toLocaleString("ru-RU"))+'</p>':'')+'<button class="btn" data-action="retryth">Новая попытка</button></div>'+noteBox("th",t.n);
  math($('thcard'));
 }
