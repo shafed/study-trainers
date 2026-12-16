@@ -238,7 +238,15 @@ x(t_0)=x_0.
 \end{gathered}$
 <p>Здесь $x(t)\in\mathbb{R}^n$ и $t_0\in(a,b)$. Задача имеет не более одного решения на $(a,b)$.</p>
 </div>
-<div class="proof-with-notes"><div class="pf">
+<div class="proof-idea">
+<p class="note"><b>Что запомнить:</b> вычли решения → получили однородную систему с нулевым начальным условием → записали интегральную оценку → по Гронуоллу разность равна нулю.</p>
+<h5>1. Лемма Гронуолла: интегральная форма</h5>
+<p>Если непрерывные $u,k\ge0$ и $C\ge0$ удовлетворяют неравенству $u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds$ при $t\ge t_0$, то</p>
+$$u(t)\le C\exp\!\left(\int_{t_0}^{t}k(s)\,ds\right).$$
+<p>Действительно, правая часть исходного неравенства $v(t)=C+\int_{t_0}^{t}k(s)u(s)\,ds$ удовлетворяет $v(t_0)=C$ и $v'(t)=k(t)u(t)\le k(t)v(t)$. Умножаем на $e^{-\int_{t_0}^{t}k(s)\,ds}$: производная произведения неположительна. Отсюда следует оценка для $v$, а значит, и для $u\le v$.</p>
+
+</div>
+<div class="pf">
 <h5>Доказательство по лемме Гронуолла</h5>
 <p><b>1. Берём два решения и вычитаем их.</b> Пусть $x(t)$ и $y(t)$ — два решения одной и той же системы с одним начальным условием:</p>
 $$\begin{aligned}
@@ -257,21 +265,14 @@ $$\begin{aligned}
 $$z(t)-z(t_0)=\int_{t_0}^{t} A(s)z(s)\,ds.$$
 <p>Так как $z(t_0)=0$, слева остаётся $z(t)$. Норма интеграла не больше интеграла нормы, а $\|A(s)z(s)\|\le\|A(s)\|\cdot\|z(s)\|$, где $\|A(s)\|$ — операторная норма матрицы. Поэтому</p>
 $$\|z(t)\|\le\int_{t_0}^{t}\|A(s)\|\,\|z(s)\|\,ds.$$
-<p><b>3. Применяем лемму Гронуолла.</b> В интегральной лемме<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1: лемма Гронуолла">1</button></sup> берём $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$ и $C=0$: вне интеграла слагаемого нет именно потому, что $z(t_0)=0$. Обе функции непрерывны и неотрицательны на каждом отрезке $[t_0,t]$ внутри $(a,b)$. По лемме</p>
+<p><b>3. Применяем лемму Гронуолла.</b> В интегральной форме леммы берём $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$ и $C=0$: вне интеграла слагаемого нет именно потому, что $z(t_0)=0$. Обе функции непрерывны и неотрицательны на каждом отрезке $[t_0,t]$ внутри $(a,b)$. По лемме</p>
 $$\|z(t)\|\le C\exp\!\left(\int_{t_0}^{t}k(s)\,ds\right)=0.$$
 <p>Норма неотрицательна, значит, $z(t)=0$ при $t\ge t_0$.</p>
 <p><b>4. Проверяем левую сторону от $t_0$.</b> Для $t\le t_0$ разворачиваем время: ставим $w(\tau)=z(t_0-\tau)$, где $\tau\ge0$. По правилу производной сложной функции</p>
 $$w'(\tau)=-A(t_0-\tau)w(\tau).$$
 <p>И здесь $w(0)=0$. Меняется только матрица коэффициентов: вместо $A(t)$ стоит $-A(t_0-\tau)$. Применяем тот же довод для $\tau\ge0$ и получаем $w(\tau)=0$, то есть $z(t)=0$ и слева от $t_0$.</p>
 <p>Таким образом, $z=0$ на всём интервале $(a,b)$, поэтому $x=y$. Единственность доказана.</p>
-<p class="note"><b>Схема:</b> вычли решения → получили однородную систему с нулевым начальным условием → записали интегральную оценку → по Гронуоллу разность равна нулю.</p>
-</div><div class="proof-note-bank" hidden>
-<section data-note="1"><h4>Лемма Гронуолла: интегральная форма</h4>
-<p>Если непрерывные $u,k\ge0$ и $C\ge0$ удовлетворяют неравенству $u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds$ при $t\ge t_0$, то</p>
-$$u(t)\le C\exp\!\left(\int_{t_0}^{t}k(s)\,ds\right).$$
-<p>Действительно, правая часть исходного неравенства $v(t)=C+\int_{t_0}^{t}k(s)u(s)\,ds$ удовлетворяет $v(t_0)=C$ и $v'(t)=k(t)u(t)\le k(t)v(t)$. Умножаем на $e^{-\int_{t_0}^{t}k(s)\,ds}$: производная произведения неположительна. Отсюда следует оценка для $v$, а значит, и для $u\le v$.</p>
-</section>
-</div></div>
+</div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Структура общего решения" id="qk4" data-star="1" data-name="Общее решение: линейное уравнение и система">
@@ -290,9 +291,16 @@ $$\dot x=A(t)x+f(t),\qquad x(t)\in\mathbb R^n,$$
 <p>равно сумме одного фиксированного частного решения $\varphi$ и общего решения $u_{\text{общ. одн.}}$ соответствующей однородной системы $\dot u=A(t)u$:</p>
 $$x_{\text{общ. неодн.}}=\varphi+u_{\text{общ. одн.}}.$$
 </div>
-<div class="proof-with-notes"><div class="pf">
+<div class="proof-idea">
+<p class="note"><b>Что запомнить:</b> прибавляем однородное решение, чтобы получить новое неоднородное; вычитаем фиксированное частное решение, чтобы показать, почему так получаются все решения.</p>
+<h5>1. Почему $L$ линейный?</h5><p>$L$ — сокращение для левой части уравнения, а не новый метод решения. Для констант $\alpha,\beta$ имеем $L[\alpha v+\beta w]=\alpha L[v]+\beta L[w]$: производная суммы равна сумме производных, а коэффициенты $a_i(t)$ одинаковы для всех функций, к которым применяется оператор.</p>
+<h5>2. Как перейти от одного уравнения к системе</h5><p>Полагаем $x_i=y^{(i-1)}$ для $i=1,\ldots,n$. Тогда $\dot x_i=x_{i+1}$ для $i=1,\ldots,n-1$, а исходное уравнение даёт</p>
+$$\dot x_n=-a_n(t)x_1-a_{n-1}(t)x_2-\dots-a_1(t)x_n+f(t).$$
+<p>Это система с вектором правой части $(0,\ldots,0,f(t))^{\mathsf T}$. Обратно, из первых $n-1$ строк следует, что компоненты решения являются производными $x_1$, а последняя строка даёт исходное уравнение для $y=x_1$.</p>
+</div>
+<div class="pf">
 <h5>1. Одно линейное уравнение: через оператор $L$</h5>
-<p>Зафиксируем интервал, на котором рассматриваются решения. Обозначим левую часть уравнения через линейный оператор $L$<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1: линейность оператора">1</button></sup>:</p>
+<p>Зафиксируем интервал, на котором рассматриваются решения. Обозначим левую часть уравнения через линейный оператор $L$:</p>
 $$L[y]=y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y.$$
 <p><b>Формула даёт только решения.</b> Пусть $y_{\text{ч}}$ — фиксированное частное решение неоднородного уравнения, а $u$ — любое решение однородного. Тогда</p>
 $$L[y_{\text{ч}}+u]=L[y_{\text{ч}}]+L[u]=f(t)+0=f(t).$$
@@ -314,14 +322,8 @@ $$\begin{aligned}
 &=A(t)(v-\varphi)=A(t)u.
 \end{aligned}$$
 <p>Значит, любое решение имеет вид $v=\varphi+u$, где $u$ — решение однородной системы. Если $X(t)$ — её фундаментальная матрица, то общее решение записывается как $x(t)=\varphi(t)+X(t)c$, где $c$ — произвольный постоянный вектор.</p>
-<p>Одно уравнение порядка $n$ получается как частный случай: достаточно взять $x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}$<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2: переход от уравнения к системе">2</button></sup>. Первая компонента суммы векторов даёт формулу (28).</p>
-<p class="note"><b>Что запомнить:</b> прибавляем однородное решение, чтобы получить новое неоднородное; вычитаем фиксированное частное решение, чтобы показать, почему так получаются все решения.</p>
-</div><div class="proof-note-bank" hidden>
-<section data-note="1"><h4>Почему $L$ линейный?</h4><p>$L$ — сокращение для левой части уравнения, а не новый метод решения. Для констант $\alpha,\beta$ имеем $L[\alpha v+\beta w]=\alpha L[v]+\beta L[w]$: производная суммы равна сумме производных, а коэффициенты $a_i(t)$ одинаковы для всех функций, к которым применяется оператор.</p></section>
-<section data-note="2"><h4>Как перейти от одного уравнения к системе</h4><p>Полагаем $x_i=y^{(i-1)}$ для $i=1,\ldots,n$. Тогда $\dot x_i=x_{i+1}$ для $i=1,\ldots,n-1$, а исходное уравнение даёт</p>
-$$\dot x_n=-a_n(t)x_1-a_{n-1}(t)x_2-\dots-a_1(t)x_n+f(t).$$
-<p>Это система с вектором правой части $(0,\ldots,0,f(t))^{\mathsf T}$. Обратно, из первых $n-1$ строк следует, что компоненты решения являются производными $x_1$, а последняя строка даёт исходное уравнение для $y=x_1$.</p></section>
-</div></div>
+<p>Одно уравнение порядка $n$ получается как частный случай: достаточно взять $x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}$. Первая компонента суммы векторов даёт формулу (28).</p>
+</div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Существование ФСР" id="qk5" data-name="Существование фундаментальной системы решений">
@@ -1293,6 +1295,7 @@ const TH=theorySource.filter(card=>card.id.startsWith('qk')).map(card=>({
   src:card.querySelector('.source').innerHTML.replace(/^<b>Источник:<\/b>\s*/, ''),
   star:!!card.dataset.star,
   f:card.querySelector('.f').innerHTML,
+  idea:card.querySelector('.proof-idea')?.innerHTML||'',
   proof:(card.querySelector('.proof-with-notes')||card.querySelector('.pf')).outerHTML
 }));
 let curT=st.ct||'К1';
@@ -1411,14 +1414,14 @@ function broadAnswer(card){
  answer.querySelector('summary').remove();
  for(const excerpt of answer.querySelectorAll('[data-book-card]')){
   const theorem=TH.find(t=>t.id===excerpt.dataset.bookCard);
-  excerpt.innerHTML='<h5>'+theorem.name+'</h5>'+theorem.f+theorem.proof;
+  excerpt.innerHTML='<h5>'+theorem.name+'</h5>'+theorem.f+(theorem.idea?details('Идея доказательства',theorem.idea):'')+theorem.proof;
  }
  return answer.innerHTML;
 }
 const broad=theorySource.filter(c=>!c.id.startsWith('qk')).map(c=>({id:'Q'+c.id.slice(1),title:c.querySelector('h4').innerHTML,tags:c.querySelector('.tags').innerHTML,answer:broadAnswer(c),star:!!c.dataset.star}));
 const items=[...TH.map(t=>({id:t.id,title:t.name,kind:'theorem',star:t.star})),...broad.map(t=>({id:t.id,title:t.title,kind:'theory',star:t.star})),...ALL.map(p=>({id:p.id,title:neutralTile(p),kind:'problem'}))];
 const btn=(text,action,attrs='')=>`<button type="button" class="u-btn" data-act="${action}" ${attrs}>${text}</button>`;
-const details=(title,body)=>`<details class="u-details"><summary>${title}</summary><div>${body}</div></details>`;
+function details(title,body){return `<details class="u-details"><summary>${title}</summary><div>${body}</div></details>`;}
 const dlabel=(id,d)=>{const a=stats(id,d);return !a.last?'не проверено':`${['ошибка','с помощью','самостоятельно'][a.last.grade]} · ${a.due<=Date.now()?'пора повторить':new Date(a.due).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}`;};
 
 function dictate(target,status,button){TrainerShared.dictate(target,button,status,{continuous:false})}
@@ -1432,7 +1435,7 @@ function showEnhancedT(){
  const d=theoremDim(t.id),hasProof=d==='proof',exam=mode==='exam';let done=false,unlocked=!exam;
  const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof);
  const assessment='<div class="u-grade"><b>Самооценка</b><p class="mode">Оцени весь ответ после сверки. «Самостоятельно» — только если полностью воспроизвёл до просмотра эталона.</p><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
- el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work"><p>Сначала попробуй '+(hasProof?'сформулировать и доказать':'сформулировать')+' на бумаге или устно. Если не знаешь материал, изучи эталон, затем начни новую попытку.</p>'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
+ el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work"><p>Сначала попробуй '+(hasProof?'сформулировать и доказать':'сформулировать')+' на бумаге или устно. Если не знаешь материал, изучи эталон, затем начни новую попытку.</p>'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+(t.idea?details('Идея доказательства',t.idea):'')+reference+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
  math(el);wireNotes(el,t.id);
  el.onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b||b.closest('.u-notes'))return;
