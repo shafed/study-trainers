@@ -17,27 +17,35 @@ dialog.querySelector('button').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{pages.replaceChildren();if(previous?.isConnected)previous.focus()});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov]');
+ const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- const url=new URL(a.href,location.href);
- const id=url.pathname.split('/').pop(),book=books[id];
- if(url.origin!=='https://djvu.online'||!book)return;
- const legacy=Boolean(a.dataset.filippov);
- const numbers=[...new Set((legacy?a.dataset.filippov:a.dataset.scanPages).split(',').map(Number))]
- .filter(n=>Number.isInteger(n)&&n>=1&&n+(legacy?0:book.offset)<=book.max).sort((a,b)=>a-b);
- if(!numbers.length)return;
+ let refs;
+ try{refs=a.dataset.scanGroup?JSON.parse(a.dataset.scanGroup):[[a.href,a.textContent.trim(),a.dataset.filippov||a.dataset.scanPages]];}catch{return}
+ const legacy=Boolean(a.dataset.filippov),groups=new Map();
+ for(const [href,label,range] of refs){
+  const url=new URL(href,location.href),id=url.pathname.split('/').pop(),book=books[id];
+  if(url.origin!=='https://djvu.online'||!book||!range)continue;
+  const numbers=range.split(',').map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n+(legacy?0:book.offset)<=book.max);
+  if(!numbers.length)continue;
+  if(!groups.has(id))groups.set(id,{url,book,label,numbers:new Set()});
+  numbers.forEach(n=>groups.get(id).numbers.add(n));
+ }
+ if(!groups.size)return;
  e.preventDefault();previous=a;
  document.getElementById('fv-title').textContent=a.textContent.trim();
  pages.replaceChildren();
- const external=document.createElement('a');external.href=url.href;external.target='_blank';external.rel='noopener noreferrer';external.textContent='Открыть учебник целиком';pages.append(external);
- for(const n of numbers){
-  const scan=legacy?n:n+book.offset,printed=legacy?n-book.offset:n;
-  const figure=document.createElement('figure');
-  const caption=document.createElement('figcaption');caption.textContent=book.name+', с. '+printed;
-  const img=document.createElement('img');img.alt='Скан страницы '+printed;img.decoding='async';img.loading='lazy';
-  img.addEventListener('error',()=>{const p=document.createElement('p');p.textContent='Не удалось загрузить скан страницы '+printed+'. ';const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть учебник';p.append(link);img.replaceWith(p)},{once:true});
-  figure.append(caption,img);pages.append(figure);
-  img.src='https://djvu.online/'+book.folder+'/'+id.slice(0,3).split('').join('/')+'/'+id+'/'+String(scan).padStart(3,'0')+'.webp';
+ for(const [id,{url,book,label,numbers}] of groups){
+  if(groups.size>1){const heading=document.createElement('h4');heading.textContent=label;heading.style.margin='0';pages.append(heading);}
+  for(const n of [...numbers].sort((a,b)=>a-b)){
+   const scan=legacy?n:n+book.offset,printed=legacy?n-book.offset:n;
+   const figure=document.createElement('figure');
+   const caption=document.createElement('figcaption');caption.textContent=book.name+', с. '+printed;
+   const img=document.createElement('img');img.alt='Скан страницы '+printed;img.decoding='async';img.loading='lazy';
+   img.addEventListener('error',()=>{const p=document.createElement('p');p.textContent='Не удалось загрузить скан страницы '+printed+'. ';const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть учебник';p.append(link);img.replaceWith(p)},{once:true});
+   figure.append(caption,img);pages.append(figure);
+   img.src='https://djvu.online/'+book.folder+'/'+id.slice(0,3).split('').join('/')+'/'+id+'/'+String(scan).padStart(3,'0')+'.webp';
+  }
+  const external=document.createElement('a');external.href=url.href;external.target='_blank';external.rel='noopener noreferrer';external.textContent='Открыть учебник целиком';pages.append(external);
  }
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 });
