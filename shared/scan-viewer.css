@@ -1,0 +1,10 @@
+.fv-dialog{width:min(96vw,860px);max-height:92dvh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);overflow:auto}
+.fv-dialog::backdrop{background:#0009}
+.fv-header{position:sticky;top:0;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:2}
+.fv-header strong{flex:1;font-size:16px}
+.fv-close{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.fv-pages{display:grid;gap:16px;padding:12px}
+.fv-pages figure{margin:0}
+.fv-pages figcaption{font-size:13px;color:var(--soft);margin-bottom:4px}
+.fv-pages img{display:block;width:100%;height:auto;background:white}
+.fv-pages a{color:var(--ink)}
