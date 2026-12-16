@@ -105,6 +105,10 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .filippov-ref,.filippov-ref:visited{color:var(--ink);text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:3px;overflow-wrap:anywhere}
 .filippov-ref:hover,.filippov-ref:focus-visible{color:var(--brick)}
 .ph .filippov-ref{font-weight:500}
+
+.equation-ref{display:inline-block;padding:0 3px;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.equation-target{scroll-margin-block-start:18px}
+.equation-ref:focus-visible,.equation-target:focus{outline:2px solid currentColor;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css"></head>
 <body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
@@ -191,7 +195,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="19,20" title="Филиппов, 2-е изд., 2007 · § 2, п. 4, кн. с. 18–19 (PDF с. 19–20)">Филиппов: § 2, п. 4 (линейное уравнение)</a></p>
 <div class="f">
 <p>Линейные уравнения — это те, в которые $y$ и $y'$ входят линейно, то есть в первой степени. Они приводятся к виду</p>
-$$y'=a(x)y+b(x). \tag{7}$$
+<div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)">$$y'=a(x)y+b(x). \tag{7}$$</div>
 </div>
 <div class="proof-idea">
 <ol>
@@ -202,14 +206,14 @@ $$y'=a(x)y+b(x). \tag{7}$$
 </div>
 <div class="proof-with-notes"><div class="pf">
 <p>Чтобы решить это уравнение, сначала решаем уравнение<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup></p>
-$$y'=a(x)y. \tag{8}$$
+<div class="equation-target" data-equation-target="8" tabindex="-1" role="group" aria-label="Формула (8)">$$y'=a(x)y. \tag{8}$$</div>
 <p>Разделяя переменные, как в (3), получаем</p>
 $$\frac{y'}y=a(x),\qquad \int\frac{y'}y\,dx=\int a(x)\,dx+c_1,$$
 $$\ln|y|=\int a(x)\,dx+c_1,\qquad |y|=e^{c_1}\varphi(x),$$
-<p>где $\varphi(x)=e^{\int a(x)\,dx}$. Значит, $y=\pm e^{c_1}\varphi(x)=c\varphi(x)$ — решение уравнения (8). Здесь $c$ — любое. Значение $c=0$ дает решение $y=0$, которое было потеряно при делении на $y$.</p>
-<p>Теперь ищем решение уравнения (7) методом вариации постоянных. Заменяем постоянную $c$ на пока неизвестную функцию $c(x)$. Подставляя $y=c(x)\varphi(x)$ в (7), получаем</p>
-$$c'\varphi+c\varphi'=a(x)c\varphi+b(x). \tag{9}$$
-<p>Так как $y=\varphi(x)$ — решение уравнения (8), то $\varphi'=a(x)\varphi$, и из (9) имеем $c'\varphi=b(x)$. Находим $c'(x)$, затем $c(x)$, и получаем решение $y=c(x)\varphi(x)$ уравнения (7).</p>
+<p>где $\varphi(x)=e^{\int a(x)\,dx}$. Значит, $y=\pm e^{c_1}\varphi(x)=c\varphi(x)$ — решение уравнения <button type="button" class="equation-ref" data-equation-ref="8" aria-label="Перейти к формуле (8)">(8)</button>. Здесь $c$ — любое. Значение $c=0$ дает решение $y=0$, которое было потеряно при делении на $y$.</p>
+<p>Теперь ищем решение уравнения <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> методом вариации постоянных. Заменяем постоянную $c$ на пока неизвестную функцию $c(x)$. Подставляя $y=c(x)\varphi(x)$ в <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button>, получаем</p>
+<div class="equation-target" data-equation-target="9" tabindex="-1" role="group" aria-label="Формула (9)">$$c'\varphi+c\varphi'=a(x)c\varphi+b(x). \tag{9}$$</div>
+<p>Так как $y=\varphi(x)$ — решение уравнения <button type="button" class="equation-ref" data-equation-ref="8" aria-label="Перейти к формуле (8)">(8)</button>, то $\varphi'=a(x)\varphi$, и из <button type="button" class="equation-ref" data-equation-ref="9" aria-label="Перейти к формуле (9)">(9)</button> имеем $c'\varphi=b(x)$. Находим $c'(x)$, затем $c(x)$, и получаем решение $y=c(x)\varphi(x)$ уравнения <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button>.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Условия на коэффициенты</h4><p>Пусть коэффициенты $a(x)$ и $b(x)$ непрерывны на рассматриваемом интервале.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
@@ -219,7 +223,7 @@ $$c'\varphi+c\varphi'=a(x)c\varphi+b(x). \tag{9}$$
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="20,21" title="Филиппов, 2-е изд., 2007 · § 2, п. 5, кн. с. 19–20 (PDF с. 20–21)">Филиппов: § 2, п. 5 (Бернулли)</a></p>
 <div class="f">
 <p>Уравнения Бернулли — это те, которые можно записать в виде</p>
-$$y'=a(x)y+b(x)y^\alpha\qquad(\alpha\ne0,\ \alpha\ne1). \tag{10}$$
+<div class="equation-target" data-equation-target="10" tabindex="-1" role="group" aria-label="Формула (10)">$$y'=a(x)y+b(x)y^\alpha\qquad(\alpha\ne0,\ \alpha\ne1). \tag{10}$$</div>
 <p>При $\alpha=0$ и $\alpha=1$ это уравнение — линейное.</p>
 </div>
 <div class="proof-idea">
@@ -230,7 +234,7 @@ $$y'=a(x)y+b(x)y^\alpha\qquad(\alpha\ne0,\ \alpha\ne1). \tag{10}$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Чтобы решить уравнение (10), надо обе его части разделить на $y^\alpha$<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup></p>
+<p>Чтобы решить уравнение <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, надо обе его части разделить на $y^\alpha$<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup></p>
 $$y^{-\alpha}y'=a(x)y^{1-\alpha}+b(x)$$
 <p>и ввести новую искомую функцию $z=y^{1-\alpha}$. Тогда</p>
 $$z'=(1-\alpha)y^{-\alpha}y',$$
@@ -297,10 +301,12 @@ $$\|w(\tau)\|\le\int_0^\tau\|A(t_0-r)\|\,\|w(r)\|\,dr.$$
 <p class="source"><b>Источник:</b> Здесь другой вариант доказательства. Для сверки: <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="79,89" title="Филиппов, 2-е изд., 2007 · § 10, теорема 7, кн. с. 88 (PDF с. 89) · § 9, теорема 5, кн. с. 78 (PDF с. 79)">Филиппов: § 9, теорема 5; § 10, теорема 7</a></p>
 <div class="f">
 <h5>1. Одно линейное уравнение (теорема 7)</h5>
-<p>Пусть коэффициенты $a_1,\ldots,a_n$ и правая часть $f$ непрерывны на интервале $(a,b)$. Общее решение линейного неоднородного уравнения (14)</p>
-$$y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=f(t)$$
-<p>равно сумме одного фиксированного частного решения $y_{\text{ч}}$ и общего решения $u_{\text{общ. одн.}}$ соответствующего однородного уравнения (18), где правая часть равна нулю:</p>
-$$y_{\text{общ. неодн.}}=y_{\text{ч}}+u_{\text{общ. одн.}}. \tag{28}$$
+<p>Пусть коэффициенты $a_1,\ldots,a_n$ и правая часть $f$ непрерывны на интервале $(a,b)$. Общее решение линейного неоднородного уравнения <button type="button" class="equation-ref" data-equation-ref="14" aria-label="Перейти к формуле (14)">(14)</button></p>
+<div class="equation-target" data-equation-target="14" tabindex="-1" role="group" aria-label="Формула (14)">$$y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=f(t)\tag{14}$$</div>
+<p>равно сумме одного фиксированного частного решения $y_{\text{ч}}$ и общего решения $u_{\text{общ. одн.}}$ соответствующего однородного уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к формуле (18)">(18)</button>. В нормированном виде оно записывается так:</p>
+<div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Формула (18)">$$u^{(n)}+a_1(t)u^{(n-1)}+\dots+a_n(t)u=0.\tag{18}$$</div>
+<p>Итак, общее решение неоднородного уравнения имеет вид</p>
+<div class="equation-target" data-equation-target="28" tabindex="-1" role="group" aria-label="Формула (28)">$$y_{\text{общ. неодн.}}=y_{\text{ч}}+u_{\text{общ. одн.}}. \tag{28}$$</div>
 <h5>2. Линейная система в матричном виде (теорема 5)</h5>
 <p>Пусть матрица $A(t)$ размера $n\times n$ и вектор-функция $f(t)$ непрерывны на интервале $(a,b)$. Общее решение линейной неоднородной системы</p>
 $$\dot x=A(t)x+f(t),\qquad x(t)\in\mathbb R^n,$$
@@ -338,7 +344,7 @@ $$\begin{aligned}
 &=A(t)(v-\varphi)=A(t)u.
 \end{aligned}$$
 <p>Значит, любое решение имеет вид $v=\varphi+u$, где $u$ — решение однородной системы. Если $X(t)$ — её фундаментальная матрица, то общее решение записывается как $x(t)=\varphi(t)+X(t)c$, где $c$ — произвольный постоянный вектор.</p>
-<p>Одно уравнение порядка $n$ получается как частный случай: достаточно взять $x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}$<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: переход от уравнения к системе">2</button></sup>. Первая компонента суммы векторов даёт формулу (28).</p>
+<p>Одно уравнение порядка $n$ получается как частный случай: достаточно взять $x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}$<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: переход от уравнения к системе">2</button></sup>. Первая компонента суммы векторов даёт формулу <button type="button" class="equation-ref" data-equation-ref="28" aria-label="Перейти к формуле (28)">(28)</button>.</p>
 </div>
 <div class="proof-note-bank" hidden>
 <section data-note="1"><h4>Почему $L$ линейный?</h4><p>$L$ — сокращение для левой части уравнения, а не новый метод решения. Для констант $\alpha,\beta$ имеем $L[\alpha v+\beta w]=\alpha L[v]+\beta L[w]$: производная суммы равна сумме производных, а коэффициенты $a_i(t)$ одинаковы для всех функций, к которым применяется оператор.</p></section>
@@ -417,22 +423,22 @@ $$W(t)=\begin{vmatrix}y_1&amp;\ldots&amp;y_n\\ y'_1&amp;\ldots&amp;y'_n\\ \vdots
 <p>При замене (15) детерминант (23) переходит в детерминант Вронского для $n$ вектор-функций (§ 9). По лемме 5<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> эта замена сохраняет линейную зависимость (или независимость) решений, поэтому из свойств решений системы (пункты 2–4 § 9) следуют подобные свойства решений уравнения (18).</p>
 <h5>§ 9. Доказательство леммы 3<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup></h5>
 <p>Пусть $W(t_1)=0$. Из алгебры известно, что тогда столбцы детерминанта, то есть векторы $x^1(t_1),\ldots,x^n(t_1)$ линейно зависимы. Значит, существуют такие числа $c_1,\ldots,c_n$, из которых хоть одно не равно нулю, что</p>
-$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0. \tag{6}$$
+<div class="equation-target" data-equation-target="6" tabindex="-1" role="group" aria-label="Формула (6)">$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0. \tag{6}$$</div>
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
-$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t). \tag{7}$$
-<p>Она является решением системы $x'=A(t)x$. В силу (6) $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По теореме единственности<sup><button type="button" class="proof-footnote" data-proof-note="3" aria-label="Пояснение 3">3</button></sup> имеем $x(t)=z(t)\equiv0$. Итак, функция (7) всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
+<div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)">$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t). \tag{7}$$</div>
+<p>Она является решением системы $x'=A(t)x$. В силу <button type="button" class="equation-ref" data-equation-ref="6" aria-label="Перейти к формуле (6)">(6)</button> $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По теореме единственности<sup><button type="button" class="proof-footnote" data-proof-note="3" aria-label="Пояснение 3">3</button></sup> имеем $x(t)=z(t)\equiv0$. Итак, функция <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Лемма 5: переход к системе</h4><p><b>Лемма 5 (§ 10, с. 82–83).</b> При переходе от решения $y$ уравнения порядка $n$ к вектору $x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}$ линейная зависимость и независимость решений сохраняются. Действительно, постоянная линейная комбинация скалярных решений, равная нулю, после дифференцирования до порядка $n-1$ даёт нулевую комбинацию векторов; обратно достаточно взять первые координаты.</p></section><section data-note="2"><h4>Лемма 3: формулировка</h4><p><b>Лемма 3 (§ 9, с. 72).</b> Если вронскиан $n$ решений однородной линейной системы с непрерывной матрицей равен нулю хотя бы в одной точке, то решения линейно зависимы и $W(t)\equiv0$. Следовательно, для линейно независимых решений $W(t)\ne0$ всюду.</p></section><section data-note="3"><h4>Теорема 1: единственность</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Формула Лиувилля и Остроградского" id="qk8" data-star="1" data-name="Формула Лиувилля и Остроградского">
 <header><span class="num">К8</span><h4>Формула Лиувилля и Остроградского</h4><span class="tags">лекция 6</span></header>
 <details class="ans"><summary>Ответ</summary>
-<p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="73,77,78,79,87" title="Филиппов, 2-е изд., 2007 · § 9, теорема 4, кн. с. 77–78 (PDF с. 78–79) · § 10, формула (24), кн. с. 86 (PDF с. 87) · § 9, леммы 3–4, кн. с. 72, 76–77 (PDF с. 73, 77–78)">Филиппов: § 9, леммы 3–4 и теорема 4; § 10, формула (24)</a></p>
+<p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="73,77,78,79,87" title="Филиппов, 2-е изд., 2007 · § 9, теорема 4, кн. с. 77–78 (PDF с. 78–79) · § 10, формула (24), кн. с. 86 (PDF с. 87) · § 9, леммы 3–4, кн. с. 72, 76–77 (PDF с. 73, 77–78)">Филиппов: § 9, леммы 3–4 и теорема 4; § 10, формула <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button></a></p>
 <div class="f">
 <p><b>Теорема 4 (формула Лиувилля и Остроградского).</b> Пусть $W(t)$ — вронскиан любых $n$ решений системы</p>
-$$x'_i=a_{i1}(t)x_1+\ldots+a_{in}(t)x_n,\qquad i=1,\ldots,n. \tag{10}$$
+<div class="equation-target" data-equation-target="10" tabindex="-1" role="group" aria-label="Формула (10)">$$x'_i=a_{i1}(t)x_1+\ldots+a_{in}(t)x_n,\qquad i=1,\ldots,n. \tag{10}$$</div>
 <p>Тогда для любых $t_0,t\in(\alpha,\beta)$</p>
-$$W(t)=W(t_0)e^{\int_{t_0}^t s(\tau)\,d\tau},\qquad s(\tau)=\sum_{i=1}^{n}a_{ii}(\tau). \tag{11}$$
+<div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)">$$W(t)=W(t_0)e^{\int_{t_0}^t s(\tau)\,d\tau},\qquad s(\tau)=\sum_{i=1}^{n}a_{ii}(\tau). \tag{11}$$</div>
 </div>
 <div class="proof-idea">
 <ol>
@@ -442,16 +448,16 @@ $$W(t)=W(t_0)e^{\int_{t_0}^t s(\tau)\,d\tau},\qquad s(\tau)=\sum_{i=1}^{n}a_{ii}
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Столбцы детерминанта $W(t)$ — решения системы (10). По лемме 4<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы (10), то $i$-я строка в $D_i$ есть</p>
+<p>Столбцы детерминанта $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По лемме 4<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
 $$\sum_{k=1}^na_{ik}x_k^1\ \ldots\ \sum_{k=1}^na_{ik}x_k^n,$$
 <p>а остальные строки остаются те же, что в $W(t)$. Вычитаем из этой строки первую, умноженную на $a_{i1}$, вторую, умноженную на $a_{i2}$, и т. д. до $(i-1)$-й; далее $(i+1)$-ю строку, умноженную на $a_{i,i+1}$, $\ldots$, $n$-ю, умноженную на $a_{in}$. От этого величина детерминанта $D_i$ не меняется. Тогда $i$-я строка принимает вид</p>
 $$a_{ii}x_i^1\ \ldots\ a_{ii}x_i^n.$$
 <p>Вынося множитель $a_{ii}$, находим, что $D_i=a_{ii}W(t)$. Тогда</p>
 $$W'(t)=a_{11}W(t)+a_{22}W(t)+\ldots+a_{nn}W(t)=s(t)W(t),$$
-<p>$s(t)$ то же, что в (11). Из уравнения $W'(t)=s(t)W(t)$ получаем следующее, учитывая лемму 3<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup>. Если $W(t_0)=0$, то $W(t)\equiv0$; если $W(t_0)\ne0$, то $W(t)\ne0$, $W'(t)/W(t)=s(t)$. Интегрируя обе части равенства от $t_0$ до $t$ и освобождаясь от логарифмов, получаем (11).</p>
+<p>$s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Из уравнения $W'(t)=s(t)W(t)$ получаем следующее, учитывая лемму 3<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup>. Если $W(t_0)=0$, то $W(t)\equiv0$; если $W(t_0)\ne0$, то $W(t)\ne0$, $W'(t)/W(t)=s(t)$. Интегрируя обе части равенства от $t_0$ до $t$ и освобождаясь от логарифмов, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
 <h5>§ 10. Формула для решений уравнения (18)</h5>
-$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}. \tag{24}$$
-<p>Вронскиан $W(t)$ для решений уравнения (18) тот же, что для решений системы (16) с $f(t)=0$, а для системы справедлива формула (11). В системе (16) имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в (11) теперь $s(\tau)=-a_1(\tau)/a_0(\tau)$, и из (11) следует (24).</p>
+<div class="equation-target" data-equation-target="24" tabindex="-1" role="group" aria-label="Формула (24)">$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}. \tag{24}$$</div>
+<p>Вронскиан $W(t)$ для решений уравнения (18) тот же, что для решений системы (16) с $f(t)=0$, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе (16) имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> теперь $s(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Лемма 4: производная определителя</h4><p><b>Лемма 4 (§ 9, правило дифференцирования детерминанта).</b> Если $D(t)$ — определитель с дифференцируемыми элементами, то $D'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка. Это следует из правила производной произведения в разложении определителя по перестановкам.</p></section><section data-note="2"><h4>Лемма 3: вронскиан</h4><p><b>Лемма 3 (§ 9, с. 72).</b> Если вронскиан $n$ решений однородной линейной системы с непрерывной матрицей равен нулю хотя бы в одной точке, то решения линейно зависимы и $W(t)\equiv0$. Следовательно, для линейно независимых решений $W(t)\ne0$ всюду.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
@@ -560,8 +566,10 @@ $$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\ldots+a_n(t)y=0$$
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="70,73,79,80" title="Филиппов, 2-е изд., 2007 · § 9, лемма 3, кн. с. 72 (PDF с. 73) · § 9, теорема 5, кн. с. 78–79 (PDF с. 79–80) · § 9, теорема 1, кн. с. 69 (PDF с. 70)">Филиппов: § 9, теоремы 1, 5 и лемма 3</a></p>
 <div class="f">
-<p><b>Теорема 5.</b> Общее решение линейной неоднородной системы (2) есть сумма ее частного решения и общего решения линейной однородной системы $u'=A(t)u$, то есть</p>
-$$x_{\text{общ. неодн.}}=x_{\text{частн. неодн.}}+u_{\text{общ. одн.}}. \tag{12}$$
+<p><b>Теорема 5.</b> Общее решение линейной неоднородной системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button></p>
+<div class="equation-target" data-equation-target="2" tabindex="-1" role="group" aria-label="Формула (2)">$$x'=A(t)x+f(t)\tag{2}$$</div>
+<p>есть сумма ее частного решения и общего решения линейной однородной системы $u'=A(t)u$, то есть</p>
+<div class="equation-target" data-equation-target="12" tabindex="-1" role="group" aria-label="Формула (12)">$$x_{\text{общ. неодн.}}=x_{\text{частн. неодн.}}+u_{\text{общ. одн.}}. \tag{12}$$</div>
 <p><b>Лемма 3.</b> Если вектор-функции $x^1,\ldots,x^n$ являются решениями системы $x'=A(t)x$ с непрерывной матрицей $A(t)$, и их вронскиан $W$ равен нулю хотя бы при одном значении $t$, то эти вектор-функции линейно зависимы, и $W(t)\equiv0$.</p>
 </div>
 <div class="proof-idea">
@@ -573,13 +581,13 @@ $$x_{\text{общ. неодн.}}=x_{\text{частн. неодн.}}+u_{\text{о�
 </div>
 <div class="proof-with-notes"><div class="pf">
 <h5>Теорема 5</h5>
-<p>Сумма решений неоднородной и однородной линейных систем есть решение неоднородной системы. Поэтому формула (12) представляет только решения неоднородной системы (2). Покажем, что эта формула содержит все решения. Пусть $v$ — любое решение системы (2), а $w$ — ее частное решение, входящее в формулу (12). Тогда $v-w$ есть решение однородной системы, значит $v-w$ содержится в $u_{\text{общ. одн.}}$. Поэтому $v$ содержится в сумме $w+u_{\text{общ. одн.}}$, стоящей в правой части (12).</p>
+<p>Сумма решений неоднородной и однородной линейных систем есть решение неоднородной системы. Поэтому формула <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button> представляет только решения неоднородной системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button>. Покажем, что эта формула содержит все решения. Пусть $v$ — любое решение системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button>, а $w$ — ее частное решение, входящее в формулу <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button>. Тогда $v-w$ есть решение однородной системы, значит $v-w$ содержится в $u_{\text{общ. одн.}}$. Поэтому $v$ содержится в сумме $w+u_{\text{общ. одн.}}$, стоящей в правой части <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button>.</p>
 <h5>Лемма 3</h5>
 <p>Пусть $W(t_1)=0$. Из алгебры известно, что тогда столбцы детерминанта, то есть векторы $x^1(t_1),\ldots,x^n(t_1)$ линейно зависимы. Значит, существуют такие числа $c_1,\ldots,c_n$, из которых хоть одно не равно нулю, что</p>
-$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0. \tag{6}$$
+<div class="equation-target" data-equation-target="6" tabindex="-1" role="group" aria-label="Формула (6)">$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0. \tag{6}$$</div>
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
-$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t). \tag{7}$$
-<p>Она является решением системы $x'=A(t)x$. В силу (6) $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По теореме единственности<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> имеем $x(t)=z(t)\equiv0$. Итак, функция (7) всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
+<div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)">$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t). \tag{7}$$</div>
+<p>Она является решением системы $x'=A(t)x$. В силу <button type="button" class="equation-ref" data-equation-ref="6" aria-label="Перейти к формуле (6)">(6)</button> $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По теореме единственности<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> имеем $x(t)=z(t)\equiv0$. Итак, функция <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 1: единственность</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
@@ -602,9 +610,9 @@ $$x(t)=c_1x^1(t)+\ldots+c_nx^n(t). \tag{7}$$
 <h5>§ 9. Доказательство леммы 1</h5>
 <p>Докажем б). Пусть функции $u,v,g,h$ вещественны и</p>
 $$(u+iv)'=A(t)(u+iv)+g(t)+ih(t).$$
-<p>Отделяя вещественную и мнимую части, получаем (3):</p>
-$$u'=A(t)u+g(t),\qquad v'=A(t)v+h(t). \tag{3}$$
-<p>При $g=h=0$ из утверждения б) следует а). Умножая на $i$ второе уравнение в (3) и складывая с первым, получаем в).</p>
+<p>Отделяя вещественную и мнимую части, получаем <button type="button" class="equation-ref" data-equation-ref="3" aria-label="Перейти к формуле (3)">(3)</button>:</p>
+<div class="equation-target" data-equation-target="3" tabindex="-1" role="group" aria-label="Формула (3)">$$u'=A(t)u+g(t),\qquad v'=A(t)v+h(t). \tag{3}$$</div>
+<p>При $g=h=0$ из утверждения б) следует а). Умножая на $i$ второе уравнение в <button type="button" class="equation-ref" data-equation-ref="3" aria-label="Перейти к формуле (3)">(3)</button> и складывая с первым, получаем в).</p>
 <h5>§ 14. Доказательство леммы 9</h5>
 <p>Имеем $Av^1=\lambda_1v^1$. Равенство не нарушится, если в нем $\lambda_1$ и координаты вектора $v^1$ заменить сопряженными: $A\overline{v^1}=\overline{\lambda_1}\overline{v^1}$, то есть $Av^2=\lambda_2v^2$.</p>
 <p>Для вещественного $\lambda_p$ координаты собственного вектора определяются из системы $(A-\lambda_pE)v=0$ с $\det(A-\lambda_pE)=0$ и вещественными коэффициентами, поэтому вектор $v$ можно взять вещественным и $v\ne0$.</p>
@@ -645,11 +653,11 @@ $$y(t)=e^{tA}x=x_1\psi^1(t)+\ldots+x_n\psi^n(t),$$
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="139,140,141" title="Филиппов, 2-е изд., 2007 · § 15, леммы 10–11 и свойства 1–2, кн. с. 138–140 (PDF с. 139–141)">Филиппов: § 15, леммы 10–11 и свойства 1–2</a></p>
 <div class="f">
 <p><b>Лемма 11.</b> Для любой квадратной матрицы $A$ и любого $t_1&gt;0$ ряд</p>
-$$E+tA+\frac{t^2A^2}{2!}+\ldots+\frac{t^mA^m}{m!}+\ldots \tag{81}$$
+<div class="equation-target" data-equation-target="81" tabindex="-1" role="group" aria-label="Формула (81)">$$E+tA+\frac{t^2A^2}{2!}+\ldots+\frac{t^mA^m}{m!}+\ldots \tag{81}$$</div>
 <p>сходится абсолютно и равномерно в круге $|t|\le t_1$ комплексной плоскости.</p>
 <p>Показательной функцией $e^A$ матрицы $A$ называется сумма ряда</p>
 $$e^A=E+\frac{1}{1!}A+\frac{1}{2!}A^2+\frac{1}{3!}A^3+\ldots, \tag{82}$$
-<p>следовательно, сумма ряда (81) равна $e^{tA}$.</p>
+<p>следовательно, сумма ряда <button type="button" class="equation-ref" data-equation-ref="81" aria-label="Перейти к формуле (81)">(81)</button> равна $e^{tA}$.</p>
 </div>
 <div class="proof-idea">
 <ol>
@@ -663,10 +671,10 @@ $$\left\|\frac{t^mA^m}{m!}\right\|\le\frac{t_1^m\|A\|^m}{m!}=a_m,\qquad \sum_{m=
 <p>и доказываемое утверждение следует из леммы 10<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>.</p>
 <h5>Свойства показательной функции матрицы</h5>
 <p>$1^\circ$ Если $AB=BA$, то $e^{A+B}=e^A\cdot e^B$. В самом деле</p>
-$$e^Ae^B=\left(E+\frac{1}{1!}A+\frac{1}{2!}A^2+\ldots\right)\left(E+\frac{1}{1!}B+\frac{1}{2!}B^2+\ldots\right)=\sum_{k,m=0}^{\infty}c_{km}A^kB^m, \tag{83}$$
-$$e^{A+B}=E+\frac{1}{1!}(A+B)+\frac{1}{2!}(A+B)^2+\ldots=\sum_{k,m=0}^{\infty}d_{km}A^kB^m, \tag{84}$$
-<p>так как $(A+B)(A+B)=A^2+AB+BA+B^2=A^2+2AB+B^2$ и т. п. Если $A$ и $B$ — числа, то $e^A\cdot e^B=e^{A+B}$. Одна и та же функция не может разлагаться в два разных степенных ряда, поэтому $c_{km}=d_{km}$ для всех $k$ и $m$. Если $A$ и $B$ — матрицы, то $c_{km}$ и $d_{km}$ те же, поэтому выражения (83) и (84) также равны.</p>
-<p>$2^\circ$ Имеем $\frac{d}{dt}e^{tA}=Ae^{tA}$. В самом деле, дифференцируя почленно ряд (81), получаем</p>
+<div class="equation-target" data-equation-target="83" tabindex="-1" role="group" aria-label="Формула (83)">$$e^Ae^B=\left(E+\frac{1}{1!}A+\frac{1}{2!}A^2+\ldots\right)\left(E+\frac{1}{1!}B+\frac{1}{2!}B^2+\ldots\right)=\sum_{k,m=0}^{\infty}c_{km}A^kB^m, \tag{83}$$</div>
+<div class="equation-target" data-equation-target="84" tabindex="-1" role="group" aria-label="Формула (84)">$$e^{A+B}=E+\frac{1}{1!}(A+B)+\frac{1}{2!}(A+B)^2+\ldots=\sum_{k,m=0}^{\infty}d_{km}A^kB^m, \tag{84}$$</div>
+<p>так как $(A+B)(A+B)=A^2+AB+BA+B^2=A^2+2AB+B^2$ и т. п. Если $A$ и $B$ — числа, то $e^A\cdot e^B=e^{A+B}$. Одна и та же функция не может разлагаться в два разных степенных ряда, поэтому $c_{km}=d_{km}$ для всех $k$ и $m$. Если $A$ и $B$ — матрицы, то $c_{km}$ и $d_{km}$ те же, поэтому выражения <button type="button" class="equation-ref" data-equation-ref="83" aria-label="Перейти к формуле (83)">(83)</button> и <button type="button" class="equation-ref" data-equation-ref="84" aria-label="Перейти к формуле (84)">(84)</button> также равны.</p>
+<p>$2^\circ$ Имеем $\frac{d}{dt}e^{tA}=Ae^{tA}$. В самом деле, дифференцируя почленно ряд <button type="button" class="equation-ref" data-equation-ref="81" aria-label="Перейти к формуле (81)">(81)</button>, получаем</p>
 $$A+\frac{t}{1!}A^2+\frac{t^2}{2!}A^3+\ldots=A\left(E+\frac{t}{1!}A+\frac{t^2}{2!}A^2+\ldots\right)=Ae^{tA}.$$
 <p>Левый ряд равномерно сходится в любом круге $|t|\le t_1$, так как</p>
 $$\left\|\frac{t^mA^{m+1}}{m!}\right\|\le\|A\|a_m,\qquad \sum_{m=1}^\infty \|A\|a_m&lt;\infty$$
@@ -699,11 +707,11 @@ $$\left\|\frac{t^mA^{m+1}}{m!}\right\|\le\|A\|a_m,\qquad \sum_{m=1}^\infty \|A\|
 </div>
 <div class="proof-with-notes"><div class="pf">
 <p>По теореме 16 § 14<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> любое решение имеет вид (75) § 14, то есть в векторной записи</p>
-$$x=\mathcal P_1(t)e^{\lambda_1t}+\ldots+\mathcal P_m(t)e^{\lambda_mt}, \tag{11}$$
+<div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)">$$x=\mathcal P_1(t)e^{\lambda_1t}+\ldots+\mathcal P_m(t)e^{\lambda_mt}, \tag{11}$$</div>
 <p>где $\mathcal P_j(t)$ — многочлен степени не выше $k_j-1$, $k_j$ — размер наибольшей из жордановых клеток, содержащих $\lambda_j$; коэффициенты многочленов могут быть комплексными; для вещественных решений сопряжённые слагаемые объединяются. При $\lambda=\alpha+\beta i$</p>
 $$\mathcal P(t)e^{\lambda t}=\mathcal P(t)e^{\alpha t}(\cos\beta t+i\sin\beta t),\qquad |\cos\beta t+i\sin\beta t|\equiv1.$$
 <p>Если $\alpha&lt;0$, то $e^{\alpha t}\to0$ ($t\to\infty$) и, как известно из курса математического анализа, $\mathcal P(t)e^{\alpha t}\to0$. Поэтому в случае 1) каждое решение стремится к нулю при $t\to\infty$, значит, ограничено при $0\le t&lt;\infty$. Тогда и фундаментальная матрица $X(t)$, столбцы которой — решения, и $X(0)=E$, тоже ограничена, $\|X(t)\|\le m$ ($0\le t&lt;\infty$), и $\|X(t)\|\to0$ ($t\to\infty$). Для любого решения имеем $x(t)=X(t)x(0)$. Поэтому из $|x(0)|&lt;\delta=\varepsilon/m$ следует $|x(t)|\le\|X(t)\|\cdot|x(0)|&lt;\varepsilon$ ($0\le t&lt;\infty$), кроме того, $x(t)\to0$ при $t\to\infty$. Нулевое решение асимптотически устойчиво.</p>
-<p>В случае 2) те слагаемые в (11), в которых $\operatorname{Re}\lambda_j&lt;0$, ограничены при $0\le t&lt;\infty$, как в случае 1). Слагаемые с $\operatorname{Re}\lambda_j=0$ имеют многочлены нулевой степени, то есть константы, и тоже ограничены. Опять все решения ограничены, и в силу тех же оценок, что выше, нулевое решение устойчиво.</p>
+<p>В случае 2) те слагаемые в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>, в которых $\operatorname{Re}\lambda_j&lt;0$, ограничены при $0\le t&lt;\infty$, как в случае 1). Слагаемые с $\operatorname{Re}\lambda_j=0$ имеют многочлены нулевой степени, то есть константы, и тоже ограничены. Опять все решения ограничены, и в силу тех же оценок, что выше, нулевое решение устойчиво.</p>
 <p>В случае 3) при наличии хотя бы одного $\lambda_j=\alpha+\beta i$ с $\alpha&gt;0$ имеется решение вида $x(t)=e^{\lambda_jt}v$, где $v$ — собственный вектор для этого $\lambda_j$. Так как $e^{\alpha t}\to\infty$ ($t\to\infty$), $|e^{i\beta t}|=1$, то это решение неограниченно при $0\le t&lt;\infty$. Если матрица $A$ вещественная и $\beta\ne0$, то решение $x(t)$ комплексное, но $\operatorname{Re}x(t)$ и $\operatorname{Im}x(t)$ — вещественные решения, из которых хотя бы одно неограниченно. Пусть $\delta&gt;0$ любое и $c=\delta/(2|x(0)|)$. Тогда для решения $x_1(t)=cx(t)$ имеем $|x_1(0)|=\delta/2$; $x_1(t)$ неограниченно при $0\le t&lt;\infty$. Нулевое решение неустойчиво.</p>
 <p>Если же нет $\lambda_j$ с $\operatorname{Re}\lambda_j&gt;0$, но есть $\lambda$ с $\operatorname{Re}\lambda=0$ и жордановой клеткой размера $k\ge2$, то из формул, дающих решение системы (73) § 14 с жордановой клеткой, следует, что существует решение вида $y=\mathcal P(t)e^{\lambda t}$, где $\mathcal P(t)$ — многочлен степени $k-1\ge1$ со старшим коэффициентом, не равным нулю. Так как здесь $|e^{\lambda t}|=1$, то это решение неограниченно, и нулевое решение неустойчиво, как выше.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 16: жордановы клетки</h4><p><b>Используемый результат теоремы 16 (§ 14).</b> Для системы с постоянной матрицей решения строятся из экспонент $e^{\lambda t}$, умноженных на векторные многочлены; степень определяется размерами жордановых клеток. В клетке размера $k$ достигается степень $k-1$ (берём начальный вектор в конце жордановой цепочки). Именно это позволяет отличить ограниченные решения от неограниченных при $\operatorname{Re}\lambda=0$.</p></section></div></div>
@@ -715,7 +723,7 @@ $$\mathcal P(t)e^{\lambda t}=\mathcal P(t)e^{\alpha t}(\cos\beta t+i\sin\beta t)
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="169,170,171,177,178,179,180" title="Филиппов, 2-е изд., 2007 · § 20, теорема 7, кн. с. 176–179 (PDF с. 177–180) · § 19, теоремы 3–4, кн. с. 168–170 (PDF с. 169–171)">Филиппов: § 19, теоремы 3–4; § 20, теорема 7</a>. На экзамен — формулировка.</p>
 <div class="f">
 <p><b>Теорема 7 (об устойчивости по первому приближению).</b> Рассмотрим систему</p>
-$$x'=Ax+\varphi(t,x),\qquad x\in\mathbb R^n. \tag{18}$$
+<div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Формула (18)">$$x'=Ax+\varphi(t,x),\qquad x\in\mathbb R^n. \tag{18}$$</div>
 <p>Пусть при $t\ge0$, $|x|\le\rho_0$ функция $\varphi\in C^1$, $|\varphi(t,x)|\le\gamma(x)|x|$, $\gamma(x)\to0$ ($x\to0$).</p>
 <ol>
 <li>Если матрица $A$ имеет все $\operatorname{Re}\lambda_j&lt;0$, то нулевое решение асимптотически устойчиво.</li>
@@ -735,32 +743,32 @@ $$x'=Ax+\varphi(t,x),\qquad x\in\mathbb R^n. \tag{18}$$
 <p>Оценим столбцы матрицы $e^{tA}$. Эта матрица — фундаментальная для системы $y'=Ay$, ее столбцы $\psi^1(t),\ldots,\psi^n(t)$ — решения этой системы. Каждое решение имеет вид (11). Пусть $\alpha&gt;0$ такое, что все $\operatorname{Re}\lambda_j&lt;-\alpha&lt;0$. Тогда $\operatorname{Re}\lambda_j+\alpha\le-\mu&lt;0$ для всех $j$; $\mathcal P_j(t)$ — многочлен, поэтому $|\mathcal P_j(t)e^{(\lambda_j+\alpha)t}|\le|\mathcal P_j(t)/e^{\mu t}|\to0$ при $t\to\infty$, значит, $|\mathcal P_j(t)e^{(\lambda_j+\alpha)t}|\le c_j$ ($0\le t&lt;\infty$), и</p>
 $$|\mathcal P_j(t)e^{\lambda_jt}|=|\mathcal P_j(t)e^{(\lambda_j+\alpha)t}|e^{-\alpha t}\le c_je^{-\alpha t}.$$
 <p>Поэтому при некотором $c=\mathrm{const}$ имеем оценку</p>
-$$|\psi^k(t)|\le ce^{-\alpha t}\qquad(k=1,\ldots,n). \tag{19}$$
+<div class="equation-target" data-equation-target="19" tabindex="-1" role="group" aria-label="Формула (19)">$$|\psi^k(t)|\le ce^{-\alpha t}\qquad(k=1,\ldots,n). \tag{19}$$</div>
 <p>Функцию Ляпунова возьмем в виде</p>
-$$v(x)=\int_0^\infty|e^{\tau A}x|^2\,d\tau. \tag{20}$$
+<div class="equation-target" data-equation-target="20" tabindex="-1" role="group" aria-label="Формула (20)">$$v(x)=\int_0^\infty|e^{\tau A}x|^2\,d\tau. \tag{20}$$</div>
 <p>Решение системы $y'=Ay$ с начальным условием $y(0)=x=(x_1,\ldots,x_n)^{\mathsf T}$ есть</p>
 $$y(t)=e^{tA}x=x_1\psi^1(t)+\ldots+x_n\psi^n(t),$$
 <p>так как $\psi^k(t)$ — решение, у которого $\psi^k(0)$ есть $k$-й столбец единичной матрицы. Поэтому</p>
 $$|e^{\tau A}x|^2=|y(\tau)|^2=y\cdot y=\sum_{i,j=1}^n d_{ij}(\tau)x_ix_j,\qquad d_{ij}(\tau)=\psi^i(\tau)\cdot\psi^j(\tau).$$
-<p>В силу (19) $|d_{ij}(\tau)|\le c^2e^{-2\alpha\tau}$. Пользуясь этим, из (20) получаем</p>
-$$v(x)=\sum_{i,j=1}^n b_{ij}x_ix_j,\qquad b_{ij}=\int_0^\infty d_{ij}(\tau)\,d\tau=b_{ji}. \tag{21}$$
-<p>В силу оценки функций $d_{ij}(\tau)$ интегралы от них, а значит и интеграл в (20), сходятся.</p>
+<p>В силу <button type="button" class="equation-ref" data-equation-ref="19" aria-label="Перейти к формуле (19)">(19)</button> $|d_{ij}(\tau)|\le c^2e^{-2\alpha\tau}$. Пользуясь этим, из <button type="button" class="equation-ref" data-equation-ref="20" aria-label="Перейти к формуле (20)">(20)</button> получаем</p>
+<div class="equation-target" data-equation-target="21" tabindex="-1" role="group" aria-label="Формула (21)">$$v(x)=\sum_{i,j=1}^n b_{ij}x_ix_j,\qquad b_{ij}=\int_0^\infty d_{ij}(\tau)\,d\tau=b_{ji}. \tag{21}$$</div>
+<p>В силу оценки функций $d_{ij}(\tau)$ интегралы от них, а значит и интеграл в <button type="button" class="equation-ref" data-equation-ref="20" aria-label="Перейти к формуле (20)">(20)</button>, сходятся.</p>
 <p>Найдем $dv/dt$ в силу системы $y'=Ay$. Имеем</p>
-$$\left.\frac{dv(x)}{dt}\right|_{y'=Ay}=\left.\frac{dv(y(t))}{dt}\right|_{t=0}=\left.\frac{d}{dt}\int_0^\infty|e^{\tau A}y(t)|^2\,d\tau\right|_{t=0}, \tag{22}$$
-<p>где $y(t)$ — решение системы $y'=Ay$ с начальным условием $y(0)=x$, то есть $y(t)=e^{tA}x$. Подынтегральное выражение равно $|e^{\tau A}e^{tA}x|^2=|e^{(\tau+t)A}x|^2$. Переходя от $\tau$ к $s=\tau+t$, получаем, что выражение (22) равно</p>
-$$\left.\frac{d}{dt}\int_t^\infty|e^{sA}x|^2\,ds\right|_{t=0}=-\left.|e^{tA}x|^2\right|_{t=0}=-|x|^2. \tag{23}$$
-<p>Теперь найдем $dv/dt$ в силу системы (18)</p>
+<div class="equation-target" data-equation-target="22" tabindex="-1" role="group" aria-label="Формула (22)">$$\left.\frac{dv(x)}{dt}\right|_{y'=Ay}=\left.\frac{dv(y(t))}{dt}\right|_{t=0}=\left.\frac{d}{dt}\int_0^\infty|e^{\tau A}y(t)|^2\,d\tau\right|_{t=0}, \tag{22}$$</div>
+<p>где $y(t)$ — решение системы $y'=Ay$ с начальным условием $y(0)=x$, то есть $y(t)=e^{tA}x$. Подынтегральное выражение равно $|e^{\tau A}e^{tA}x|^2=|e^{(\tau+t)A}x|^2$. Переходя от $\tau$ к $s=\tau+t$, получаем, что выражение <button type="button" class="equation-ref" data-equation-ref="22" aria-label="Перейти к формуле (22)">(22)</button> равно</p>
+<div class="equation-target" data-equation-target="23" tabindex="-1" role="group" aria-label="Формула (23)">$$\left.\frac{d}{dt}\int_t^\infty|e^{sA}x|^2\,ds\right|_{t=0}=-\left.|e^{tA}x|^2\right|_{t=0}=-|x|^2. \tag{23}$$</div>
+<p>Теперь найдем $dv/dt$ в силу системы <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к формуле (18)">(18)</button></p>
 $$\begin{aligned}
 \left.\frac{dv(x)}{dt}\right|_{(18)} &amp;=(\operatorname{grad}v(x))\cdot(Ax+\varphi(t,x))\\
 &amp;=(\operatorname{grad}v(x))\cdot Ax+(\operatorname{grad}v(x))\cdot\varphi(t,x).
 \end{aligned}$$
-<p>Первое слагаемое в силу (13) есть $\left.dv/dt\right|_{x'=Ax}$, значит, равно выражению (22) и (23).</p>
-<p>Оценим второе. Из (21) получаем, пользуясь неравенством Коши (§ 4) и считая $|b_{ij}|\le b$, $i,j=1,\ldots,n$,</p>
+<p>Первое слагаемое в силу (13) есть $\left.dv/dt\right|_{x'=Ax}$, значит, равно выражению <button type="button" class="equation-ref" data-equation-ref="22" aria-label="Перейти к формуле (22)">(22)</button> и <button type="button" class="equation-ref" data-equation-ref="23" aria-label="Перейти к формуле (23)">(23)</button>.</p>
+<p>Оценим второе. Из <button type="button" class="equation-ref" data-equation-ref="21" aria-label="Перейти к формуле (21)">(21)</button> получаем, пользуясь неравенством Коши (§ 4) и считая $|b_{ij}|\le b$, $i,j=1,\ldots,n$,</p>
 $$\frac{dv}{dx_i}=2\sum_{j=1}^n b_{ij}x_j,\qquad \left(\frac{dv}{dx_i}\right)^2\le4\sum_{j=1}^n b_{ij}^2\sum_{j=1}^n x_j^2\le4b^2n|x|^2.$$
 $$|\operatorname{grad}v(x)|^2=\sum_{i=1}^n\left(\frac{dv}{dx_i}\right)^2\le4b^2n^2|x|^2,\qquad |\varphi(t,x)|\le\gamma(x)|x|.$$
 <p>Поэтому</p>
 $$\left.\frac{dv(x)}{dt}\right|_{(18)}\le-|x|^2+2bn|x|\cdot\gamma(x)|x|\le-\tfrac12|x|^2$$
-<p>в той области, где $\gamma(x)\le1/(4bn)$. Кроме того, из (20) имеем $v(0)=0$, $v(x)&gt;0$ при $x\ne0$. Следовательно, $v(x)$ — функция Ляпунова для системы (18), и нулевое решение асимптотически устойчиво по теореме 4<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>.</p>
+<p>в той области, где $\gamma(x)\le1/(4bn)$. Кроме того, из <button type="button" class="equation-ref" data-equation-ref="20" aria-label="Перейти к формуле (20)">(20)</button> имеем $v(0)=0$, $v(x)&gt;0$ при $x\ne0$. Следовательно, $v(x)$ — функция Ляпунова для системы <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к формуле (18)">(18)</button>, и нулевое решение асимптотически устойчиво по теореме 4<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>.</p>
 <p>Доказательство утверждения 2) (о неустойчивости) не входит в программу курса. Оно имеется, например, в [28], стр. 262–264.</p>
 <p>Утверждение 3) о критических случаях подтверждается примером 10.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 4: критерий Ляпунова</h4><p><b>Теорема 4 (§ 19, критерий Ляпунова).</b> Если в окрестности нуля существует непрерывно дифференцируемая положительно определённая функция $v(x)$, а её производная вдоль решений удовлетворяет $\dot v\le-w(x)$ с непрерывной положительно определённой $w$, то нулевое решение асимптотически устойчиво. Здесь $w(x)=\tfrac12|x|^2$, поэтому критерий выполнен.</p></section></div></div>
@@ -1464,6 +1472,22 @@ const grid=()=>{
   const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
+
+document.addEventListener('click',e=>{
+ const ref=e.target.closest('button[data-equation-ref]');
+ if(!ref)return;
+ const scope=ref.closest('[data-book-card],#simpleReference');
+ if(!scope)return;
+ const target=[...scope.querySelectorAll('[data-equation-target]')]
+  .find(el=>el.dataset.equationTarget===ref.dataset.equationRef);
+ if(!target)return;
+ for(let el=target.parentElement;el&&el!==scope;el=el.parentElement){
+  if(el.tagName==='DETAILS')el.open=true;
+ }
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'center',behavior:smooth()});
+});
+
 const showT=()=>showEnhancedT();
 const all=()=>{['A','B','C','D'].forEach(ladder);show(1);show(2);grid();showT();};
 const tabs=[...document.querySelectorAll('[role=tab]')];
@@ -1563,8 +1587,8 @@ function showEnhancedT(){
  const t=TH.find(x=>x.id===curT)||TH[0],el=$('prob3');
  const d=theoremDim(t.id),hasProof=d==='proof',exam=mode==='exam';let done=false,unlocked=!exam;
  const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof);
- const assessment='<div class="u-grade"><b>Самооценка</b><p class="mode">Оцени весь ответ после сверки. «Самостоятельно» — только если полностью воспроизвёл до просмотра эталона.</p><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
- el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work"><p>Сначала попробуй '+(hasProof?'сформулировать и доказать':'сформулировать')+' на бумаге или устно. Если не знаешь материал, изучи эталон, затем начни новую попытку.</p>'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+(t.idea?details('Идея доказательства',t.idea):'')+reference+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
+ const assessment='<div class="u-grade"><b>Самооценка</b><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
+ el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+(t.idea?details('Идея доказательства',t.idea):'')+reference+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
  math(el);wireNotes(el,t.id);
  el.onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b||b.closest('.u-notes'))return;
