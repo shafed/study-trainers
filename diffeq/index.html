@@ -125,8 +125,8 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 <article class="prob" id="prob1" aria-live="polite"></article>
 <div class="ref">
   <section><h4>Способ 1: замена $t=\ln|x|$</h4>
-  <p>$\frac{d}{dx}=\frac1x\frac{d}{dt}$, поэтому $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, и уравнение становится
-  $$\ddot y+(a-1)\dot y+by=f(\operatorname{sgn}(x)e^t).$$
+  <p>При $x\ne0$ знак $\sigma=\operatorname{sgn}(x)$ фиксирован на каждом интервале, $x=\sigma e^t$. Имеем $\frac{d}{dx}=\frac1x\frac{d}{dt}$, поэтому $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, и уравнение становится
+  $$\ddot y+(a-1)\dot y+by=f(\sigma e^t),\qquad \sigma=\operatorname{sgn}(x).$$
   Корни $\lambda^2+(a-1)\lambda+b=0$ (то же, что $k(k-1)+ak+b=0$ при $y=|x|^k$):</p>
   <p>$k_1\ne k_2$ → $|x|^{k_1},|x|^{k_2}$; кратный $k$ → $|x|^k,\ |x|^k\ln|x|$; $\alpha\pm i\beta$ → $|x|^\alpha\cos(\beta\ln|x|),\ |x|^\alpha\sin(\beta\ln|x|)$.</p>
   </section>
@@ -715,20 +715,20 @@ $$e^{\alpha x}(\mathbf a\cos\beta x-\mathbf b\sin\beta x),\quad e^{\alpha x}(\ma
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="E" data-src="mix" data-t="Уравнение Эйлера" id="q21">
 <header><span class="num">21</span><h4>Однородное уравнение Эйлера (общий случай)</h4><span class="tags">алгоритм; понижение порядка — лекция 4, Лиувилль — лекция 6</span></header>
-<div class="recall"><p>Вспомни сам</p><ol><li>Замена $t=\ln|x|$: во что переходят $xy'$ и $x^2y''$, какое уравнение получается? Решения при кратном и комплексных корнях?</li><li>Как найти второе независимое решение, если известно одно решение?</li></ol></div>
+<div class="recall"><p>Вспомни сам</p><ol><li>Замена $x=e^t$: во что переходят $xy'$ и $x^2y''$, какое уравнение получается? Решения при кратном и комплексных корнях?</li><li>Как найти второе независимое решение, если известно одно решение?</li></ol></div>
 <details class="ans"><summary>Ответ</summary>
 <p><b>Источник:</b> <a href="https://djvu.online/file/5ajKi0yqEf74d">А. Ф. Филиппов, 2-е изд., 2007</a> · § 11, п. 5, уравнение Эйлера, кн. с. 108–109 (PDF с. 109–110) · § 10, п. 3, понижение порядка, кн. с. 87–88 (PDF с. 88–89).</p>
-<p>$x^2y''+axy'+by=0$, $x\ne0$. Решения ищутся отдельно на $(-\infty,0)$ и $(0,\infty)$; постоянные на них независимы.</p>
-<p><b>Способ 1 (метод Эйлера).</b> Замена $t=\ln|x|$, то есть $x=\pm e^t$ с фиксированным знаком на интервале: $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, получаем уравнение с постоянными коэффициентами $\ddot y+(a-1)\dot y+by=0$. Характеристическое уравнение: $k^2+(a-1)k+b=0$. Эквивалентно сразу подставить $y=|x|^k$.</p>
+<p>$x^2y''+axy'+by=0$, $x&gt;0$ (на $x&lt;0$ можно использовать $t=\ln|x|$).</p>
+<p><b>Способ 1 (метод Эйлера).</b> Замена $x=e^t$: $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, получаем уравнение с постоянными коэффициентами $\ddot y+(a-1)\dot y+by=0$. Характеристическое уравнение: $k^2+(a-1)k+b=0$. Эквивалентно сразу подставить $y=x^k$.</p>
 <div class="scroll"><table>
 <tr><th>Корни</th><th>Решения по $x$</th></tr>
-<tr><td>$k_1\ne k_2$ вещественные</td><td>$|x|^{k_1},\ |x|^{k_2}$</td></tr>
-<tr><td>$k$ кратный</td><td>$|x|^k,\ |x|^k\ln|x|$</td></tr>
-<tr><td>$\alpha\pm i\beta$</td><td>$|x|^\alpha\cos(\beta\ln|x|),\ |x|^\alpha\sin(\beta\ln|x|)$</td></tr>
+<tr><td>$k_1\ne k_2$ вещественные</td><td>$x^{k_1},\ x^{k_2}$</td></tr>
+<tr><td>$k$ кратный</td><td>$x^k,\ x^k\ln x$</td></tr>
+<tr><td>$\alpha\pm i\beta$</td><td>$x^\alpha\cos(\beta\ln x),\ x^\alpha\sin(\beta\ln x)$</td></tr>
 </table></div>
-<p><b>Способ 2 (понижение порядка в общем случае).</b> Если известно ненулевое решение $y_1=|x|^{k_1}$, делим уравнение на $x^2$. По формуле Абеля — Лиувилля $W=|x|^{-a}$ (с точностью до постоянного ненулевого множителя), поэтому
-$$y_2=y_1\int\frac{W}{y_1^2}\,dx=|x|^{k_1}\int |x|^{-a-2k_1}dx.$$
-Эквивалентно: $y=y_1u$, $u'=z$ — уравнение первого порядка для $z$. Например, $x^2y''-xy'+y=0$, $y_1=|x|$, $W=|x|$, $y_2=|x|\ln|x|$. Здесь знак интеграла на отрицательном интервале можно включить в постоянный множитель.</p>
+<p><b>Способ 2 (понижение порядка в общем случае).</b> Если известно ненулевое решение $y_1=x^{k_1}$, делим уравнение на $x^2$. По формуле Абеля — Лиувилля $W=x^{-a}$ (с точностью до постоянного ненулевого множителя), поэтому
+$$y_2=y_1\int\frac{W}{y_1^2}\,dx=x^{k_1}\int x^{-a-2k_1}dx.$$
+Эквивалентно: $y=y_1u$, $u'=z$ — уравнение первого порядка для $z$. Например, $x^2y''-xy'+y=0$, $y_1=x$, $W=x$, $y_2=x\ln x$.</p>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article></div>
