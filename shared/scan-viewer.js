@@ -1,0 +1,43 @@
+// Shared textbook scan dialog. Source links retain their normal href as fallback.
+const books={
+ '5ajKi0yqEf74d':{name:'Филиппов',folder:'jpg1',offset:1,max:242},
+ '4xdJjwkeLXujC':{name:'Фихтенгольц',folder:'jpg1',offset:1,max:465},
+ 'NGnF1PX5bb55s':{name:'Пискунов',folder:'jpg',offset:0,max:560},
+ 'Mli2uIpfPiihl':{name:'Кудрявцев',folder:'jpg',offset:0,max:400},
+ 'pFkSAmhejIbzU':{name:'Тихонов, Самарский',folder:'jpg',offset:0,max:732}
+};
+const dialog=document.createElement('dialog');
+dialog.className='fv-dialog';
+dialog.setAttribute('aria-labelledby','fv-title');
+dialog.innerHTML='<header class="fv-header"><strong id="fv-title"></strong><button class="fv-close" type="button">Закрыть</button></header><div class="fv-pages"></div>';
+document.body.append(dialog);
+const pages=dialog.querySelector('.fv-pages');
+let previous;
+dialog.querySelector('button').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{pages.replaceChildren();if(previous?.isConnected)previous.focus()});
+dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov]');
+ if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const url=new URL(a.href,location.href);
+ const id=url.pathname.split('/').pop(),book=books[id];
+ if(url.origin!=='https://djvu.online'||!book)return;
+ const legacy=Boolean(a.dataset.filippov);
+ const numbers=[...new Set((legacy?a.dataset.filippov:a.dataset.scanPages).split(',').map(Number))]
+ .filter(n=>Number.isInteger(n)&&n>=1&&n+(legacy?0:book.offset)<=book.max).sort((a,b)=>a-b);
+ if(!numbers.length)return;
+ e.preventDefault();previous=a;
+ document.getElementById('fv-title').textContent=a.textContent.trim();
+ pages.replaceChildren();
+ const external=document.createElement('a');external.href=url.href;external.target='_blank';external.rel='noopener noreferrer';external.textContent='Открыть учебник целиком';pages.append(external);
+ for(const n of numbers){
+  const scan=legacy?n:n+book.offset,printed=legacy?n-book.offset:n;
+  const figure=document.createElement('figure');
+  const caption=document.createElement('figcaption');caption.textContent=book.name+', с. '+printed;
+  const img=document.createElement('img');img.alt='Скан страницы '+printed;img.decoding='async';img.loading='lazy';
+  img.addEventListener('error',()=>{const p=document.createElement('p');p.textContent='Не удалось загрузить скан страницы '+printed+'. ';const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть учебник';p.append(link);img.replaceWith(p)},{once:true});
+  figure.append(caption,img);pages.append(figure);
+  img.src='https://djvu.online/'+book.folder+'/'+id.slice(0,3).split('').join('/')+'/'+id+'/'+String(scan).padStart(3,'0')+'.webp';
+ }
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+});
