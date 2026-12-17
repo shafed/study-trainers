@@ -1531,6 +1531,8 @@ function wireEquationScroll(el){
   };
   slider.addEventListener('input',()=>{row.scrollLeft=Number(slider.value);});
   row.addEventListener('scroll',sync,{passive:true});
+  row.addEventListener('click',sync);
+  row.addEventListener('focus',sync);
   equationControls.set(row,sync);
   equationResize.observe(row);
   for(const part of row.children)equationResize.observe(part);
