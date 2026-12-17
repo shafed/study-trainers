@@ -1523,16 +1523,24 @@ function wireEquationScroll(el){
   slider.setAttribute('aria-label','Прокрутить горизонтально: '+row.getAttribute('aria-label'));
   row.after(slider);
   row.classList.add('has-scroll-control');
+  let sliderRequested=false;
   const sync=()=>{
    const limit=Math.max(0,row.scrollWidth-row.clientWidth);
    slider.max=String(limit);
    slider.value=String(Math.round(row.scrollLeft));
-   slider.hidden=row.clientWidth===0||limit<2;
+   slider.hidden=!sliderRequested||row.clientWidth===0||limit<2;
+  };
+  const showSlider=()=>{
+   if(row.scrollWidth-row.clientWidth>=2)sliderRequested=true;
+   sync();
   };
   slider.addEventListener('input',()=>{row.scrollLeft=Number(slider.value);});
   row.addEventListener('scroll',sync,{passive:true});
-  row.addEventListener('click',sync);
-  row.addEventListener('focus',sync);
+  row.addEventListener('click',showSlider);
+  row.addEventListener('keydown',e=>{
+   if(e.target!==row||(e.key!=='Enter'&&e.key!==' '))return;
+   e.preventDefault();showSlider();
+  });
   equationControls.set(row,sync);
   equationResize.observe(row);
   for(const part of row.children)equationResize.observe(part);
