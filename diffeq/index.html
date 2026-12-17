@@ -1547,7 +1547,10 @@ function wireEquationScroll(el){
    if(!slider.hidden){
     const trackWidth=slider.clientWidth;
     const visibleFraction=row.clientWidth/row.scrollWidth;
-    const thumbWidth=Math.min(Math.max(1,trackWidth-12),Math.max(24,Math.round(trackWidth*visibleFraction)));
+    // Make a short drag cover the full equation while preserving fine positioning.
+    const shortTravel=28;
+    const minThumb=Math.max(24,trackWidth-shortTravel);
+    const thumbWidth=Math.min(Math.max(1,trackWidth-12),Math.max(minThumb,Math.round(trackWidth*visibleFraction)));
     slider.style.setProperty('--equation-thumb-width',thumbWidth+'px');
    }
   };
