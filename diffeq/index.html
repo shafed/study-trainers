@@ -112,7 +112,12 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .equation-number{flex:none;white-space:nowrap;margin-inline-start:auto;font-size:.86em;color:var(--soft)}
 .equation-target.has-scroll-control{scrollbar-width:none}
 .equation-target.has-scroll-control::-webkit-scrollbar{display:none}
-input.equation-scroll,.enhance input.equation-scroll{display:block;width:100%;height:24px;padding:0;border:0;margin:0 0 .4em;accent-color:var(--ink);cursor:ew-resize}
+input.equation-scroll,.enhance input.equation-scroll{appearance:none;display:block;width:100%;height:26px;padding:0;border:0;margin:10px 0 .6em;background:transparent;cursor:ew-resize;opacity:1}
+input.equation-scroll::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--line)}
+input.equation-scroll::-webkit-slider-thumb{appearance:none;width:24px;height:16px;margin-top:-5px;border:0;border-radius:8px;background:var(--ink)}
+input.equation-scroll::-moz-range-track{height:6px;border-radius:4px;background:var(--line)}
+input.equation-scroll::-moz-range-thumb{width:24px;height:16px;border:0;border-radius:8px;background:var(--ink)}
+input.equation-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 input.equation-scroll[hidden],.enhance input.equation-scroll[hidden]{display:none}
 .equation-ref:focus-visible,.equation-target:focus{outline:2px solid currentColor;outline-offset:3px}
 </style>
@@ -1496,12 +1501,19 @@ try{const old=JSON.parse(trainerStorage.getItem('euler-ladder-v2')||'{}');for(co
 const save=()=>{try{trainerStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const equationControls=new Map();
 const equationResize=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
- for(const {target} of entries)equationControls.get(target)?.();
+ for(const {target} of entries){
+  const row=target.closest('.equation-target');
+  if(row)equationControls.get(row)?.();
+ }
 }):null;
 function wireEquationScroll(el){
  if(!equationResize)return;
  for(const row of equationControls.keys()){
-  if(!row.isConnected){equationResize.unobserve(row);equationControls.delete(row);}
+  if(!row.isConnected){
+   equationResize.unobserve(row);
+   for(const part of row.children)equationResize.unobserve(part);
+   equationControls.delete(row);
+  }
  }
  for(const row of el.querySelectorAll('.equation-target')){
   if(equationControls.has(row))continue;
@@ -1519,7 +1531,10 @@ function wireEquationScroll(el){
   };
   slider.addEventListener('input',()=>{row.scrollLeft=Number(slider.value);});
   row.addEventListener('scroll',sync,{passive:true});
-  equationControls.set(row,sync);equationResize.observe(row);sync();
+  equationControls.set(row,sync);
+  equationResize.observe(row);
+  for(const part of row.children)equationResize.observe(part);
+  sync();
  }
 }
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});wireEquationScroll(el);};
