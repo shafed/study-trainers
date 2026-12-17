@@ -130,7 +130,7 @@ input.equation-scroll[hidden],.enhance input.equation-scroll[hidden]{display:non
 .theorem-copy:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 summary:has(>.theorem-copy){min-height:30px}
 </style>
-<link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css"></head>
+<link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css?v=2"></head>
 <body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -301,10 +301,10 @@ $$\frac{z'}{1-\alpha}=a(x)z+b(x).$$
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Условие деления</h4><p>Преобразование выполняется на интервале, где степени определены и $y\ne0$. Решение $y=0$ при $\alpha&gt;0$ проверяется отдельно.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article class="q" data-b="K" data-src="lec" data-t="Единственность задачи Коши" id="qk3" data-star="1" data-name="Единственность задачи Коши для линейной системы">
+</article><article class="q" data-b="K" data-src="lec" data-t="Единственность задачи Коши" id="qk3" data-proof-reworked data-star="1" data-name="Единственность задачи Коши для линейной системы">
 <header><span class="num">К3</span><h4>Единственность задачи Коши для линейной системы</h4><span class="tags">лекция 3</span></header>
 <details class="ans"><summary>Ответ</summary>
-<p class="source"><b>Источник:</b> Здесь другой вариант доказательства. Для сверки: <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="33,34,35,36" title="Филиппов, 2-е изд., 2007 · § 4, лемма 2, кн. с. 33–34 (PDF с. 34–35) · § 5, теорема 1, кн. с. 34–35 (PDF с. 35–36) · § 4, лемма 1, кн. с. 32–33 (PDF с. 33–34)">Филиппов: § 4, леммы 1–2; § 5, теорема 1</a></p>
+<p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="33,34,35,36" title="Филиппов, 2-е изд., 2007 · § 4, лемма 2, кн. с. 33–34 (PDF с. 34–35) · § 5, теорема 1, кн. с. 34–35 (PDF с. 35–36) · § 4, лемма 1, кн. с. 32–33 (PDF с. 33–34)">Филиппов: § 4, леммы 1–2; § 5, теорема 1</a></p>
 <div class="f">
 <p><b>Теорема о единственности решения задачи Коши.</b> Пусть матрица $A(t)$ и вектор-функция $f(t)$ непрерывны на интервале $(a,b)$. Тогда задача Коши</p>
 $\begin{gathered}
@@ -352,10 +352,10 @@ $$\|w(\tau)\|\le\int_0^\tau\|A(t_0-r)\|\,\|w(r)\|\,dr.$$
 </section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article class="q" data-b="K" data-src="lec" data-t="Структура общего решения" id="qk4" data-star="1" data-name="Общее решение: линейное уравнение и система">
+</article><article class="q" data-b="K" data-src="lec" data-t="Структура общего решения" id="qk4" data-proof-reworked data-star="1" data-name="Общее решение: линейное уравнение и система">
 <header><span class="num">К4</span><h4>Структура общего решения линейного неоднородного уравнения. Суперпозиция</h4><span class="tags">лекция 5</span></header>
 <details class="ans"><summary>Ответ</summary>
-<p class="source"><b>Источник:</b> Здесь другой вариант доказательства. Для сверки: <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="79,89" title="Филиппов, 2-е изд., 2007 · § 10, теорема 7, кн. с. 88 (PDF с. 89) · § 9, теорема 5, кн. с. 78 (PDF с. 79)">Филиппов: § 9, теорема 5; § 10, теорема 7</a></p>
+<p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="79,89" title="Филиппов, 2-е изд., 2007 · § 10, теорема 7, кн. с. 88 (PDF с. 89) · § 9, теорема 5, кн. с. 78 (PDF с. 79)">Филиппов: § 9, теорема 5; § 10, теорема 7</a></p>
 <div class="f">
 <h5>1. Одно линейное уравнение (теорема 7)</h5>
 <p>Пусть коэффициенты $a_1,\ldots,a_n$ и правая часть $f$ непрерывны на интервале $(a,b)$. Общее решение линейного неоднородного уравнения <button type="button" class="equation-ref" data-equation-ref="14" aria-label="Перейти к формуле (14)">(14)</button></p>
@@ -411,7 +411,7 @@ $$\dot x_n=-a_n(t)x_1-a_{n-1}(t)x_2-\dots-a_1(t)x_n+f(t).$$
 </div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article class="q" data-b="K" data-src="lec" data-t="ФСР и общее решение" id="qk5" data-name="Существование ФСР и общее решение">
+</article><article class="q" data-b="K" data-src="lec" data-t="ФСР и общее решение" id="qk5" data-proof-reworked data-name="Существование ФСР и общее решение">
 <header><span class="num">К5</span><h4>Существование ФСР и общее решение</h4><span class="tags">лекция 5</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="70,73,74,75,82,83,84,85" title="Филиппов, 2-е изд., 2007 · § 9, п. 3 и теорема 2, кн. с. 73–74 (PDF с. 74–75) · § 10, лемма 5 и теорема 6, кн. с. 82–84 (PDF с. 83–85) · § 9, теорема 1 и лемма 3, кн. с. 69, 72 (PDF с. 70, 73) · § 10, п. 1, кн. с. 81 (PDF с. 82)">Филиппов: § 9, теоремы 1–2 и лемма 3; § 10, лемма 5 и теорема 6</a></p>
@@ -1611,6 +1611,7 @@ const TH=theorySource.filter(card=>card.id.startsWith('qk')).map(card=>({
   heading:card.hasAttribute('data-math-heading')?card.querySelector('header h4').textContent:card.dataset.name,
   src:card.querySelector('.source').innerHTML.replace(/^<b>Источник:<\/b>\s*/, ''),
   star:!!card.dataset.star,
+  proofReworked:card.hasAttribute('data-proof-reworked'),
   f:card.querySelector('.f').innerHTML,
   idea:card.querySelector('.proof-idea')?.innerHTML||'',
   proof:(card.querySelector('.proof-with-notes')||card.querySelector('.pf')).outerHTML
@@ -1763,7 +1764,7 @@ function broadAnswer(card){
 const broad=theorySource.filter(c=>!c.id.startsWith('qk')).map(c=>({id:'Q'+c.id.slice(1),title:c.querySelector('h4').innerHTML,tags:c.querySelector('.tags').innerHTML,answer:broadAnswer(c),star:!!c.dataset.star}));
 const items=[...TH.map(t=>({id:t.id,title:t.name,kind:'theorem',star:t.star})),...broad.map(t=>({id:t.id,title:t.title,kind:'theory',star:t.star})),...ALL.map(p=>({id:p.id,title:neutralTile(p),kind:'problem'}))];
 const btn=(text,action,attrs='')=>`<button type="button" class="u-btn" data-act="${action}" ${attrs}>${text}</button>`;
-function details(title,body){const copy=/^(Формулировка|Доказательство(?: асимптотической устойчивости)?)$/.test(title)?`<button type="button" class="theorem-copy" title="Копировать" data-copy-title="${title}" aria-label="Копировать: ${title}" aria-live="polite">Копировать</button>`:"";return `<details class="u-details"><summary>${title}${copy}</summary><div>${body}</div></details>`;}
+function details(title,body,reworked=false){const copy=/^(Формулировка|Доказательство(?: асимптотической устойчивости)?)$/.test(title)?`<button type="button" class="theorem-copy" title="Копировать" data-copy-title="${title}" aria-label="Копировать: ${title}" aria-live="polite">Копировать</button>`:"";return `<details class="u-details"><summary>${title}${reworked?'<small class="proof-reworked" title="Доказательство переработано относительно источника">Переработано</small>':''}${copy}</summary><div>${body}</div></details>`;}
 const dlabel=(id,d)=>{const a=stats(id,d);return !a.last?'не проверено':`${['ошибка','с помощью','самостоятельно'][a.last.grade]} · ${a.due<=Date.now()?'пора повторить':new Date(a.due).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}`;};
 
 function dictate(target,status,button){TrainerShared.dictate(target,button,status,{continuous:false})}
@@ -1775,7 +1776,7 @@ let mode='learn';
 function showEnhancedT(){
  const t=TH.find(x=>x.id===curT)||TH[0],el=$('prob3');
  const d=theoremDim(t.id),hasProof=d==='proof',exam=mode==='exam';let done=false,unlocked=!exam;
- const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof);
+ const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof,t.proofReworked);
  const assessment='<div class="u-grade"><b>Самооценка</b><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
  el.innerHTML='<div class="ph"><h3>'+t.id+'. '+esc(t.heading)+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+(t.idea?details('Идея доказательства',t.idea):'')+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
  math(el);wireNotes(el,t.id);
