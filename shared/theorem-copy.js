@@ -82,8 +82,16 @@ document.addEventListener('click', async event => {
   event.stopPropagation();
   clearTimeout(feedback.get(button));
   let label = 'Скопировано';
-  try { await write(sectionText(button)); } catch { label = 'Не скопировано'; }
+  let state = 'ok';
+  try { await write(sectionText(button)); } catch {
+    label = 'Не скопировано';
+    state = 'error';
+  }
   clearTimeout(feedback.get(button));
+  button.dataset.copyState = state;
   button.textContent = label;
-  feedback.set(button, setTimeout(() => { button.textContent = 'Копировать'; }, 1800));
+  feedback.set(button, setTimeout(() => {
+    delete button.dataset.copyState;
+    button.textContent = 'Копировать';
+  }, 1800));
 }, true);
