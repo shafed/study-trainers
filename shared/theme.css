@@ -1,8 +1,8 @@
 /* Shared visual language for every trainer. Subject-specific layout stays local. */
-:root{color-scheme:light;--bg:#e7e4df;--ink:#141312;--panel:#fff;--soft:#5c5853;--line:#cfcac2;--brick:#c8371e;--tint:#f3f1ed;--inv:#fff;--selection-bg:#ddc6ae;--selection-ink:#141312;--tap-bg:#ddc6ae99;--card:var(--panel);--surface:var(--panel);--text:var(--ink);--muted:var(--soft);--muted-2:var(--soft);--border:var(--line);--accent:var(--ink);--acc:var(--ink);--chip:var(--tint);--good:var(--ink);--warn:var(--brick);-webkit-tap-highlight-color:var(--tap-bg)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#171513;--ink:#ece9e4;--panel:#221f1c;--soft:#a9a39b;--line:#3a3531;--brick:#e8664e;--tint:#1d1a18;--inv:#171513;--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
+:root{color-scheme:light;--bg:#e7e4df;--ink:#141312;--panel:#fff;--soft:#5c5853;--line:#cfcac2;--brick:#c8371e;--tint:#f3f1ed;--inv:#fff;--selection-bg:#ddc6ae;--selection-ink:#141312;--card:var(--panel);--surface:var(--panel);--text:var(--ink);--muted:var(--soft);--muted-2:var(--soft);--border:var(--line);--accent:var(--ink);--acc:var(--ink);--chip:var(--tint);--good:var(--ink);--warn:var(--brick);-webkit-tap-highlight-color:transparent}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171513;--ink:#ece9e4;--panel:#221f1c;--soft:#a9a39b;--line:#3a3531;--brick:#e8664e;--tint:#1d1a18;--inv:#171513;--selection-bg:#634b38;--selection-ink:#ece9e4}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){color-scheme:dark;--bg:#171513;--ink:#ece9e4;--panel:#221f1c;--soft:#a9a39b;--line:#3a3531;--brick:#e8664e;--tint:#1d1a18;--inv:#171513;--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
+  :root:not([data-theme=light]){color-scheme:dark;--bg:#171513;--ink:#ece9e4;--panel:#221f1c;--soft:#a9a39b;--line:#3a3531;--brick:#e8664e;--tint:#1d1a18;--inv:#171513;--selection-bg:#634b38;--selection-ink:#ece9e4}
 }
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
