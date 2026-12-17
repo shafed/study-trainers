@@ -729,7 +729,7 @@ $$u_1=\frac{x^1+x^2}{2}=\operatorname{Re}x^1,\qquad u_2=\frac{x^1-x^2}{2i}=\oper
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Почему это решения и почему они независимы</h4><p>Для собственного вектора $Av=\lambda v$ функция $x(t)=e^{\lambda t}v$ действительно решает систему: $x'=\lambda e^{\lambda t}v=Ae^{\lambda t}v$. При $\lambda=\alpha+i\beta$, $v=a+ib$ получаем два вещественных решения $e^{\alpha t}(a\cos\beta t-b\sin\beta t)$ и $e^{\alpha t}(a\sin\beta t+b\cos\beta t)$. Их независимость следует из независимости собственных векторов для различных $\lambda,\overline\lambda$: переход к вещественной и мнимой частям является обратимым преобразованием пары комплексных решений.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article class="q" data-b="K" data-src="lec" data-t="Задача Коши через e^{At}" id="qk17" data-star="1" data-name="x = e^{At}x₀ — единственное решение задачи Коши">
+</article><article class="q" data-b="K" data-src="lec" data-t="Задача Коши через e^{At}" id="qk17" data-star="1" data-name="Единственное решение задачи Коши" data-math-heading>
 <header><span class="num">К17</span><h4>$x=e^{At}x_0$ — единственное решение задачи Коши</h4><span class="tags">лекция 11</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="70,140,141,178" title="Филиппов, 2-е изд., 2007 · § 15, следствия 1–2, кн. с. 140 (PDF с. 141) · § 20, кн. с. 177 (PDF с. 178) · § 9, теорема 1, кн. с. 69 (PDF с. 70) · § 15, свойство 2, кн. с. 139–140 (PDF с. 140–141)">Филиппов: § 9, теорема 1; § 15, свойство 2 и следствия 1–2; § 20, с. 177</a></p>
@@ -754,7 +754,7 @@ $$y(t)=e^{tA}x=x_1\psi^1(t)+\ldots+x_n\psi^n(t),$$
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Существование и единственность решения</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p><p><b>Свойство 2 (§ 15, К18).</b> Производная матричной экспоненты равна $\frac{d}{dt}e^{tA}=Ae^{tA}$; из её ряда следует $e^{0A}=E$. Поэтому $x(t)=e^{tA}x_0$ удовлетворяет и системе, и условию $x(0)=x_0$. По теореме 1 это решение единственно.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article class="q" data-b="K" data-src="lec" data-t="Обратимость e^{At}, сходимость" id="qk18" data-name="Сходимость e^{At} и (e^{At})⁻¹ = e^{−At}">
+</article><article class="q" data-b="K" data-src="lec" data-t="Обратимость e^{At}, сходимость" id="qk18" data-name="Сходимость и обратимость матричной экспоненты" data-math-heading>
 <header><span class="num">К18</span><h4>Сходимость ряда $e^{At}$ и $(e^{At})^{-1}=e^{-At}$</h4><span class="tags">лекция 11</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="139,140,141" title="Филиппов, 2-е изд., 2007 · § 15, леммы 10–11 и свойства 1–2, кн. с. 138–140 (PDF с. 139–141)">Филиппов: § 15, леммы 10–11 и свойства 1–2</a></p>
@@ -1608,6 +1608,7 @@ const theorySource=[...document.querySelectorAll('#theorySource .q')];
 const TH=theorySource.filter(card=>card.id.startsWith('qk')).map(card=>({
   id:'К'+card.id.slice(2),
   name:card.dataset.name,
+  heading:card.hasAttribute('data-math-heading')?card.querySelector('header h4').textContent:card.dataset.name,
   src:card.querySelector('.source').innerHTML.replace(/^<b>Источник:<\/b>\s*/, ''),
   star:!!card.dataset.star,
   f:card.querySelector('.f').innerHTML,
@@ -1776,7 +1777,7 @@ function showEnhancedT(){
  const d=theoremDim(t.id),hasProof=d==='proof',exam=mode==='exam';let done=false,unlocked=!exam;
  const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof);
  const assessment='<div class="u-grade"><b>Самооценка</b><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
- el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+(t.idea?details('Идея доказательства',t.idea):'')+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
+ el.innerHTML='<div class="ph"><h3>'+t.id+'. '+esc(t.heading)+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+(t.idea?details('Идея доказательства',t.idea):'')+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
  math(el);wireNotes(el,t.id);
  el.onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b||b.closest('.u-notes'))return;
