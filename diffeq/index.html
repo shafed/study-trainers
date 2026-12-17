@@ -114,10 +114,10 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .equation-target.has-scroll-control{scrollbar-width:none}
 .equation-target.has-scroll-control::-webkit-scrollbar{display:none}
 input.equation-scroll,.enhance input.equation-scroll{appearance:none;display:block;width:100%;height:26px;padding:0;border:0;margin:10px 0 .6em;background:transparent;cursor:ew-resize;opacity:1}
-input.equation-scroll::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--line)}
-input.equation-scroll::-webkit-slider-thumb{appearance:none;width:var(--equation-thumb-width,24px);height:16px;margin-top:-5px;border:0;border-radius:8px;background:var(--ink)}
-input.equation-scroll::-moz-range-track{height:6px;border-radius:4px;background:var(--line)}
-input.equation-scroll::-moz-range-thumb{width:var(--equation-thumb-width,24px);height:16px;border:0;border-radius:8px;background:var(--ink)}
+input.equation-scroll::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:var(--line)}
+input.equation-scroll::-webkit-slider-thumb{appearance:none;width:var(--equation-thumb-width,24px);height:7px;margin-top:-2px;border:0;border-radius:8px;background:var(--soft);opacity:.72}
+input.equation-scroll::-moz-range-track{height:3px;border-radius:4px;background:var(--line)}
+input.equation-scroll::-moz-range-thumb{width:var(--equation-thumb-width,24px);height:7px;border:0;border-radius:8px;background:var(--soft);opacity:.72}
 input.equation-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 input.equation-scroll[hidden],.enhance input.equation-scroll[hidden]{display:none}
 .equation-ref:focus-visible,.equation-target:focus{outline:2px solid currentColor;outline-offset:3px}
@@ -1508,6 +1508,13 @@ try{st=JSON.parse(trainerStorage.getItem(KEY)||'{}')}catch(e){st={}}
 try{const old=JSON.parse(trainerStorage.getItem('euler-ladder-v2')||'{}');for(const k in old)if(/^[AB]\d$/.test(k)&&!(k in st))st[k]=old[k];}catch(e){}
 const save=()=>{try{trainerStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const equationControls=new Map();
+let activeEquationRow=null;
+document.addEventListener('pointerdown',e=>{
+ const row=activeEquationRow;
+ if(!row||row.contains(e.target)||row.nextElementSibling?.contains(e.target))return;
+ activeEquationRow=null;
+ equationControls.get(row)?.();
+});
 const equationResize=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
  for(const {target} of entries){
   const row=target.closest('.equation-target');
@@ -1521,6 +1528,7 @@ function wireEquationScroll(el){
    equationResize.unobserve(row);
    for(const part of row.children)equationResize.unobserve(part);
    equationControls.delete(row);
+   if(activeEquationRow===row)activeEquationRow=null;
   }
  }
  for(const row of el.querySelectorAll('.equation-target')){
@@ -1531,12 +1539,11 @@ function wireEquationScroll(el){
   slider.setAttribute('aria-label','Прокрутить горизонтально: '+row.getAttribute('aria-label'));
   row.after(slider);
   row.classList.add('has-scroll-control');
-  let sliderRequested=false;
   const sync=()=>{
    const limit=Math.max(0,row.scrollWidth-row.clientWidth);
    slider.max=String(limit);
    slider.value=String(Math.round(row.scrollLeft));
-   slider.hidden=!sliderRequested||row.clientWidth===0||limit<2;
+   slider.hidden=activeEquationRow!==row||row.clientWidth===0||limit<2;
    if(!slider.hidden){
     const trackWidth=slider.clientWidth;
     const visibleFraction=row.clientWidth/row.scrollWidth;
@@ -1545,7 +1552,10 @@ function wireEquationScroll(el){
    }
   };
   const showSlider=()=>{
-   if(row.scrollWidth-row.clientWidth>=2)sliderRequested=true;
+   if(row.scrollWidth-row.clientWidth<2)return;
+   const previous=activeEquationRow;
+   activeEquationRow=row;
+   if(previous&&previous!==row)equationControls.get(previous)?.();
    sync();
   };
   slider.addEventListener('input',()=>{row.scrollLeft=Number(slider.value);});
