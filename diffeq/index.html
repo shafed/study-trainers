@@ -1638,7 +1638,7 @@ function broadAnswer(card){
  answer.querySelector('summary').remove();
  for(const excerpt of answer.querySelectorAll('[data-book-card]')){
   const theorem=TH.find(t=>t.id===excerpt.dataset.bookCard);
-  excerpt.innerHTML='<h5>'+theorem.name+'</h5>'+theorem.f+(theorem.idea?details('Идея доказательства',theorem.idea):'')+theorem.proof;
+  excerpt.innerHTML='<h5>'+theorem.name+'</h5>'+theorem.f+theorem.proof+(theorem.idea?details('Идея доказательства',theorem.idea):'');
  }
  return answer.innerHTML;
 }
@@ -1659,7 +1659,7 @@ function showEnhancedT(){
  const d=theoremDim(t.id),hasProof=d==='proof',exam=mode==='exam';let done=false,unlocked=!exam;
  const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof);
  const assessment='<div class="u-grade"><b>Самооценка</b><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
- el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+(t.idea?details('Идея доказательства',t.idea):'')+reference+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
+ el.innerHTML='<div class="ph"><h3>'+t.id+'. '+t.name+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+(t.idea?details('Идея доказательства',t.idea):'')+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
  math(el);wireNotes(el,t.id);
  el.onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b||b.closest('.u-notes'))return;
