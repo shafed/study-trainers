@@ -121,6 +121,10 @@ input.equation-scroll::-moz-range-thumb{width:var(--equation-thumb-width,24px);h
 input.equation-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 input.equation-scroll[hidden],.enhance input.equation-scroll[hidden]{display:none}
 .equation-ref:focus-visible,.equation-target:focus{outline:2px solid currentColor;outline-offset:3px}
+
+.theorem-copy{float:right;margin-left:8px;line-height:1.15;min-height:28px;padding:3px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);font:inherit;font-size:.75rem;font-weight:500;cursor:pointer}
+.theorem-copy:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+summary:has(>.theorem-copy){min-height:30px}
 </style>
 <link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css"></head>
 <body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
@@ -1745,7 +1749,7 @@ function broadAnswer(card){
 const broad=theorySource.filter(c=>!c.id.startsWith('qk')).map(c=>({id:'Q'+c.id.slice(1),title:c.querySelector('h4').innerHTML,tags:c.querySelector('.tags').innerHTML,answer:broadAnswer(c),star:!!c.dataset.star}));
 const items=[...TH.map(t=>({id:t.id,title:t.name,kind:'theorem',star:t.star})),...broad.map(t=>({id:t.id,title:t.title,kind:'theory',star:t.star})),...ALL.map(p=>({id:p.id,title:neutralTile(p),kind:'problem'}))];
 const btn=(text,action,attrs='')=>`<button type="button" class="u-btn" data-act="${action}" ${attrs}>${text}</button>`;
-function details(title,body){return `<details class="u-details"><summary>${title}</summary><div>${body}</div></details>`;}
+function details(title,body){const copy=/^(Формулировка|Доказательство(?: асимптотической устойчивости)?)$/.test(title)?`<button type="button" class="theorem-copy" data-copy-title="${title}" aria-label="Копировать: ${title}" aria-live="polite">Копировать</button>`:"";return `<details class="u-details"><summary>${title}${copy}</summary><div>${body}</div></details>`;}
 const dlabel=(id,d)=>{const a=stats(id,d);return !a.last?'не проверено':`${['ошибка','с помощью','самостоятельно'][a.last.grade]} · ${a.due<=Date.now()?'пора повторить':new Date(a.due).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}`;};
 
 function dictate(target,status,button){TrainerShared.dictate(target,button,status,{continuous:false})}
@@ -1870,5 +1874,6 @@ if(window.renderMathInElement||document.readyState==='complete')boot();else wind
 </script>
 <script type="module" src="../shared/scan-viewer.js?v=1"></script>
 <script type="module" src="../shared/proof-notes.js?v=1"></script>
+<script type="module" src="../shared/theorem-copy.js?v=1"></script>
 </body>
 </html>
