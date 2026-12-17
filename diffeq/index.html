@@ -6,7 +6,7 @@
 <title>ДУ: тренажёр к экзамену</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="../shared/theme.css"><style>
+<link rel="stylesheet" href="../shared/theme.css"><link rel="stylesheet" href="../shared/theorem-search.css?v=1"><style>
 /* VOICE everyday study tool, calm and exact
    IDEA the exam ticket as three tabs; problems are ladders whose hints are torn off rung by rung
    PICTURE per task two ladders, each rung coloured by your result; theorems as a tile grid
@@ -187,7 +187,7 @@ summary:has(>.theorem-copy){min-height:30px}
 
 <div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ ключевые результаты</span></div>
 <button class="btn primary" id="rnd">Случайная теорема</button></div>
-<div class="tgrid" id="tgrid"></div>
+<div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div><div class="tgrid" id="tgrid"></div>
 <p class="rule" id="tally"></p>
 <details id="lemmaSection" class="u-details">
 <summary>Леммы</summary>
@@ -228,7 +228,7 @@ $$\frac{d}{dt}\left(v(t)e^{-\int_{t_0}^{t}k(s)\,ds}\right)\le0.$$
 <p>Столбцы $x^1(t_0),\ldots,x^n(t_0)$ зависимы, поэтому найдутся константы $c_j$, не все нулевые, для которых $\sum_j c_jx^j(t_0)=0$. По линейности функция $z(t)=\sum_j c_jx^j(t)$ решает ту же систему. Так как $z(t_0)=0$, по единственности $z\equiv0$. Значит, для каждого $t$ столбцы связаны одной и той же нетривиальной линейной комбинацией, поэтому $W(t)=0$.</p>
 </div></details>
 </div></details>
-<article class="prob" id="prob3" aria-live="polite"></article>
+<article class="prob" id="prob3" aria-live="polite" tabindex="-1"></article>
 <p class="rule">Компактные теоремы по Филиппову (2-е изд., 2007) и лекциям Беднова (К10–К14). Ссылки на Филиппова открывают сканы нужных страниц. К20 — на экзамен формулировка. ★ — центральные результаты лекций. Полная теория по вопросам СДО — во вкладке «Вся теория».</p>
 </section>
 
@@ -1305,7 +1305,7 @@ $$y_2=y_1\int\frac{W}{y_1^2}\,dx=x^{k_1}\int x^{-a-2k_1}dx.$$
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="../shared/sync.js?v=1"></script>
-<script src="../shared/study.js?v=5"></script>
+<script src="../shared/study.js?v=5"></script><script src="../shared/theorem-search.js?v=1"></script>
 <script>
 (async () => {
 const trainerStorage = window.TrainerSync ?? localStorage;
@@ -1643,9 +1643,20 @@ const show=n=>{
   <div class="res"><b>Как получилось?</b><button class="btn" data-r="clean" aria-pressed="${st[p.id]==='clean'}">Без ошибок</button><button class="btn" data-r="err" aria-pressed="${st[p.id]==='err'}">Были ошибки</button></div>`;
   math(el);augmentProblem(el,p);
 };
+function selectSearchedDU(id){
+ curT=id;mode='learn';savePosition('theory',curT);grid();showT();
+ const card=document.getElementById('prob3');
+ card.scrollIntoView({behavior:smooth(),block:'start'});
+ if(duSearch.active())card.focus({preventScroll:true});
+}
+const duSearch=TheoremSearch.mount({
+ input:document.getElementById('thsearch'),status:document.getElementById('thsearch-status'),target:document.getElementById('tgrid'),items:TH,
+ fields:t=>({id:t.id,title:t.name,statement:t.f,proof:t.proof+' '+t.idea}),
+ id:t=>t.id,label:t=>t.id+' · '+t.name,selected:t=>t.id===curT,attribute:'data-t', redraw:()=>grid(),first:()=>duSearch.filter()[0],open:t=>selectSearchedDU(t.id)
+});
 const grid=()=>{
   const g=document.getElementById('tgrid');
-  g.innerHTML=TH.map(t=>`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`).join('');
+  if(!duSearch.render(duSearch.filter()))g.innerHTML=TH.map(t=>`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`).join('');
   const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
@@ -1692,14 +1703,13 @@ document.querySelectorAll('.ladders').forEach(L=>L.addEventListener('click',e=>{
 }));
 document.getElementById('tgrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-t]');if(!b)return;
-  curT=b.dataset.t;mode='learn';savePosition('theory',curT);grid();showT();
-  document.getElementById('prob3').scrollIntoView({behavior:smooth(),block:'start'});
+  selectSearchedDU(b.dataset.t);
 });
 const pickT=()=>{
   const w=TH.filter(t=>t.id!==curT).flatMap(t=>{const s=st[t.id];const n=s==='know'?1:s==='rep'?4:3;return Array(t.star?n+1:n).fill(t);});
   return w[Math.floor(Math.random()*w.length)];
 };
-document.getElementById('rnd').addEventListener('click',()=>{curT=pickT().id;mode='learn';savePosition('theory',curT);grid();showT();});
+document.getElementById('rnd').addEventListener('click',()=>{const t=duSearch.active()?duSearch.filter()[0]:pickT();if(!t)return;curT=t.id;mode='learn';savePosition('theory',curT);grid();showT();});
 const rand=a=>a[Math.floor(Math.random()*a.length)];
 const examPool=n=>ALL.filter(p=>TAB[p.tr]===n&&p.rung>1&&(n!==1||p.tr==='B'||p.id==='E3'));
 const pool=n=>{const c=examPool(n);const fresh=c.filter(p=>!st[p.id]);if(fresh.length)return fresh;const bad=c.filter(p=>st[p.id]==='err');return bad.length?bad:c;};

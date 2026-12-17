@@ -1,0 +1,6 @@
+.th-search{display:grid;gap:4px;margin:12px 0}
+.th-search input{font:inherit;width:100%;max-width:28rem;min-height:42px;padding:8px 12px}
+.th-search [role=status]:empty{display:none}
+.th-results{display:grid;grid-template-columns:1fr;gap:6px;max-height:min(46vh,24rem);overflow:auto;padding:3px}
+.th-results>.btn{text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:42px}
+.th-results>.btn[aria-current=true]{font-weight:bold;outline:2px solid currentColor;outline-offset:-2px}
