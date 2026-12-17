@@ -1,0 +1,95 @@
+name: Версии тренажёров
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study-trainers-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Assemble stable and session
+        env:
+          PROMOTE: ${{ github.event_name == 'workflow_dispatch' }}
+          CANDIDATE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          stable=$(git rev-parse refs/remotes/origin/stable)
+          if [ "$PROMOTE" = true ]; then
+            git merge-base --is-ancestor "$stable" "$CANDIDATE"
+            stable=$CANDIDATE
+          fi
+          mkdir -p site
+          git archive "$stable" | tar -x -C site
+          rm -rf site/.github
+          test ! -e site/session
+          mkdir site/session
+          git archive "$CANDIDATE" | tar -x -C site/session
+          rm -rf site/session/.github
+          python3 - "$CANDIDATE" <<'PY'
+          import pathlib, re, sys
+          preview = pathlib.Path('site/session')
+          short = sys.argv[1][:7]
+          action = 'https://github.com/shafed/study-trainers/actions/workflows/trainer-pages.yml'
+          for path in preview.glob('**/*.html'):
+              if path == preview / 'account/index.html':
+                  continue
+              source = path.read_text(encoding='utf-8')
+              if path.parent != preview and not re.search(r'data-trainer|TrainerSync|<nav', source):
+                  continue
+              panel = f'<aside aria-label="Учебная сессия" style="padding:6px 12px;border-bottom:1px solid var(--line);font:13px system-ui;color:inherit">Учебная сессия · <code>{short}</code> · <a href="{action}">Публикация проверенной версии</a> · <a href="/study-trainers/">Стабильная версия</a></aside>'
+              source = re.sub(r'(<body\b[^>]*>)', lambda m: m[1]+panel, source, count=1, flags=re.I)
+              path.write_text(source, encoding='utf-8')
+          # Keep the existing OAuth callback and browser storage.
+          (preview / 'account/index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../account/"><title>Единый аккаунт</title><a href="../../account/">Открыть единый аккаунт</a></html>', encoding='utf-8')
+          PY
+          for suffix in index.html matan/index.html diffeq/index.html shared/sync.js account/index.html; do
+            test -s "site/$suffix" && test -s "site/session/$suffix"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  promote:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Advance stable to the selected main revision
+        env:
+          CANDIDATE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor refs/remotes/origin/stable "$CANDIDATE"
+          git push origin "$CANDIDATE:refs/heads/stable"
+
+  deploy:
+    if: always() && needs.build.result == 'success' && (needs.promote.result == 'success' || needs.promote.result == 'skipped')
+    needs: [build, promote]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
