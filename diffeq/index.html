@@ -10,8 +10,10 @@ html[data-trainer-loading] .wrap > :is(.tabs,[role=tabpanel]){display:none}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ДУ: тренажёр к экзамену</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../shared/vendor/katex-0.16.9/katex.min.css">
+<link rel="preload" href="../shared/vendor/katex-0.16.9/katex.min.js" as="script">
+<link rel="preload" href="../shared/vendor/katex-0.16.9/contrib/auto-render.min.js" as="script">
 <link rel="stylesheet" href="../shared/theme.css"><link rel="stylesheet" href="../shared/theorem-search.css?v=1"><style>
 /* VOICE everyday study tool, calm and exact
    IDEA the exam ticket as three tabs; problems are ladders whose hints are torn off rung by rung
@@ -1309,18 +1311,13 @@ $$y_2=y_1\int\frac{W}{y_1^2}\,dx=x^{k_1}\int x^{-a-2k_1}dx.$$
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../shared/vendor/katex-0.16.9/katex.min.js"></script>
+<script src="../shared/vendor/katex-0.16.9/contrib/auto-render.min.js"></script>
 <script src="../shared/sync.js?v=1"></script>
 <script src="../shared/study.js?v=5"></script><script src="../shared/theorem-search.js?v=1"></script>
 <script>
 (async () => {
 const trainerStorage = window.TrainerSync ?? localStorage;
-try {
-  await window.TrainerSync?.start();
-} catch (error) {
-  console.warn("Trainer sync unavailable", error);
-}
 
 {
 const R=String.raw;
@@ -1888,6 +1885,9 @@ document.addEventListener('click',e=>{
 
 const boot=()=>{try{math(document.getElementById('lemmaSection'));if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.getElementById('trainer-loading').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);}finally{document.documentElement.removeAttribute('data-trainer-loading');}};
 boot();
+requestAnimationFrame(() => setTimeout(() => {
+  window.TrainerSync?.start().catch(error => console.warn('Trainer sync unavailable', error));
+}, 0));
 
 }
 
