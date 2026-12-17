@@ -55,7 +55,8 @@ jobs:
             test -s "$vendor/fonts/KaTeX_Main-Regular.woff2"
           done
           python3 - "$CANDIDATE" <<'PY'
-          import hashlib, pathlib, re, sys
+          import hashlib, html, pathlib, re, sys
+          from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
           preview = pathlib.Path('site/session')
           short = sys.argv[1][:7]
           theme = preview / 'shared/theme.css'
@@ -63,6 +64,23 @@ jobs:
           theme_copy = theme.with_name(f'theme.{hashlib.sha256(theme_bytes).hexdigest()[:12]}.css')
           theme_copy.write_bytes(theme_bytes)
           action = 'https://github.com/shafed/study-trainers/actions/workflows/trainer-pages.yml'
+          # A current menu must not lead to an older cached copy of a trainer.
+          def version_link(path, match):
+              start, quote, href = match.groups()
+              loc = urlsplit(html.unescape(href))
+              if loc.scheme or loc.netloc or not loc.path or loc.path.startswith('/'):
+                  return match[0]
+              dest = (path.parent / loc.path).resolve()
+              if dest.is_dir():
+                  dest /= 'index.html'
+              if not dest.is_relative_to(preview.resolve()) or dest.suffix != '.html' or not dest.is_file():
+                  return match[0]
+              if dest == (preview / 'account/index.html').resolve():
+                  return match[0]
+              params = [(k, v) for k, v in parse_qsl(loc.query, keep_blank_values=True) if k != 'v']
+              params.append(('v', short))
+              versioned = urlunsplit(('', '', loc.path, urlencode(params), loc.fragment))
+              return start + quote + html.escape(versioned) + quote
           for path in preview.glob('**/*.html'):
               if path == preview / 'account/index.html':
                   continue
@@ -70,26 +88,12 @@ jobs:
               if path.parent != preview and not re.search(r'data-trainer|TrainerSync|<nav', source):
                   continue
               panel = f'<aside class="trainer-session" aria-label="Учебная сессия" style="padding:6px 12px;border-bottom:1px solid var(--line);font:13px system-ui;color:inherit">Учебная сессия · <code>{short}</code> · <a href="{action}" target="_blank" rel="noopener noreferrer">Публикация проверенной версии</a> · <a href="/study-trainers/">Стабильная версия</a></aside>'
+              if 'shared/theme.css"' in source and 'name="color-scheme"' not in source:
+                  source = re.sub(r'(<head[^>]*>)', lambda m: m[1]+'<meta name="color-scheme" content="light dark">', source, count=1, flags=re.I)
               source = source.replace('shared/theme.css"', f'shared/{theme_copy.name}"')
               source = re.sub(r'(<body\b[^>]*>)', lambda m: m[1]+panel, source, count=1, flags=re.I)
+              source = re.sub(r"""(<a\s[^<>]*?\bhref\s*=\s*)(["'])(.*?)\2""", lambda m: version_link(path, m), source, flags=re.I)
               path.write_text(source, encoding='utf-8')
-          # Apply the theme before paint; only releases containing the feature get the control.
-          for root in (pathlib.Path('site'), preview):
-              chooser = root / 'shared/theme-choice.js'
-              if not chooser.is_file():
-                  continue
-              bootstrap = '<script>' + chooser.read_text(encoding='utf-8') + '</script>'
-              for path in root.glob('**/*.html'):
-                  if root != preview and preview in path.parents:
-                      continue
-                  if root == preview and path == preview / 'account/index.html':
-                      continue
-                  source = path.read_text(encoding='utf-8')
-                  if not re.search(r'shared/theme(?:[.][0-9a-f]+)?[.]css"', source):
-                      continue
-                  meta = '' if 'name="color-scheme"' in source else '<meta name="color-scheme" content="light dark">'
-                  source = re.sub(r'(<head[^>]*>)', lambda m: m[1]+meta+bootstrap, source, count=1, flags=re.I)
-                  path.write_text(source, encoding='utf-8')
           # Keep the existing OAuth callback and browser storage.
           (preview / 'account/index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../account/"><title>Единый аккаунт</title><a href="../../account/">Открыть единый аккаунт</a></html>', encoding='utf-8')
           PY
