@@ -69,10 +69,27 @@ jobs:
               source = path.read_text(encoding='utf-8')
               if path.parent != preview and not re.search(r'data-trainer|TrainerSync|<nav', source):
                   continue
-              panel = f'<aside aria-label="Учебная сессия" style="padding:6px 12px;border-bottom:1px solid var(--line);font:13px system-ui;color:inherit">Учебная сессия · <code>{short}</code> · <a href="{action}" target="_blank" rel="noopener noreferrer">Публикация проверенной версии</a> · <a href="/study-trainers/">Стабильная версия</a></aside>'
+              panel = f'<aside class="trainer-session" aria-label="Учебная сессия" style="padding:6px 12px;border-bottom:1px solid var(--line);font:13px system-ui;color:inherit">Учебная сессия · <code>{short}</code> · <a href="{action}" target="_blank" rel="noopener noreferrer">Публикация проверенной версии</a> · <a href="/study-trainers/">Стабильная версия</a></aside>'
               source = source.replace('shared/theme.css"', f'shared/{theme_copy.name}"')
               source = re.sub(r'(<body\b[^>]*>)', lambda m: m[1]+panel, source, count=1, flags=re.I)
               path.write_text(source, encoding='utf-8')
+          # Apply the theme before paint; only releases containing the feature get the control.
+          for root in (pathlib.Path('site'), preview):
+              chooser = root / 'shared/theme-choice.js'
+              if not chooser.is_file():
+                  continue
+              bootstrap = '<script>' + chooser.read_text(encoding='utf-8') + '</script>'
+              for path in root.glob('**/*.html'):
+                  if root != preview and preview in path.parents:
+                      continue
+                  if root == preview and path == preview / 'account/index.html':
+                      continue
+                  source = path.read_text(encoding='utf-8')
+                  if not re.search(r'shared/theme(?:[.][0-9a-f]+)?[.]css"', source):
+                      continue
+                  meta = '' if 'name="color-scheme"' in source else '<meta name="color-scheme" content="light dark">'
+                  source = re.sub(r'(<head[^>]*>)', lambda m: m[1]+meta+bootstrap, source, count=1, flags=re.I)
+                  path.write_text(source, encoding='utf-8')
           # Keep the existing OAuth callback and browser storage.
           (preview / 'account/index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../../account/"><title>Единый аккаунт</title><a href="../../account/">Открыть единый аккаунт</a></html>', encoding='utf-8')
           PY

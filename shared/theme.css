@@ -1,13 +1,15 @@
 /* Shared visual language for every trainer. Subject-specific layout stays local. */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141312,#ece9e4);--panel:light-dark(#fff,#221f1c);--soft:light-dark(#5c5853,#a9a39b);--line:light-dark(#cfcac2,#3a3531);--brick:light-dark(#c8371e,#e8664e);--tint:light-dark(#f3f1ed,#1d1a18);--inv:light-dark(#fff,#171513);--card:var(--panel);--surface:var(--panel);--text:var(--ink);--mut:var(--soft);--muted:var(--soft);--border:var(--line);--accent:var(--ink);--acc:var(--ink);--chip:var(--tint);--good:var(--ink);--warn:var(--brick)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#e7e4df;--ink:#141312;--panel:#fff;--soft:#5c5853;--line:#cfcac2;--brick:#c8371e;--tint:#f3f1ed;--inv:#fff;--selection-bg:#ddc6ae;--selection-ink:#141312;--tap-bg:#ddc6ae99;--card:var(--panel);--surface:var(--panel);--text:var(--ink);--muted:var(--soft);--muted-2:var(--soft);--border:var(--line);--accent:var(--ink);--acc:var(--ink);--chip:var(--tint);--good:var(--ink);--warn:var(--brick);-webkit-tap-highlight-color:var(--tap-bg)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171513;--ink:#ece9e4;--panel:#221f1c;--soft:#a9a39b;--line:#3a3531;--brick:#e8664e;--tint:#1d1a18;--inv:#171513;--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){color-scheme:dark;--bg:#171513;--ink:#ece9e4;--panel:#221f1c;--soft:#a9a39b;--line:#3a3531;--brick:#e8664e;--tint:#1d1a18;--inv:#171513;--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
+}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
 [hidden]{display:none!important}
 .trainer-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:8px auto;padding:0 12px}
 .trainer-nav a{color:inherit;text-decoration:underline;font:500 14px system-ui;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
-.trainer-nav a:last-child{border:1px solid var(--line);text-decoration:none}
+.trainer-nav a:last-of-type{border:1px solid var(--line);text-decoration:none}
 .trainer-nav a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
 .trainer-journal{max-width:860px;border-top:1px solid var(--line);padding:12px 0;margin:16px 0;overflow-wrap:anywhere}
 .trainer-journal h4{margin:0 0 8px;font-size:17px}
@@ -23,10 +25,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans
 .trainer-sync-status a,.trainer-sync-status button{margin-inline-start:.6em;color:inherit}
 .trainer-sync-status button{font:inherit;min-height:44px}
 
-/* Walnut selection; use a softer version for the native tap flash. */
-:root{--selection-bg:#ddc6ae;--selection-ink:#141312;--tap-bg:#ddc6ae99;-webkit-tap-highlight-color:var(--tap-bg)}
-:root[data-theme=dark]{--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
-}
 ::selection{background:var(--selection-bg);color:var(--selection-ink)}
+.trainer-session a{color:inherit}
+.trainer-theme-control{display:inline-flex;align-items:center;gap:6px;margin:0 6px;font:500 14px system-ui;color:var(--ink)}
+.trainer-theme-control select{min-height:44px;padding:4px 8px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.trainer-theme-control select:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
