@@ -23,6 +23,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans
 .trainer-sync-status a,.trainer-sync-status button{margin-inline-start:.6em;color:inherit}
 .trainer-sync-status button{font:inherit;min-height:44px}
 
-/* Match native text selection and Android tap feedback to the trainer palette. */
-:root{-webkit-tap-highlight-color:color-mix(in srgb,var(--brick) 20%,transparent)}
-::selection{background:color-mix(in srgb,var(--brick) 27%,var(--panel));color:var(--ink)}
+/* Walnut selection; use a softer version for the native tap flash. */
+:root{--selection-bg:#ddc6ae;--selection-ink:#141312;--tap-bg:#ddc6ae99;-webkit-tap-highlight-color:var(--tap-bg)}
+:root[data-theme=dark]{--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--selection-bg:#634b38;--selection-ink:#ece9e4;--tap-bg:#634b38a6}
+}
+::selection{background:var(--selection-bg);color:var(--selection-ink)}
