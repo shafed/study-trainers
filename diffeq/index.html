@@ -107,10 +107,11 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .ph .filippov-ref{font-weight:500}
 
 .equation-ref{display:inline-block;padding:0 3px;border:0;background:transparent;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
-.equation-target{scroll-margin-block-start:18px;min-width:0;max-width:100%}
-.equation-target .katex-display{margin:.65em 0 .2em}
+.equation-target{scroll-margin-block-start:18px;min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:.7em;align-items:start}
+.equation-target>.katex-display{grid-column:1;grid-row:1;min-width:0;margin:.65em 0 .2em}
 .equation-target .katex-display>.katex{width:max-content;min-width:100%}
-.equation-number{display:block;text-align:right;font-size:.86em;color:var(--soft);margin:0 2px .5em}
+.equation-number{grid-column:2;grid-row:1;white-space:nowrap;justify-self:end;font-size:.86em;color:var(--soft);margin:.85em 2px .5em 0}
+.equation-condition{grid-column:1;grid-row:2;text-align:center;margin:0 0 .45em}
 .equation-ref:focus-visible,.equation-target:focus{outline:2px solid currentColor;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css"></head>
@@ -399,8 +400,8 @@ $$\dot x_n=-a_n(t)x_1-a_{n-1}(t)x_2-\dots-a_1(t)x_n+f(t).$$
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="70,73,74,75,82,83,84,85" title="Филиппов, 2-е изд., 2007 · § 9, п. 3 и теорема 2, кн. с. 73–74 (PDF с. 74–75) · § 10, лемма 5 и теорема 6, кн. с. 82–84 (PDF с. 83–85) · § 9, теорема 1 и лемма 3, кн. с. 69, 72 (PDF с. 70, 73) · § 10, п. 1, кн. с. 81 (PDF с. 82)">Филиппов: § 9, теоремы 1–2 и лемма 3; § 10, лемма 5 и теорема 6</a></p>
 <div class="f">
-<p>Пусть коэффициенты непрерывны на рассматриваемом интервале и $a_0(t)\ne0$. Рассмотрим линейное однородное уравнение:</p>
-<div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0.$<span class="equation-number" aria-hidden="true">(18)</span></div>
+<p>Пусть коэффициенты непрерывны на рассматриваемом интервале. Рассмотрим линейное однородное уравнение:</p>
+<div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0.$<span class="equation-number" aria-hidden="true">(18)</span><span class="equation-condition">$a_0(t)\ne0$</span></div>
 <h5>1. Существование фундаментальной системы решений</h5>
 <p>У однородного уравнения порядка $n$ есть $n$ линейно независимых решений $y_1,\ldots,y_n$. Они образуют фундаментальную систему решений (ФСР).</p>
 <h5>2. Общее решение</h5>
