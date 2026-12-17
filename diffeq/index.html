@@ -115,9 +115,9 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 .equation-target.has-scroll-control::-webkit-scrollbar{display:none}
 input.equation-scroll,.enhance input.equation-scroll{appearance:none;display:block;width:100%;height:26px;padding:0;border:0;margin:10px 0 .6em;background:transparent;cursor:ew-resize;opacity:1}
 input.equation-scroll::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:var(--line)}
-input.equation-scroll::-webkit-slider-thumb{appearance:none;width:24px;height:16px;margin-top:-5px;border:0;border-radius:8px;background:var(--ink)}
+input.equation-scroll::-webkit-slider-thumb{appearance:none;width:var(--equation-thumb-width,24px);height:16px;margin-top:-5px;border:0;border-radius:8px;background:var(--ink)}
 input.equation-scroll::-moz-range-track{height:6px;border-radius:4px;background:var(--line)}
-input.equation-scroll::-moz-range-thumb{width:24px;height:16px;border:0;border-radius:8px;background:var(--ink)}
+input.equation-scroll::-moz-range-thumb{width:var(--equation-thumb-width,24px);height:16px;border:0;border-radius:8px;background:var(--ink)}
 input.equation-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 input.equation-scroll[hidden],.enhance input.equation-scroll[hidden]{display:none}
 .equation-ref:focus-visible,.equation-target:focus{outline:2px solid currentColor;outline-offset:3px}
@@ -1537,6 +1537,12 @@ function wireEquationScroll(el){
    slider.max=String(limit);
    slider.value=String(Math.round(row.scrollLeft));
    slider.hidden=!sliderRequested||row.clientWidth===0||limit<2;
+   if(!slider.hidden){
+    const trackWidth=slider.clientWidth;
+    const visibleFraction=row.clientWidth/row.scrollWidth;
+    const thumbWidth=Math.min(Math.max(1,trackWidth-12),Math.max(24,Math.round(trackWidth*visibleFraction)));
+    slider.style.setProperty('--equation-thumb-width',thumbWidth+'px');
+   }
   };
   const showSlider=()=>{
    if(row.scrollWidth-row.clientWidth>=2)sliderRequested=true;
