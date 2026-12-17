@@ -39,9 +39,13 @@ jobs:
           git archive "$CANDIDATE" | tar -x -C site/session
           rm -rf site/session/.github
           python3 - "$CANDIDATE" <<'PY'
-          import pathlib, re, sys
+          import hashlib, pathlib, re, sys
           preview = pathlib.Path('site/session')
           short = sys.argv[1][:7]
+          theme = preview / 'shared/theme.css'
+          theme_bytes = theme.read_bytes()
+          theme_copy = theme.with_name(f'theme.{hashlib.sha256(theme_bytes).hexdigest()[:12]}.css')
+          theme_copy.write_bytes(theme_bytes)
           action = 'https://github.com/shafed/study-trainers/actions/workflows/trainer-pages.yml'
           for path in preview.glob('**/*.html'):
               if path == preview / 'account/index.html':
@@ -50,6 +54,7 @@ jobs:
               if path.parent != preview and not re.search(r'data-trainer|TrainerSync|<nav', source):
                   continue
               panel = f'<aside aria-label="Учебная сессия" style="padding:6px 12px;border-bottom:1px solid var(--line);font:13px system-ui;color:inherit">Учебная сессия · <code>{short}</code> · <a href="{action}" target="_blank" rel="noopener noreferrer">Публикация проверенной версии</a> · <a href="/study-trainers/">Стабильная версия</a></aside>'
+              source = source.replace('shared/theme.css"', f'shared/{theme_copy.name}"')
               source = re.sub(r'(<body\b[^>]*>)', lambda m: m[1]+panel, source, count=1, flags=re.I)
               path.write_text(source, encoding='utf-8')
           # Keep the existing OAuth callback and browser storage.

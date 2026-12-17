@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script>document.documentElement.setAttribute('data-trainer-loading','');</script>
+<style>
+#trainer-loading{display:none;margin:0;color:var(--soft)}
+html[data-trainer-loading] #trainer-loading{display:block}
+html[data-trainer-loading] .wrap > :is(.tabs,[role=tabpanel]){display:none}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ДУ: тренажёр к экзамену</title>
@@ -134,6 +140,7 @@ summary:has(>.theorem-copy){min-height:30px}
 <body><nav class="trainer-nav" aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
+<p id="trainer-loading" role="status">Открываем тренажёр…</p>
 
 <div class="tabs" role="tablist" aria-label="Задачи билета">
   <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Задача 1<small>уравнение Эйлера</small></button>
@@ -1880,8 +1887,8 @@ document.addEventListener('click',e=>{
  target.scrollIntoView({block:'start',behavior:smooth()});
 });
 
-const boot=()=>{math(document.getElementById('lemmaSection'));if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.querySelector('.lead').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);};
-if(window.renderMathInElement||document.readyState==='complete')boot();else window.addEventListener('load',boot);
+const boot=()=>{try{math(document.getElementById('lemmaSection'));if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.getElementById('trainer-loading').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);}finally{document.documentElement.removeAttribute('data-trainer-loading');}};
+boot();
 
 }
 
