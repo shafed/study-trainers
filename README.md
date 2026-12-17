@@ -14,6 +14,13 @@ Six study trainers cover Mathematical Analysis, Electrical Engineering, Differen
 - Existing Differential Equations and Mathematical Analysis progress formats and scheduling algorithms are intentionally preserved. Their journal adapters render the same shared component. The account exports and synchronizes the new journal key alongside the old keys.
 - The glossary remains a reference, not a scored trainer. The legacy Differential Equations theory URL redirects to the unified trainer.
 
+## Study session and stable publication
+
+- [Study session](https://shafed.github.io/study-trainers/session/) tracks `main`. Make all study edits on `main`, then reload the same session page after the Pages run finishes. The commit shown at the top identifies what is deployed.
+- [Stable site](https://shafed.github.io/study-trainers/) is served from `stable`. Its address and account callback do not change. Both versions use the same origin and existing progress keys.
+- After checking the session, choose [Версии тренажёров](https://github.com/shafed/study-trainers/actions/workflows/trainer-pages.yml) → **Run workflow** → **Run workflow** on `main`. This intentionally promotes the selected revision. Ordinary pushes only update the study session. Do not advance `stable` for routine edits.
+- The session link is not listed on the stable site. This is separation of versions, not access control: both versions and the repository are public. Keep personal data out of either build.
+
 ## Reproduce Google sign-in and progress sync
 
 The production site runs on [GitHub Pages](https://shafed.github.io/study-trainers/).
@@ -45,7 +52,7 @@ these projects to maintain the current users and cloud progress.
    database password or service-role key outside the repository. Before a
    database migration, sync or export existing browser progress first and
    plan to migrate existing user IDs and cloud rows if they must be retained.
-5. Deploy from `main`. On the live [account page](https://shafed.github.io/study-trainers/account/),
+5. Publish the verified revision to `stable` using the Pages workflow above. On the live [account page](https://shafed.github.io/study-trainers/account/),
    sign in with Google, confirm the first import if prompted, and verify
    the session survives a reload. Open a trainer and check that it reports
    successful sync without opening the account page.
