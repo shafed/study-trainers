@@ -289,6 +289,19 @@ const ANSWER_CHECKLIST={
   "Как начальные условия определяют коэффициенты?"
  ]
 };
+function theoryAttemptText(a){
+ return "Попытка сохранена. "+(a.due<=Date.now()?"Пора повторить.":"Следующий повтор: "+new Date(a.due).toLocaleString("ru-RU"));
+}
+function updateTheoryAssessment(k){
+ const panel=$('thcard').querySelector('[data-theory-assessment]');
+ if(!panel)return;
+ const a=stats(k);
+ panel.querySelector('[data-theory-level]').textContent='Закрепление: '+a.level+'/5';
+ panel.querySelectorAll('[data-tgrade]').forEach(button=>{button.disabled=true});
+ const status=panel.querySelector('[data-theory-result]');
+ status.hidden=false;
+ status.textContent=theoryAttemptText(a);
+}
 function showTheory(){
  const t=T.find(x=>x.n===tn);if(!t)return;
  const d=required(t)[0],k=kf("th",t.n,d),a=stats(k),idea=PROOF_IDEAS[t.n],hasProof=mode(t.n)!=="statement"&&Boolean(t.p);
@@ -299,7 +312,7 @@ function showTheory(){
  reveal("Формулировка",'<div class="answer study-text">'+statementMarkup(t)+'</div>')+
  (hasProof?reveal("Доказательство",proofWithNotes(t)) +
  (idea?reveal("Идея доказательства",'<ol>'+idea.map(step=>'<li>'+pretty(step)+'</li>').join("")+'</ol>'):""):"")+
- '<div class="study"><b>Закрепление: '+a.level+'/5</b> <div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-tgrade="'+v+'" '+(result?"disabled":"")+'>'+l+'</button>').join("")+'</div>'+(result?'<p role="status">Попытка сохранена. '+(a.due<=Date.now()?"Пора повторить.":"Следующий повтор: "+new Date(a.due).toLocaleString("ru-RU"))+'</p>':'')+'<button class="btn" data-action="retryth">Новая попытка</button></div>'+noteBox("th",t.n);
+ '<div class="study" data-theory-assessment><b data-theory-level>Закрепление: '+a.level+'/5</b> <div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-tgrade="'+v+'" '+(result?"disabled":"")+'>'+l+'</button>').join("")+'</div><p role="status" data-theory-result'+(result?'':' hidden')+'>'+(result?theoryAttemptText(a):'')+'</p><button class="btn" data-action="retryth">Новая попытка</button></div>'+noteBox("th",t.n);
  math($('thcard'));
 }
 function showProblem(){const p=P.find(x=>x.id===pid);if(!p)return;const count=p.steps.length,worked=p.id===P.find(x=>x.g===p.g).id;$('pcard').innerHTML='<div class="tag">'+p.id+' · '+esc(p.source)+'</div><h3>'+(worked?esc(p.t):"Задача "+p.id)+'</h3><div class="cond study-text">'+pretty(p.q)+'</div><div class="controls"><button class="btn" id="nextstep" '+(opened.size===count?"disabled":"")+'>Следующий шаг ('+opened.size+'/'+count+')</button><button class="btn" id="allsteps">'+(opened.size===count?"Скрыть все шаги":"Открыть все шаги")+'</button></div>'+p.steps.map((s,i)=>'<div class="step"><b>Шаг '+(i+1)+'</b><div><button class="btn" data-step="'+i+'" aria-expanded="'+opened.has(i)+'">'+(opened.has(i)?"Скрыть шаг":"Показать шаг")+'</button></div>'+(opened.has(i)?'<div class="study-text">'+pretty(s)+'</div>':"")+'</div>').join("")+gradeBox("p",p.id,"problem",seen.size>0)+noteBox("p",p.id);math($('pcard'))}
@@ -329,7 +342,7 @@ if(d.order!==undefined){if(!chosen.includes(+d.order))chosen.push(+d.order);rend
 if(d.action==="orderreset"){chosen=[];renderTh();return}
 if(d.action==="ordercheck"){$("orderstatus").textContent=chosen.every((v,i)=>v===i)?"Порядок верный. Теперь воспроизведи доказательство без фрагментов.":"Есть нарушение порядка исходного текста. Попробуй ещё раз.";return}
  if(d.action==="retryth"){resetTheory();renderTh();return}
- if(d.tgrade!==undefined){const t=T.find(x=>x.n===tn),dd=required(t)[0],k=kf("th",tn,dd);if(graded.has(k))return;record("th",tn,dd,+d.tgrade,hints);graded.add(k);renderThMap();renderTh();return}
+ if(d.tgrade!==undefined){const t=T.find(x=>x.n===tn),dd=required(t)[0],k=kf("th",tn,dd);if(graded.has(k))return;record("th",tn,dd,+d.tgrade,hints);graded.add(k);renderThMap();updateTheoryAssessment(k);return}
 if(d.action==="endexam"){strict=false;readyToCheck.add(kf("th",tn,"proof"));renderTh();return}
 if(d.voice){const panel=b.closest(".study"),target=b.closest(".controls").previousElementSibling?.querySelector("textarea")||panel.querySelector("textarea");if(target)dictate(target,b,b.closest(".controls").querySelector(".voice-status"));return}
 if(d.ready){const [kind,id,dd]=d.ready.split(":");const used=kind==="p"?seen.size:theorySeen.has(dd)||dd==="proof"&&hints;if(!used&&!graded.has(d.ready)){readyToCheck.add(d.ready);redraw()}return}
