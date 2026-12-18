@@ -15,7 +15,19 @@ const pages=dialog.querySelector('.fv-pages');
 let previous;
 dialog.querySelector('button').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{pages.replaceChildren();if(previous?.isConnected)previous.focus()});
-dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
+let backdropPress=false;
+const onBackdrop=e=>{
+ if(e.target!==dialog)return false;
+ const b=dialog.getBoundingClientRect();
+ return e.clientX<b.left||e.clientX>=b.right||e.clientY<b.top||e.clientY>=b.bottom;
+};
+dialog.addEventListener('pointerdown',e=>{backdropPress=e.button===0&&onBackdrop(e)});
+dialog.addEventListener('pointercancel',()=>{backdropPress=false});
+dialog.addEventListener('click',e=>{
+ const dismiss=backdropPress&&e.button===0&&onBackdrop(e);
+ backdropPress=false;
+ if(dialog.open&&dismiss)dialog.close();
+});
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
