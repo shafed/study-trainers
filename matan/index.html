@@ -294,7 +294,7 @@ const ANSWER_CHECKLIST={
 };
 function showTheory(){
  const t=T.find(x=>x.n===tn);if(!t)return;
- const d=required(t)[0],k=kf("th",t.n,d),a=stats(k),idea=PROOF_IDEAS[t.n],hasProof=Boolean(t.p);
+ const d=required(t)[0],k=kf("th",t.n,d),a=stats(k),idea=PROOF_IDEAS[t.n],hasProof=mode(t.n)!=="statement"&&Boolean(t.p);
  const result=graded.has(k);
  const reveal=(title,body)=>{const copy=/^(Формулировка|Доказательство)$/.test(title)?'<button type="button" class="theorem-copy" title="Копировать" data-copy-title="'+title+'" aria-label="Копировать: '+title+'" aria-live="polite">Копировать</button>':'';return '<details class="study"><summary>'+title+copy+'</summary>'+body+'</details>';};
  $('thcard').innerHTML='<div class="tag">Вопрос №'+t.n+'</div><h3>'+esc(t.t)+(t.cardReworked?'<small class="card-reworked" title="Карточка переработана относительно источника">Переработано</small>':'')+'</h3>'+sourceMarkup(t)+
