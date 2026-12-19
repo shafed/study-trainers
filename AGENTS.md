@@ -7,7 +7,7 @@
 
 ## Content revisions and the «Переработано» badge
 
-- When editing a theorem card, check the change against its cited source. If the statement is substantively revised or expanded, or the proof is replaced or materially reworked (for example, a different proof method or a missing derivation added in full), mark the card «Переработано» in the same commit.
+- Compare with the cited source, not with the previous version of the trainer. Mark a card «Переработано» only when the owner has substantively changed the statement or proof relative to that source (including changes made at the owner’s direction). Choosing a new source, bringing a card in line with it, or making editorial clarifications is not a reason to add the badge.
 - Do not add the badge for typography, notation, equivalent restatements, layout, links, or minor wording and footnote edits alone. Keep an existing badge through such edits. Remove it only when the substantive differences from the source have been reverted.
 - Use one small badge beside the card title, not a second note beside the proof. In `matan/index.html`, set `cardReworked: true` on the theorem entry; in `diffeq/index.html`, add `data-card-reworked` to the card's `<article>`. Keep the source link and scans.
 - Before finishing a trainer change, verify in the `/session/` version that each substantively changed card has its badge and that formatting-only edits did not add one.

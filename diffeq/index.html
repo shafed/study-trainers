@@ -155,6 +155,18 @@ html[data-compact-picker] .picker-item .picker-title{min-width:0}
 html[data-compact-picker] .compact-picker button[aria-current="true"]{outline:2px solid currentColor;outline-offset:-3px}
 @media(max-width:520px){html[data-compact-picker] .compact-picker button.picker-item{grid-template-columns:2.6em minmax(0,1fr) minmax(3.2em,auto);gap:5px;font-size:.86rem}html[data-compact-picker] .picker-item .picker-status{max-width:7em;font-size:.71rem}}
 html:not([data-compact-picker]) .compact-picker>summary{display:none}
+
+/* On a four-column theory map, stack the two short groups in the first column. */
+#du-th-picker>.picker-body{container-type:inline-size}
+@container (min-width:964px){
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic{grid-row:1 / span 2;align-self:start;grid-template-rows:auto 1fr}
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:not(:last-child)>h3{min-block-size:2lh}
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:first-child{grid-row:1;grid-column:1}
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:last-child{grid-row:2;grid-column:1}
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(2){grid-column:2}
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(3){grid-column:3}
+ html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(4){grid-column:4}
+}
 </style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
@@ -632,7 +644,7 @@ $$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\ldots+a_n(t)y=0$$
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Почему коэффициенты единственны после нормировки</h4><p><b>Почему уравнение единственно после нормировки.</b> Делим на $W(t)\ne0$ и приводим уравнение к виду $y^{(n)}+p_1y^{(n-1)}+\cdots+p_ny=0$. Подстановка $u_1,\ldots,u_n$ даёт линейную систему на $p_1,\ldots,p_n$ с определителем $\pm W(t)\ne0$, поэтому коэффициенты однозначны. Без нормировки уравнение можно умножить на любую нигде не обращающуюся в нуль функцию.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article data-card-reworked class="q" data-b="K" data-src="lec" data-t="Изображение производной" id="qk10" data-star="1" data-name="Изображение производной">
+</article><article class="q" data-b="K" data-src="lec" data-t="Изображение производной" id="qk10" data-star="1" data-name="Изображение производной">
 <header><span class="num">К10</span><h4>Изображение производной</h4><span class="tags">лекции 7–8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=100" class="filippov-ref" data-scan-pdf-pages="100" target="_blank" rel="noopener">Пожарский: с. 100, теорема 13.5</a></p>
@@ -654,7 +666,7 @@ $$\mathcal L\{f^{(m+1)}\}=p\,\mathcal L\{f^{(m)}\}-f^{(m)}(0+).$$
 Подставляем формулу порядка $m$ и получаем формулу порядка $m+1$.</li></ol>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article data-card-reworked class="q" data-b="K" data-src="lec" data-t="Смещение и запаздывание" id="qk11" data-star="1" data-name="Теоремы смещения и запаздывания">
+</article><article class="q" data-b="K" data-src="lec" data-t="Смещение и запаздывание" id="qk11" data-star="1" data-name="Теоремы смещения и запаздывания">
 <header><span class="num">К11</span><h4>Теоремы смещения и запаздывания</h4><span class="tags">лекции 7–8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=101" class="filippov-ref" data-scan-pdf-pages="101" target="_blank" rel="noopener">Пожарский: с. 101, теоремы 13.8–13.9</a></p>
@@ -686,7 +698,7 @@ $$\mathcal L\{f_a\}(p)=e^{-pa}F(p),\qquad \operatorname{Re}p&gt;s_0.$$</div></di
 <div class="proof-with-notes"><ol class="pf"><li>$g'=f$, $g(0)=0$.</li><li>По К10<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>: $F=\mathcal L\{g'\}=pG-0$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>К10: преобразование производной</h4><p>$\mathcal L\{g'\}=pG(p)-g(0+)$. Здесь $g(0+)=0$.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article data-card-reworked class="q" data-b="K" data-src="lec" data-t="Теорема о свёртке" id="qk13" data-star="1" data-name="Теорема о свёртке">
+</article><article class="q" data-b="K" data-src="lec" data-t="Теорема о свёртке" id="qk13" data-star="1" data-name="Теорема о свёртке">
 <header><span class="num">К13</span><h4>Теорема о свёртке</h4><span class="tags">лекция 8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=102" class="filippov-ref" data-scan-pdf-pages="101,102" target="_blank" rel="noopener">Пожарский: с. 101–102, определение 13.10 и теорема 13.11</a></p>
@@ -704,7 +716,7 @@ $$\mathcal L\{f*g\}(p)=F(p)G(p).$$</div></div>
 <div class="proof-with-notes"><ol class="pf"><li>Возьмём общую оценку $|f(t)|,|g(t)|\le Ce^{s_0t}$. Тогда $|(f*g)(t)|\le C^2 t e^{s_0t}\le C^2e^{(s_0+1)t}$. Свёртка непрерывна: на конечном отрезке можно перейти к пределу под интегралом, так как оригиналы ограничены, а точки разрыва не влияют на интеграл.</li><li>Область интегрирования $0\le\tau\le t&lt;\infty$; меняем порядок<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>: $\int_0^\infty f(\tau)\int_\tau^\infty g(t-\tau)e^{-pt}dt\,d\tau$.</li><li>Во внутреннем интеграле $s=t-\tau$: $e^{-p\tau}\int_0^\infty g(s)e^{-ps}ds=e^{-p\tau}G(p)$.</li><li>Остаётся $G(p)\int_0^\infty f(\tau)e^{-p\tau}d\tau=F\cdot G$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема Фубини</h4>Смена порядка интегрирования разрешена по теореме Фубини: при достаточно большом $\sigma=\operatorname{Re}p$ абсолютный интеграл ограничен произведением $\int_0^\infty |f(\tau)|e^{-\sigma\tau}d\tau\cdot\int_0^\infty |g(s)|e^{-\sigma s}ds&lt;\infty$.</section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
-</article><article data-card-reworked class="q" data-b="K" data-src="lec" data-t="Дифференцирование изображения" id="qk14" data-name="Дифференцирование изображения">
+</article><article class="q" data-b="K" data-src="lec" data-t="Дифференцирование изображения" id="qk14" data-name="Дифференцирование изображения">
 <header><span class="num">К14</span><h4>Дифференцирование изображения</h4><span class="tags">лекции 7–8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=100" class="filippov-ref" data-scan-pdf-pages="100,101" target="_blank" rel="noopener">Пожарский: с. 100–101, теорема 13.6</a></p>
