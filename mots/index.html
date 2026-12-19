@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../shared/math-layout.css">
 <link rel="stylesheet" href="../shared/vendor/katex-0.16.9/katex.min.css">
 <style>
-main,.trainer-nav{max-width:980px;margin:auto;padding:12px 18px}
+main,.trainer-nav{max-width:none;margin:auto;padding:12px 18px}
 a{color:inherit}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(24px,4vw,36px);line-height:1.16;letter-spacing:-.03em}
 h2{font-size:clamp(20px,3vw,26px);line-height:1.3}
 small,footer,.meta{font-size:14px;color:var(--soft)}
@@ -36,11 +36,9 @@ article .katex-display>.katex{width:max-content;margin:auto;text-align:left}
 article .katex{font-size:1.12em}
 article code{white-space:pre-wrap;display:block}
 @media(max-width:550px){article .katex{font-size:1em}.work.result{padding:12px 8px}}
-main,.trainer-nav{max-width:1160px}
-#layout{display:grid;grid-template-columns:minmax(292px,32%) minmax(0,1fr);gap:20px;align-items:start}
-#layout.empty{display:block}#layout.empty aside{display:none}#browse{scroll-margin:10px}#layout article{margin-top:0}
-#browser{position:sticky;top:10px}
-#pick{max-height:calc(100dvh - 125px);overflow-y:auto;scrollbar-width:thin;background:var(--panel);border:1px solid var(--line);overscroll-behavior:contain}
+#layout.empty aside{display:none}#browse{scroll-margin:10px}#layout article{margin-top:0}
+#browser{margin-bottom:10px}
+#pick{max-height:52dvh;overflow-y:auto;scrollbar-width:thin;background:var(--panel);border:1px solid var(--line);border-top:0;overscroll-behavior:contain}
 .topic+.topic{border-top:1px solid var(--line)}
 .topic summary,#browse{display:flex;align-items:center;text-align:left;gap:8px;list-style:none;padding:11px 12px;font-size:15px;line-height:1.35;min-height:46px}
 .topic summary::-webkit-details-marker{display:none}
@@ -62,8 +60,8 @@ main,.trainer-nav{max-width:1160px}
 .choice[data-mark]:not([data-mark="0"]) i,#legend b{color:var(--status);font-weight:700}
 .choice:not([data-mark="0"]):not([aria-current=true]){background:color-mix(in srgb,var(--status) 8%,var(--panel))}
 #legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
-#browse{display:none;justify-content:space-between;width:100%;font-weight:600}
-@media(max-width:800px){#layout{display:block}#browser{position:static;margin-bottom:10px}#browse:not([hidden]){display:flex}#pick{max-height:52dvh;border-top:0}#group{width:100%}#legend{gap:2px 10px}}
+#browse{display:flex;justify-content:space-between;width:100%;font-weight:600}
+@media(max-width:800px){#group{width:100%}#legend{gap:2px 10px}}
 </style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
@@ -73,7 +71,7 @@ main,.trainer-nav{max-width:1160px}
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
 <div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема</span></div>
-<div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view"></div>
+<div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
 </section>
@@ -349,14 +347,19 @@ const narrow=matchMedia('(max-width: 800px)');
 const opened=new Set();
 let anchor=-1;
 function toggleMenu(open){
- $('pick').hidden=!list.length||(narrow.matches&&!open);
+ $('pick').hidden=!list.length||!open;
  $('browse').setAttribute('aria-expanded',String(!$('pick').hidden));
 }
 function syncMenu(){
  opened.clear();anchor=-1;options();toggleMenu(false);
 }
 narrow.addEventListener('change',syncMenu);
-$('browse').onclick=()=>toggleMenu($('pick').hidden);
+$('browse').onclick=()=>{
+ const open=$('pick').hidden;
+ if(open&&current){opened.add(current.topic);options()}
+ toggleMenu(open);
+ if(open)revealSelection();
+};
 function options(){
  const nav=$('pick'),active=current?.topic;
  const groups=topics.map(()=>[]);
@@ -369,7 +372,7 @@ function options(){
  $('browse').hidden=!current;
  $('browse').textContent=current?'Темы · '+topics[active][0]:'Темы';
  nav.replaceChildren();
- nav.hidden=!current||(narrow.matches&&$('browse').getAttribute('aria-expanded')!=='true');
+ nav.hidden=!current||$('browse').getAttribute('aria-expanded')!=='true';
  groups.forEach((items,i)=>{
   if(!items.length)return;
   const section=document.createElement('details'),head=document.createElement('summary');
@@ -397,12 +400,16 @@ function options(){
    b.onclick=()=>{
     show(c);toggleMenu(false);
     if(narrow.matches)$('browse').scrollIntoView({block:'start'});
-    else $('pick').querySelector('[aria-current=true]')?.focus({preventScroll:true});
+    else $('view').focus({preventScroll:true});
    };
    section.append(b);
   });
   nav.append(section);
  });
+ revealSelection();
+}
+function revealSelection(){
+ const nav=$('pick');
  if(current&&!nav.hidden){
   const button=nav.querySelector('[aria-current=true]');
   const frame=nav.getBoundingClientRect(),box=button.getBoundingClientRect();
@@ -463,7 +470,7 @@ function step(d){if(!list.length)return;show(list[(list.indexOf(current)+d+list.
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('random').onclick=()=>step(1+Math.floor(Math.random()*(list.length-1)));
 document.addEventListener('keydown',e=>{
- if(mode!==3&&current&&e.target.closest('.choice')&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();step(e.key==='ArrowRight'?1:-1);$('pick').querySelector('[aria-current=true]')?.focus({preventScroll:true});return}
+ if(mode!==3&&current&&e.target.closest('.choice')&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();step(e.key==='ArrowRight'?1:-1);$('view').focus({preventScroll:true});return}
  if(mode===3||!current||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,summary,button,a'))return;
  if(e.key==='ArrowRight')step(1);
  if(e.key==='ArrowLeft')step(-1);
