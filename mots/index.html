@@ -71,7 +71,7 @@ article code{white-space:pre-wrap;display:block}
 #browse{display:flex;justify-content:space-between;width:100%;font-weight:600}
 @media(max-width:800px){#group{width:100%}#legend{gap:2px 10px}}
 .undo-grade{font-size:13px;padding:5px 8px}
-#star-key .focus-footnote-trigger{font:inherit;text-decoration:underline;background:transparent;color:inherit;padding:0 3px;border:0;min-height:0}#focus-footnote{box-sizing:border-box;width:min(28rem,calc(100vw - 24px));padding:14px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 22px #0003;font:14px/1.45 system-ui}#focus-footnote p{margin:0 0 10px}#focus-footnote>button{padding:4px 8px;min-height:0}
+#legend .focus-footnote-trigger{font:inherit;text-decoration:underline;background:transparent;color:inherit;padding:0 3px;border:0;min-height:0}.legend-note{box-sizing:border-box;width:min(28rem,calc(100vw - 24px));padding:14px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 22px #0003;font:14px/1.45 system-ui}.legend-note p{margin:0 0 10px}.legend-note>button{padding:4px 8px;min-height:0}
 </style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
@@ -80,7 +80,7 @@ article code{white-space:pre-wrap;display:block}
 <section id="study">
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
-<div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема <button type="button" class="focus-footnote-trigger" aria-label="Сноска 1: почему тема отмечена" popovertarget="focus-footnote">[1]</button></span><div id="focus-footnote" popover role="note" aria-label="Почему тема отмечена"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p><button type="button" popovertarget="focus-footnote" popovertargetaction="hide">Закрыть</button></div></div>
+<div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема <button type="button" class="focus-footnote-trigger" aria-label="Сноска 1: почему тема отмечена" popovertarget="focus-footnote">[1]</button></span><button id="paragraph-key" type="button" class="focus-footnote-trigger" aria-label="Что означают номера параграфов" popovertarget="paragraph-footnote" hidden>§ Параграфы</button><div id="focus-footnote" class="legend-note" popover role="note" aria-label="Почему тема отмечена"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p><button type="button" popovertarget="focus-footnote" popovertargetaction="hide">Закрыть</button></div><div id="paragraph-footnote" class="legend-note" popover role="note" aria-label="Что означают параграфы"><p>§ указывает номер параграфа по этой теме в практикуме Л. Д. Певзнера по МОТС (2013). Это не номер вопроса в СДО. Задачи в тренажёре тренировочные.</p><button type="button" popovertarget="paragraph-footnote" popovertargetaction="hide">Закрыть</button></div></div>
 <div id="layout"><aside id="browser"><div class="view-controls"><button type="button" id="compact-view" aria-pressed="false" aria-controls="pick">Компактный вид</button><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
@@ -485,10 +485,12 @@ function refresh(){
  return !s||(/^з\d+$/.test(s)?norm(c.id)===s:/^\d+$/.test(s)?c.id.slice(1)===s:norm([c.id,c.q,c.title,topics[c.topic][0],focusNames[c.focus],c.a].join(' ')).includes(s));
  });
  $('star-key').hidden=!list.some(c=>c.focus);
+ $('paragraph-key').hidden=!list.some(c=>c.book);
  show(list.find(c=>c.id===last[mode])||list[0]);
 }
 function openMode(m){
  $('focus-footnote').hidePopover?.();
+ $('paragraph-footnote').hidePopover?.();
  mode=m;$('study').hidden=m===3;$('exam').hidden=m!==3;
  Array.from($('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===m));
  if(m===3){paper();return}
