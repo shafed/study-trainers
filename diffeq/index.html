@@ -554,7 +554,7 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Столбцы определителя $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим через $x_{ij}$ элемент в строке $i$ и столбце $j$. По правилу дифференцирования определителя $W'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка. По системе <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button> эта строка имеет вид</p>
+<p>Столбцы определителя $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим через $x_{ij}$ элемент в строке $i$ и столбце $j$. По правилу дифференцирования определителя $W'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: вид определителя Dᵢ">1</button></sup>. По системе <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button> эта строка имеет вид</p>
 $$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
 <p>Обозначим через $r_k$ $k$-ю строку $W$. Тогда $i$-я строка $D_i$ равна $\sum_{k=1}^na_{ik}r_k$, а остальные строки не менялись.</p>
 <ol>
@@ -574,7 +574,16 @@ x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
 \end{aligned}$$</div><span class="equation-number" aria-hidden="true">(16)</span></div>
 <div class="equation-target" data-equation-target="24" tabindex="-1" role="group" aria-label="Формула (24)"><div class="equation-expression">$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(24)</span></div>
 <p>Вронскиан $W(t)$ для решений уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button> тот же, что для решений системы <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button>, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button> имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> подставляем $s(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
-</div></div>
+</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Как выглядит $D_i$</h4>
+$$D_i=\begin{vmatrix}
+x_{11} & \cdots & x_{1n}\\
+\vdots & & \vdots\\
+x'_{i1} & \cdots & x'_{in}\\
+\vdots & & \vdots\\
+x_{n1} & \cdots & x_{nn}
+\end{vmatrix}.$$
+<p>Штрихи стоят только в $i$-й строке. Если $i=1$ или $i=n$, строк над ней или под ней, соответственно, нет.</p>
+</section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="ФСР определяет уравнение" id="qk9" data-name="Построение уравнения по фундаментальной системе решений">
