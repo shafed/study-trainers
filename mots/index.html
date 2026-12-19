@@ -36,7 +36,15 @@ article .katex-display>.katex{width:max-content;margin:auto;text-align:left}
 article .katex{font-size:1.12em}
 article code{white-space:pre-wrap;display:block}
 @media(max-width:550px){article .katex{font-size:1em}.work.result{padding:12px 8px}}
-#layout.empty aside{display:none}#browse{scroll-margin:10px}#layout article{margin-top:0}
+#layout.empty aside{display:none}
+.view-controls{display:flex;align-items:center;gap:6px;margin:0 0 4px;flex-wrap:wrap}
+#compact-view{width:auto;min-height:32px;padding:4px 8px;font-size:13px}
+#compact-view[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--ink)}
+#browse[hidden],#pick[hidden]{display:none}
+#browser:not(.compact-view) #pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:6px;border:0;background:transparent;max-height:42dvh}
+#browser:not(.compact-view) .topic{border:1px solid var(--line);background:var(--panel)}
+@media(max-width:680px){#browser:not(.compact-view) #pick{grid-template-columns:1fr}}
+#browse{scroll-margin:10px}#layout article{margin-top:0}
 #browser{margin-bottom:10px}
 #pick{max-height:52dvh;overflow-y:auto;scrollbar-width:thin;background:var(--panel);border:1px solid var(--line);border-top:0;overscroll-behavior:contain}
 .topic+.topic{border-top:1px solid var(--line)}
@@ -73,7 +81,7 @@ article code{white-space:pre-wrap;display:block}
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
 <div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема <button type="button" class="focus-footnote-trigger" aria-label="Сноска 1: почему тема отмечена" popovertarget="focus-footnote">[1]</button></span><div id="focus-footnote" popover role="note" aria-label="Почему тема отмечена"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p><button type="button" popovertarget="focus-footnote" popovertargetaction="hide">Закрыть</button></div></div>
-<div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
+<div id="layout"><aside id="browser"><div class="view-controls"><button type="button" id="compact-view" aria-pressed="false" aria-controls="pick">Компактный вид</button><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
 </section>
@@ -376,10 +384,22 @@ topics.forEach(([name,ranges],index)=>{
 });
 const narrow=matchMedia('(max-width: 800px)');
 const opened=new Set();
-let anchor=-1;
+let anchor=-1,compactView=false;
+const compactViewKey='mots-compact-view-v1';
+try{compactView=localStorage.getItem(compactViewKey)==='1'}catch{}
+function applyViewMode(){
+ $('browser').classList.toggle('compact-view',compactView);
+ $('compact-view').setAttribute('aria-pressed',String(compactView));
+}
+applyViewMode();
+$('compact-view').onclick=()=>{
+ compactView=!compactView;
+ try{localStorage.setItem(compactViewKey,compactView?'1':'0')}catch{}
+ applyViewMode();opened.clear();anchor=-1;options();toggleMenu(false);
+};
 function toggleMenu(open){
- $('pick').hidden=!list.length||!open;
- $('browse').setAttribute('aria-expanded',String(!$('pick').hidden));
+ $('pick').hidden=!list.length||(compactView&&!open);
+ $('browse').setAttribute('aria-expanded',String(compactView&&!$('pick').hidden));
 }
 function syncMenu(){
  opened.clear();anchor=-1;options();toggleMenu(false);
@@ -396,24 +416,25 @@ function options(){
  const groups=topics.map(()=>[]);
  for(const c of list)groups[c.topic].push(c);
  if(active!==anchor){
-  if(narrow.matches)opened.clear();
+  if(compactView&&narrow.matches)opened.clear();
   if(current)opened.add(active);
   anchor=active;
  }
- $('browse').hidden=!current;
+ $('browse').hidden=!current||!compactView;
  $('browse').textContent=current?'Темы · '+topics[active][0]:'Темы';
+ const prevScroll=nav.scrollTop;
  nav.replaceChildren();
- nav.hidden=!current||$('browse').getAttribute('aria-expanded')!=='true';
+ nav.hidden=!current||(compactView&&$('browse').getAttribute('aria-expanded')!=='true');
  groups.forEach((items,i)=>{
   if(!items.length)return;
   const section=document.createElement('details'),head=document.createElement('summary');
-  section.className='topic';section.open=opened.has(i);
+  section.className='topic';section.open=!compactView||opened.has(i);
   if(i===active)section.classList.add('active');
   const count=items.filter(c=>scores[c.id]===3).length;
   head.innerHTML='<span>'+esc(topics[i][0])+'</span><small title="Самостоятельно">'+count+' / '+items.length+'</small>';
   section.append(head);
   section.ontoggle=()=>{
-   if(!section.isConnected)return;
+   if(!section.isConnected||!compactView)return;
    if(!section.open){opened.delete(i);return}
    if(narrow.matches){
     for(const other of nav.querySelectorAll('details[open]'))if(other!==section)other.open=false;
@@ -430,19 +451,20 @@ function options(){
    b.innerHTML='<b>'+esc(displayId(c))+'</b><span>'+esc(name)+(c.focus?' <strong title="Возможная тема">★</strong>':'')+'</span><i title="'+mark+'">'+['','↻','◐','✓'][score]+'</i>';
    b.onclick=()=>{
     show(c);toggleMenu(false);
-    if(narrow.matches)$('browse').scrollIntoView({block:'start'});
-    else $('view').focus({preventScroll:true});
+    $('view').focus({preventScroll:true});
+    $('view').scrollIntoView({block:'start'});
    };
    section.append(b);
   });
   nav.append(section);
  });
- revealSelection();
+ if(compactView)revealSelection();else nav.scrollTop=prevScroll;
 }
 function revealSelection(){
  const nav=$('pick');
  if(current&&!nav.hidden){
   const button=nav.querySelector('[aria-current=true]');
+  if(!button)return;
   const frame=nav.getBoundingClientRect(),box=button.getBoundingClientRect();
   if(box.bottom>frame.bottom||box.top<frame.top)nav.scrollTop+=box.top-frame.top-60;
  }
