@@ -141,7 +141,20 @@ input.equation-scroll[hidden],.enhance input.equation-scroll[hidden]{display:non
 .theorem-copy:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 summary:has(>.theorem-copy){min-height:30px}
 </style>
-<link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css?v=3"></head>
+<link rel="stylesheet" href="../shared/scan-viewer.css"><link rel="stylesheet" href="../shared/proof-notes.css?v=3"><style>
+.compact-picker{margin:10px 0 14px;border:1px solid var(--line);background:var(--panel)}
+.compact-picker>summary{cursor:pointer;padding:9px 13px;font-weight:650}
+.compact-picker>.picker-body{padding:0 12px 12px;max-height:min(56vh,480px);overflow:auto;overscroll-behavior:contain}
+.compact-picker :is(.grid,.ggrid,.tgrid,.ladders,.rungs){display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.compact-picker :is(.group,.gbox,.lad){margin:0 0 7px;padding:0;border:0;background:none}
+.compact-picker :is(h2,h3){font-size:1rem;margin:10px 0 4px}
+.compact-picker button.picker-item{width:100%;margin:0;min-height:44px;padding:5px 8px;display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;overflow-wrap:anywhere;white-space:normal;font-size:.92rem}
+.picker-item .picker-num{font-weight:700}
+.picker-item .picker-status{font-size:.77rem;white-space:normal;text-align:right}
+.picker-item .picker-title{min-width:0}
+.compact-picker button[aria-current="true"]{outline:2px solid currentColor;outline-offset:-3px}
+@media(max-width:520px){.compact-picker button.picker-item{grid-template-columns:2.6em minmax(0,1fr) minmax(3.2em,auto);gap:5px;font-size:.86rem}.picker-item .picker-status{max-width:7em;font-size:.71rem}}
+</style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -157,11 +170,11 @@ summary:has(>.theorem-copy){min-height:30px}
 </div>
 
 <section role="tabpanel" id="p1" aria-labelledby="t1">
-<div class="ladders">
+<details class="compact-picker" id="task-picker-1"><summary>Выбрать задачу</summary><div class="picker-body"><div class="ladders">
   <section class="lad"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p><div class="rungs" id="ladA"></div></section>
   <section class="lad"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p><div class="rungs" id="ladB"></div></section>
 </div>
-<article class="prob" id="prob1" aria-live="polite"></article>
+</div></details><article class="prob" id="prob1" aria-live="polite" tabindex="-1"></article>
 <div class="ref">
   <section><h4>Способ 1: замена $t=\ln|x|$</h4>
   <p>При $x\ne0$ знак $\sigma=\operatorname{sgn}(x)$ фиксирован на каждом интервале, $x=\sigma e^t$. Имеем $\frac{d}{dx}=\frac1x\frac{d}{dt}$, поэтому $xy'=\dot y$, $x^2y''=\ddot y-\dot y$, и уравнение становится
@@ -182,11 +195,11 @@ summary:has(>.theorem-copy){min-height:30px}
 </section>
 
 <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-<div class="ladders">
+<details class="compact-picker" id="task-picker-2"><summary>Выбрать задачу</summary><div class="picker-body"><div class="ladders">
   <section class="lad"><h2>Линейные системы 3×3</h2><p class="how">$\dot X=AX$: корни, векторы, общее решение, устойчивость</p><div class="rungs" id="ladC"></div></section>
   <section class="lad"><h2>Особые точки и линеаризация</h2><p class="how">Сдвиг в ноль, якобиан, теорема Ляпунова — «возможно, но вряд ли»</p><div class="rungs" id="ladD"></div></section>
 </div>
-<article class="prob" id="prob2" aria-live="polite"></article>
+</div></details><article class="prob" id="prob2" aria-live="polite" tabindex="-1"></article>
 <div class="ref">
   <section><h4>Алгоритм для $\dot X=AX$</h4>
   <p>1) $\det(A-\lambda E)=0$; целые корни ищи среди делителей свободного члена, потом дели многочлен. 2) Для каждого $\lambda$ — вектор из $(A-\lambda E)\mathbf v=0$; одну строку можно выбросить, она следствие остальных. 3) Комплексный $\lambda=\alpha+i\beta$: один вектор $\mathbf a+i\mathbf b$ даёт $e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t)$ и $e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t)$. 4) Кратный корень и не хватает векторов — присоединённый: $(A-\lambda E)\mathbf v_1=\mathbf v_0$, решение $e^{\lambda t}(t\mathbf v_0+\mathbf v_1)$.</p></section>
@@ -198,11 +211,11 @@ summary:has(>.theorem-copy){min-height:30px}
 
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
 
-<div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ ключевые результаты</span></div>
+<details class="compact-picker" id="du-th-picker"><summary>Выбрать теорему</summary><div class="picker-body"><div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ ключевые результаты</span></div>
 <button class="btn primary" id="rnd">Случайная теорема</button></div>
 <div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div><div class="tgrid" id="tgrid"></div>
 <p class="rule" id="tally"></p>
-<details id="lemmaSection" class="u-details">
+</div></details><details id="lemmaSection" class="u-details">
 <summary>Леммы</summary>
 <div class="u-work">
 <details id="lemma-gronwall" class="u-details" data-lemma-card>
@@ -1639,7 +1652,7 @@ const ladder=tr=>{
   const box=document.getElementById('lad'+tr);
   box.innerHTML=ALL.filter(p=>p.tr===tr).sort((a,b)=>a.rung-b.rung).map(p=>{
     const r=st[p.id]||'',lab=r==='clean'?'без ошибок':r==='err'?'были ошибки':'не решал';
-    return `<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${neutralTile(p)}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`;
+    return `<button type="button" class="rung picker-item ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="picker-num">${p.id}</span><span class="picker-title">${neutralTile(p)}${p.rung===1?' · разбор':''}</span><span class="picker-status">${lab}</span></button>`;
   }).join('');
   math(box);
 };
@@ -1664,10 +1677,11 @@ const show=n=>{
   math(el);augmentProblem(el,p);
 };
 function selectSearchedDU(id){
+ document.getElementById('du-th-picker').open=false;
  curT=id;mode='learn';savePosition('theory',curT);grid();showT();
  const card=document.getElementById('prob3');
  card.scrollIntoView({behavior:smooth(),block:'start'});
- if(duSearch.active())card.focus({preventScroll:true});
+ card.focus({preventScroll:true});
 }
 const duSearch=TheoremSearch.mount({
  input:document.getElementById('thsearch'),status:document.getElementById('thsearch-status'),target:document.getElementById('tgrid'),items:TH,
@@ -1676,7 +1690,7 @@ const duSearch=TheoremSearch.mount({
 });
 const grid=()=>{
   const g=document.getElementById('tgrid');
-  if(!duSearch.render(duSearch.filter()))g.innerHTML=TH.map(t=>`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`).join('');
+  if(!duSearch.render(duSearch.filter()))g.innerHTML=TH.map(t=>`<button class="tt picker-item ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}"><span class="picker-num">${t.id}</span><span class="picker-title">${esc(t.name)}</span><span class="picker-status">${st[t.id]==='know'?'знаю':st[t.id]==='rep'?'повторить':'не проверял'}</span></button>`).join('');
   const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
@@ -1710,7 +1724,8 @@ const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'
 document.querySelectorAll('.ladders').forEach(L=>L.addEventListener('click',e=>{
   const b=e.target.closest('.rung');if(!b)return;
   const n=TAB[ALL.find(p=>p.id===b.dataset.id).tr];
-  cur[n]=b.dataset.id;savePosition('p'+n,cur[n]);all();
+  cur[n]=b.dataset.id;savePosition('p'+n,cur[n]);document.getElementById('task-picker-'+n).open=false;all();
+  document.getElementById('prob'+n).focus({preventScroll:true});
   document.getElementById('prob'+n).scrollIntoView({behavior:smooth(),block:'start'});
 }));
 [1,2].forEach(n=>document.getElementById('prob'+n).addEventListener('click',e=>{
