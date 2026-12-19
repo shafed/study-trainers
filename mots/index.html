@@ -15,8 +15,8 @@ button,select,input{font:inherit;background:var(--panel);color:inherit;min-heigh
 button,summary,select{cursor:pointer}button:disabled{opacity:.42;cursor:default}
 button:hover,select:hover{border-color:var(--ink)}
 button[aria-pressed=true],.primary{color:var(--inv);background:var(--ink)}
-#tabs button{flex:auto;font-weight:600}#search,#pick{flex:1 1 200px;width:100%}
-#pick{flex-basis:100%}
+#tabs button{flex:auto;font-weight:600}#search{flex:1 1 200px;width:100%}
+
 body>.trainer-nav{padding-top:18px;padding-bottom:6px}
 article,.box{background:var(--panel);border:1px solid var(--line);padding:clamp(14px,3vw,28px);margin:14px 0;overflow-wrap:anywhere}
 article .meta{margin-bottom:10px}summary{font-weight:600;padding:11px 0}
@@ -36,17 +36,46 @@ article .katex-display>.katex{width:max-content;margin:auto;text-align:left}
 article .katex{font-size:1.12em}
 article code{white-space:pre-wrap;display:block}
 @media(max-width:550px){article .katex{font-size:1em}.work.result{padding:12px 8px}}
+main,.trainer-nav{max-width:1160px}
+#layout{display:grid;grid-template-columns:minmax(292px,32%) minmax(0,1fr);gap:20px;align-items:start}
+#layout.empty{display:block}#layout.empty aside{display:none}#browse{scroll-margin:10px}#layout article{margin-top:0}
+#browser{position:sticky;top:10px}
+#pick{max-height:calc(100dvh - 125px);overflow-y:auto;scrollbar-width:thin;background:var(--panel);border:1px solid var(--line);overscroll-behavior:contain}
+.topic+.topic{border-top:1px solid var(--line)}
+.topic summary,#browse{display:flex;align-items:center;text-align:left;gap:8px;list-style:none;padding:11px 12px;font-size:15px;line-height:1.35;min-height:46px}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary:before,#browse:after{content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px}
+.topic[open] summary:before,#browse[aria-expanded=true]:after{transform:rotate(45deg)}
+.topic summary small{margin-left:auto;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.topic.active summary{background:var(--tint)}
+.topic summary:focus-visible,.choice:focus-visible{outline:2px solid var(--brick);outline-offset:-2px}
+.choice{display:grid;width:100%;grid-template-columns:37px 1fr 18px;gap:6px;align-items:center;border:0;border-top:1px solid var(--line);padding:9px 10px;text-align:left;font-size:14px;line-height:1.35}
+.choice b,.choice i{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.choice strong,#legend strong{color:var(--brick)}
+.choice i{font-style:normal;text-align:center;font-size:17px}
+.choice:hover{background:var(--tint)}
+.choice[aria-current=true]{box-shadow:inset 4px 0 var(--ink);background:var(--selection-bg);color:var(--selection-ink);font-weight:600}
+.choice[aria-current=true] b{color:inherit}
+[data-mark="1"]{--status:var(--brick)}
+[data-mark="2"]{--status:light-dark(#885907,#f6c575)}
+[data-mark="3"]{--status:light-dark(#176346,#8fd8b6)}
+.choice[data-mark]:not([data-mark="0"]) i,#legend b{color:var(--status);font-weight:700}
+.choice:not([data-mark="0"]):not([aria-current=true]){background:color-mix(in srgb,var(--status) 8%,var(--panel))}
+#legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
+#browse{display:none;justify-content:space-between;width:100%;font-weight:600}
+@media(max-width:800px){#layout{display:block}#browser{position:static;margin-bottom:10px}#browse:not([hidden]){display:flex}#pick{max-height:52dvh;border-top:0}#group{width:100%}#legend{gap:2px 10px}}
 </style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
 <div id="stats" aria-live="polite"></div><progress max="103" value="0" aria-label="Самостоятельно"></progress>
 <nav class="row" id="tabs"></nav>
 <section id="study">
-<div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"><select id="pick" aria-label="Карточка"></select></div>
+<div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
-<div id="view"></div>
+<div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема</span></div>
+<div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view"></div>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
-<small>← → смена карточки</small>
+<small>← → смена карточки</small></div></div>
 </section>
 <section id="exam" hidden>
 <div class="row"><select aria-label="Теория в билете" id="pool"><option>40 вопросов СДО</option><option>СДО и дополнения по лекциям</option></select><button id="new" class="primary">Новый билет</button></div>
@@ -290,12 +319,98 @@ function card(c,i){
  log.ontoggle=()=>{if(log.open&&!log.querySelector('.trainer-journal'))TrainerShared.mountJournal(log,'mots:'+c.id)};
  return el;
 }
+const topics=[
+ ['Множества и отношения','Т1–5 Д1–2 З16–17'],
+ ['Алгебра логики','Т6–15 З18–21'],
+ ['Графы и сети','Т16–21 З3–4 З22–23'],
+ ['Конечные автоматы','Т22–23 Д3 З1–2 З24'],
+ ['Линейные пространства (ЛВП)','Т24–26 Д4 З25–27'],
+ ['Операторы и квадратичные формы','Т27–28 Д5–6 З5–6 З28–30'],
+ ['Функциональные преобразования','Т29–30 Д7–8 З31–33'],
+ ['Модели линейных систем','Т31 Д9 З7–10'],
+ ['Управляемость и наблюдаемость','Т32 З34–35'],
+ ['Характеристики и дискретные системы','Д10–12 З36–37 З46'],
+ ['Устойчивость линейных систем','Т33 Д14–15 З42–45'],
+ ['Нелинейные системы','Т34–36 Д13 Д16 З38–39 З47'],
+ ['Оптимизация','Т37–40 З11–15 З40–41']
+];
+const byId=new Map(bank.map(c=>[c.id,c]));
+const ordered=[];
+topics.forEach(([name,ranges],index)=>{
+ for(const range of ranges.split(' ')){
+  const [first,end=first]=range.slice(1).split('–').map(Number);
+  for(let n=first;n<=end;n++){
+   const item=byId.get(range[0]+n);
+   if(item){item.topic=index;ordered.push(item)}
+  }
+ }
+});
+const narrow=matchMedia('(max-width: 800px)');
+const opened=new Set();
+let anchor=-1;
+function toggleMenu(open){
+ $('pick').hidden=!list.length||(narrow.matches&&!open);
+ $('browse').setAttribute('aria-expanded',String(!$('pick').hidden));
+}
+function syncMenu(){
+ opened.clear();anchor=-1;options();toggleMenu(false);
+}
+narrow.addEventListener('change',syncMenu);
+$('browse').onclick=()=>toggleMenu($('pick').hidden);
 function options(){
- $('pick').replaceChildren(...list.map(c=>new Option(displayId(c)+' · '+(c.title||c.q)+(scores[c.id]?' · '+marks[scores[c.id]]:''),c.id)));
- if(current)$('pick').value=current.id;
+ const nav=$('pick'),active=current?.topic;
+ const groups=topics.map(()=>[]);
+ for(const c of list)groups[c.topic].push(c);
+ if(active!==anchor){
+  if(narrow.matches)opened.clear();
+  if(current)opened.add(active);
+  anchor=active;
+ }
+ $('browse').hidden=!current;
+ $('browse').textContent=current?'Темы · '+topics[active][0]:'Темы';
+ nav.replaceChildren();
+ nav.hidden=!current||(narrow.matches&&$('browse').getAttribute('aria-expanded')!=='true');
+ groups.forEach((items,i)=>{
+  if(!items.length)return;
+  const section=document.createElement('details'),head=document.createElement('summary');
+  section.className='topic';section.open=opened.has(i);
+  if(i===active)section.classList.add('active');
+  const count=items.filter(c=>scores[c.id]===3).length;
+  head.innerHTML='<span>'+esc(topics[i][0])+'</span><small title="Самостоятельно">'+count+' / '+items.length+'</small>';
+  section.append(head);
+  section.ontoggle=()=>{
+   if(!section.isConnected)return;
+   if(!section.open){opened.delete(i);return}
+   if(narrow.matches){
+    for(const other of nav.querySelectorAll('details[open]'))if(other!==section)other.open=false;
+    opened.clear();
+   }
+   opened.add(i);
+  };
+  items.forEach(c=>{
+   const b=document.createElement('button'),score=scores[c.id]||0;
+   b.className='choice';b.dataset.item=c.id;b.dataset.mark=score;
+   b.setAttribute('aria-current',String(c===current));
+   const name=c.title||c.q,mark=marks[score]||'Не проверено';
+   b.setAttribute('aria-label',[displayId(c),name,c.focus?'Возможная тема':'',mark].filter(Boolean).join(', '));
+   b.innerHTML='<b>'+esc(displayId(c))+'</b><span>'+esc(name)+(c.focus?' <strong title="Возможная тема">★</strong>':'')+'</span><i title="'+mark+'">'+['','↻','◐','✓'][score]+'</i>';
+   b.onclick=()=>{
+    show(c);toggleMenu(false);
+    if(narrow.matches)$('browse').scrollIntoView({block:'start'});
+    else $('pick').querySelector('[aria-current=true]')?.focus({preventScroll:true});
+   };
+   section.append(b);
+  });
+  nav.append(section);
+ });
+ if(current&&!nav.hidden){
+  const button=nav.querySelector('[aria-current=true]');
+  const frame=nav.getBoundingClientRect(),box=button.getBoundingClientRect();
+  if(box.bottom>frame.bottom||box.top<frame.top)nav.scrollTop+=box.top-frame.top-60;
+ }
 }
 function show(c){
- current=c;options();$('move').hidden=!c;$('pick').hidden=!c;
+ current=c;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
  if(!c){$('view').textContent=mode===2&&!$('search').value?'Пока нечего повторять. Сюда попадают карточки с оценкой «Повторить» или «С помощью».':'Ничего не найдено.';return}
  $('view').replaceChildren(card(c));last[mode]=c.id;
  try{localStorage.setItem(pos,JSON.stringify(last))}catch{}
@@ -304,19 +419,20 @@ function norm(s){return s.toLowerCase().replaceAll('ё','е').trim()}
 function refresh(){
  const g=$('group').value,s=norm($('search').value).replace(/^№\s*(\d+)$/, 'з$1');
  $('focus-note').hidden=mode!==1||!(g==='focus'||g.startsWith('f:'));
- list=bank.filter(c=>{
+ list=ordered.filter(c=>{
  if(mode===2? ![1,2].includes(scores[c.id]):mode===1?c.type!=='З':c.type==='З')return false;
  if(g==='focus'&&!c.focus||g.startsWith('f:')&&c.focus!==+g.slice(2)||g==='base'&&c.type!=='Т'||g==='extra'&&c.type!=='Д'||g.startsWith('n:')&&c.n!==+g.slice(2))return false;
- return !s||(/^з\d+$/.test(s)?norm(c.id)===s:/^\d+$/.test(s)?c.id.slice(1)===s:norm([c.id,c.q,c.title,focusNames[c.focus],c.a].join(' ')).includes(s));
+ return !s||(/^з\d+$/.test(s)?norm(c.id)===s:/^\d+$/.test(s)?c.id.slice(1)===s:norm([c.id,c.q,c.title,topics[c.topic][0],focusNames[c.focus],c.a].join(' ')).includes(s));
  });
+ $('star-key').hidden=!list.some(c=>c.focus);
  show(list.find(c=>c.id===last[mode])||list[0]);
 }
 function openMode(m){
  mode=m;$('study').hidden=m===3;$('exam').hidden=m!==3;
  Array.from($('tabs').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===m));
  if(m===3){paper();return}
- $('search').value='';
- const groups=m===0?[['base','40 вопросов СДО'],['extra','16 дополнений'],['','Вся теория']]:m===1?[['','Все 47 задач'],['focus','6 возможных тем · 16 задач'],...focusNames.slice(1).map((t,i)=>['f:'+(i+1),t])]:[['','Все на повторение']];
+ $('search').value='';opened.clear();anchor=-1;toggleMenu(false);
+ const groups=m===0?[['','Вся теория · 56'],['base','40 вопросов СДО'],['extra','16 дополнений']]:m===1?[['','Все 47 задач'],['focus','6 возможных тем · 16 задач'],...focusNames.slice(1).map((t,i)=>['f:'+(i+1),t])]:[['','Все на повторение']];
  if(m!==2)for(const n of [...new Set(bank.filter(c=>(c.type==='З')===(m===1)).map(c=>c.n))].sort((a,b)=>a-b)){
  groups.push(['n:'+n,n===0?'Оптимизация':(m===1&&n>0?'Практика ':'Лекция ')+Math.abs(n)]);
  }
@@ -341,12 +457,13 @@ $('new').onclick=()=>{
 };
 $('finish').onclick=()=>{done=true;paper();$('paper').scrollIntoView()};
 labels.forEach((v,k)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>openMode(k);$('tabs').append(b)});
-$('search').oninput=refresh;$('group').onchange=refresh;
-$('pick').onchange=()=>show(list[$('pick').selectedIndex]);
-function step(d){if(list.length)show(list[(list.indexOf(current)+d+list.length)%list.length])}
+function filterCards(){opened.clear();anchor=-1;refresh();toggleMenu(true)}
+$('search').oninput=filterCards;$('group').onchange=filterCards;
+function step(d){if(!list.length)return;show(list[(list.indexOf(current)+d+list.length)%list.length]);toggleMenu(false);if($('view').getBoundingClientRect().top<0)$('view').scrollIntoView()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('random').onclick=()=>step(1+Math.floor(Math.random()*(list.length-1)));
 document.addEventListener('keydown',e=>{
+ if(mode!==3&&current&&e.target.closest('.choice')&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();step(e.key==='ArrowRight'?1:-1);$('pick').querySelector('[aria-current=true]')?.focus({preventScroll:true});return}
  if(mode===3||!current||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,summary,button,a'))return;
  if(e.key==='ArrowRight')step(1);
  if(e.key==='ArrowLeft')step(-1);
