@@ -335,12 +335,18 @@ z(t_0)&=0.
 $$z(t)=\int_{t_0}^{t} A(s)z(s)\,ds.$$
 <p>Норма интеграла не превосходит интеграла нормы, а $\|A(s)z(s)\|\le\|A(s)\|\cdot\|z(s)\|$. Поэтому</p>
 $$\|z(t)\|\le\int_{t_0}^{t}\|A(s)\|\,\|z(s)\|\,ds.$$
-<p><b>3. По лемме Гронуолла</b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
+<p><b>3. По лемме Гронуолла<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: лемма Гронуолла">1</button></sup></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
 $$0\le \|z(t)\|\le 0\cdot\exp\!\left(\int_{t_0}^{t}\|A(s)\|\,ds\right)=0.$$
-<p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: оценка слева от начальной точки">1</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
+<p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: оценка слева от начальной точки">2</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
 </div>
 <div class="proof-note-bank" hidden>
-<section data-note="1"><h4>Как применить Гронуолла слева от $t_0$</h4>
+<section data-note="1">
+<h4>Лемма Гронуолла: интегральная форма</h4>
+<p>Если непрерывные $u,k\ge0$ и $C\ge0$ удовлетворяют неравенству $u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds$ при $t\ge t_0$, то</p>
+$u(t)\le C\exp\!\left(\int_{t_0}^{t}k(s)\,ds\right).$
+<p>Действительно, правая часть исходного неравенства $v(t)=C+\int_{t_0}^{t}k(s)u(s)\,ds$ удовлетворяет $v(t_0)=C$ и $v'(t)=k(t)u(t)\le k(t)v(t)$. Умножаем на $e^{-\int_{t_0}^{t}k(s)\,ds}$: производная произведения неположительна. Отсюда следует оценка для $v$, а значит, и для $u\le v$.</p>
+</section>
+<section data-note="2"><h4>Как применить Гронуолла слева от $t_0$</h4>
 <p>При $t&lt;t_0$ меняем порядок пределов: знак минус перед интегралом исчезает при взятии нормы.</p>
 $$\|z(t)\|\le\int_{t}^{t_0}\|A(s)\|\,\|z(s)\|\,ds.$$
 <p>Чтобы получить обычную форму леммы, положим $w(\tau)=z(t_0-\tau)$ при $\tau\ge0$. Неравенство становится</p>
@@ -565,7 +571,7 @@ $$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
 </ol>
 <p><button type="button" class="proof-footnote proof-note-example-link" data-proof-note="3" aria-label="Открыть пример вычитания строк для D₂">Пример с D₂</button></p>
 $$W'=D_1+\cdots+D_n=(a_{11}+\cdots+a_{nn})W=s(t)W.$$
-<p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по лемме 3 $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
+<p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по лемме 3<sup><button type="button" class="proof-footnote" data-proof-note="4" aria-label="Сноска: лемма 3 о вронскиане">4</button></sup> $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
 <h5>§ 10. Формула для решений скалярного уравнения</h5>
 <div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)"><div class="equation-expression">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0,\qquad a_0(t)\ne 0.$$</div><span class="equation-number" aria-hidden="true">(18)</span></div>
 <p>Используем замену:</p>
@@ -577,7 +583,8 @@ x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
 \end{aligned}$$</div><span class="equation-number" aria-hidden="true">(16)</span></div>
 <div class="equation-target" data-equation-target="24" tabindex="-1" role="group" aria-label="Формула (24)"><div class="equation-expression">$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(24)</span></div>
 <p>Вронскиан $W(t)$ для решений уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button> тот же, что для решений системы <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button>, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button> имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> подставляем $s(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
-</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Как выглядит $D_i$</h4>
+</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Лемма 4: производная определителя</h4>
+<p>Производная определителя равна сумме определителей: в каждом дифференцируется только одна строка. В $D_i$ это $i$-я строка.</p>
 $$D_i=\begin{vmatrix}
 x_{11} & \cdots & x_{1n}\\
 \vdots & & \vdots\\
@@ -610,6 +617,8 @@ r_2\\
 r_3
 \end{vmatrix}
 =a_{22}W.$$
+</section><section data-note="4"><h4>Лемма 3: вронскиан решений системы</h4>
+<p>Пусть $W$ — вронскиан $n$ решений одной линейной однородной системы с непрерывными коэффициентами. Если $W(t_0)=0$ в одной точке, то решения линейно зависимы и $W\equiv0$ на всём интервале. Поэтому если $W(t_0)\ne0$, то $W$ нигде не обращается в нуль.</p>
 </section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
