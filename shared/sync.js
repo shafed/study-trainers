@@ -224,7 +224,7 @@ async function background() {
      const result = await synchronize({ session: data.session, requireOwner: true, manual: false });
      pending = result === "pending";
      if (pending) schedule();
-     display(pending ? "Сохранено в браузере. Синхронизация продолжается." : "Прогресс синхронизирован.");
+     display(pending ? "Сохранено в браузере. Синхронизация продолжается." : quietSyncSuccess ? "" : "Прогресс синхронизирован.");
    } catch (error) {
      if (error instanceof SyncConflict) {
        conflict = true;
@@ -239,9 +239,12 @@ async function background() {
  try { await running; } finally { running = null; }
 }
 
+let quietSyncSuccess = false;
+
 async function start() {
  const nav = document.querySelector(".trainer-nav");
  if (!nav) return;
+ quietSyncSuccess = nav.hasAttribute("data-quiet-sync-success");
  const panel = document.createElement("p");
  panel.className = "trainer-sync-status";
  panel.hidden = true;
