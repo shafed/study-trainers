@@ -69,13 +69,25 @@ const kf=(kind,id,d)=>kind+":"+id+":"+d;
 const dl={statement:"Формулировка",idea:"Идея доказательства",proof:"Доказательство",problem:"Решение"};
 function required(t){return mode(t.n)==="proof"&&t.p?["proof"]:["statement"]}
 function stats(k,now=Date.now()){let streak=0,level=0,due=0,last=null;for(const a of Object.values(study().attempts).filter(a=>a&&a.key===k&&Number.isFinite(a.time)&&[0,1,2].includes(a.grade)).sort((a,b)=>a.time-b.time)){last=a;if(a.grade<2){streak=0;level=a.grade;due=a.time+INTERVALS[0]}else{const spaced=streak===0||a.time>=due;if(spaced){streak++;due=a.time+INTERVALS[Math.min(streak,5)]}level=Math.min(5,streak+1)}}return {level,due,last,ready:!last||due<=now}}
-function record(kind,id,d,g,used){if(g===2&&used)g=1;study().attempts[uid()]={key:kf(kind,id,d),time:Date.now(),grade:g,hints:used};const ds=kind==="p"?["problem"]:required(T.find(t=>t.n===+id));if(ds.every(d=>stats(kf(kind,id,d)).last?.grade===2))S[kind][id]="ok";else S[kind][id]="bad";save();progress();return g}
+let lastGradeUndo=null;
+const undoGradeHTML=(kind,id)=>lastGradeUndo?.kind===kind&&String(lastGradeUndo.id)===String(id)?'<button type="button" class="btn" data-undo-grade>Отменить оценку</button>':'';
+const attemptSignature=(a,prefix)=>JSON.stringify(Object.entries(a||{}).filter(([,x])=>x?.key?.startsWith(prefix)).sort(([k],[l])=>k.localeCompare(l)));
+function record(kind,id,d,g,used){if(g===2&&used)g=1;const key=uid(),prefix=kind+":"+id+":",a=study().attempts,before=S[kind][id];a[key]={key:kf(kind,id,d),time:Date.now(),grade:g,hints:used};const ds=kind==="p"?["problem"]:required(T.find(t=>t.n===+id));S[kind][id]=ds.every(d=>stats(kf(kind,id,d)).last?.grade===2)?"ok":"bad";lastGradeUndo={kind,id,d,key,prefix,before,after:S[kind][id],signature:attemptSignature(a,prefix)};save();progress();return g}
+function undoMatanGrade(){
+ const u=lastGradeUndo;if(!u)return false;
+ const a=study().attempts,entry=a[u.key],current=S[u.kind][u.id];
+ let disk;try{disk=JSON.parse(localStorage.getItem(KEY))}catch{return false}
+ if(!entry||current!==u.after||disk?.[u.kind]?.[u.id]!==u.after||attemptSignature(a,u.prefix)!==u.signature||attemptSignature(disk?.study?.attempts,u.prefix)!==u.signature)return false;
+ delete a[u.key];if(u.before===undefined)delete S[u.kind][u.id];else S[u.kind][u.id]=u.before;
+ try{trainerStorage.setItem(KEY,JSON.stringify(S))}catch{a[u.key]=entry;S[u.kind][u.id]=u.after;return false}
+ lastGradeUndo=null;graded.delete(kf(u.kind,u.id,u.d));progress();renderThMap();renderPMap();redrawKeepingJournal();return true
+}
 function chunks(s){const out=[];let buf="",inside=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==="$"&&s[i-1]!=="\\")inside=!inside;buf+=c;if(!inside&&/[.!?]/.test(c)&&/\s/.test(s[i+1]||"")&&!/\d\.$/.test(buf)){out.push(buf.trim());buf=""}}if(buf.trim())out.push(buf.trim());return out.filter(Boolean)}
 function pretty(s){return esc(s).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$(?:(?:\s*[,;]\s*)\$[^$\n]+\$)+/g,run=>{if(run.startsWith("$$"))return run;const m=[...run.matchAll(/\$([^$]+)\$/g)];return m.length>1&&m.every(x=>/[=<>]|\\(?:le|ge|ne|to|Rightarrow|implies)/.test(x[1]))?'<div class="math-lines">'+m.map(x=>"$$"+x[1]+"$$").join("")+"</div>":run})}
 function draft(k,ph){return ""}
 
 function dictate(target,b,status){TrainerShared.dictate(target,b,status)}
-function gradeBox(kind,id,d,used){const k=kf(kind,id,d),a=stats(k);return '<div class="study"><b>'+dl[d]+' · закрепление: '+a.level+'/5</b>' +(readyToCheck.has(k)?'<p class="muted">Самостоятельная попытка зафиксирована.</p>':used?'<p class="muted">Подсказка открывалась.</p>':'')+''+(!used&&!graded.has(k)&&!readyToCheck.has(k)?'<button class="btn" data-ready="'+esc(k)+'">Закончил сам — теперь сверяюсь</button>':'')+'<label><input type="checkbox" class="attest"> Воспроизвёл самостоятельно до сверки</label><div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-grade="'+kind+':'+id+':'+d+':'+v+'" '+(graded.has(k)?"disabled":"")+'>'+l+'</button>').join("")+'</div><small class="grade-status" role="status">'+(graded.has(k)?"Попытка сохранена. Открой задание заново для новой попытки.":"")+'</small></div>'}
+function gradeBox(kind,id,d,used){const k=kf(kind,id,d),a=stats(k);return '<div class="study"><b>'+dl[d]+' · закрепление: '+a.level+'/5</b>' +(readyToCheck.has(k)?'<p class="muted">Самостоятельная попытка зафиксирована.</p>':used?'<p class="muted">Подсказка открывалась.</p>':'')+''+(!used&&!graded.has(k)&&!readyToCheck.has(k)?'<button class="btn" data-ready="'+esc(k)+'">Закончил сам — теперь сверяюсь</button>':'')+'<label><input type="checkbox" class="attest"> Воспроизвёл самостоятельно до сверки</label><div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-grade="'+kind+':'+id+':'+d+':'+v+'" '+(graded.has(k)?"disabled":"")+'>'+l+'</button>').join("")+undoGradeHTML(kind,id)+'</div><small class="grade-status" role="status">'+(graded.has(k)?"Попытка сохранена. Открой задание заново для новой попытки.":"")+'</small></div>'}
 function noteBox(kind,id){const entries=Object.entries(study().notes).filter(([,n])=>n&&n.kind===kind&&String(n.id)===String(id)&&!n.deleted).sort((a,b)=>b[1].time-a[1].time).map(([key,n])=>({...n,key}));return '<details class="compact-journal"><summary>Журнал ошибок</summary>'+TrainerShared.journalMarkup(entries,{mode:"matan",scope:kind+":"+id,draft:study().drafts["note:"+kind+":"+id]||""})+'</details>'}
 function proofWithNotes(t){
  const notes=t.notes||[];let cursor=0;
@@ -317,6 +329,7 @@ function updateTheoryAssessment(k){
  const status=panel.querySelector('[data-theory-result]');
  status.hidden=false;
  status.textContent=theoryAttemptText(a);
+ if(!panel.querySelector('[data-undo-grade]'))panel.querySelector('.controls').insertAdjacentHTML('beforeend',undoGradeHTML('th',tn));
 }
 function showTheory(){
  const t=T.find(x=>x.n===tn);if(!t)return;
@@ -328,7 +341,7 @@ function showTheory(){
  reveal("Формулировка",'<div class="answer study-text">'+statementMarkup(t)+'</div>')+
  (hasProof?reveal("Доказательство",proofWithNotes(t)) +
  (idea?reveal("Идея доказательства",'<ol>'+idea.map(step=>'<li>'+pretty(step)+'</li>').join("")+'</ol>'):""):"")+
- '<div class="study compact-assessment" data-theory-assessment><b data-theory-level>Закрепление: '+a.level+'/5</b> <div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-tgrade="'+v+'" '+(result?"disabled":"")+'>'+l+'</button>').join("")+'<button class="btn" data-action="retryth">Новая попытка</button></div><p role="status" data-theory-result'+(result?'':' hidden')+'>'+(result?theoryAttemptText(a):'')+'</p></div>'+noteBox("th",t.n);
+ '<div class="study compact-assessment" data-theory-assessment><b data-theory-level>Закрепление: '+a.level+'/5</b> <div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-tgrade="'+v+'" '+(result?"disabled":"")+'>'+l+'</button>').join("")+'<button class="btn" data-action="retryth">Новая попытка</button>'+undoGradeHTML("th",t.n)+'</div><p role="status" data-theory-result'+(result?'':' hidden')+'>'+(result?theoryAttemptText(a):'')+'</p></div>'+noteBox("th",t.n);
  math($('thcard'));
 }
 function showProblem(){const p=P.find(x=>x.id===pid);if(!p)return;const count=p.steps.length,worked=p.id===P.find(x=>x.g===p.g).id;$('pcard').innerHTML='<div class="tag">'+p.id+' · '+esc(p.source)+'</div><h3>'+(worked?esc(p.t):"Задача "+p.id)+'</h3><div class="cond study-text">'+pretty(p.q)+'</div><div class="controls"><button class="btn" id="nextstep" '+(opened.size===count?"disabled":"")+'>Следующий шаг ('+opened.size+'/'+count+')</button><button class="btn" id="allsteps">'+(opened.size===count?"Скрыть все шаги":"Открыть все шаги")+'</button></div>'+p.steps.map((s,i)=>'<div class="step"><b>Шаг '+(i+1)+'</b><div><button class="btn" data-step="'+i+'" aria-expanded="'+opened.has(i)+'">'+(opened.has(i)?"Скрыть шаг":"Показать шаг")+'</button></div>'+(opened.has(i)?'<div class="study-text">'+pretty(s)+'</div>':"")+'</div>').join("")+gradeBox("p",p.id,"problem",seen.size>0)+noteBox("p",p.id);math($('pcard'))}
@@ -352,6 +365,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='thfilter')renderT
 document.addEventListener("input",e=>{const x=e.target;if(x.dataset.draft){study().drafts[x.dataset.draft]=x.value;save()}if(x.dataset.noteDraft){study().drafts["note:"+x.dataset.noteDraft]=x.value;save()}});
 document.addEventListener("change",e=>{if(e.target.id==="reviewdate"||e.target.id==="reviewminutes"){study().settings={date:$("reviewdate").value||"2027-01-13",minutes:Math.max(5,Math.min(240,+$("reviewminutes").value||30))};save();renderReview()}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.undoGrade!==undefined){if(!undoMatanGrade()){b.disabled=true;b.textContent="Оценка уже изменилась"}return}
 if(d.step!==undefined){const i=+d.step;if(opened.has(i))opened.delete(i);else{opened.add(i);seen.add(i)}renderP();return}
 if(d.stage){stage=d.stage==="exam"?"recall":d.stage;strict=d.stage==="exam";if(strict){thOpen=false;theorySeen=new Set();hints=0;graded=new Set();readyToCheck=new Set()}if(stage==="order"){readyToCheck.delete(kf("th",tn,"proof"));readyToCheck.delete(kf("th",tn,"idea"));theorySeen.add("proof");theorySeen.add("idea")}if(stage==="recall")dim="proof";renderTh();return}
 if(d.dim){dim=d.dim;renderTh();return}
