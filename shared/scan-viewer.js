@@ -29,9 +29,31 @@ dialog.addEventListener('click',e=>{
  backdropPress=false;
  if(dialog.open&&dismiss)dialog.close();
 });
+function showPdfSource(a,e){
+ const url=new URL(a.href), page=Number(url.hash.slice(6));
+ if(url.origin!=='https://mph1.phys.spbu.ru'||url.pathname!=='/~ivanov/3kypc/Files/s5_Lectures.pdf'||!/^#page=\d+$/.test(url.hash)||page<99||page>102)return;
+ e.preventDefault();
+ previous=a;
+ document.getElementById('fv-title').textContent=a.textContent.trim();
+ const external=document.createElement('a');
+ external.href=url.href;
+ external.target='_blank';
+ external.rel='noopener noreferrer';
+ external.textContent='Открыть PDF в новой вкладке';
+ const frame=document.createElement('iframe');
+ frame.className='fv-pdf';
+ frame.title='Лекции Пожарского, страница '+page;
+ frame.referrerPolicy='no-referrer';
+ url.hash+='&view=FitH&navpanes=0';
+ frame.src=url.href;
+ pages.replaceChildren(external,frame);
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+}
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
+ const a=e.target.closest('a[data-scan-pdf],a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(a.hasAttribute('data-scan-pdf')){showPdfSource(a,e);return;}
  let refs;
  try{refs=a.dataset.scanGroup?JSON.parse(a.dataset.scanGroup):[[a.href,a.textContent.trim(),a.dataset.filippov||a.dataset.scanPages]];}catch{return}
  const legacy=Boolean(a.dataset.filippov),groups=new Map();
