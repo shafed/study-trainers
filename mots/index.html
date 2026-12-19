@@ -84,6 +84,8 @@ article code{white-space:pre-wrap;display:block}
 .theorem-copy[data-copy-state="error"]::before{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22m6%206%2012%2012M18%206%206%2018%22%2F%3E%3C%2Fsvg%3E")}
 .theorem-copy:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 summary:has(>.theorem-copy){min-height:30px}
+.task-copy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.task-copy-heading .theorem-copy{float:none;flex:none;margin-left:0}
 </style><link rel="stylesheet" href="../shared/proof-notes.css?v=3"><link rel="stylesheet" href="../shared/trainer-overview.css?v=1"></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
@@ -349,11 +351,16 @@ function plot(canvas){
 }
 function drawPlots(el){el.querySelectorAll('canvas[data-plot]').forEach(plot)}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>drawPlots(document));
+function taskStatement(c,shown,i){
+ const title=shown?c.title:'Условие';
+ const label=shown?displayId(c)+'. '+c.title:'Задача '+(i-1);
+ return '<section data-copy-section><h2 class="task-copy-heading" data-copy-heading><span>'+esc(title)+'</span><button type="button" class="theorem-copy" title="Копировать" aria-label="Копировать условие задачи" aria-live="polite" data-copy-title="'+esc(label).replace(/"/g,'&quot;')+'">Копировать</button></h2>'+blocks(c.q)+'</section>';
+}
 function card(c,i){
  const el=document.createElement('article'),task=c.type==='З',test=mode===3;
  const shown=!test||done;
  el.innerHTML='<div class="meta">'+(test?(task?'Задача '+(i-1):'Вопрос '+(i+1))+' · ':'')+(shown?displayId(c)+' · '+source(c):'Без подсказок')+'</div>'+
- (task?(shown?'<h2>'+esc(c.title)+'</h2>':'')+blocks(c.q):'<h2>'+esc(c.q)+'</h2>');
+ (task?taskStatement(c,shown,i):'<h2>'+esc(c.q)+'</h2>');
  if(!shown){drawPlots(el);return el}
  if(!test)el.insertAdjacentHTML('beforeend','<details><summary>'+(task?'Первый шаг':'Опорный вопрос')+'</summary>'+blocks([c.h])+'</details>');
  el.insertAdjacentHTML('beforeend','<details class="answer" '+(test?'open':'')+'><summary>'+(task?'Разбор и ответ<button type="button" class="theorem-copy" title="Копировать" data-copy-title="Разбор и ответ" aria-label="Копировать разбор и ответ" aria-live="polite">Копировать</button>':'Сверить ответ')+'</summary>'+solution(c)+'</details><div class="row"></div><details class="log"><summary>Журнал ошибок</summary></details>');
@@ -549,4 +556,4 @@ document.addEventListener('keydown',e=>{
 });
 stats();openMode(0);
 })();
-</script><script type="module" src="../shared/theorem-copy.js?v=2"></script></body></html>
+</script><script type="module" src="../shared/theorem-copy.js?v=3"></script></body></html>

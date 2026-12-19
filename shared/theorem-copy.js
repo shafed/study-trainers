@@ -35,10 +35,10 @@ function plainMath(node, notes) {
 }
 
 function sectionText(button) {
-  const section = button.closest('details');
+  const section = button.closest('[data-copy-section],details');
   const notes = new Set();
   const body = Array.from(section.children)
-    .filter(n => n.tagName !== 'SUMMARY')
+    .filter(n => n.tagName !== 'SUMMARY' && !n.hasAttribute('data-copy-heading'))
     .map(n => plainMath(n, notes)).join('\n');
   const bank = section.querySelector('.proof-note-bank');
   const footnotes = bank ? Array.from(bank.children)
