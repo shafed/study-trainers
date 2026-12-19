@@ -62,6 +62,7 @@ article code{white-space:pre-wrap;display:block}
 #legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
 #browse{display:flex;justify-content:space-between;width:100%;font-weight:600}
 @media(max-width:800px){#group{width:100%}#legend{gap:2px 10px}}
+#star-key summary{cursor:pointer;list-style:none}#star-key summary::-webkit-details-marker{display:none}#star-key sup{font-size:.83em;text-decoration:underline;margin-left:3px}#star-key p{max-width:45ch;margin:5px 0 0;line-height:1.45}
 </style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
@@ -70,7 +71,7 @@ article code{white-space:pre-wrap;display:block}
 <section id="study">
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
-<div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема</span></div>
+<div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><details id="star-key"><summary><strong>★</strong> Возможная тема<sup>[1]</sup></summary><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></details></div>
 <div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
@@ -305,7 +306,6 @@ function card(c,i){
  el.innerHTML='<div class="meta">'+(test?(task?'Задача '+(i-1):'Вопрос '+(i+1))+' · ':'')+(shown?displayId(c)+' · '+source(c):'Без подсказок')+'</div>'+
  (task?(shown?'<h2>'+esc(c.title)+'</h2>':'')+blocks(c.q):'<h2>'+esc(c.q)+'</h2>');
  if(!shown){drawPlots(el);return el}
- if(task&&c.focus)el.insertAdjacentHTML('beforeend','<p class="meta">Эта тема отмечена по моим записям о том, что может попасться на экзамене. Записи неполные.</p>');
  if(!test)el.insertAdjacentHTML('beforeend','<details><summary>'+(task?'Первый шаг':'Опорный вопрос')+'</summary>'+blocks([c.h])+'</details>');
  el.insertAdjacentHTML('beforeend','<details class="answer" '+(test?'open':'')+'><summary>'+(task?'Разбор и ответ':'Сверить ответ')+'</summary>'+solution(c)+'</details><div class="row"></div><details class="log"><summary>Журнал ошибок</summary></details>');
  marks.slice(1).forEach((m,k)=>{
