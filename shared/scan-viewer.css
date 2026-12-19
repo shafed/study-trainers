@@ -9,7 +9,3 @@
 .fv-pages img{display:block;width:100%;height:auto;background:white}
 .fv-pages a{color:var(--ink)}
 
-.fv-pdf-nav{display:flex;flex-wrap:wrap;gap:8px}
-.fv-pdf-nav button{padding:5px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
-.fv-pdf-nav button[aria-pressed="true"]{font-weight:700;border-color:var(--ink)}
-.fv-pdf{display:block;width:100%;height:min(68dvh,740px);border:1px solid var(--line)}

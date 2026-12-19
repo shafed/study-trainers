@@ -1,5 +1,6 @@
 // Shared textbook scan dialog. Source links retain their normal href as fallback.
 const books={
+ 'Hq97zYagWRIpG':{name:'Араманович, Лунц, Эльсгольц',folder:'jpg1',offset:0,max:416,spread:n=>Math.floor(n/2)+2,pages:i=>(2*i-4)+'–'+(2*i-3)},
  '5ajKi0yqEf74d':{name:'Филиппов',folder:'jpg1',offset:1,max:242},
  '4xdJjwkeLXujC':{name:'Фихтенгольц',folder:'jpg1',offset:1,max:465},
  'NGnF1PX5bb55s':{name:'Пискунов',folder:'jpg',offset:0,max:560},
@@ -28,43 +29,9 @@ dialog.addEventListener('click',e=>{
  backdropPress=false;
  if(dialog.open&&dismiss)dialog.close();
 });
-// Use the original university PDF for Pozharsky. No duplicate textbook files.
-function openPozharsky(a,e){
- const url=new URL(a.href);
- if(url.origin!=='https://mph1.phys.spbu.ru'||!/^\/~(?:ivanov|badanin)\/3kypc\/Files\/s5_Lectures\.pdf$/.test(url.pathname))return;
- const numbers=[...new Set(a.dataset.scanPdfPages.split(',').map(Number))]
-   .filter(n=>Number.isInteger(n)&&n>=99&&n<=102);
- if(!numbers.length)return;
- e.preventDefault();previous=a;
- document.getElementById('fv-title').textContent=a.textContent.trim().startsWith('Пожарский:')?a.textContent.trim():'А. А. Пожарский · '+a.textContent.trim();
- const external=document.createElement('a');
- external.target='_blank';external.rel='noopener noreferrer';
- external.textContent='Открыть страницу в PDF';
- const frame=document.createElement('iframe');
- frame.className='fv-pdf';frame.referrerPolicy='no-referrer';
- const nav=document.createElement('div');nav.className='fv-pdf-nav';
- nav.setAttribute('role','group');nav.setAttribute('aria-label','Страницы источника');
- const buttons=numbers.map(n=>{
-   const button=document.createElement('button');button.type='button';button.textContent='с. '+n;
-   button.addEventListener('click',()=>select(n));nav.append(button);return button;
- });
- function select(n){
-   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(numbers[i]===n)));
-   const page=new URL(url);page.hash='page='+n;
-   external.href=page.href;
-   page.hash+='&view=FitH&navpanes=0';
-   frame.title='Лекции Пожарского, страница '+n;
-   frame.src=page.href;
- }
- pages.replaceChildren(nav,external,frame);
- const initial=Number(new URLSearchParams(url.hash.slice(1)).get('page'));
- select(numbers.includes(initial)?initial:numbers[0]);
- if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
-}
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-scan-pdf-pages],a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
+ const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- if(a.dataset.scanPdfPages){openPozharsky(a,e);return;}
  let refs;
  try{refs=a.dataset.scanGroup?JSON.parse(a.dataset.scanGroup):[[a.href,a.textContent.trim(),a.dataset.filippov||a.dataset.scanPages]];}catch{return}
  const legacy=Boolean(a.dataset.filippov),groups=new Map();
@@ -82,12 +49,17 @@ document.addEventListener('click',e=>{
  pages.replaceChildren();
  for(const [id,{url,book,label,numbers}] of groups){
   if(groups.size>1){const heading=document.createElement('h4');heading.textContent=label;heading.style.margin='0';pages.append(heading);}
+  const seen=new Set();
   for(const n of [...numbers].sort((a,b)=>a-b)){
-   const scan=legacy?n:n+book.offset,printed=legacy?n-book.offset:n;
+   const printed=legacy?n-book.offset:n;
+   const scan=book.spread ? book.spread(printed) : (legacy?n:n+book.offset);
+   if(seen.has(scan))continue;
+   seen.add(scan);
+   const printedLabel=book.spread ? book.pages(scan) : String(printed);
    const figure=document.createElement('figure');
-   const caption=document.createElement('figcaption');caption.textContent=book.name+', с. '+printed;
-   const img=document.createElement('img');img.alt='Скан страницы '+printed;img.decoding='async';img.loading='lazy';
-   img.addEventListener('error',()=>{const p=document.createElement('p');p.textContent='Не удалось загрузить скан страницы '+printed+'. ';const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть учебник';p.append(link);img.replaceWith(p)},{once:true});
+   const caption=document.createElement('figcaption');caption.textContent=book.name+', с. '+printedLabel;
+   const img=document.createElement('img');img.alt='Скан, с. '+printedLabel;img.decoding='async';img.loading='lazy';
+   img.addEventListener('error',()=>{const p=document.createElement('p');p.textContent='Не удалось загрузить скан, с. '+printedLabel+'. ';const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть учебник';p.append(link);img.replaceWith(p)},{once:true});
    figure.append(caption,img);pages.append(figure);
    img.src='https://djvu.online/'+book.folder+'/'+id.slice(0,3).split('').join('/')+'/'+id+'/'+String(scan).padStart(3,'0')+'.webp';
   }
