@@ -37,9 +37,6 @@ article .katex{font-size:1.12em}
 article code{white-space:pre-wrap;display:block}
 @media(max-width:550px){article .katex{font-size:1em}.work.result{padding:12px 8px}}
 #layout.empty aside{display:none}
-.view-controls{display:flex;align-items:center;gap:6px;margin:0 0 4px;flex-wrap:wrap}
-#compact-view{width:auto;min-height:32px;padding:4px 8px;font-size:13px}
-#compact-view[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--ink)}
 #browse[hidden],#pick[hidden]{display:none}
 #browser:not(.compact-view) #pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start;gap:8px;border:0;background:transparent;overflow:visible;max-height:none}
 #browser:not(.compact-view) #pick[hidden]{display:none}
@@ -76,11 +73,12 @@ article code{white-space:pre-wrap;display:block}
 [data-mark="3"]{--status:light-dark(#176346,#8fd8b6)}
 .choice[data-mark]:not([data-mark="0"]) i,#legend b{color:var(--status);font-weight:700}
 .choice:not([data-mark="0"]):not([aria-current=true]){background:color-mix(in srgb,var(--status) 8%,var(--panel))}
-#legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
+#legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
 #browse{display:flex;justify-content:space-between;width:100%;font-weight:600}
 @media(max-width:800px){#group{width:100%}#legend{gap:2px 10px}}
+#legend .proof-footnote{min-height:0;padding:0 3px;line-height:inherit;vertical-align:baseline}
 .undo-grade{font-size:13px;padding:5px 8px}
-</style><link rel="stylesheet" href="../shared/proof-notes.css?v=3"></head>
+</style><link rel="stylesheet" href="../shared/proof-notes.css?v=3"><link rel="stylesheet" href="../shared/trainer-overview.css?v=1"></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
 <div id="stats" aria-live="polite"></div><progress max="103" value="0" aria-label="Самостоятельно"></progress>
@@ -89,7 +87,7 @@ article code{white-space:pre-wrap;display:block}
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
 <div id="legend" class="proof-with-notes"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><span id="star-key"><strong>★</strong> Возможная тема <button type="button" class="proof-footnote" aria-label="Сноска 1: почему тема отмечена" data-proof-note="mots-star">[1]</button></span><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden>§ Параграфы</button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ указывает номер параграфа по этой теме в практикуме Л. Д. Певзнера по МОТС (2013). <a href="https://www.publ.lib.ru/ARCHIVES/U/%27%27Uchebniki_dlya_vuzov%27%27_%28seriya%29/" target="_blank" rel="noopener">PDF в архиве (найти по фамилии Певзнер)</a>.</p></div></div></div>
-<div id="layout"><aside id="browser"><div class="view-controls"><button type="button" id="compact-view" aria-pressed="false" aria-controls="pick">Свернуть</button><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
+<div id="layout"><aside id="browser"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="compact-view" aria-pressed="false" aria-controls="pick">Свернуть</button><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
 </section>

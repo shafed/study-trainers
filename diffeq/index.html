@@ -154,8 +154,8 @@ html[data-compact-picker] .picker-item .picker-status{font-size:.77rem;white-spa
 html[data-compact-picker] .picker-item .picker-title{min-width:0}
 html[data-compact-picker] .compact-picker button[aria-current="true"]{outline:2px solid currentColor;outline-offset:-3px}
 @media(max-width:520px){html[data-compact-picker] .compact-picker button.picker-item{grid-template-columns:2.6em minmax(0,1fr) minmax(3.2em,auto);gap:5px;font-size:.86rem}html[data-compact-picker] .picker-item .picker-status{max-width:7em;font-size:.71rem}}
-html:not([data-compact-picker]) .compact-picker>summary{display:none}.picker-view-toggle{display:block;width:max-content;max-width:100%;margin:4px 0 8px;min-height:34px;padding:4px 8px;font-size:.83rem}
-</style></head>
+html:not([data-compact-picker]) .compact-picker>summary{display:none}
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=1"></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -170,7 +170,7 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}.picker-vie
   <button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false">Прогресс<small>план, ошибки, синхронизация</small></button>
 </div>
 
-<button type="button" class="btn picker-view-toggle" id="picker-view-toggle" aria-pressed="false">Свернуть</button><section role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" aria-pressed="false">Свернуть</button></div><section role="tabpanel" id="p1" aria-labelledby="t1">
 <details class="compact-picker" open id="task-picker-1"><summary>Выбрать задачу</summary><div class="picker-body"><div class="ladders">
   <section class="lad"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p><div class="rungs" id="ladA"></div></section>
   <section class="lad"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p><div class="rungs" id="ladB"></div></section>
@@ -1660,7 +1660,7 @@ const ladder=tr=>{
   const box=document.getElementById('lad'+tr);
   box.innerHTML=ALL.filter(p=>p.tr===tr).sort((a,b)=>a.rung-b.rung).map(p=>{
     const r=st[p.id]||'',lab=r==='clean'?'без ошибок':r==='err'?'были ошибки':'не решал';
-    return (compactPicker()?`<button type="button" class="rung picker-item ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="picker-num">${p.id}</span><span class="picker-title">${neutralTile(p)}${p.rung===1?' · разбор':''}</span><span class="picker-status">${lab}</span></button>`:`<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${neutralTile(p)}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`);
+    return (compactPicker()?`<button type="button" class="rung picker-item trainer-picker-row ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="picker-num">${p.id}</span><span class="picker-title">${neutralTile(p)}${p.rung===1?' · разбор':''}</span><span class="picker-status">${lab}</span></button>`:`<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${neutralTile(p)}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`);
   }).join('');
   math(box);
 };
@@ -1698,7 +1698,7 @@ const duSearch=TheoremSearch.mount({
 });
 const grid=()=>{
   const g=document.getElementById('tgrid');
-  if(!duSearch.render(duSearch.filter()))g.innerHTML=TH.map(t=>(compactPicker()?`<button class="tt picker-item ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}"><span class="picker-num">${t.id}</span><span class="picker-title">${esc(t.name)}</span><span class="picker-status">${st[t.id]==='know'?'знаю':st[t.id]==='rep'?'повторить':'не проверял'}</span></button>`:`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`)).join('');
+  if(!duSearch.render(duSearch.filter()))g.innerHTML=TH.map(t=>(compactPicker()?`<button class="tt picker-item trainer-picker-row ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}"><span class="picker-num">${t.id}</span><span class="picker-title">${esc(t.name)}</span><span class="picker-status">${st[t.id]==='know'?'знаю':st[t.id]==='rep'?'повторить':'не проверял'}</span></button>`:`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`)).join('');
   const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
