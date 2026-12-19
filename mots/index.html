@@ -305,6 +305,7 @@ function card(c,i){
  el.innerHTML='<div class="meta">'+(test?(task?'Задача '+(i-1):'Вопрос '+(i+1))+' · ':'')+(shown?displayId(c)+' · '+source(c):'Без подсказок')+'</div>'+
  (task?(shown?'<h2>'+esc(c.title)+'</h2>':'')+blocks(c.q):'<h2>'+esc(c.q)+'</h2>');
  if(!shown){drawPlots(el);return el}
+ if(task&&c.focus)el.insertAdjacentHTML('beforeend','<p class="meta">Эта тема отмечена по моим записям о том, что может попасться на экзамене. Записи неполные.</p>');
  if(!test)el.insertAdjacentHTML('beforeend','<details><summary>'+(task?'Первый шаг':'Опорный вопрос')+'</summary>'+blocks([c.h])+'</details>');
  el.insertAdjacentHTML('beforeend','<details class="answer" '+(test?'open':'')+'><summary>'+(task?'Разбор и ответ':'Сверить ответ')+'</summary>'+solution(c)+'</details><div class="row"></div><details class="log"><summary>Журнал ошибок</summary></details>');
  marks.slice(1).forEach((m,k)=>{
