@@ -28,9 +28,43 @@ dialog.addEventListener('click',e=>{
  backdropPress=false;
  if(dialog.open&&dismiss)dialog.close();
 });
+// Use the original university PDF for Pozharsky. No duplicate textbook files.
+function openPozharsky(a,e){
+ const url=new URL(a.href);
+ if(url.origin!=='https://mph1.phys.spbu.ru'||!/^\/~(?:ivanov|badanin)\/3kypc\/Files\/s5_Lectures\.pdf$/.test(url.pathname))return;
+ const numbers=[...new Set(a.dataset.scanPdfPages.split(',').map(Number))]
+   .filter(n=>Number.isInteger(n)&&n>=99&&n<=102);
+ if(!numbers.length)return;
+ e.preventDefault();previous=a;
+ document.getElementById('fv-title').textContent='А. А. Пожарский · '+a.textContent.trim();
+ const external=document.createElement('a');
+ external.target='_blank';external.rel='noopener noreferrer';
+ external.textContent='Открыть страницу в PDF';
+ const frame=document.createElement('iframe');
+ frame.className='fv-pdf';frame.referrerPolicy='no-referrer';
+ const nav=document.createElement('div');nav.className='fv-pdf-nav';
+ nav.setAttribute('role','group');nav.setAttribute('aria-label','Страницы источника');
+ const buttons=numbers.map(n=>{
+   const button=document.createElement('button');button.type='button';button.textContent='с. '+n;
+   button.addEventListener('click',()=>select(n));nav.append(button);return button;
+ });
+ function select(n){
+   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(numbers[i]===n)));
+   const page=new URL(url);page.hash='page='+n;
+   external.href=page.href;
+   page.hash+='&view=FitH&navpanes=0';
+   frame.title='Лекции Пожарского, страница '+n;
+   frame.src=page.href;
+ }
+ pages.replaceChildren(nav,external,frame);
+ const initial=Number(new URLSearchParams(url.hash.slice(1)).get('page'));
+ select(numbers.includes(initial)?initial:numbers[0]);
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+}
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
+ const a=e.target.closest('a[data-scan-pdf-pages],a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
  if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(a.dataset.scanPdfPages){openPozharsky(a,e);return;}
  let refs;
  try{refs=a.dataset.scanGroup?JSON.parse(a.dataset.scanGroup):[[a.href,a.textContent.trim(),a.dataset.filippov||a.dataset.scanPages]];}catch{return}
  const legacy=Boolean(a.dataset.filippov),groups=new Map();
