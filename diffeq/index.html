@@ -155,7 +155,7 @@ html[data-compact-picker] .picker-item .picker-title{min-width:0}
 html[data-compact-picker] .compact-picker button[aria-current="true"]{outline:2px solid currentColor;outline-offset:-3px}
 @media(max-width:520px){html[data-compact-picker] .compact-picker button.picker-item{grid-template-columns:2.6em minmax(0,1fr) minmax(3.2em,auto);gap:5px;font-size:.86rem}html[data-compact-picker] .picker-item .picker-status{max-width:7em;font-size:.71rem}}
 html:not([data-compact-picker]) .compact-picker>summary{display:none}
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=1"></head>
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=2"></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -171,9 +171,9 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 </div>
 
 <div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" aria-pressed="false">Свернуть</button></div><section role="tabpanel" id="p1" aria-labelledby="t1">
-<details class="compact-picker" open id="task-picker-1"><summary>Выбрать задачу</summary><div class="picker-body"><div class="ladders">
-  <section class="lad"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p><div class="rungs" id="ladA"></div></section>
-  <section class="lad"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p><div class="rungs" id="ladB"></div></section>
+<details class="compact-picker" open id="task-picker-1"><summary>Выбрать задачу</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="ladders trainer-topic-panels">
+  <section class="lad trainer-topic"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p><div class="rungs trainer-topic-grid" id="ladA"></div></section>
+  <section class="lad trainer-topic"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p><div class="rungs trainer-topic-grid" id="ladB"></div></section>
 </div>
 </div></details><article class="prob" id="prob1" aria-live="polite" tabindex="-1"></article>
 <div class="ref">
@@ -196,9 +196,9 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 </section>
 
 <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-<details class="compact-picker" open id="task-picker-2"><summary>Выбрать задачу</summary><div class="picker-body"><div class="ladders">
-  <section class="lad"><h2>Линейные системы 3×3</h2><p class="how">$\dot X=AX$: корни, векторы, общее решение, устойчивость</p><div class="rungs" id="ladC"></div></section>
-  <section class="lad"><h2>Особые точки и линеаризация</h2><p class="how">Сдвиг в ноль, якобиан, теорема Ляпунова — «возможно, но вряд ли»</p><div class="rungs" id="ladD"></div></section>
+<details class="compact-picker" open id="task-picker-2"><summary>Выбрать задачу</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="ladders trainer-topic-panels">
+  <section class="lad trainer-topic"><h2>Линейные системы 3×3</h2><p class="how">$\dot X=AX$: корни, векторы, общее решение, устойчивость</p><div class="rungs trainer-topic-grid" id="ladC"></div></section>
+  <section class="lad trainer-topic"><h2>Особые точки и линеаризация</h2><p class="how">Сдвиг в ноль, якобиан, теорема Ляпунова — «возможно, но вряд ли»</p><div class="rungs trainer-topic-grid" id="ladD"></div></section>
 </div>
 </div></details><article class="prob" id="prob2" aria-live="polite" tabindex="-1"></article>
 <div class="ref">
@@ -212,9 +212,9 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
 
-<details class="compact-picker" open id="du-th-picker"><summary>Выбрать теорему</summary><div class="picker-body"><div class="thead"><div class="legend"><span><i style="background:var(--ink)"></i>знаю</span><span><i style="background:var(--brick)"></i>повторить</span><span><i style="background:var(--tint)"></i>не проверял</span><span>★ ключевые результаты</span></div>
+<details class="compact-picker" open id="du-th-picker"><summary>Выбрать теорему</summary><div class="picker-body"><div class="thead"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span><span>★ ключевые результаты</span></div>
 <button class="btn primary" id="rnd">Случайная теорема</button></div>
-<div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div><div class="tgrid" id="tgrid"></div>
+<div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div><div class="tgrid trainer-topic-panels" id="tgrid"></div>
 <p class="rule" id="tally"></p>
 </div></details><details id="lemmaSection" class="u-details">
 <summary>Леммы</summary>
@@ -1656,13 +1656,27 @@ const compactPicker=()=>document.documentElement.hasAttribute('data-compact-pick
  let stored=false;try{stored=localStorage.getItem(key)==='yes'}catch{}apply(stored);
  button.addEventListener('click',()=>{const value=!compactPicker();apply(value);try{localStorage.setItem(key,value?'yes':'no')}catch{}['A','B','C','D'].forEach(ladder);grid();});
 }
+const markLabels=["Не проверено","Повторить","С помощью","Самостоятельно"],markIcons=["","↻","◐","✓"];
+const progressGlyph=n=>n?'<span class="trainer-progress-glyph" role="img" aria-label="'+markLabels[n]+'" title="'+markLabels[n]+'" data-progress-mark="'+n+'">'+markIcons[n]+'</span>':'';
+const attemptMark=a=>a?(a.grade===0?1:a.grade===1||a.hints?2:a.grade===2?3:0):0;
+function markSearchRows(box,lookup){
+ for(const button of box.querySelectorAll('button')){
+  const n=lookup(button.dataset.th??button.dataset.t);
+  if(n)button.insertAdjacentHTML('beforeend',progressGlyph(n));
+ }
+}
+const topicMarkup=(title,rows)=>'<section class="trainer-topic"><h3>'+title+'</h3><div class="trainer-topic-grid">'+rows+'</div></section>';
+function duMark(id,dim){
+ const a=stats(id,dim).last,old=st[id];return a?attemptMark(a):old==='know'||old==='clean'?3:old==='rep'||old==='err'?1:0;
+}
+function duTile({id,title,dim,star=false,current=false,example=false,task=false}){
+ const n=duMark(id,dim),attr=task?'data-id':'data-t',label=esc(title.replace(/<[^>]*>/g,''));
+ return `<button type="button" class="${task?'rung':'tt'} trainer-picker-row ${compactPicker()?'picker-item':'trainer-topic-tile'}" ${attr}="${id}" data-progress-mark="${n}" aria-current="${current}" title="${label}" aria-label="${id} · ${label} · ${markLabels[n]}"><span class="picker-num">${id}${star?' <small title="Ключевой результат">★</small>':''}${example?' <small>разбор</small>':''}</span>${compactPicker()?'<span class="picker-title">'+(task?title:label)+'</span>':''}<span class="picker-status">${progressGlyph(n)}</span></button>`;
+}
 const ladder=tr=>{
-  const box=document.getElementById('lad'+tr);
-  box.innerHTML=ALL.filter(p=>p.tr===tr).sort((a,b)=>a.rung-b.rung).map(p=>{
-    const r=st[p.id]||'',lab=r==='clean'?'без ошибок':r==='err'?'были ошибки':'не решал';
-    return (compactPicker()?`<button type="button" class="rung picker-item trainer-picker-row ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="picker-num">${p.id}</span><span class="picker-title">${neutralTile(p)}${p.rung===1?' · разбор':''}</span><span class="picker-status">${lab}</span></button>`:`<button class="rung ${r}" data-id="${p.id}" aria-current="${p.id===cur[TAB[tr]]}"><span class="lv">${p.id}</span><span class="eq">${neutralTile(p)}<br><small style="color:var(--soft)">${KIND(p)}<span class="st2"> · ${lab}</span></small></span><span class="st">${lab}</span></button>`);
-  }).join('');
-  math(box);
+ const box=document.getElementById('lad'+tr);
+ box.innerHTML=ALL.filter(p=>p.tr===tr).sort((a,b)=>a.rung-b.rung).map(p=>duTile({id:p.id,title:neutralTile(p),dim:'problem',current:p.id===cur[TAB[tr]],example:p.rung===1,task:true})).join('');
+ math(box);
 };
 
 function readable(text){
@@ -1698,7 +1712,11 @@ const duSearch=TheoremSearch.mount({
 });
 const grid=()=>{
   const g=document.getElementById('tgrid');
-  if(!duSearch.render(duSearch.filter()))g.innerHTML=TH.map(t=>(compactPicker()?`<button class="tt picker-item trainer-picker-row ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}"><span class="picker-num">${t.id}</span><span class="picker-title">${esc(t.name)}</span><span class="picker-status">${st[t.id]==='know'?'знаю':st[t.id]==='rep'?'повторить':'не проверял'}</span></button>`:`<button class="tt ${st[t.id]||''} ${t.star?'star':''}" data-t="${t.id}" aria-current="${t.id===curT}" title="${t.name}" aria-label="${t.id}: ${t.name}">${t.id}</button>`)).join('');
+ if(duSearch.render(duSearch.filter()))markSearchRows(g,id=>duMark(id,theoremDim(id)));
+ else {
+  const groups=[[1,2,'Уравнения первого порядка'],[3,9,'Линейные уравнения и ФСР'],[10,14,'Преобразование Лапласа'],[15,18,'Линейные системы и матричная экспонента'],[19,20,'Устойчивость']];
+  g.innerHTML=groups.map(([a,b,title])=>topicMarkup(title,TH.filter(t=>{const n=Number(t.id.slice(1));return n>=a&&n<=b}).map(t=>duTile({id:t.id,title:t.name,dim:theoremDim(t.id),star:t.star,current:t.id===curT})).join(''))).join('');
+ }
   const k=TH.filter(t=>st[t.id]==='know').length,r=TH.filter(t=>st[t.id]==='rep').length;
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
