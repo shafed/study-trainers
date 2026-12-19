@@ -561,6 +561,7 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
+<h5>Для системы</h5>
 <p>Столбцы определителя $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим через $x_{ij}$ элемент в строке $i$ и столбце $j$. По правилу дифференцирования определителя $W'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: вид определителя Dᵢ">1</button></sup>.</p>
 <p>По системе <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button> эта строка имеет вид<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: откуда берутся элементы строки">2</button></sup>:</p>
 $$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
@@ -571,7 +572,7 @@ $$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
 </ol>
 $$W'=D_1+\cdots+D_n=(a_{11}+\cdots+a_{nn})W=s(t)W.$$
 <p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по лемме 3<sup><button type="button" class="proof-footnote" data-proof-note="4" aria-label="Сноска: лемма 3 о вронскиане">4</button></sup> $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
-<h5>§ 10. Формула для решений скалярного уравнения</h5>
+<h6>Следствие: для уравнения через систему</h6>
 <div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)"><div class="equation-expression">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0,\qquad a_0(t)\ne 0.$$</div><span class="equation-number" aria-hidden="true">(18)</span></div>
 <p>Здесь неизвестная функция одна, но уравнение имеет порядок $n$. Чтобы применить формулу <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> для систем первого порядка, берём $y$ и её производные до порядка $n-1$ как $n$ координат одного вектора. При $n=1$ остаётся только координата $y$, и переход не нужен.</p>
 <div class="equation-target" data-equation-target="15" tabindex="-1" role="group" aria-label="Замена (15)"><div class="equation-expression">$$x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}.$$</div><span class="equation-number" aria-hidden="true">(15)</span></div>
@@ -582,9 +583,7 @@ x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
 \end{aligned}$$</div><span class="equation-number" aria-hidden="true">(16)</span></div>
 <div class="equation-target" data-equation-target="24" tabindex="-1" role="group" aria-label="Формула (24)"><div class="equation-expression">$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(24)</span></div>
 <p>Вронскиан $W(t)$ для решений уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button> тот же, что для решений системы <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button>, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button> имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> подставляем $s(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
-<details class="u-details">
-<summary>Прямое доказательство для одного уравнения</summary>
-<div>
+<h5>Для уравнения напрямую</h5>
 <p>По схеме лекции 6: дифференцируем вронскиан самого уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button>, не переходя к системе.</p>
 <ol>
 <li><p>Обозначим через $r_m=(y_1^{(m-1)},\ldots,y_n^{(m-1)})$ $m$-ю строку $W$. В производной $W'$ каждый определитель получается заменой одной строки $r_m$ на $r_m'$. При $m&lt;n$ имеем $r_m'=r_{m+1}$. В таком определителе две одинаковые строки, поэтому он равен нулю.</p></li>
@@ -594,8 +593,6 @@ $$r_n'=-\frac{a_1}{a_0}r_n-\frac{a_2}{a_0}r_{n-1}-\cdots-\frac{a_n}{a_0}r_1.$$
 $$W'=-\frac{a_1}{a_0}W.$$</li>
 <li><p>Умножаем на $e^{\int_{t_0}^t a_1(\tau)/a_0(\tau)\,d\tau}$: производная произведения равна нулю, а его значение при $t=t_0$ равно $W(t_0)$. Это даёт <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button> без деления на $W$.</p></li>
 </ol>
-</div>
-</details>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Лемма 4: производная определителя</h4>
 <p>Производная определителя равна сумме определителей: в каждом дифференцируется только одна строка. В $D_i$ это $i$-я строка.</p>
 $$D_i=\begin{vmatrix}
