@@ -10,6 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans
 .trainer-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1180px;margin:8px auto;padding:0 12px}
 .trainer-nav a{color:inherit;text-decoration:underline;font:500 14px system-ui;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center}
 .trainer-nav a:last-child{border:1px solid var(--line);text-decoration:none}
+.trainer-nav[data-lower-back-link]>a:first-child{position:relative;top:5px}
 .trainer-nav a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
 .trainer-journal{max-width:860px;border-top:1px solid var(--line);padding:12px 0;margin:16px 0;overflow-wrap:anywhere}
 .trainer-journal h4{margin:0 0 8px;font-size:17px}
