@@ -6,6 +6,9 @@
 #trainer-loading{display:none;margin:0;color:var(--soft)}
 html[data-trainer-loading] #trainer-loading{display:block}
 html[data-trainer-loading] .wrap > :is(.tabs,[role=tabpanel]){display:none}
+
+.compact-journal{margin:12px 0}.compact-journal>summary{cursor:pointer;font-weight:650;padding:7px 0}.compact-journal .trainer-journal{margin-top:4px}
+.compact-assessment{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-block:6px;margin-block:8px}.compact-assessment .u-row,.compact-assessment .controls{display:flex;flex-wrap:wrap;gap:6px;margin:0}.compact-assessment :is(.btn,.u-btn){min-height:34px;padding:4px 8px}.compact-assessment :is(.u-result,[data-theory-result]){flex-basis:100%;margin:0}.compact-assessment .u-result:empty{display:none}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1782,17 +1785,17 @@ function details(title,body){const copy=/^(Формулировка|Доказа
 const dlabel=(id,d)=>{const a=stats(id,d);return !a.last?'не проверено':`${['ошибка','с помощью','самостоятельно'][a.last.grade]} · ${a.due<=Date.now()?'пора повторить':new Date(a.due).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}`;};
 
 function dictate(target,status,button){TrainerShared.dictate(target,button,status,{continuous:false})}
-function noteMarkup(id){return TrainerShared.journalMarkup(notes(id),{mode:"diffeq"})}
+function noteMarkup(id){return '<details class="compact-journal"><summary>Журнал ошибок</summary>'+TrainerShared.journalMarkup(notes(id),{mode:"diffeq"})+'</details>'}
 function noteList(id){return TrainerShared.journalEntries(notes(id),{mode:"diffeq"})}
 function wireNotes(box,id){const el=box.querySelector('.u-notes');if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const t=el.querySelector('textarea');if(b.dataset.act==='voice-note'){dictate(t,el.querySelector('.u-voice-status'),b);return}if(b.dataset.act==='note-save'){const text=t.value.trim();if(!text)return;event('note',id,{text});t.value='';}else if(b.dataset.act==='note-close'){if(!confirm('Вы самостоятельно исправили эту ошибку без подсказки?'))return;event('noteClose',id,{noteKey:b.dataset.key});}else if(b.dataset.act==='note-delete'){if(!confirm('Удалить запись?'))return;event('noteDelete',id,{noteKey:b.dataset.key});}else return;el.querySelector('.u-note-list').innerHTML=noteList(id);el.querySelector('h4').textContent=`Журнал ошибок · ${notes(id).filter(n=>!n.closed).length} открытых`;refreshDashboard();});}
-function grading(){return `<div class="u-grade"><small>Самооценка</small><div class="u-row">${btn('Не получилось','grade','data-grade="0"')}${btn('Частично','grade','data-grade="1"')}${btn('Самостоятельно','grade','data-grade="2"')}</div><label><input type="checkbox" class="u-confirm"> Я действительно воспроизвёл материал до просмотра эталона</label><p class="u-result" role="status"></p></div>`;}
+function grading(){return `<div class="u-grade compact-assessment"><small>Самооценка</small><div class="u-row">${btn('Не получилось','grade','data-grade="0"')}${btn('Частично','grade','data-grade="1"')}${btn('Самостоятельно','grade','data-grade="2"')}</div><label><input type="checkbox" class="u-confirm"> Я действительно воспроизвёл материал до просмотра эталона</label><p class="u-result" role="status"></p></div>`;}
 let mode='learn';
 function showEnhancedT(){
  const t=TH.find(x=>x.id===curT)||TH[0],el=$('prob3');
  const d=theoremDim(t.id),hasProof=d==='proof',exam=mode==='exam';let done=false,unlocked=!exam;
  const reference=details(hasProof?'Доказательство':'Доказательство асимптотической устойчивости',t.proof);
- const assessment='<div class="u-grade"><b>Самооценка</b><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+'</div><p class="u-result" role="status"></p></div>';
- el.innerHTML='<div class="ph"><h3>'+t.id+'. '+esc(t.heading)+(t.cardReworked?'<small class="card-reworked" title="Карточка переработана относительно источника">Переработано</small>':'')+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+(t.idea?details('Идея доказательства',t.idea):'')+assessment+'</div><div class="u-row">'+btn('Новая попытка','simple-retry')+'</div></div>'+noteMarkup(t.id);
+ const assessment='<div class="u-grade compact-assessment"><b>Самооценка</b><div class="u-row">'+[['0','Не получилось'],['1','Частично'],['2','Самостоятельно']].map(([v,l])=>btn(l,'simple-grade','data-grade="'+v+'"')).join('')+btn('Новая попытка','simple-retry')+'</div><p class="u-result" role="status"></p></div>';
+ el.innerHTML='<div class="ph"><h3>'+t.id+'. '+esc(t.heading)+(t.cardReworked?'<small class="card-reworked" title="Карточка переработана относительно источника">Переработано</small>':'')+'</h3><span>'+t.src+'</span></div><p class="mode">Уровень '+level(t.id)+' / 5 · '+dlabel(t.id,d)+'</p><div class="enhance u-work">'+(exam?btn('Завершить ответ и открыть проверку','simple-unlock'):'')+'<div id="simpleReference" '+(exam?'hidden':'')+'>'+details('Формулировка',t.f)+reference+(t.idea?details('Идея доказательства',t.idea):'')+assessment+'</div></div>'+noteMarkup(t.id);
  math(el);wireNotes(el,t.id);
  el.onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b||b.closest('.u-notes'))return;
