@@ -574,9 +574,9 @@ $$W'=D_1+\cdots+D_n=(a_{11}+\cdots+a_{nn})W=s(t)W.$$
 <p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по лемме 3<sup><button type="button" class="proof-footnote" data-proof-note="4" aria-label="Сноска: лемма 3 о вронскиане">4</button></sup> $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
 <h5>§ 10. Формула для решений скалярного уравнения</h5>
 <div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)"><div class="equation-expression">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0,\qquad a_0(t)\ne 0.$$</div><span class="equation-number" aria-hidden="true">(18)</span></div>
-<p>Используем замену:</p>
+<p>Здесь неизвестная функция одна, но уравнение имеет порядок $n$. Чтобы применить формулу <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> для систем первого порядка, берём $y$ и её производные до порядка $n-1$ как $n$ координат одного вектора. При $n=1$ остаётся только координата $y$, и переход не нужен.</p>
 <div class="equation-target" data-equation-target="15" tabindex="-1" role="group" aria-label="Замена (15)"><div class="equation-expression">$$x=(y,y',\ldots,y^{(n-1)})^{\mathsf T}.$$</div><span class="equation-number" aria-hidden="true">(15)</span></div>
-<p>Соответствующая однородная система:</p>
+<p>Первые $n-1$ уравнений просто связывают соседние координаты: производная каждой равна следующей. Последнее уравнение получаем из <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button>, выразив $y^{(n)}$:</p>
 <div class="equation-target" data-equation-target="16" tabindex="-1" role="group" aria-label="Система (16)"><div class="equation-expression">$$\begin{aligned}
 x_i'&=x_{i+1},\qquad i=1,\ldots,n-1,\\
 x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
