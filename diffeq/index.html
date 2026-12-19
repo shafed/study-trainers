@@ -542,9 +542,9 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="73,77,78,79,87" title="Филиппов, 2-е изд., 2007 · § 9, теорема 4, кн. с. 77–78 (PDF с. 78–79) · § 10, формула (24), кн. с. 86 (PDF с. 87) · § 9, леммы 3–4, кн. с. 72, 76–77 (PDF с. 73, 77–78)">Филиппов: § 9, леммы 3–4 и теорема 4; § 10, формула <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button></a></p>
 <div class="f">
 <p><b>Теорема 4 (формула Лиувилля и Остроградского).</b> Пусть $A(t)=(a_{ij}(t))$ — непрерывная матрица размера $n\times n$ на $(\alpha,\beta)$, а $W(t)$ — вронскиан любых $n$ решений системы</p>
-<div class="equation-target" data-equation-target="10" tabindex="-1" role="group" aria-label="Формула (10)"><div class="equation-expression">$x'=A(t)x,\qquad x\in\mathbb R^n.$</div><span class="equation-number" aria-hidden="true">(10)</span></div>
+<div class="equation-target" data-equation-target="10" tabindex="-1" role="group" aria-label="Формула (10)"><div class="equation-expression">$$x'=A(t)x,\qquad x\in\mathbb R^n.$$</div><span class="equation-number" aria-hidden="true">(10)</span></div>
 <p>Тогда для любых $t_0,t\in(\alpha,\beta)$</p>
-<div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)"><div class="equation-expression">$W(t)=W(t_0)e^{\int_{t_0}^t\operatorname{tr}A(\tau)\,d\tau}.$</div><span class="equation-number" aria-hidden="true">(11)</span></div>
+<div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)"><div class="equation-expression">$$W(t)=W(t_0)e^{\int_{t_0}^t\operatorname{tr}A(\tau)\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(11)</span></div>
 <p>Здесь $\operatorname{tr}A(\tau)=\sum_{i=1}^n a_{ii}(\tau)$ — след матрицы.</p>
 </div>
 <div class="proof-idea">
@@ -555,10 +555,10 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Столбцы детерминанта $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По правилу дифференцирования определителя $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
-$$\sum_{k=1}^na_{ik}x_k^1\ \ldots\ \sum_{k=1}^na_{ik}x_k^n,$$
+<p>В матрице $X(t)=(x_{ij}(t))$ $j$-й столбец — $j$-е решение системы, а $x_{ij}(t)$ — его $i$-я координата. Тогда $W(t)=\det X(t)$ для системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По правилу дифференцирования определителя $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_{ij}$ $i$-й строки на их производные $(x_{ij})'$. Так как $x_{ij}$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
+$$\sum_{k=1}^na_{ik}x_{k1}\ \ldots\ \sum_{k=1}^na_{ik}x_{kn},$$
 <p>а остальные строки остаются те же, что в $W(t)$. Вычитаем из этой строки первую, умноженную на $a_{i1}$, вторую, умноженную на $a_{i2}$, и т. д. до $(i-1)$-й; далее $(i+1)$-ю строку, умноженную на $a_{i,i+1}$, $\ldots$, $n$-ю, умноженную на $a_{in}$. От этого величина детерминанта $D_i$ не меняется. Тогда $i$-я строка принимает вид</p>
-$$a_{ii}x_i^1\ \ldots\ a_{ii}x_i^n.$$
+$$a_{ii}x_{i1}\ \ldots\ a_{ii}x_{in}.$$
 <p>Вынося множитель $a_{ii}$, находим, что $D_i=a_{ii}W(t)$. Тогда</p>
 $$W'(t)=a_{11}W(t)+a_{22}W(t)+\ldots+a_{nn}W(t)=s(t)W(t),$$
 <p>Здесь $s(t)=\operatorname{tr}A(t)$. Из уравнения $W'(t)=s(t)W(t)$ получаем следующее, учитывая лемму 3. Если $W(t_0)=0$, то $W(t)\equiv0$; если $W(t_0)\ne0$, то $W(t)\ne0$, $W'(t)/W(t)=s(t)$. Интегрируя обе части равенства от $t_0$ до $t$ и освобождаясь от логарифмов, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
