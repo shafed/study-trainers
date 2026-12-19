@@ -158,6 +158,7 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 
 /* On a four-column theory map, stack the two short groups in the first column. */
 #du-th-picker>.picker-body{container-type:inline-size}
+#picker-view-home:empty,#du-theorem-view-slot:empty{display:none}
 @container (min-width:964px){
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic{grid-row:1 / span 2;align-self:start;grid-template-rows:auto 1fr}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:not(:last-child)>h3{min-block-size:2lh}
@@ -182,7 +183,7 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
   <button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false">Прогресс<small>план, ошибки, синхронизация</small></button>
 </div>
 
-<div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" aria-pressed="false">Свернуть</button></div><section role="tabpanel" id="p1" aria-labelledby="t1">
+<div class="trainer-overview-bar" id="picker-view-home"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" aria-pressed="false">Свернуть</button></div><section role="tabpanel" id="p1" aria-labelledby="t1">
 <details class="compact-picker" open id="task-picker-1"><summary>Выбрать задачу</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="ladders trainer-topic-panels">
   <section class="lad trainer-topic"><div class="trainer-topic-header"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p></div><div class="rungs trainer-topic-grid" id="ladA"></div></section>
   <section class="lad trainer-topic"><div class="trainer-topic-header"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p></div><div class="rungs trainer-topic-grid" id="ladB"></div></section>
@@ -224,9 +225,11 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
 
-<details class="compact-picker" open id="du-th-picker"><summary>Выбрать теорему</summary><div class="picker-body"><div class="thead"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span><span>★ ключевые результаты</span></div>
+<div class="thead"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span><span>★ ключевые результаты</span></div>
 <button class="btn primary" id="rnd">Случайная теорема</button></div>
-<div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div><div class="tgrid trainer-topic-panels" id="tgrid"></div>
+<div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div>
+<div class="trainer-overview-bar" id="du-theorem-view-slot"></div>
+<details class="compact-picker" open id="du-th-picker"><summary>Выбрать теорему</summary><div class="picker-body"><div class="tgrid trainer-topic-panels" id="tgrid"></div>
 <p class="rule" id="tally"></p>
 </div></details><article class="prob" id="prob3" aria-live="polite" tabindex="-1"></article>
 <details id="lemmaSection" class="u-details">
@@ -1734,6 +1737,9 @@ function selectSearchedDU(id){
  card.scrollIntoView({behavior:smooth(),block:'start'});
  if(compactPicker()||duSearch.active())card.focus({preventScroll:true});
 }
+document.getElementById('thsearch').addEventListener('input',()=>{
+ if(compactPicker())document.getElementById('du-th-picker').open=true;
+});
 const duSearch=TheoremSearch.mount({
  input:document.getElementById('thsearch'),status:document.getElementById('thsearch-status'),target:document.getElementById('tgrid'),items:TH,
  fields:t=>({id:t.id,title:t.name,statement:t.f,proof:t.proof+' '+t.idea}),
@@ -1769,6 +1775,9 @@ const showT=()=>showEnhancedT();
 const all=()=>{['A','B','C','D'].forEach(ladder);show(1);show(2);grid();showT();};
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const select=(i,focus,remember=true)=>{
+  const toggle=document.getElementById('picker-view-toggle');
+  const host=document.getElementById(i===2?'du-theorem-view-slot':'picker-view-home');
+  if(toggle.parentElement!==host)host.append(toggle);
   tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=i!==j;});
   if(focus)tabs[i].focus();if(remember&&i!==3)savePosition('tab',i);
 };
