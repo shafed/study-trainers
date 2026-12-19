@@ -62,6 +62,7 @@ article code{white-space:pre-wrap;display:block}
 #legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
 #browse{display:flex;justify-content:space-between;width:100%;font-weight:600}
 @media(max-width:800px){#group{width:100%}#legend{gap:2px 10px}}
+.undo-grade{font-size:13px;padding:5px 8px}
 #star-key summary{cursor:pointer;list-style:none;padding:0;font:inherit}#star-key summary::-webkit-details-marker{display:none}#star-key sup{font-size:.83em;text-decoration:underline;margin-left:3px}#star-key p{max-width:45ch;margin:5px 0 0;line-height:1.45}
 </style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
@@ -72,7 +73,7 @@ article code{white-space:pre-wrap;display:block}
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
 <div id="legend"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><details id="star-key"><summary><strong>★</strong> Возможная тема<sup>[1]</sup></summary><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></details></div>
-<div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div>
+<div id="layout"><aside id="browser"><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
 </section>
@@ -212,20 +213,48 @@ function journal(){
  if(!j?.notes||!j.drafts||Array.isArray(j))throw Error();
  return j;
 }
-let scores={},last={},mode=0,list=[],current,variant=[],done=false;
+let scores={},last={},mode=0,list=[],current,variant=[],done=false,reviewUndo;
+const gradeUndo=new Map();
 try{scores=journal().motsRatings||{};last=JSON.parse(localStorage.getItem(pos)||'{}')||{}}catch{$('warning').textContent='Не удалось прочитать прогресс.'}
 function stats(){
  const count=n=>bank.filter(c=>scores[c.id]===n).length;
  $('stats').textContent='Самостоятельно '+count(3)+' из '+bank.length+' · С помощью '+count(2)+' · Повторить '+count(1);
  document.querySelector('progress').value=count(3);
 }
-function rate(c,n,host){
- try{const j=journal();j.motsRatings={...j.motsRatings,[c.id]:n};storage.setItem(key,JSON.stringify(j));scores=j.motsRatings}
- catch{$('warning').textContent='Не удалось сохранить оценку.';return}
- stats();
- host.querySelectorAll('[data-score]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.score===n));
- if(mode!==3){if(mode===2&&n===3){refresh();return}options()}
+function syncGradeUndo(host,id){
+ host.querySelector('[data-undo-grade]').hidden=!gradeUndo.has(id);
+ host.querySelectorAll('[data-score]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.score===scores[id]));
 }
+function rate(c,n,host){
+ try{
+  const j=journal(),old=j.motsRatings?.[c.id];
+  if(old===n)return;
+  j.motsRatings={...j.motsRatings,[c.id]:n};
+  storage.setItem(key,JSON.stringify(j));scores=j.motsRatings;gradeUndo.set(c.id,{old,n});
+ }
+ catch{$('warning').textContent='Не удалось сохранить оценку.';return}
+ stats();syncGradeUndo(host,c.id);
+ if(mode!==3){if(mode===2&&n===3){reviewUndo=c.id;refresh();return}options()}
+}
+function undoGrade(id,host){
+ const undo=gradeUndo.get(id);
+ if(!undo)return;
+ try{
+  const j=journal();
+  if(j.motsRatings?.[id]!==undo.n){$('warning').textContent='Оценка уже изменилась. Отменить её не удалось.';return}
+  j.motsRatings={...j.motsRatings};
+  if(undo.old===undefined)delete j.motsRatings[id];else j.motsRatings[id]=undo.old;
+  storage.setItem(key,JSON.stringify(j));scores=j.motsRatings;gradeUndo.delete(id);
+ }
+ catch{$('warning').textContent='Не удалось отменить оценку.';return}
+ if(reviewUndo===id)reviewUndo=undefined;
+ $('review-undo').hidden=mode!==2||!reviewUndo;
+ stats();
+ if(host)syncGradeUndo(host,id);
+ if(mode===2){last[2]=id;refresh();return}
+ if(mode!==3)options();
+}
+$('review-undo').onclick=()=>undoGrade(reviewUndo);
 function displayId(c){return c.type==='З'?'№'+c.id.slice(1):c.id}
 function source(c){
  const practice=c.type==='З'&&c.n>0;
@@ -313,6 +342,7 @@ function card(c,i){
   b.setAttribute('aria-pressed',scores[c.id]===k+1);b.onclick=()=>rate(c,k+1,el);
   el.querySelector('.row').append(b);
  });
+ const undo=document.createElement('button');undo.type='button';undo.className='undo-grade';undo.dataset.undoGrade='';undo.textContent='Отменить оценку';undo.hidden=!gradeUndo.has(c.id);undo.onclick=()=>undoGrade(c.id,el);el.querySelector('.row').append(undo);
  drawPlots(el);
  const log=el.querySelector('.log');
  log.ontoggle=()=>{if(log.open&&!log.querySelector('.trainer-journal'))TrainerShared.mountJournal(log,'mots:'+c.id)};
@@ -418,7 +448,7 @@ function revealSelection(){
  }
 }
 function show(c){
- current=c;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
+ current=c;$('review-undo').hidden=mode!==2||!reviewUndo;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
  if(!c){$('view').textContent=mode===2&&!$('search').value?'Пока нечего повторять. Сюда попадают карточки с оценкой «Повторить» или «С помощью».':'Ничего не найдено.';return}
  $('view').replaceChildren(card(c));last[mode]=c.id;
  try{localStorage.setItem(pos,JSON.stringify(last))}catch{}
