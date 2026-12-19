@@ -228,7 +228,8 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 <button class="btn primary" id="rnd">Случайная теорема</button></div>
 <div class="th-search"><input type="search" id="thsearch" aria-label="Поиск по теоремам" placeholder="Поиск по теоремам"><span id="thsearch-status" class="muted" role="status"></span></div><div class="tgrid trainer-topic-panels" id="tgrid"></div>
 <p class="rule" id="tally"></p>
-</div></details><details id="lemmaSection" class="u-details">
+</div></details><article class="prob" id="prob3" aria-live="polite" tabindex="-1"></article>
+<details id="lemmaSection" class="u-details">
 <summary>Леммы</summary>
 <div class="u-work">
 <details id="lemma-gronwall" class="u-details" data-lemma-card>
@@ -236,14 +237,14 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 <div>
 <h5>Формулировка</h5>
 <p>Пусть $u,k$ непрерывны и неотрицательны на $[t_0,T]$, а $C\ge0$. Если</p>
-$$u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds,$$
+$u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds,$
 <p>то на этом отрезке</p>
-$$u(t)\le C\exp\!\left(\int_{t_0}^{t} k(s)\,ds\right).$$
+$u(t)\le C\exp\!\left(\int_{t_0}^{t} k(s)\,ds\right).$
 <h5>Идея доказательства</h5>
 <ol><li>Назвать правую часть $v(t)$ и получить $v'\le kv$.</li><li>Умножить на интегрирующий множитель и сравнить с $v(t_0)=C$.</li></ol>
 <h5>Доказательство</h5>
 <p>Положим $v(t)=C+\int_{t_0}^{t}k(s)u(s)\,ds$. Тогда $u\le v$ и $v'=ku\le kv$. Отсюда</p>
-$$\frac{d}{dt}\left(v(t)e^{-\int_{t_0}^{t}k(s)\,ds}\right)\le0.$$
+$\frac{d}{dt}\left(v(t)e^{-\int_{t_0}^{t}k(s)\,ds}\right)\le0.$
 <p>Произведение не больше своего значения в $t_0$, равного $C$. Умножая на обратный множитель и учитывая $u\le v$, получаем требуемую оценку.</p>
 </div></details>
 <details id="lemma-det-rows" class="u-details" data-lemma-card>
@@ -267,7 +268,6 @@ $$\frac{d}{dt}\left(v(t)e^{-\int_{t_0}^{t}k(s)\,ds}\right)\le0.$$
 <p>Столбцы $x^1(t_0),\ldots,x^n(t_0)$ зависимы, поэтому найдутся константы $c_j$, не все нулевые, для которых $\sum_j c_jx^j(t_0)=0$. По линейности функция $z(t)=\sum_j c_jx^j(t)$ решает ту же систему. Так как $z(t_0)=0$, по единственности $z\equiv0$. Значит, для каждого $t$ столбцы связаны одной и той же нетривиальной линейной комбинацией, поэтому $W(t)=0$.</p>
 </div></details>
 </div></details>
-<article class="prob" id="prob3" aria-live="polite" tabindex="-1"></article>
 <p class="rule">Компактные теоремы по Филиппову (2-е изд., 2007) и <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=99" class="filippov-ref" data-scan-pdf target="_blank" rel="noopener">Пожарскому (К10–К14)</a>. Ссылки на источники открывают нужные страницы. К20 — на экзамен формулировка. ★ — центральные результаты лекций. Полная теория по вопросам СДО — во вкладке «Вся теория».</p>
 </section>
 
@@ -370,7 +370,7 @@ z(t_0)&=0.
 $$z(t)=\int_{t_0}^{t} A(s)z(s)\,ds.$$
 <p>Норма интеграла не превосходит интеграла нормы, а $\|A(s)z(s)\|\le\|A(s)\|\cdot\|z(s)\|$. Поэтому</p>
 $$\|z(t)\|\le\int_{t_0}^{t}\|A(s)\|\,\|z(s)\|\,ds.$$
-<p><b>3. По <button type="button" class="equation-ref" data-lemma-ref="lemma-gronwall" aria-label="Открыть карточку: лемма Гронуолла">лемме Гронуолла</button><sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: лемма Гронуолла">1</button></sup></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
+<p><b>3. По лемме Гронуолла<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: лемма Гронуолла">1</button></sup></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
 $$0\le \|z(t)\|\le 0\cdot\exp\!\left(\int_{t_0}^{t}\|A(s)\|\,ds\right)=0.$$
 <p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: оценка слева от начальной точки">2</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
 </div>
@@ -595,7 +595,7 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Столбцы детерминанта $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По <button type="button" class="equation-ref" data-lemma-ref="lemma-det-rows" aria-label="Открыть карточку: производная определителя">лемме 4</button><sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
+<p>Столбцы детерминанта $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По правилу дифференцирования определителя<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
 $$\sum_{k=1}^na_{ik}x_k^1\ \ldots\ \sum_{k=1}^na_{ik}x_k^n,$$
 <p>а остальные строки остаются те же, что в $W(t)$. Вычитаем из этой строки первую, умноженную на $a_{i1}$, вторую, умноженную на $a_{i2}$, и т. д. до $(i-1)$-й; далее $(i+1)$-ю строку, умноженную на $a_{i,i+1}$, $\ldots$, $n$-ю, умноженную на $a_{in}$. От этого величина детерминанта $D_i$ не меняется. Тогда $i$-я строка принимает вид</p>
 $$a_{ii}x_i^1\ \ldots\ a_{ii}x_i^n.$$
