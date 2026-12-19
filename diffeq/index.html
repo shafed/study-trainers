@@ -648,88 +648,143 @@ $$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\ldots+a_n(t)y=0$$
 <header><span class="num">К10</span><h4>Изображение производной</h4><span class="tags">лекции 7–8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/Hq97zYagWRIpG" data-scan-pages="210,211" title="Араманович, Лунц, Эльсгольц · Функции комплексного переменного. Операционное исчисление. Теория устойчивости · 2-е изд., 1968">Араманович, Лунц, Эльсгольц: гл. VII, § 2, с. 210–211 · дифференцирование оригинала</a></p>
-<div class="f"><div>Пусть $F=\mathcal L\{f\}$, а $f,f',\ldots,f^{(n)}$ экспоненциального порядка с общей оценкой $|f^{(k)}(t)|\le Ce^{s_0t}$. Предположим, что $f,\ldots,f^{(n-1)}$ абсолютно непрерывны на каждом $[0,T]$. Тогда при $\operatorname{Re}p&gt;s_0$:
-$$\mathcal L\{f^{(n)}\}(p)=p^nF(p)-\sum_{k=0}^{n-1}p^{n-1-k}f^{(k)}(0+).$$
-В частности, $\mathcal L\{f'\}=pF-f(0+)$ и $\mathcal L\{f''\}=p^2F-pf(0+)-f'(0+)$.</div></div>
+<div class="f"><div>Пусть $F(p)=\mathcal L\{f\}(p)$. Если $f$ локально абсолютно непрерывна, а $f$ и $f'$ экспоненциального порядка, то в общей полуплоскости сходимости
+$$
+\mathcal L\{f'\}(p)=pF(p)-f(0+).
+$$
+Если эти условия выполнены для последовательных производных до порядка $n$, то
+$$
+\mathcal L\{f^{(n)}\}(p)=p^nF(p)-p^{n-1}f(0+)-p^{n-2}f'(0+)-\cdots-f^{(n-1)}(0+).
+$$
+При нулевых начальных значениях остаётся $p^nF(p)$.</div></div>
 <div class="proof-idea">
 <ol>
-<li>Проинтегрировать по частям.</li>
-<li>Член на бесконечности исчезает, при нуле остаётся $-f(0+)$.</li>
-<li>Для производной порядка $n$ повторить этот шаг по индукции.</li>
+<li>Записать изображение $f'$ и проинтегрировать по частям.</li>
+<li>Оценить граничный член на бесконечности.</li>
+<li>Повторить формулу для следующих производных.</li>
 </ol>
 </div>
-<ol class="pf"><li>Интегрируем по частям на $[0,T]$:
-$$\int_0^T f'(t)e^{-pt}\,dt=f(T)e^{-pT}-f(0+)+p\int_0^T f(t)e^{-pt}\,dt.$$</li>
-<li>При $T\to\infty$ первый член исчезает: $|f(T)e^{-pT}|\le Ce^{-(\operatorname{Re}p-s_0)T}\to0$. Получаем $\mathcal L\{f'\}=pF-f(0+)$.</li>
-<li>Если формула верна для порядка $m$, то применяем её случай $n=1$ к $f^{(m)}$:
-$$\mathcal L\{f^{(m+1)}\}=p\,\mathcal L\{f^{(m)}\}-f^{(m)}(0+).$$
-Подставляем формулу порядка $m$ и получаем формулу порядка $m+1$.</li></ol>
+<ol class="pf">
+<li>Записываем изображение $f'$ и берём интеграл по частям, выбрав $u=e^{-pt}$, $dv=f'(t)\,dt$:
+$$
+\mathcal L\{f'\}(p)=[f(t)e^{-pt}]_0^\infty+p\int_0^\infty f(t)e^{-pt}\,dt.
+$$</li>
+<li>Если $|f(t)|\le Me^{at}$ и $\operatorname{Re}p&gt;a$, то $|f(t)e^{-pt}|\le Me^{-(\operatorname{Re}p-a)t}\to0$. На нижнем пределе остаётся $-f(0+)$, а интеграл равен $F(p)$.</li>
+<li>Применяем формулу к $f'$:
+$$
+\mathcal L\{f''\}(p)=p[pF(p)-f(0+)]-f'(0+).
+$$
+Затем так же переходим от каждой производной к следующей. При каждом переходе предыдущее изображение умножается на $p$ и вычитается очередное начальное значение.</li>
+</ol>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Смещение и запаздывание" id="qk11" data-star="1" data-name="Теоремы смещения и запаздывания">
 <header><span class="num">К11</span><h4>Теоремы смещения и запаздывания</h4><span class="tags">лекции 7–8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/Hq97zYagWRIpG" data-scan-pages="201,202,203" title="Араманович, Лунц, Эльсгольц · Функции комплексного переменного. Операционное исчисление. Теория устойчивости · 2-е изд., 1968">Араманович, Лунц, Эльсгольц: гл. VII, § 2, с. 201–203 · смещение и запаздывание</a></p>
-<div class="f"><div>Пусть $F=\mathcal L\{f\}$ и $|f(t)|\le Ce^{s_0t}$ при $t\ge0$.<br>
-<b>1. Смещение.</b> Для $\lambda\in\mathbb C$:
-$$\mathcal L\{e^{\lambda t}f(t)\}(p)=F(p-\lambda),\qquad \operatorname{Re}p&gt;s_0+\operatorname{Re}\lambda.$$
-<b>2. Запаздывание.</b> Для $a&gt;0$ берём $f_a(t)=0$ при $0\le t&lt;a$ и $f_a(t)=f(t-a)$ при $t\ge a$. Тогда
-$$\mathcal L\{f_a\}(p)=e^{-pa}F(p),\qquad \operatorname{Re}p&gt;s_0.$$</div></div>
+<div class="f"><div>Пусть $f$ — оригинал, $F(p)=\mathcal L\{f\}(p)$.<br>
+<b>1. Смещение (затухание).</b> Для $a\in\mathbb C$ в полуплоскости сходимости $F(p-a)$:
+$$\mathcal L\{e^{at}f(t)\}(p)=F(p-a).$$
+<b>2. Запаздывание.</b> Для $\tau&gt;0$:
+$$\mathcal L\{f(t-\tau)\}(p)=e^{-p\tau}F(p).$$
+Здесь $f(t-\tau)=0$ при $0\le t&lt;\tau$, поскольку оригинал равен нулю при отрицательном аргументе.</div></div>
 <div class="proof-idea">
 <ol>
-<li>Смещение: объединить $e^{\lambda t}$ с $e^{-pt}$, чтобы заменить $p$ на $p-\lambda$.</li>
-<li>Запаздывание: начать интеграл с $a$, подставить $\tau=t-a$ и вынести $e^{-ap}$.</li>
+<li>Для смещения объединить экспоненты.</li>
+<li>Для запаздывания сделать замену и отбросить участок с отрицательным аргументом.</li>
 </ol>
 </div>
-<ol class="pf"><li>Смещение: $\int_0^\infty e^{\lambda t}f(t)e^{-pt}\,dt=\int_0^\infty f(t)e^{-(p-\lambda)t}\,dt=F(p-\lambda)$.</li><li>Запаздывание: при $t&lt;a$ подынтегральная функция равна 0; замена $\tau=t-a$: $\int_a^\infty f(t-a)e^{-pt}dt=e^{-ap}\int_0^\infty f(\tau)e^{-p\tau}d\tau$.</li></ol>
+<ol class="pf">
+<li><b>Смещение.</b> Из определения изображения получаем
+$$
+\int_0^\infty e^{at}f(t)e^{-pt}\,dt
+=\int_0^\infty f(t)e^{-(p-a)t}\,dt=F(p-a).
+$$</li>
+<li><b>Запаздывание.</b> В интеграле для $f(t-\tau)$ заменяем $t-\tau=x$:
+$$
+\int_0^\infty f(t-\tau)e^{-pt}\,dt
+=e^{-p\tau}\int_{-\tau}^\infty f(x)e^{-px}\,dx.
+$$
+На отрезке от $-\tau$ до $0$ оригинал равен нулю (значение в одной точке не влияет на интеграл). Поэтому интеграл равен $F(p)$.</li>
+</ol>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Изображение интеграла" id="qk12" data-name="Изображение интеграла">
 <header><span class="num">К12</span><h4>Изображение интеграла от оригинала</h4><span class="tags">лекция 7</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/Hq97zYagWRIpG" data-scan-pages="214" title="Араманович, Лунц, Эльсгольц · Функции комплексного переменного. Операционное исчисление. Теория устойчивости · 2-е изд., 1968">Араманович, Лунц, Эльсгольц: гл. VII, § 2, с. 214 · интегрирование оригинала</a></p>
-<div class="f"><div>Если $f$ локально интегрируема и экспоненциального порядка, то при $g(t)=\int_0^t f(\tau)d\tau$ и достаточно большой $\operatorname{Re}p>0$ выполняется $G(p)=F(p)/p$.</div></div>
+<div class="f"><div>Пусть $f$ — оригинал, $F(p)=\mathcal L\{f\}(p)$. Для
+$$g(t)=\int_0^t f(\tau)\,d\tau$$
+имеем $G(p)=\mathcal L\{g\}(p)=F(p)/p$ при достаточно большой $\operatorname{Re}p&gt;0$.</div></div>
 <div class="proof-idea">
 <ol>
-<li>Обозначить интеграл через $g$: $g'=f$, $g(0)=0$.</li>
-<li>Применить формулу для изображения производной: $F=pG$, значит, $G=F/p$.</li>
+<li>Взять $g$ как интеграл от $f$.</li>
+<li>Применить к $g$ формулу изображения производной.</li>
 </ol>
 </div>
-<div class="proof-with-notes"><ol class="pf"><li>$g'=f$, $g(0)=0$.</li><li>По К10<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>: $F=\mathcal L\{g'\}=pG-0$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>К10: преобразование производной</h4><p>$\mathcal L\{g'\}=pG(p)-g(0+)$. Здесь $g(0+)=0$.</p></section></div></div>
+<div class="proof-with-notes"><ol class="pf">
+<li>Для $g(t)=\int_0^t f(\tau)\,d\tau$ имеем $g'(t)=f(t)$ там, где $f$ непрерывна, и $g(0)=0$.</li>
+<li>По формуле изображения производной<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>
+$$F(p)=pG(p)-g(0)=pG(p).$$
+Делим на $p$ и получаем $G(p)=F(p)/p$.</li>
+</ol><div class="proof-note-bank" hidden><section data-note="1"><h4>К10: преобразование производной</h4><p>$\mathcal L\{g'\}=pG(p)-g(0+)$. Здесь $g(0+)=0$.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Теорема о свёртке" id="qk13" data-star="1" data-name="Теорема о свёртке">
 <header><span class="num">К13</span><h4>Теорема о свёртке</h4><span class="tags">лекция 8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/Hq97zYagWRIpG" data-scan-pages="219,220,221" title="Араманович, Лунц, Эльсгольц · Функции комплексного переменного. Операционное исчисление. Теория устойчивости · 2-е изд., 1968">Араманович, Лунц, Эльсгольц: гл. VII, § 2, с. 219–221 · свёртка</a></p>
-<div class="f"><div>Пусть $f,g$ — оригиналы, $F=\mathcal L\{f\}$ и $G=\mathcal L\{g\}$. Их свёртка
-$$(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau\qquad(t\ge0)$$
-также является оригиналом (при $t&lt;0$ её полагают равной нулю). Для достаточно больших $\operatorname{Re}p$:
-$$\mathcal L\{f*g\}(p)=F(p)G(p).$$</div></div>
+<div class="f"><div>Пусть $f,g$ — оригиналы, $F(p)=\mathcal L\{f\}(p)$ и $G(p)=\mathcal L\{g\}(p)$. Свёртку задаём формулой
+$$(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau\qquad (t\ge0),$$
+а при $t&lt;0$ полагаем её равной нулю. Свёртка тоже является оригиналом, причём
+$$\mathcal L\{f*g\}(p)=F(p)G(p)$$
+при достаточно большой $\operatorname{Re}p$.</div></div>
 <div class="proof-idea">
 <ol>
-<li>Оценить рост свёртки.</li><li>Подставить свёртку в интеграл Лапласа и поменять порядок интегрирования.</li>
-<li>Внутри заменить $s=t-\tau$ и разделить экспоненту на два множителя.</li>
-<li>Распознать произведение $F(p)G(p)$.</li>
+<li>Оценить рост свёртки.</li>
+<li>Поменять порядок интегрирования по области $0\le \tau\le t$.</li>
+<li>Заменить $t-\tau$ и выделить два изображения.</li>
 </ol>
 </div>
-<div class="proof-with-notes"><ol class="pf"><li>Возьмём общую оценку $|f(t)|,|g(t)|\le Ce^{s_0t}$. Тогда $|(f*g)(t)|\le C^2 t e^{s_0t}\le C^2e^{(s_0+1)t}$. Свёртка непрерывна: на конечном отрезке можно перейти к пределу под интегралом, так как оригиналы ограничены, а точки разрыва не влияют на интеграл.</li><li>Область интегрирования $0\le\tau\le t&lt;\infty$; меняем порядок<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>: $\int_0^\infty f(\tau)\int_\tau^\infty g(t-\tau)e^{-pt}dt\,d\tau$.</li><li>Во внутреннем интеграле $s=t-\tau$: $e^{-p\tau}\int_0^\infty g(s)e^{-ps}ds=e^{-p\tau}G(p)$.</li><li>Остаётся $G(p)\int_0^\infty f(\tau)e^{-p\tau}d\tau=F\cdot G$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема Фубини</h4>Смена порядка интегрирования разрешена по теореме Фубини: при достаточно большом $\sigma=\operatorname{Re}p$ абсолютный интеграл ограничен произведением $\int_0^\infty |f(\tau)|e^{-\sigma\tau}d\tau\cdot\int_0^\infty |g(s)|e^{-\sigma s}ds&lt;\infty$.</section></div></div>
+<div class="proof-with-notes"><ol class="pf">
+<li>Если $|f(t)|\le M_1e^{a_1t}$, $|g(t)|\le M_2e^{a_2t}$ и $a=\max(a_1,a_2)$, то
+$$
+|(f*g)(t)|\le M_1M_2\,t e^{at}\le M_1M_2 e^{(a+1)t}.
+$$
+Свёртка непрерывна и равна нулю при $t&lt;0$, так что она является оригиналом.</li>
+<li>Записываем её изображение и меняем порядок интегрирования<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> в области $0\le\tau\le t$:
+$$
+\int_0^\infty\!\int_0^t f(\tau)g(t-\tau)e^{-pt}\,d\tau\,dt
+=\int_0^\infty\!\int_\tau^\infty f(\tau)g(t-\tau)e^{-pt}\,dt\,d\tau.
+$$</li>
+<li>Во внутреннем интеграле кладём $t-\tau=w$. Множители $f(\tau)$ и $e^{-p\tau}$ можно вынести:
+$$
+\int_0^\infty f(\tau)e^{-p\tau}
+\left(\int_0^\infty g(w)e^{-pw}\,dw\right)d\tau=F(p)G(p).
+$$</li>
+</ol><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема Фубини</h4><p>Для достаточно большого $\sigma=\operatorname{Re}p$ замена $w=t-\tau$ в интеграле от модуля даёт произведение двух конечных интегралов: $\int_0^\infty |f(\tau)|e^{-\sigma\tau}d\tau$ и $\int_0^\infty |g(w)|e^{-\sigma w}dw$. Поэтому порядок интегрирования можно менять.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Дифференцирование изображения" id="qk14" data-name="Дифференцирование изображения">
 <header><span class="num">К14</span><h4>Дифференцирование изображения</h4><span class="tags">лекции 7–8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/Hq97zYagWRIpG" data-scan-pages="215,216" title="Араманович, Лунц, Эльсгольц · Функции комплексного переменного. Операционное исчисление. Теория устойчивости · 2-е изд., 1968">Араманович, Лунц, Эльсгольц: гл. VII, § 2, с. 215–216 · дифференцирование изображения</a></p>
-<div class="f"><div>Пусть $f$ — оригинал, $|f(t)|\le Ce^{s_0t}$, $F=\mathcal L\{f\}$. Тогда при $\operatorname{Re}p&gt;s_0$ для каждого $n\ge1$:
-$$\mathcal L\{t^n f(t)\}(p)=(-1)^nF^{(n)}(p).$$
-В частности, $\mathcal L\{tf\}=-F'$. Если взять $f(t)=1$ при $t\ge0$, получим $\mathcal L\{t^n\}=n!/p^{n+1}$ при $\operatorname{Re}p&gt;0$.</div></div>
+<div class="f"><div>Пусть $f$ — оригинал, $F(p)=\mathcal L\{f\}(p)$. В полуплоскости абсолютной сходимости
+$F'(p)=\mathcal L\{-tf(t)\}(p).$$
+При повторном применении:
+$$F^{(n)}(p)=\mathcal L\{(-t)^nf(t)\}(p),\qquad n\ge1.$$</div></div>
 <div class="proof-idea">
 <ol>
-<li>Продифференцировать $F(p)$ под знаком интеграла $n$ раз.</li>
-<li>Вынести $(-1)^n$ и распознать изображение $t^nf(t)$.</li>
+<li>Продифференцировать по $p$ под интегралом.</li>
+<li>Повторить: каждое дифференцирование добавляет множитель $-t$.</li>
 </ol>
 </div>
-<div class="proof-with-notes"><ol class="pf"><li>Дифференцируем под знаком интеграла (законно при $\operatorname{Re}p&gt;s_0$)<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>: $$F^{(n)}(p)=\int_0^\infty f(t)(-t)^n e^{-pt}\,dt=(-1)^n\mathcal L\{t^nf\}(p).$$</li><li>Для $f(t)=1$ имеем $F(p)=1/p$, а $(1/p)^{(n)}=(-1)^n n!/p^{n+1}$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>Обоснование дифференцирования под интегралом</h4>Дифференцируем под знаком интеграла: в окрестности любой точки $\operatorname{Re}p&gt;s_0$ выбираем $\sigma$ между $s_0$ и $\operatorname{Re}p$; для каждого $k=1,\ldots,n$ производная подынтегральной функции ограничена по модулю величиной $Ct^k e^{-(\sigma-s_0)t}$. Она интегрируема, поэтому все $n$ дифференцирований можно выполнить под интегралом.</section></div></div>
+<div class="proof-with-notes"><ol class="pf">
+<li>Дифференцируем интеграл Лапласа по $p$<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>:
+$$F'(p)=\int_0^\infty f(t)\,(-t)e^{-pt}\,dt.$$
+Это изображение оригинала $-tf(t)$.</li>
+<li>Повторяем для $-tf(t)$ и следующих оригиналов. После $n$ шагов под интегралом появляется $(-t)^nf(t)$.</li>
+</ol><div class="proof-note-bank" hidden><section data-note="1"><h4>Дифференцирование под интегралом</h4><p>Если $|f(t)|\le Ce^{at}$, то в любой меньшей полуплоскости $\operatorname{Re}p\ge\sigma&gt;a$ модуль $k$-й производной под интегралом не превосходит $Ct^k e^{-(\sigma-a)t}$. Эта оценка интегрируема.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Решения линейной системы" id="qk15" data-name="Линейная система: структура решения и W(x₀)=0">
