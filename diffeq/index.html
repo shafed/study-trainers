@@ -541,11 +541,10 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a class="filippov-ref" href="https://djvu.online/file/5ajKi0yqEf74d" data-filippov="73,77,78,79,87" title="Филиппов, 2-е изд., 2007 · § 9, теорема 4, кн. с. 77–78 (PDF с. 78–79) · § 10, формула (24), кн. с. 86 (PDF с. 87) · § 9, леммы 3–4, кн. с. 72, 76–77 (PDF с. 73, 77–78)">Филиппов: § 9, леммы 3–4 и теорема 4; § 10, формула <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button></a></p>
 <div class="f">
-<p><b>Теорема 4 (формула Лиувилля и Остроградского).</b> Пусть $A(t)=(a_{ij}(t))$ — непрерывная матрица размера $n\times n$ на $(\alpha,\beta)$, а $W(t)$ — вронскиан любых $n$ решений системы</p>
-<div class="equation-target" data-equation-target="10" tabindex="-1" role="group" aria-label="Формула (10)"><div class="equation-expression">$$x'=A(t)x,\qquad x\in\mathbb R^n.$$</div><span class="equation-number" aria-hidden="true">(10)</span></div>
+<p><b>Теорема 4 (формула Лиувилля и Остроградского).</b> Пусть $W(t)$ — вронскиан любых $n$ решений системы</p>
+<div class="equation-target" data-equation-target="10" tabindex="-1" role="group" aria-label="Формула (10)"><div class="equation-expression">$$x'_i=a_{i1}(t)x_1+\ldots+a_{in}(t)x_n,\qquad i=1,\ldots,n.$$</div><span class="equation-number" aria-hidden="true">(10)</span></div>
 <p>Тогда для любых $t_0,t\in(\alpha,\beta)$</p>
-<div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)"><div class="equation-expression">$$W(t)=W(t_0)e^{\int_{t_0}^t\operatorname{tr}A(\tau)\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(11)</span></div>
-<p>Здесь $\operatorname{tr}A(\tau)=\sum_{i=1}^n a_{ii}(\tau)$ — след матрицы.</p>
+<div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)"><div class="equation-expression">$$W(t)=W(t_0)e^{\int_{t_0}^t s(\tau)\,d\tau},\qquad s(\tau)=\sum_{i=1}^{n}a_{ii}(\tau).$$</div><span class="equation-number" aria-hidden="true">(11)</span></div>
 </div>
 <div class="proof-idea">
 <ol>
@@ -555,23 +554,15 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>В матрице $X(t)=(x_{ij}(t))$ $j$-й столбец — $j$-е решение системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим её строки через $r_1,\ldots,r_n$. Тогда $W(t)=\det X(t)$.</p>
-<p><b>1. Дифференцируем определитель.</b> В сумме $W'=D_1+\cdots+D_n$ каждый $D_i$ получается из $W$ заменой <em>только</em> $i$-й строки $r_i$ на $r_i'$. Например, при $n=3$:</p>
-$$W=\begin{vmatrix}
-x_{11}&x_{12}&x_{13}\\
-x_{21}&x_{22}&x_{23}\\
-x_{31}&x_{32}&x_{33}
-\end{vmatrix},$$
-$$D_2=\begin{vmatrix}
-x_{11}&x_{12}&x_{13}\\
-x_{21}'&x_{22}'&x_{23}'\\
-x_{31}&x_{32}&x_{33}
-\end{vmatrix}.$$
-<p>В $D_2$ штрихи стоят только во второй строке. В $D_1$ и $D_3$ дифференцируем соответственно первую и третью строки.</p>
-<p><b>2. Подставляем производные из системы.</b> Поскольку каждый столбец решает (10), из $X'=AX$ получаем $r_i'=\sum_{k=1}^na_{ik}r_k$. Например, при $n=3$ вторая строка $D_2$ равна $a_{21}r_1+a_{22}r_2+a_{23}r_3$.</p>
-<p><b>3. Оставляем только исходную строку.</b> Из второй строки $D_2$ вычитаем $a_{21}r_1$ и $a_{23}r_3$. Определитель не меняется: мы вычитаем кратные других строк. Во второй строке остаётся $a_{22}r_2$, поэтому $D_2=a_{22}W$. Для любого $i$ таким же образом вычитаем $a_{ik}r_k$ при $k\ne i$ и получаем $D_i=a_{ii}W$. Складываем:</p>
-$$W'=\sum_{i=1}^nD_i=\left(\sum_{i=1}^na_{ii}\right)W=s(t)W.$$
-<p>Здесь $s(t)=\operatorname{tr}A(t)$. Из уравнения $W'(t)=s(t)W(t)$ получаем следующее, учитывая лемму 3. Если $W(t_0)=0$, то $W(t)\equiv0$; если $W(t_0)\ne0$, то $W(t)\ne0$, $W'(t)/W(t)=s(t)$. Интегрируя обе части равенства от $t_0$ до $t$ и освобождаясь от логарифмов, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
+<p>Столбцы определителя $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим через $x_{ij}$ элемент в строке $i$ и столбце $j$. По правилу дифференцирования определителя $W'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка. По системе <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button> эта строка имеет вид</p>
+$$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
+<p>Обозначим через $r_k$ $k$-ю строку $W$. Тогда $i$-я строка $D_i$ равна $\sum_{k=1}^na_{ik}r_k$, а остальные строки не менялись.</p>
+<ol>
+<li><b>$k\ne i$.</b> Строка $r_k$ уже стоит на своём месте в $D_i$. Вычитаем $a_{ik}r_k$ из $i$-й строки: определитель не меняется.</li>
+<li><b>$k=i$.</b> Слагаемое $a_{ii}r_i$ не вычитаем. Оно одно остаётся в $i$-й строке. Выносим $a_{ii}$, и внутри определителя получаются исходные строки $W$. Значит, $D_i=a_{ii}W$.</li>
+</ol>
+$$W'=D_1+\cdots+D_n=(a_{11}+\cdots+a_{nn})W=s(t)W.$$
+<p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по лемме 3 $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
 <h5>§ 10. Формула для решений скалярного уравнения</h5>
 <div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)"><div class="equation-expression">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0,\qquad a_0(t)\ne 0.$$</div><span class="equation-number" aria-hidden="true">(18)</span></div>
 <p>Используем замену:</p>
@@ -582,7 +573,7 @@ x_i'&=x_{i+1},\qquad i=1,\ldots,n-1,\\
 x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
 \end{aligned}$$</div><span class="equation-number" aria-hidden="true">(16)</span></div>
 <div class="equation-target" data-equation-target="24" tabindex="-1" role="group" aria-label="Формула (24)"><div class="equation-expression">$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(24)</span></div>
-<p>Вронскиан $W(t)$ для решений уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button> тот же, что для решений системы <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button>, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button> имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> подставляем $\operatorname{tr}A(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
+<p>Вронскиан $W(t)$ для решений уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button> тот же, что для решений системы <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button>, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button> имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> подставляем $s(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
 </div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
