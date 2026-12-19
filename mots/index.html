@@ -30,6 +30,7 @@ footer{margin-top:24px}#warning{color:var(--brick)}
 <nav class="row" id="tabs"></nav>
 <section id="study">
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"><select id="pick" aria-label="Карточка"></select></div>
+<p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный. Это не официальный перечень.</p>
 <div id="view"></div>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки · пробел открывает ответ</small>
@@ -43,7 +44,7 @@ footer{margin-top:24px}#warning{color:var(--brick)}
 <footer><details><summary>Источники и охват курса</summary>
 <p><a href="https://online-edu.mirea.ru/mod/resource/view.php?id=948614">Вопросы на сессию</a> · Внутри PDF стоит заголовок «Вопросы на зачёт». Нумерация сохранена. Точный список на экзамен не подтверждён. Д1–Д16 дополняют темы лекций.</p>
 <p>В <a href="https://online-edu.mirea.ru/course/view.php?id=18110">курсе СДО</a> на 19.12.2026 доступны лекции и практики 1–13. Вопросы 37–40 пока разобраны по темам списка и практикуму. Последняя пара в СДО ещё не учтена.</p>
-<p>Задачи тренировочные. Номера параграфов относятся к практикуму Л. Д. Певзнера по математическим основам теории систем, 2013. Ссылки на занятия ведут к общим темам. Шесть отмеченных тем упоминались как возможные на экзамене. Состав реального билета неизвестен.</p>
+<p>Задачи тренировочные. Номера параграфов относятся к практикуму Л. Д. Певзнера по математическим основам теории систем, 2013. Ссылки на занятия ведут к общим темам.</p>
 </details></footer></main>
 <script src="../shared/sync.js?v=1"></script><script src="../shared/study.js?v=5"></script>
 <script>
@@ -220,6 +221,7 @@ function show(c){
 function norm(s){return s.toLowerCase().replaceAll('ё','е').trim()}
 function refresh(){
  const g=$('group').value,s=norm($('search').value).replace(/^№\s*(\d+)$/, 'з$1');
+ $('focus-note').hidden=mode!==1||!(g==='focus'||g.startsWith('f:'));
  list=bank.filter(c=>{
  if(mode===2? ![1,2].includes(scores[c.id]):mode===1?c.type!=='З':c.type==='З')return false;
  if(g==='focus'&&!c.focus||g.startsWith('f:')&&c.focus!==+g.slice(2)||g==='base'&&c.type!=='Т'||g==='extra'&&c.type!=='Д'||g.startsWith('n:')&&c.n!==+g.slice(2))return false;
