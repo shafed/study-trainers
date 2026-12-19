@@ -23,3 +23,12 @@ html body button.trainer-topic-tile:hover{border-color:var(--ink)}
 html[data-compact-picker] body .trainer-topic-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 html[data-compact-picker] body .trainer-topic{margin:0 0 7px;padding:7px}
 .th-results button .trainer-progress-glyph{margin-inline-start:.5em}
+
+/* Align topic headings and tiles by the tallest heading in each visual row. */
+html:not([data-compact-picker]) body .trainer-topic-panels:not(.th-results){align-items:stretch}
+html:not([data-compact-picker]) body .trainer-topic-panels:not(.th-results)>.trainer-topic{display:grid;grid-template-rows:auto 1fr;row-gap:7px}
+html:not([data-compact-picker]) body .trainer-topic-panels:not(.th-results)>.trainer-topic>h3{margin:0}
+html:not([data-compact-picker]) body .trainer-topic-grid{align-content:start}
+@supports(grid-template-rows:subgrid){
+ html:not([data-compact-picker]) body .trainer-topic-panels:not(.th-results)>.trainer-topic{grid-row:span 2;grid-template-rows:subgrid}
+}

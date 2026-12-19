@@ -155,7 +155,7 @@ html[data-compact-picker] .picker-item .picker-title{min-width:0}
 html[data-compact-picker] .compact-picker button[aria-current="true"]{outline:2px solid currentColor;outline-offset:-3px}
 @media(max-width:520px){html[data-compact-picker] .compact-picker button.picker-item{grid-template-columns:2.6em minmax(0,1fr) minmax(3.2em,auto);gap:5px;font-size:.86rem}html[data-compact-picker] .picker-item .picker-status{max-width:7em;font-size:.71rem}}
 html:not([data-compact-picker]) .compact-picker>summary{display:none}
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=2"></head>
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -172,8 +172,8 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 
 <div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" aria-pressed="false">Свернуть</button></div><section role="tabpanel" id="p1" aria-labelledby="t1">
 <details class="compact-picker" open id="task-picker-1"><summary>Выбрать задачу</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="ladders trainer-topic-panels">
-  <section class="lad trainer-topic"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p><div class="rungs trainer-topic-grid" id="ladA"></div></section>
-  <section class="lad trainer-topic"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p><div class="rungs trainer-topic-grid" id="ladB"></div></section>
+  <section class="lad trainer-topic"><div class="trainer-topic-header"><h2>Метод Эйлера: замена $t=\ln|x|$ (дополнительно)</h2><p class="how">$x^2y''+axy'+by=0$ → $\ddot y+(a-1)\dot y+by=0$; короче — сразу $y=|x|^k$</p></div><div class="rungs trainer-topic-grid" id="ladA"></div></section>
+  <section class="lad trainer-topic"><div class="trainer-topic-header"><h2>Понижение порядка</h2><p class="how">Экзамен: $x^2y''+axy'=0$. Нет $y$: $p=y'$, $p'=y''$, затем интегрировать $p$.</p></div><div class="rungs trainer-topic-grid" id="ladB"></div></section>
 </div>
 </div></details><article class="prob" id="prob1" aria-live="polite" tabindex="-1"></article>
 <div class="ref">
@@ -197,8 +197,8 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 
 <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
 <details class="compact-picker" open id="task-picker-2"><summary>Выбрать задачу</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="2"><b aria-hidden="true">◐</b> С помощью</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="ladders trainer-topic-panels">
-  <section class="lad trainer-topic"><h2>Линейные системы 3×3</h2><p class="how">$\dot X=AX$: корни, векторы, общее решение, устойчивость</p><div class="rungs trainer-topic-grid" id="ladC"></div></section>
-  <section class="lad trainer-topic"><h2>Особые точки и линеаризация</h2><p class="how">Сдвиг в ноль, якобиан, теорема Ляпунова — «возможно, но вряд ли»</p><div class="rungs trainer-topic-grid" id="ladD"></div></section>
+  <section class="lad trainer-topic"><div class="trainer-topic-header"><h2>Линейные системы 3×3</h2><p class="how">$\dot X=AX$: корни, векторы, общее решение, устойчивость</p></div><div class="rungs trainer-topic-grid" id="ladC"></div></section>
+  <section class="lad trainer-topic"><div class="trainer-topic-header"><h2>Особые точки и линеаризация</h2><p class="how">Сдвиг в ноль, якобиан, теорема Ляпунова — «возможно, но вряд ли»</p></div><div class="rungs trainer-topic-grid" id="ladD"></div></section>
 </div>
 </div></details><article class="prob" id="prob2" aria-live="polite" tabindex="-1"></article>
 <div class="ref">
