@@ -36,7 +36,7 @@ function openPozharsky(a,e){
    .filter(n=>Number.isInteger(n)&&n>=99&&n<=102);
  if(!numbers.length)return;
  e.preventDefault();previous=a;
- document.getElementById('fv-title').textContent='А. А. Пожарский · '+a.textContent.trim();
+ document.getElementById('fv-title').textContent=a.textContent.trim().startsWith('Пожарский:')?a.textContent.trim():'А. А. Пожарский · '+a.textContent.trim();
  const external=document.createElement('a');
  external.target='_blank';external.rel='noopener noreferrer';
  external.textContent='Открыть страницу в PDF';

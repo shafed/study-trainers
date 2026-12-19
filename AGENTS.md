@@ -3,6 +3,8 @@
 - **Visual harmony**: All pages must follow the main theme/color palette in `shared/theme.css` — use shared CSS variables and components only.
 - **Functional parity**: Every trainer (diffeq, matan, glossary, etc.) must share identical UX — navigation, progress, hotkeys, modes, sync, math rendering via `shared/study.js`, `shared/sync.js`, `shared/math-layout.css`.
 
+- **Reuse existing patterns first**: Before adding a similar link, badge, popup, control, or content block, find its closest existing example in the trainers. Reuse its component, style, clickable area, and behavior unless the user asks for a difference. For source citations, make the whole author-and-reference label one link with the established themed styling and scan viewer; leave the label «Источник» outside it. Compare the new and existing examples in `/session/`.
+
 ## Content revisions and the «Переработано» badge
 
 - When editing a theorem card, check the change against its cited source. If the statement is substantively revised or expanded, or the proof is replaced or materially reworked (for example, a different proof method or a missing derivation added in full), mark the card «Переработано» in the same commit.
