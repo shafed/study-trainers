@@ -78,6 +78,17 @@ table.cheat th{width:24%;font-weight:700}
 footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 @media(max-width:600px){ol.steps>li{padding-left:38px}table.cheat th,table.cheat td{display:block;width:auto}table.cheat td{border-top:none;padding-top:0}}
 </style>
+<style>
+html:not([data-compact-picker]) .compact-picker>summary{display:none}
+html[data-compact-picker] .compact-picker{margin:10px 0 14px;border:1px solid var(--line);background:var(--panel)}
+html[data-compact-picker] .compact-picker>summary{cursor:pointer;padding:9px 13px;font-weight:650}
+html[data-compact-picker] .compact-picker>.picker-body{padding:0 12px 12px;max-height:min(56vh,480px);overflow:auto;overscroll-behavior:contain}
+html[data-compact-picker] .trainer-topic-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+html[data-compact-picker] .trainer-topic-grid{gap:4px}
+html body button.study-picker-item{display:grid;width:100%;min-height:44px;padding:5px 8px;grid-template-columns:3em minmax(0,1fr) 1.4em;align-items:center;gap:8px;text-align:left;overflow-wrap:anywhere;white-space:normal}
+html body button.study-picker-item:hover{background:var(--tint)}
+.study-picker-title{min-width:0}
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3">
 </head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
@@ -90,8 +101,8 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
   <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Шпаргалка<small>задача → функция</small></button>
   <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">Билет<small>вопрос + задача</small></button>
 </div>
-<section role="tabpanel" id="p1" aria-labelledby="t1"><div class="grid" id="thgrid"></div><article class="card" id="thcard" aria-live="polite"></article></section>
-<section role="tabpanel" id="p2" aria-labelledby="t2" hidden><div id="topics"></div><article class="card" id="tkcard" aria-live="polite"></article></section>
+<section role="tabpanel" id="p1" aria-labelledby="t1"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" data-study-overview-toggle aria-pressed="false" aria-controls="th-picker">Свернуть</button></div><details class="compact-picker" open id="th-picker"><summary>Выбрать вопрос</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="trainer-topic-panels" id="thgrid"></div></div></details><article class="card" id="thcard" tabindex="-1" aria-live="polite"></article></section>
+<section role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" data-study-overview-toggle aria-pressed="false" aria-controls="tk-picker">Свернуть</button></div><details class="compact-picker" open id="tk-picker"><summary>Выбрать задачу</summary><div class="picker-body"><div class="trainer-progress-key" aria-label="Обозначения прогресса"><span data-progress-mark="3"><b aria-hidden="true">✓</b> Самостоятельно</span><span data-progress-mark="1"><b aria-hidden="true">↻</b> Повторить</span></div><div class="trainer-topic-panels" id="topics"></div></div></details><article class="card" id="tkcard" tabindex="-1" aria-live="polite"></article></section>
 <section role="tabpanel" id="p3" aria-labelledby="t3" hidden><table class="cheat" id="cheat"></table></section>
 <section role="tabpanel" id="p4" aria-labelledby="t4" hidden>
 <div class="tkhead"><button class="btn primary" id="newticket">Новый билет</button></div>
@@ -292,10 +303,34 @@ function readPosition(){try{const p=JSON.parse(localStorage.getItem(positionKey)
 function savePosition(key,value){try{localStorage.setItem(positionKey,JSON.stringify({...readPosition(),[key]:value}))}catch{}}
 const savedPosition=readPosition();
 let curQ=TH.some(q=>q.id===savedPosition.theory)?savedPosition.theory:TH[0].id;
+const compactOverview=()=>document.documentElement.hasAttribute('data-compact-picker');
+function initStudyOverview(){
+ const key='study-compact-view-scilab-v1',buttons=[...document.querySelectorAll('[data-study-overview-toggle]')];
+ const apply=value=>{document.documentElement.toggleAttribute('data-compact-picker',value);buttons.forEach(b=>{b.textContent=value?'Развернуть':'Свернуть';b.setAttribute('aria-pressed',String(value));document.getElementById(b.getAttribute('aria-controls')).open=!value})};
+ let pref=false;try{pref=localStorage.getItem(key)==='yes'}catch{}apply(pref);
+ buttons.forEach(b=>b.onclick=()=>{const v=!compactOverview();apply(v);try{localStorage.setItem(key,v?'yes':'no')}catch{}thGrid();tkGrid();});
+}
+function studyTopic(box,title,items,choose){
+ if(!items.length)return;
+ const section=document.createElement('section'),heading=document.createElement('h3'),grid=document.createElement('div');
+ section.className='trainer-topic';heading.textContent=title;grid.className='trainer-topic-grid';section.append(heading,grid);box.append(section);
+ for(const item of items){
+  const button=document.createElement('button'),num=document.createElement('span'),icon=document.createElement('span');
+  button.type='button';button.className='trainer-picker-row '+(compactOverview()?'study-picker-item':'trainer-topic-tile');
+  button.setAttribute('aria-current',String(item.current));button.dataset.progressMark=item.mark;
+  button.setAttribute('aria-label',[item.id,item.title,item.label].filter(Boolean).join(' · '));button.title=[item.title,item.label].filter(Boolean).join(' · ');
+  num.textContent=item.id;button.append(num);
+  if(compactOverview()){const title=document.createElement('span');title.className='study-picker-title';title.textContent=item.title;button.append(title)}
+  icon.className='picker-status trainer-progress-glyph';icon.setAttribute('aria-hidden','true');icon.textContent=item.mark===3?'✓':item.mark===1?'↻':'';button.append(icon);
+  button.onclick=()=>{const picker=box.closest('.compact-picker');if(compactOverview()&&picker)picker.open=false;choose(item);const card=picker?.nextElementSibling;if(card?.matches('article')){card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
+  grid.append(button);
+ }
+}
+const theoryTopics=[['Scilab: среда и вычисления',[1,3,4]],['Xcos: блоки и схемы',[2,5,7,10]],['Симуляция и результаты',[6,8,9]]];
+const scilabMark=v=>v==='ok'?{mark:3,label:'Самостоятельно'}:v==='bad'?{mark:1,label:'Повторить'}:{mark:0,label:'Не проверено'};
 function thGrid(){
-  $('thgrid').innerHTML=TH.map(q=>{const st=S.th[q.id];
-    return `<button class="tt ${st||''}" data-id="${q.id}" aria-current="${q.id===curQ}">${q.id}<small>${label(st,'знаю','повторить')||'&nbsp;'}</small></button>`}).join('');
-  $('thgrid').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curQ=b.dataset.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
+ const box=$('thgrid');box.replaceChildren();
+ for(const [name,ids] of theoryTopics)studyTopic(box,name,ids.map(n=>TH[n-1]).map(q=>({id:q.id,title:q.q,current:q.id===curQ,...scilabMark(S.th[q.id])})),item=>{curQ=item.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
 }
 function renderQ(box,id){
   const q=TH.find(x=>x.id===id);
@@ -310,11 +345,8 @@ function renderQ(box,id){
 /* code */
 let curT=TK.some(t=>t.id===savedPosition.task)?savedPosition.task:TK[0].id;
 function tkGrid(){
-  $('topics').innerHTML=TOP.map(tp=>`<section class="topic"><h2>${tp.name}<span>${tp.src}</span></h2><div class="grid">${
-    TK.filter(t=>t.id[0]===tp.k).map(t=>{const st=S.tk[t.id];
-      return `<button class="tt ${st||''}" data-id="${t.id}" aria-current="${t.id===curT}">${t.id}<small>${kind(t)}${st?' · '+label(st,'сам','ошибка'):''}</small></button>`}).join('')
-  }</div></section>`).join('');
-  $('topics').querySelectorAll('.tt').forEach(b=>b.onclick=()=>{curT=b.dataset.id;savePosition('task',curT);tkGrid();renderT($('tkcard'),curT);$('tkcard').scrollIntoView({behavior:'smooth',block:'start'})});
+ const box=$('topics');box.replaceChildren();
+ for(const p of TOP)studyTopic(box,p.name,TK.filter(t=>t.id[0]===p.k).map(t=>({id:t.id,title:t.t,current:t.id===curT,...scilabMark(S.tk[t.id]),label:(t.ex?'Разбор · ':'')+scilabMark(S.tk[t.id]).label})),item=>{curT=item.id;savePosition('task',curT);tkGrid();renderT($('tkcard'),curT)});
 }
 function renderT(box,id){
   const t=TK.find(x=>x.id===id),tp=TOP.find(p=>p.k===t.id[0]),ex=!!t.ex,isX=t.id[0]==='X';
@@ -349,7 +381,7 @@ const tabs=[...document.querySelectorAll('[role=tab]')];
 function sel(tab){if(['t1','t2','t3'].includes(tab.id))savePosition('tab',tab.id);tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on});
   if(tab.id==='t4'&&!$('ticket').innerHTML)ticket();}
 tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();sel(n)}}});
-sel(tabs[0]);
+initStudyOverview();sel(tabs[0]);
 thGrid();renderQ($('thcard'),curQ);tkGrid();renderT($('tkcard'),curT);prog();sel(tabs.find(t=>t.id===savedPosition.tab&&t.id!=='t4')??tabs[0]);
 
 }
