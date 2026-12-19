@@ -232,45 +232,6 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
 <details class="compact-picker" open id="du-th-picker"><summary>Выбрать теорему</summary><div class="picker-body"><div class="tgrid trainer-topic-panels" id="tgrid"></div>
 <p class="rule" id="tally"></p>
 </div></details><article class="prob" id="prob3" aria-live="polite" tabindex="-1"></article>
-<details id="lemmaSection" class="u-details">
-<summary>Леммы</summary>
-<div class="u-work">
-<details id="lemma-gronwall" class="u-details" data-lemma-card>
-<summary>Л1. Лемма Гронуолла</summary>
-<div>
-<h5>Формулировка</h5>
-<p>Пусть $u,k$ непрерывны и неотрицательны на $[t_0,T]$, а $C\ge0$. Если</p>
-$u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds,$
-<p>то на этом отрезке</p>
-$u(t)\le C\exp\!\left(\int_{t_0}^{t} k(s)\,ds\right).$
-<h5>Идея доказательства</h5>
-<ol><li>Назвать правую часть $v(t)$ и получить $v'\le kv$.</li><li>Умножить на интегрирующий множитель и сравнить с $v(t_0)=C$.</li></ol>
-<h5>Доказательство</h5>
-<p>Положим $v(t)=C+\int_{t_0}^{t}k(s)u(s)\,ds$. Тогда $u\le v$ и $v'=ku\le kv$. Отсюда</p>
-$\frac{d}{dt}\left(v(t)e^{-\int_{t_0}^{t}k(s)\,ds}\right)\le0.$
-<p>Произведение не больше своего значения в $t_0$, равного $C$. Умножая на обратный множитель и учитывая $u\le v$, получаем требуемую оценку.</p>
-</div></details>
-<details id="lemma-det-rows" class="u-details" data-lemma-card>
-<summary>Л2. Производная определителя по строкам</summary>
-<div>
-<h5>Формулировка</h5>
-<p>Пусть строки квадратной матрицы $r_1(t),\ldots,r_n(t)$ дифференцируемы. Производная определителя равна сумме $n$ определителей: в $i$-м слагаемом заменяем только $i$-ю строку $r_i$ на $r_i'$.</p>
-<h5>Идея доказательства</h5>
-<ol><li>Разложить определитель в сумму произведений элементов.</li><li>Продифференцировать произведения и сгруппировать слагаемые по строке, где взята производная.</li></ol>
-<h5>Доказательство</h5>
-<p>В каждом произведении формулы Лейбница есть ровно один элемент из каждой строки. Правило производной произведения даёт $n$ слагаемых: в $i$-м из них дифференцируется элемент из $i$-й строки. Соберём такие слагаемые по всем перестановкам, сохраняя их знаки. По той же формуле Лейбница эта сумма есть определитель с $i$-й строкой $r_i'$. Складываем по всем $i$.</p>
-</div></details>
-<details id="lemma-wronskian" class="u-details" data-lemma-card>
-<summary>Л3. Нулевой вронскиан и линейная зависимость решений</summary>
-<div>
-<h5>Формулировка</h5>
-<p>Пусть $x^1,\ldots,x^n$ — решения системы $x'=A(t)x$ с непрерывной матрицей $A(t)$ на интервале $(a,b)$. Если их вронскиан $W(t_0)=0$ хотя бы в одной точке, то решения линейно зависимы и $W\equiv0$ на $(a,b)$.</p>
-<h5>Идея доказательства</h5>
-<ol><li>Из $W(t_0)=0$ получить нетривиальную линейную комбинацию с нулевым начальным вектором.</li><li>По единственности эта комбинация совпадает с нулевым решением.</li></ol>
-<h5>Доказательство</h5>
-<p>Столбцы $x^1(t_0),\ldots,x^n(t_0)$ зависимы, поэтому найдутся константы $c_j$, не все нулевые, для которых $\sum_j c_jx^j(t_0)=0$. По линейности функция $z(t)=\sum_j c_jx^j(t)$ решает ту же систему. Так как $z(t_0)=0$, по единственности $z\equiv0$. Значит, для каждого $t$ столбцы связаны одной и той же нетривиальной линейной комбинацией, поэтому $W(t)=0$.</p>
-</div></details>
-</div></details>
 <p class="rule">Компактные теоремы по Филиппову (2-е изд., 2007) и <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=99" class="filippov-ref" data-scan-pdf target="_blank" rel="noopener">Пожарскому (К10–К14)</a>. Ссылки на источники открывают нужные страницы. К20 — на экзамен формулировка. ★ — центральные результаты лекций. Полная теория по вопросам СДО — во вкладке «Вся теория».</p>
 </section>
 
@@ -373,17 +334,12 @@ z(t_0)&=0.
 $$z(t)=\int_{t_0}^{t} A(s)z(s)\,ds.$$
 <p>Норма интеграла не превосходит интеграла нормы, а $\|A(s)z(s)\|\le\|A(s)\|\cdot\|z(s)\|$. Поэтому</p>
 $$\|z(t)\|\le\int_{t_0}^{t}\|A(s)\|\,\|z(s)\|\,ds.$$
-<p><b>3. По лемме Гронуолла<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: лемма Гронуолла">1</button></sup></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
+<p><b>3. По лемме Гронуолла</b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
 $$0\le \|z(t)\|\le 0\cdot\exp\!\left(\int_{t_0}^{t}\|A(s)\|\,ds\right)=0.$$
-<p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: оценка слева от начальной точки">2</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
+<p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: оценка слева от начальной точки">1</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
 </div>
-<div class="proof-note-bank" hidden><section data-note="1">
-<h4>Лемма Гронуолла: интегральная форма</h4>
-<p>Если непрерывные $u,k\ge0$ и $C\ge0$ удовлетворяют неравенству $u(t)\le C+\int_{t_0}^{t}k(s)u(s)\,ds$ при $t\ge t_0$, то</p>
-$$u(t)\le C\exp\!\left(\int_{t_0}^{t}k(s)\,ds\right).$$
-<p>Действительно, правая часть исходного неравенства $v(t)=C+\int_{t_0}^{t}k(s)u(s)\,ds$ удовлетворяет $v(t_0)=C$ и $v'(t)=k(t)u(t)\le k(t)v(t)$. Умножаем на $e^{-\int_{t_0}^{t}k(s)\,ds}$: производная произведения неположительна. Отсюда следует оценка для $v$, а значит, и для $u\le v$.</p>
-</section>
-<section data-note="2"><h4>Как применить Гронуолла слева от $t_0$</h4>
+<div class="proof-note-bank" hidden>
+<section data-note="1"><h4>Как применить Гронуолла слева от $t_0$</h4>
 <p>При $t&lt;t_0$ меняем порядок пределов: знак минус перед интегралом исчезает при взятии нормы.</p>
 $$\|z(t)\|\le\int_{t}^{t_0}\|A(s)\|\,\|z(s)\|\,ds.$$
 <p>Чтобы получить обычную форму леммы, положим $w(\tau)=z(t_0-\tau)$ при $\tau\ge0$. Неравенство становится</p>
@@ -599,13 +555,13 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Столбцы детерминанта $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По правилу дифференцирования определителя<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
+<p>Столбцы детерминанта $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. По правилу дифференцирования определителя $W'(t)=D_1+\ldots+D_n$, где $D_i$ получается из $W$ заменой всех элементов $x_i^j$ $i$-й строки на их производные $(x_i^j)'$. Так как $x_i^j$ — $i$-я координата $j$-го решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, то $i$-я строка в $D_i$ есть</p>
 $$\sum_{k=1}^na_{ik}x_k^1\ \ldots\ \sum_{k=1}^na_{ik}x_k^n,$$
 <p>а остальные строки остаются те же, что в $W(t)$. Вычитаем из этой строки первую, умноженную на $a_{i1}$, вторую, умноженную на $a_{i2}$, и т. д. до $(i-1)$-й; далее $(i+1)$-ю строку, умноженную на $a_{i,i+1}$, $\ldots$, $n$-ю, умноженную на $a_{in}$. От этого величина детерминанта $D_i$ не меняется. Тогда $i$-я строка принимает вид</p>
 $$a_{ii}x_i^1\ \ldots\ a_{ii}x_i^n.$$
 <p>Вынося множитель $a_{ii}$, находим, что $D_i=a_{ii}W(t)$. Тогда</p>
 $$W'(t)=a_{11}W(t)+a_{22}W(t)+\ldots+a_{nn}W(t)=s(t)W(t),$$
-<p>Здесь $s(t)=\operatorname{tr}A(t)$. Из уравнения $W'(t)=s(t)W(t)$ получаем следующее, учитывая лемму 3<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup>. Если $W(t_0)=0$, то $W(t)\equiv0$; если $W(t_0)\ne0$, то $W(t)\ne0$, $W'(t)/W(t)=s(t)$. Интегрируя обе части равенства от $t_0$ до $t$ и освобождаясь от логарифмов, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
+<p>Здесь $s(t)=\operatorname{tr}A(t)$. Из уравнения $W'(t)=s(t)W(t)$ получаем следующее, учитывая лемму 3. Если $W(t_0)=0$, то $W(t)\equiv0$; если $W(t_0)\ne0$, то $W(t)\ne0$, $W'(t)/W(t)=s(t)$. Интегрируя обе части равенства от $t_0$ до $t$ и освобождаясь от логарифмов, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
 <h5>§ 10. Формула для решений скалярного уравнения</h5>
 <div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)"><div class="equation-expression">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0,\qquad a_0(t)\ne 0.$$</div><span class="equation-number" aria-hidden="true">(18)</span></div>
 <p>Используем замену:</p>
@@ -617,7 +573,7 @@ x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
 \end{aligned}$$</div><span class="equation-number" aria-hidden="true">(16)</span></div>
 <div class="equation-target" data-equation-target="24" tabindex="-1" role="group" aria-label="Формула (24)"><div class="equation-expression">$$W(t)=W(t_0)e^{-\int_{t_0}^t\frac{a_1(\tau)}{a_0(\tau)}\,d\tau}.$$</div><span class="equation-number" aria-hidden="true">(24)</span></div>
 <p>Вронскиан $W(t)$ для решений уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button> тот же, что для решений системы <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button>, а для системы справедлива формула <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. В системе <button type="button" class="equation-ref" data-equation-ref="16" aria-label="Перейти к системе (16)">(16)</button> имеем $a_{ii}=0$ ($i=1,\ldots,n-1$), $a_{nn}=-a_1/a_0$. Поэтому в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> подставляем $\operatorname{tr}A(\tau)=-a_1(\tau)/a_0(\tau)$, и из <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> следует <button type="button" class="equation-ref" data-equation-ref="24" aria-label="Перейти к формуле (24)">(24)</button>.</p>
-</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Лемма 4: производная определителя</h4><p><b>Лемма 4 (§ 9, правило дифференцирования детерминанта).</b> Если $D(t)$ — определитель с дифференцируемыми элементами, то $D'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка. Это следует из правила производной произведения в разложении определителя по перестановкам.</p></section><section data-note="2"><h4>Лемма 3: вронскиан</h4><p><b>Лемма 3 (§ 9, с. 72).</b> Если вронскиан $n$ решений однородной линейной системы с непрерывной матрицей равен нулю хотя бы в одной точке, то решения линейно зависимы и $W(t)\equiv0$. Следовательно, для линейно независимых решений $W(t)\ne0$ всюду.</p></section></div></div>
+</div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="ФСР определяет уравнение" id="qk9" data-name="Построение уравнения по фундаментальной системе решений">
@@ -757,7 +713,7 @@ $$\mathcal L\{t^n f(t)\}(p)=(-1)^nF^{(n)}(p).$$
 <div class="proof-with-notes"><div class="pf">
 <h5>Теорема 5</h5>
 <p>Сумма решений неоднородной и однородной линейных систем есть решение неоднородной системы. Поэтому формула <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button> представляет только решения неоднородной системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button>. Покажем, что эта формула содержит все решения. Пусть $v$ — любое решение системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button>, а $w$ — ее частное решение, входящее в формулу <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button>. Тогда $v-w$ есть решение однородной системы, значит $v-w$ содержится в $u_{\text{общ. одн.}}$. Поэтому $v$ содержится в сумме $w+u_{\text{общ. одн.}}$, стоящей в правой части <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button>.</p>
-<h5><button type="button" class="equation-ref" data-lemma-ref="lemma-wronskian" aria-label="Открыть карточку: нулевой вронскиан">Лемма 3</button></h5>
+<h5>Лемма 3</h5>
 <p>Пусть $W(t_1)=0$. Из алгебры известно, что тогда столбцы детерминанта, то есть векторы $x^1(t_1),\ldots,x^n(t_1)$ линейно зависимы. Значит, существуют такие числа $c_1,\ldots,c_n$, из которых хоть одно не равно нулю, что</p>
 <div class="equation-target" data-equation-target="6" tabindex="-1" role="group" aria-label="Формула (6)"><div class="equation-expression">$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0.$$</div><span class="equation-number" aria-hidden="true">(6)</span></div>
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
@@ -1992,19 +1948,8 @@ function mergeSnapshot(obj){if(!obj||obj.version!==3||!obj.events||typeof obj.ev
 function initSync(){$('exportProgress').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='du-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};$('importProgress').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;mergeSnapshot(JSON.parse(await f.text()));all();showBroad();refreshDashboard();$('storeStatus').textContent='Прогресс объединён.'}catch(err){$('storeStatus').textContent=err.message}finally{e.target.value=''}};
 }
 
-document.addEventListener('click',e=>{
- const trigger=e.target.closest('button[data-lemma-ref]');
- if(!trigger)return;
- const target=document.getElementById(trigger.dataset.lemmaRef);
- if(!target||!target.hasAttribute('data-lemma-card'))return;
- select(2);
- document.getElementById('lemmaSection').open=true;
- target.open=true;
- target.querySelector('summary').focus({preventScroll:true});
- target.scrollIntoView({block:'start',behavior:smooth()});
-});
 
-const boot=()=>{try{math(document.getElementById('lemmaSection'));if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.getElementById('trainer-loading').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);}finally{document.documentElement.removeAttribute('data-trainer-loading');}};
+const boot=()=>{try{if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.getElementById('trainer-loading').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);}finally{document.documentElement.removeAttribute('data-trainer-loading');}};
 boot();
 requestAnimationFrame(() => setTimeout(() => {
   window.TrainerSync?.start().catch(error => console.warn('Trainer sync unavailable', error));
