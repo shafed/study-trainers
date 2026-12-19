@@ -256,16 +256,35 @@ function wire(box){
   const all=box.querySelector('.reveal.all');
   if(all)all.onclick=()=>{box.querySelectorAll('ol.steps>li.hid').forEach(li=>{li.classList.remove('hid');const r=li.querySelector('.reveal');if(r)r.remove()});all.remove()};
 }
+const gradeUndo=new Map();
 function resRow(kindKey,id,okT,badT){
   const st=S[kindKey][id];
-  return `<div class="res"><b>Как получилось?</b><button class="btn" data-r="ok" aria-pressed="${st==='ok'}">${okT}</button><button class="btn" data-r="bad" aria-pressed="${st==='bad'}">${badT}</button></div>`;
+  return `<div class="res"><b>Как получилось?</b><button class="btn" data-r="ok" aria-pressed="${st==='ok'}">${okT}</button><button class="btn" data-r="bad" aria-pressed="${st==='bad'}">${badT}</button><button type="button" class="btn" data-undo-grade ${gradeUndo.has(kindKey+":"+id)?"":"hidden"}>Отменить оценку</button></div>`;
 }
 function wireRes(box,kindKey,id,after){
-  box.querySelectorAll('.res .btn').forEach(b=>b.onclick=()=>{
-    const r=b.dataset.r;S[kindKey][id]=S[kindKey][id]===r?undefined:r;save();
-    box.querySelectorAll('.res .btn').forEach(x=>x.setAttribute('aria-pressed',S[kindKey][id]===x.dataset.r));
+  const k=kindKey+':'+id, row=box.querySelector('.res'), undo=row.querySelector('[data-undo-grade]');
+  const choices=row.querySelectorAll('[data-r]');
+  const refresh=()=>{
+    choices.forEach(b=>b.setAttribute('aria-pressed',S[kindKey][id]===b.dataset.r));
+    for(const button of document.querySelectorAll('[data-undo-grade]')){
+      if(button.dataset.gradeKey===k)button.hidden=!gradeUndo.has(k);
+    }
+    undo.hidden=!gradeUndo.has(k);
     after();
+  };
+  undo.dataset.gradeKey=k;
+  choices.forEach(b=>b.onclick=()=>{
+    const old=S[kindKey][id], r=b.dataset.r;
+    gradeUndo.set(k,old);
+    if(old===r)delete S[kindKey][id];else S[kindKey][id]=r;
+    save();refresh();
   });
+  undo.onclick=()=>{
+    if(!gradeUndo.has(k))return;
+    const old=gradeUndo.get(k);gradeUndo.delete(k);
+    if(old===undefined)delete S[kindKey][id];else S[kindKey][id]=old;
+    save();refresh();
+  };
 }
 /* theory */
 const positionKey='study-position-scilab-v1';
