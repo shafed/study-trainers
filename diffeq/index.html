@@ -554,7 +554,11 @@ $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>Столбцы определителя $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим через $x_{ij}$ элемент в строке $i$ и столбце $j$. По правилу дифференцирования определителя $W'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: вид определителя Dᵢ">1</button></sup>. По системе <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button> эта строка имеет вид</p>
+<p>Столбцы определителя $W(t)$ — решения системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>. Обозначим через $x_{ij}$ элемент в строке $i$ и столбце $j$. По правилу дифференцирования определителя $W'=D_1+\cdots+D_n$, где в $D_i$ дифференцируется только $i$-я строка<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: вид определителя Dᵢ">1</button></sup>.</p>
+<p>В $i$-й строке $D_i$ стоят производные $x'_{i1},\ldots,x'_{in}$. Поскольку $j$-й столбец — решение системы <button type="button" class="equation-ref" data-equation-ref="10" aria-label="Перейти к формуле (10)">(10)</button>, её $i$-е уравнение для этого столбца даёт</p>
+$$x'_{ij}=a_{i1}x_{1j}+\cdots+a_{in}x_{nj}
+=\sum_{k=1}^na_{ik}x_{kj},\qquad j=1,\ldots,n.$$
+<p>Подставляя $j=1,\ldots,n$, получаем всю $i$-ю строку $D_i$:</p>
 $$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
 <p>Обозначим через $r_k$ $k$-ю строку $W$. Тогда $i$-я строка $D_i$ равна $\sum_{k=1}^na_{ik}r_k$, а остальные строки не менялись.</p>
 <ol>
