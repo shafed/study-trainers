@@ -82,7 +82,7 @@ function javaPicker(box,items,index,quiz,choose){
 }
 const recallNumbers=()=>javaPicker($('numbers'),selection,pos,false,k=>{pos=k;render()});
 const recallUndo=new Map();
-const algorithmTokens=/(?<![\p{L}\p{N}_])(?:next|prev|head|tail|push|pop|peek|addFirst|addLast|pollFirst|pollLast|peekFirst|peekLast|offerFirst|offerLast|offer|poll|add|remove|insert|get|put|containsKey|equals|hashCode|compareTo|size|isEmpty|LinkedList|ArrayList|ArrayDeque|Deque|Queue|HashMap|TreeMap|PriorityQueue|StackOverflowError)(?![\p{L}\p{N}_])/gu;
+const algorithmTokens=/(?<![\p{L}\p{N}_])(?:next|prev|head|tail|push|pop|peek|addFirst|addLast|pollFirst|pollLast|peekFirst|peekLast|offerFirst|offerLast|offer|poll|add|remove|insert|get|put|containsKey|equals|hashCode|compareTo|size|isEmpty|LinkedList|ArrayList|ArrayDeque|Deque|Queue|HashMap|TreeMap|PriorityQueue|StackOverflowError)(?![\p{L}\p{N}_])(?:\((?:[^()\r\n]|\([^()\r\n]*\))*\))?/gu;
 function renderAlgorithmText(el,value){
  const text=String(value??''),fragment=document.createDocumentFragment();
  let cursor=0;
