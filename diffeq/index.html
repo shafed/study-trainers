@@ -169,7 +169,7 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(3){grid-column:3}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(4){grid-column:4}
 }
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"></head>
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"><script src="../shared/trainer-view.js?v=1"></script></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -2041,6 +2041,19 @@ function initSync(){$('exportProgress').onclick=()=>{const blob=new Blob([JSON.s
 
 const boot=()=>{try{if(!window.renderMathInElement){const msg=document.createElement('p');msg.className='rule';msg.textContent='KaTeX не загрузился. Формулы показаны в исходной записи LaTeX; для обычного отображения проверьте интернет.';document.getElementById('trainer-loading').after(msg);}math(document.querySelector('.ref'));document.querySelectorAll('.ref,.lad').forEach(math);all();newTicket();initExtra();select(location.hash==='#theory'?4:[savedPosition.tab,+st.tab,0].find(i=>[0,1,2,4,5].includes(i)),false,false);}finally{document.documentElement.removeAttribute('data-trainer-loading');}};
 boot();
+window.TrainerView?.mount({
+  capture:()=>({
+    tab:tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'),
+    steps:[...document.querySelectorAll('ol.steps > li > .reveal')]
+      .filter(b=>!b.closest('[hidden]')).map(b=>b.getAttribute('aria-expanded')==='true')
+  }),
+  restore:v=>{
+    if(Number.isInteger(v.tab)&&v.tab!==3&&tabs[v.tab])select(v.tab,false,false);
+    if(Array.isArray(v.steps)&&v.tab!==3)
+      [...document.querySelectorAll('ol.steps > li > .reveal')].filter(b=>!b.closest('[hidden]'))
+        .forEach((b,i)=>{if(typeof v.steps[i]==='boolean'&&(b.getAttribute('aria-expanded')==='true')!==v.steps[i])b.click()});
+  }
+});
 requestAnimationFrame(() => setTimeout(() => {
   window.TrainerSync?.start().catch(error => console.warn('Trainer sync unavailable', error));
 }, 0));

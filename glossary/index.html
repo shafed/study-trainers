@@ -28,7 +28,7 @@ html[data-compact-picker] #glossary-topics .trainer-topic-tile{min-height:36px;t
 #list{scroll-margin:12px}
 #glossary-all>summary{cursor:pointer;color:var(--soft);margin-top:12px}
 #glossary-all h2{margin-block:14px 0;font-size:15px}
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"></head><body><nav class="trainer-nav" data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav><main>
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"><script src="../shared/trainer-view.js?v=1"></script></head><body><nav class="trainer-nav" data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav><main>
 <h1>Глоссарий: определения по английскому для IT</h1>
 <div class="sub">Essential English for IT Students, часть 1 (Unit 6, Unit 7) и дополнительные термины, простыми словами. ОС можно назвать hidden software. Уровни OSI объясняются оборотом «is responsible for».</div>
 <input type="search" id="q" aria-label="Поиск по глоссарию" placeholder="Поиск по термину, переводу или определению">
@@ -106,4 +106,17 @@ toggle.addEventListener('click',()=>{
  layout();
 });
 layout();draw();
+window.TrainerView?.mount({
+ capture:()=>({cur,active,search:input.value,all:all.open}),
+ restore:v=>{
+   if(Object.hasOwn(G,v.cur))cur=v.cur;
+   if(Number.isInteger(v.active)&&ITEMS[v.active])active=v.active;
+   if(typeof v.search==='string')input.value=v.search;
+   all.open=v.all===true;
+   for(const b of tabs.querySelectorAll('button')){
+     const on=b.dataset.k===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+   }
+   draw();
+ }
+});
 </script></main></body></html>

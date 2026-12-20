@@ -86,7 +86,7 @@ article code{white-space:pre-wrap;display:block}
 summary:has(>.theorem-copy){min-height:30px}
 .task-copy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .task-copy-heading .theorem-copy{float:none;flex:none;margin-left:0}
-</style><link rel="stylesheet" href="../shared/proof-notes.css?v=6"><link rel="stylesheet" href="../shared/trainer-overview.css?v=1"></head>
+</style><link rel="stylesheet" href="../shared/proof-notes.css?v=6"><link rel="stylesheet" href="../shared/trainer-overview.css?v=1"><script src="../shared/trainer-view.js?v=1"></script></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
 <div id="stats" aria-live="polite"></div><progress max="103" value="0" aria-label="Самостоятельно"></progress>
@@ -555,5 +555,25 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '){e.preventDefault();const a=document.querySelector('#view .answer');a.open=!a.open}
 });
 stats();openMode(0);
+window.TrainerView?.mount({
+ capture:()=>({mode,group:$('group').value,search:$('search').value,
+   current:current?.id, menu:$('browse').getAttribute('aria-expanded')==='true',
+   opened:[...opened],variant:variant.map(c=>c.id),done}),
+ restore:v=>{
+   if(![0,1,2,3].includes(v.mode))return;
+   if(v.mode===3&&Array.isArray(v.variant)){
+     variant=v.variant.map(id=>bank.find(c=>c.id===id)).filter(Boolean);done=v.done===true;
+   }
+   openMode(v.mode);
+   if(v.mode===3)return;
+   if([...$('group').options].some(o=>o.value===v.group))$('group').value=v.group;
+   if(typeof v.search==='string')$('search').value=v.search;
+   refresh();
+   const selected=list.find(c=>c.id===v.current);
+   if(selected)show(selected);
+   toggleMenu(v.menu===true);
+   if(Array.isArray(v.opened)){opened.clear();for(const topic of v.opened)opened.add(topic);options()}
+ }
+});
 })();
 </script><script type="module" src="../shared/theorem-copy.js?v=3"></script></body></html>
