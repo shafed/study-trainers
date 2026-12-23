@@ -773,11 +773,17 @@ $$\begin{aligned}
 &=C^2te^{at}\le C^2e^{(a+1)t}.
 \end{aligned}$$
 <p>Свёртка непрерывна<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>, следовательно, она является оригиналом.</p>
-<p><b>(2)</b> По определению преобразования Лапласа, меняя порядок интегрирования<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup> и подставляя $t=x+s$, получаем:</p>
+<p><b>(2)</b> По определению преобразования Лапласа, меняя порядок интегрирования<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup> получаем:</p>
 $$\begin{aligned}
 \mathcal L\{f*g\}(p)
 &=\int_0^\infty\left(\int_0^t f(s)g(t-s)\,ds\right)e^{-pt}\,dt\\
-&=\int_0^\infty\left(\int_s^\infty f(s)g(t-s)e^{-pt}\,dt\right)ds\\
+&=\int_0^\infty\left(\int_s^\infty f(s)g(t-s)e^{-pt}\,dt\right)ds.
+\end{aligned}$$
+<p>Замена во внутреннем интеграле:</p>
+$$x=t-s,\quad t=x+s,\quad dt=dx,\qquad t=s\ \Rightarrow\ x=0,\quad t\to\infty\ \Rightarrow\ x\to\infty.$$
+<p>Тогда</p>
+$$\begin{aligned}
+\mathcal L\{f*g\}(p)
 &=\int_0^\infty\left(\int_0^\infty f(s)g(x)e^{-p(x+s)}\,dx\right)ds\\
 &=\int_0^\infty f(s)e^{-ps}\,ds\cdot\int_0^\infty g(x)e^{-px}\,dx\\
 &=F(p)G(p).
