@@ -779,7 +779,11 @@ $$\mathcal L\{t^n f(t)\}(p)=(-1)^nF^{(n)}(p).$$</div></div>
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf"><p>Дифференцируя по $p$ под знаком интеграла<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>, получаем:</p>
-$$F^{(n)}(p)=\int_0^\infty f(t)\frac{\partial^n}{\partial p^n}e^{-pt}\,dt=\int_0^\infty f(t)(-t)^n e^{-pt}\,dt.$$
+$$\begin{aligned}
+F^{(n)}(p)&=\frac{d^n}{dp^n}\left(\int_0^\infty f(t)e^{-pt}\,dt\right)\\
+&=\int_0^\infty f(t)\frac{\partial^n}{\partial p^n}e^{-pt}\,dt\\
+&=\int_0^\infty f(t)(-t)^n e^{-pt}\,dt.
+\end{aligned}$$
 Следовательно,
 $$\mathcal L\{t^nf(t)\}(p)=(-1)^nF^{(n)}(p).$$</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Обоснование дифференцирования под интегралом</h4><p>По определению оригинала $f$ кусочно непрерывна, $f(t)=0$ при $t&lt;0$, и существуют $C&gt;0$, $s_0\in\mathbb R$ с оценкой $|f(t)|\le Ce^{s_0t}$ при $t\ge0$. В окрестности любой точки $\operatorname{Re}p&gt;s_0$ выбираем $\sigma$ между $s_0$ и $\operatorname{Re}p$; для каждого $k=1,\ldots,n$ производная подынтегральной функции ограничена по модулю величиной $Ct^k e^{-(\sigma-s_0)t}$. Она интегрируема, поэтому все $n$ дифференцирований можно выполнить под интегралом.</p><p>$f(t)$ не зависит от $p$, поэтому дифференцируем только экспоненту: $\frac{\partial^n}{\partial p^n}e^{-pt}=(-t)^n e^{-pt}$.</p></section></div></div>
 </details>
