@@ -752,18 +752,36 @@ $$\mathcal L\{f_a\}(p)=e^{-pa}F(p),\qquad \operatorname{Re}p&gt;s_0.$$</div></di
 <header><span class="num">К13</span><h4>Теорема о свёртке</h4><span class="tags">лекция 8</span></header>
 <details class="ans"><summary>Ответ</summary>
 <p class="source"><b>Источник:</b> <a href="https://mph1.phys.spbu.ru/~ivanov/3kypc/Files/s5_Lectures.pdf#page=102" class="filippov-ref" data-scan-pdf target="_blank" rel="noopener">Пожарский: с. 101–102, определение 13.10 и теорема 13.11</a></p>
-<div class="f"><div>Пусть $f,g$ — оригиналы, $F=\mathcal L\{f\}$ и $G=\mathcal L\{g\}$. Их свёртка
-$$(f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau\qquad(t\ge0)$$
-также является оригиналом (при $t&lt;0$ её полагают равной нулю). Для достаточно больших $\operatorname{Re}p$:
-$$\mathcal L\{f*g\}(p)=F(p)G(p).$$</div></div>
+<div class="f"><div>Пусть $f$ и $g$ — оригиналы, $F(p)=\mathcal L\{f\}(p)$ и $G(p)=\mathcal L\{g\}(p)$. Определим свёртку:
+$$(f*g)(t)=\int_0^t f(s)g(t-s)\,ds.$$
+Тогда:
+<ol><li>$f*g$ — оригинал.</li><li>$\mathcal L\{f*g\}(p)=F(p)G(p)$.</li></ol></div></div>
 <div class="proof-idea">
 <ol>
 <li>Оценить рост свёртки.</li><li>Подставить свёртку в интеграл Лапласа и поменять порядок интегрирования.</li>
-<li>Внутри заменить $s=t-\tau$ и разделить экспоненту на два множителя.</li>
+<li>Внутри заменить $x=t-s$ и разделить экспоненту на два множителя.</li>
 <li>Распознать произведение $F(p)G(p)$.</li>
 </ol>
 </div>
-<div class="proof-with-notes"><ol class="pf"><li>Возьмём общую оценку $|f(t)|,|g(t)|\le Ce^{s_0t}$. Тогда $|(f*g)(t)|\le C^2 t e^{s_0t}\le C^2e^{(s_0+1)t}$. Свёртка непрерывна: на конечном отрезке можно перейти к пределу под интегралом, так как оригиналы ограничены, а точки разрыва не влияют на интеграл.</li><li>Область интегрирования $0\le\tau\le t&lt;\infty$; меняем порядок<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>: $\int_0^\infty f(\tau)\int_\tau^\infty g(t-\tau)e^{-pt}dt\,d\tau$.</li><li>Во внутреннем интеграле $s=t-\tau$: $e^{-p\tau}\int_0^\infty g(s)e^{-ps}ds=e^{-p\tau}G(p)$.</li><li>Остаётся $G(p)\int_0^\infty f(\tau)e^{-p\tau}d\tau=F\cdot G$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема Фубини</h4>Смена порядка интегрирования разрешена по теореме Фубини: при достаточно большом $\sigma=\operatorname{Re}p$ абсолютный интеграл ограничен произведением $\int_0^\infty |f(\tau)|e^{-\sigma\tau}d\tau\cdot\int_0^\infty |g(s)|e^{-\sigma s}ds&lt;\infty$.</section></div></div>
+<div class="proof-with-notes"><div class="pf">
+<p><b>(1)</b> При $t&lt;0$ имеем $(f*g)(t)=0$, поскольку $f(s)=0$ при $s&lt;0$. Так как $f$ и $g$ — оригиналы,</p>
+$$\exists C&gt;0\ \exists a\in\mathbb R\ \forall t\ge0:\quad |f(t)|\le Ce^{at},\quad |g(t)|\le Ce^{at}.$$
+<p>Для $t\ge0$:</p>
+$$\begin{aligned}
+|(f*g)(t)|&\le\int_0^t |f(s)||g(t-s)|\,ds\\
+&\le C^2\int_0^t e^{as}e^{a(t-s)}\,ds\\
+&=C^2te^{at}\le C^2e^{(a+1)t}.
+\end{aligned}$$
+<p>Свёртка непрерывна<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>, следовательно, она является оригиналом.</p>
+<p><b>(2)</b> По определению преобразования Лапласа, меняя порядок интегрирования<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup> и подставляя $t=x+s$, получаем:</p>
+$$\begin{aligned}
+\mathcal L\{f*g\}(p)
+&=\int_0^\infty\left(\int_0^t f(s)g(t-s)\,ds\right)e^{-pt}\,dt\\
+&=\int_0^\infty\left(\int_s^\infty f(s)g(t-s)e^{-pt}\,dt\right)ds\\
+&=\int_0^\infty\left(\int_0^\infty f(s)g(x)e^{-p(x+s)}\,dx\right)ds\\
+&=\int_0^\infty f(s)e^{-ps}\,ds\cdot\int_0^\infty g(x)e^{-px}\,dx\\
+&=F(p)G(p).
+\end{aligned}$$</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Непрерывность свёртки</h4>На любом конечном отрезке оригиналы ограничены и кусочно непрерывны, поэтому при изменении $t$ под интегралом можно перейти к пределу (по теореме о мажорируемой сходимости). При $t=0$ интеграл равен нулю.</section><section data-note="2"><h4>Изменение порядка интегрирования</h4><p>Область $0\le s\le t&lt;\infty$ можно записать как $0\le s&lt;\infty,\ s\le t&lt;\infty$. По теореме Фубини смена порядка допустима при достаточно большом $\operatorname{Re}p$, так как абсолютный двойной интеграл конечен.</p><p>После замены $x=t-s$, $dt=dx$: нижний предел $t=s$ переходит в $x=0$, а верхний остаётся бесконечностью.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Дифференцирование изображения" id="qk14" data-name="Дифференцирование изображения">
