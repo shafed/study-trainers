@@ -107,7 +107,7 @@ summary:has(>.theorem-copy){min-height:30px}
 <p id="warning" role="status"></p>
 <footer><details><summary>Источники и охват курса</summary>
 <p><a href="https://online-edu.mirea.ru/mod/resource/view.php?id=948614">Вопросы на сессию</a> · Внутри PDF стоит заголовок «Вопросы на зачёт». Нумерация сохранена. Точный список на экзамен не подтверждён. Д1–Д16 дополняют темы лекций.</p>
-<p>В <a href="https://online-edu.mirea.ru/course/view.php?id=18110">курсе СДО</a> на 19.12.2026 доступны лекции и практики 1–13. Вопросы 37–40 пока разобраны по темам списка и практикуму. Последняя пара в СДО ещё не учтена.</p>
+<p>В <a href="https://online-edu.mirea.ru/course/view.php?id=18110">курсе СДО</a> учтены лекции и практики 1–14. Вопросы 37–40 уточнены по лекции №14 и практикуму.</p>
 <p>Задачи тренировочные. Номера параграфов относятся к практикуму Л. Д. Певзнера по математическим основам теории систем, 2013. Ссылки на занятия ведут к общим темам.</p>
 </details></footer></main>
 <script src="../shared/vendor/katex-0.16.9/katex.min.js"></script>
@@ -368,8 +368,8 @@ function card(c,i){
  el.innerHTML='<div class="meta">'+(test?(task?'Задача '+(i-1):'Вопрос '+(i+1))+' · ':'')+(shown?displayId(c)+' · '+source(c):'Без подсказок')+'</div>'+
  (task?taskStatement(c,shown,i):'<h2>'+esc(c.q)+'</h2>');
  if(!shown){drawPlots(el);return el}
- if(!test)el.insertAdjacentHTML('beforeend','<details><summary>'+(task?'Первый шаг':'Опорный вопрос')+'</summary>'+blocks([c.h])+'</details>');
- el.insertAdjacentHTML('beforeend','<details class="answer" '+(test?'open':'')+'><summary>'+(task?'Разбор и ответ<button type="button" class="theorem-copy" title="Копировать" data-copy-title="Разбор и ответ" aria-label="Копировать разбор и ответ" aria-live="polite">Копировать</button>':'Сверить ответ')+'</summary>'+solution(c)+'</details><div class="row"></div><details class="log"><summary>Журнал ошибок</summary></details>');
+ if(!test&&task)el.insertAdjacentHTML('beforeend','<details><summary>Первый шаг</summary>'+blocks([c.h])+'</details>');
+ el.insertAdjacentHTML('beforeend','<details class="answer" '+(test?'open':'')+'><summary>'+(task?'Разбор и ответ<button type="button" class="theorem-copy" title="Копировать" data-copy-title="Разбор и ответ" aria-label="Копировать разбор и ответ" aria-live="polite">Копировать</button>':'Материал по теме')+'</summary>'+solution(c)+'</details><div class="row"></div><details class="log"><summary>Журнал ошибок</summary></details>');
  marks.slice(1).forEach((m,k)=>{
   const b=document.createElement('button');b.textContent=m;b.dataset.score=k+1;
   b.setAttribute('aria-pressed',scores[c.id]===k+1);b.onclick=()=>rate(c,k+1,el);
