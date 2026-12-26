@@ -335,7 +335,7 @@ z(t_0)&=0.
 $$z(t)=\int_{t_0}^{t} A(s)z(s)\,ds.$$
 <p>Норма интеграла не превосходит интеграла нормы, а $\|A(s)z(s)\|\le\|A(s)\|\cdot\|z(s)\|$. Поэтому</p>
 $$\|z(t)\|\le\int_{t_0}^{t}\|A(s)\|\,\|z(s)\|\,ds.$$
-<p><b>3. По лемме Гронуолла<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: лемма Гронуолла">1</button></sup></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
+<p><b>3. По <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть пояснение: лемме Гронуолла">лемме Гронуолла</button></b> (здесь $u(s)=\|z(s)\|$, $k(s)=\|A(s)\|$, $C=0$) получаем:</p>
 $$0\le \|z(t)\|\le 0\cdot\exp\!\left(\int_{t_0}^{t}\|A(s)\|\,ds\right)=0.$$
 <p>Слева от $t_0$ применяется та же оценка Гронуолла в обратном направлении<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Сноска: оценка слева от начальной точки">2</button></sup>. Следовательно, $z\equiv0$ на $(a,b)$, то есть $x\equiv y$ на всём этом интервале.</p>
 </div>
@@ -449,7 +449,7 @@ x_n'&=-\sum_{j=1}^n \frac{a_{n+1-j}(t)}{a_0(t)}x_j.
 
 <p>Выберем точку $t_0\in(\alpha,\beta)$ и базис $b^1,\ldots,b^n$ пространства $\mathbb R^n$. Для каждого $j=1,\ldots,n$ решаем свою задачу Коши:</p>
 $$x'=A(t)x,\qquad x(t_0)=b^j.$$
-<p>Матрица $A(t)$ непрерывна, потому что коэффициенты уравнения непрерывны и $a_0(t)\ne0$. По теореме о существовании и единственности<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Сноска: существование и единственность решения задачи Коши">1</button></sup> каждая из этих задач Коши имеет ровно одно решение $x^j(t)$ на всём интервале.</p>
+<p>Матрица $A(t)$ непрерывна, потому что коэффициенты уравнения непрерывны и $a_0(t)\ne0$. По <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть пояснение: теореме о существовании и единственности">теореме о существовании и единственности</button> каждая из этих задач Коши имеет ровно одно решение $x^j(t)$ на всём интервале.</p>
 <p>Берём из каждого векторного решения его первую координату: $y_j(t)=x_1^j(t)$. Она решает исходное уравнение, а остальные координаты $x^j$ — это производные $y_j',\ldots,y_j^{(n-1)}$.</p>
 <p>Проверим линейную независимость. Пусть линейная комбинация с постоянными коэффициентами равна нулю на всём интервале:</p>
 $$c_1y_1(t)+\ldots+c_ny_n(t)\equiv0.$$
@@ -536,7 +536,7 @@ $$\sum_{j=1}^n c_j y_j^{(k)}(t)=0,\qquad k=0,\ldots,n-1.$$
 $$\sum_{i=1}^{n}c_i y_i^{(k)}(t_0)=0,\qquad k=0,\ldots,n-1.$$
 <p><b>2.</b> Положим $y(t)=\sum_{i=1}^{n}c_i y_i(t)$. По линейности и однородности это решение уравнения <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к уравнению (18)">(18)</button><sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>. По шагу 1 его начальные данные нулевые:</p>
 $$y(t_0)=y'(t_0)=\cdots=y^{(n-1)}(t_0)=0.$$
-<p><b>3.</b> Нулевая функция решает то же уравнение и имеет те же начальные данные. По теореме единственности задачи Коши<sup><button type="button" class="proof-footnote" data-proof-note="2" aria-label="Пояснение 2">2</button></sup> $y\equiv0$ на $(a,b)$. Значит, $\sum_{i=1}^{n}c_i y_i(t)\equiv0$ при не всех нулевых $c_i$, то есть функции линейно зависимы.</p>
+<p><b>3.</b> Нулевая функция решает то же уравнение и имеет те же начальные данные. По <button type="button" class="equation-ref" data-proof-note="2" aria-label="Открыть пояснение: теореме единственности задачи Коши">теореме единственности задачи Коши</button> $y\equiv0$ на $(a,b)$. Значит, $\sum_{i=1}^{n}c_i y_i(t)\equiv0$ при не всех нулевых $c_i$, то есть функции линейно зависимы.</p>
 <p><b>4.</b> По <button type="button" class="equation-ref" data-proof-note="3" aria-label="Открыть К6">К6</button> из линейной зависимости функций следует $W(t)\equiv0$.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Почему линейная комбинация тоже решение</h4><p>Обозначим левую часть уравнения через $L[y]$. Уравнение однородное, поэтому $L[y_i]=0$ для каждого $i$. По линейности оператора</p>
 $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
@@ -584,7 +584,7 @@ $$\left(\sum_{k=1}^na_{ik}x_{k1},\ \ldots,\ \sum_{k=1}^na_{ik}x_{kn}\right).$$
 <li><b>$k=i$.</b> В $i$-й строке остаётся только $a_{ii}r_i$. Выносим $a_{ii}$ из определителя. Все строки снова совпадают со строками $W$, поэтому $D_i=a_{ii}W$.</li>
 </ol>
 $$W'=D_1+\cdots+D_n=(a_{11}+\cdots+a_{nn})W=s(t)W.$$
-<p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по лемме 3<sup><button type="button" class="proof-footnote" data-proof-note="4" aria-label="Сноска: лемма 3 о вронскиане">4</button></sup> $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
+<p>Здесь $s(t)$ то же, что в <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>. Если $W(t_0)=0$, то по <button type="button" class="equation-ref" data-proof-note="4" aria-label="Открыть пояснение: лемме 3">лемме 3</button> $W\equiv0$. Если $W(t_0)\ne0$, то по той же лемме $W$ нигде не обращается в нуль, так что $W'/W=s(t)$. Интегрируя от $t_0$ до $t$, получаем <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button>.</p>
 <h6>Следствие: для уравнения через систему</h6>
 <div class="equation-target" data-equation-target="18" tabindex="-1" role="group" aria-label="Уравнение (18)"><div class="equation-expression">$$a_0(t)y^{(n)}+a_1(t)y^{(n-1)}+\dots+a_n(t)y=0,\qquad a_0(t)\ne 0.$$</div><span class="equation-number" aria-hidden="true">(18)</span></div>
 <p>Здесь неизвестная функция одна, но уравнение имеет порядок $n$. Чтобы применить формулу <button type="button" class="equation-ref" data-equation-ref="11" aria-label="Перейти к формуле (11)">(11)</button> для систем первого порядка, берём $y$ и её производные до порядка $n-1$ как $n$ координат одного вектора. При $n=1$ остаётся только координата $y$, и переход не нужен.</p>
@@ -833,7 +833,7 @@ $$\mathcal L\{t^nf(t)\}(p)=(-1)^nF^{(n)}(p).$$</div><div class="proof-note-bank"
 <div class="equation-target" data-equation-target="6" tabindex="-1" role="group" aria-label="Формула (6)"><div class="equation-expression">$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0.$$</div><span class="equation-number" aria-hidden="true">(6)</span></div>
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
 <div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)"><div class="equation-expression">$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t).$$</div><span class="equation-number" aria-hidden="true">(7)</span></div>
-<p>Она является решением системы $x'=A(t)x$. В силу <button type="button" class="equation-ref" data-equation-ref="6" aria-label="Перейти к формуле (6)">(6)</button> $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По теореме единственности<sup><button type="button" class="proof-footnote" data-proof-note="3" aria-label="Пояснение 3">3</button></sup> имеем $x(t)=z(t)\equiv0$. Итак, функция <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
+<p>Она является решением системы $x'=A(t)x$. В силу <button type="button" class="equation-ref" data-equation-ref="6" aria-label="Перейти к формуле (6)">(6)</button> $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По <button type="button" class="equation-ref" data-proof-note="3" aria-label="Открыть пояснение: теореме единственности">теореме единственности</button> имеем $x(t)=z(t)\equiv0$. Итак, функция <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>К4: структура общего решения линейной неоднородной системы</h4><p>Если $\varphi'=A(t)\varphi+f(t)$ и $u'=A(t)u$, то $(\varphi+u)'=A(t)(\varphi+u)+f(t)$. Обратно, для любого решения $v$ неоднородной системы разность $u=v-\varphi$ удовлетворяет $u'=A(t)u$. Следовательно, $x_{\text{общ. неодн.}}=\varphi+u_{\text{общ. одн.}}$.</p></section><section data-note="2"><h4>К7: вронскиан решений линейного однородного уравнения</h4><p>Из $W(t_0)=0$ получаем нетривиальную линейную комбинацию решений с нулевыми начальными данными. По единственности она тождественно равна нулю, поэтому решения линейно зависимы и $W(t)\equiv0$.</p></section><section data-note="3"><h4>Теорема 1: единственность</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
@@ -914,7 +914,7 @@ $$e^A=E+\frac{1}{1!}A+\frac{1}{2!}A^2+\frac{1}{3!}A^3+\ldots, \tag{82}$$
 <div class="proof-with-notes"><div class="pf">
 <p>При $m\ge1$ имеем</p>
 $$\left\|\frac{t^mA^m}{m!}\right\|\le\frac{t_1^m\|A\|^m}{m!}=a_m,\qquad \sum_{m=1}^\infty a_m=e^{t_1\|A\|}-1&lt;\infty,$$
-<p>и доказываемое утверждение следует из леммы 10<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>.</p>
+<p>и доказываемое утверждение следует из <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть пояснение: леммы 10">леммы 10</button>.</p>
 <h5>Свойства показательной функции матрицы</h5>
 <p>$1^\circ$ Если $AB=BA$, то $e^{A+B}=e^A\cdot e^B$. В самом деле</p>
 <div class="equation-target" data-equation-target="83" tabindex="-1" role="group" aria-label="Формула (83)"><div class="equation-expression">$$e^Ae^B=\left(E+\frac{1}{1!}A+\frac{1}{2!}A^2+\ldots\right)\left(E+\frac{1}{1!}B+\frac{1}{2!}B^2+\ldots\right)=\sum_{k,m=0}^{\infty}c_{km}A^kB^m,$$</div><span class="equation-number" aria-hidden="true">(83)</span></div>
@@ -952,7 +952,7 @@ $$\left\|\frac{t^mA^{m+1}}{m!}\right\|\le\|A\|a_m,\qquad \sum_{m=1}^\infty \|A\|
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
-<p>По теореме 16 § 14<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup> любое решение имеет следующий вид в векторной записи</p>
+<p>По <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть пояснение: теореме 16 § 14">теореме 16 § 14</button> любое решение имеет следующий вид в векторной записи</p>
 <div class="equation-target" data-equation-target="11" tabindex="-1" role="group" aria-label="Формула (11)"><div class="equation-expression">$$x=\mathcal P_1(t)e^{\lambda_1t}+\ldots+\mathcal P_m(t)e^{\lambda_mt},$$</div><span class="equation-number" aria-hidden="true">(11)</span></div>
 <p>где $\mathcal P_j(t)$ — многочлен степени не выше $k_j-1$, $k_j$ — размер наибольшей из жордановых клеток, содержащих $\lambda_j$; коэффициенты многочленов могут быть комплексными; для вещественных решений сопряжённые слагаемые объединяются. При $\lambda=\alpha+\beta i$</p>
 $$\mathcal P(t)e^{\lambda t}=\mathcal P(t)e^{\alpha t}(\cos\beta t+i\sin\beta t),\qquad |\cos\beta t+i\sin\beta t|\equiv1.$$
@@ -1014,7 +1014,7 @@ $$\frac{dv}{dx_i}=2\sum_{j=1}^n b_{ij}x_j,\qquad \left(\frac{dv}{dx_i}\right)^2\
 $$|\operatorname{grad}v(x)|^2=\sum_{i=1}^n\left(\frac{dv}{dx_i}\right)^2\le4b^2n^2|x|^2,\qquad |\varphi(t,x)|\le\gamma(x)|x|.$$
 <p>Поэтому</p>
 $$\left.\frac{dv(x)}{dt}\right|_{(18)}\le-|x|^2+2bn|x|\cdot\gamma(x)|x|\le-\tfrac12|x|^2$$
-<p>в той области, где $\gamma(x)\le1/(4bn)$. Кроме того, из <button type="button" class="equation-ref" data-equation-ref="20" aria-label="Перейти к формуле (20)">(20)</button> имеем $v(0)=0$, $v(x)&gt;0$ при $x\ne0$. Следовательно, $v(x)$ — функция Ляпунова для системы <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к формуле (18)">(18)</button>, и нулевое решение асимптотически устойчиво по теореме 4<sup><button type="button" class="proof-footnote" data-proof-note="1" aria-label="Пояснение 1">1</button></sup>.</p>
+<p>в той области, где $\gamma(x)\le1/(4bn)$. Кроме того, из <button type="button" class="equation-ref" data-equation-ref="20" aria-label="Перейти к формуле (20)">(20)</button> имеем $v(0)=0$, $v(x)&gt;0$ при $x\ne0$. Следовательно, $v(x)$ — функция Ляпунова для системы <button type="button" class="equation-ref" data-equation-ref="18" aria-label="Перейти к формуле (18)">(18)</button>, и нулевое решение асимптотически устойчиво по <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть пояснение: теореме 4">теореме 4</button>.</p>
 <p>Доказательство утверждения 2) (о неустойчивости) не входит в программу курса. Оно имеется, например, в [28], стр. 262–264.</p>
 <p>Утверждение 3) о критических случаях подтверждается примером 10.</p>
 </div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 4: критерий Ляпунова</h4><p><b>Теорема 4 (§ 19, критерий Ляпунова).</b> Если в окрестности нуля существует непрерывно дифференцируемая положительно определённая функция $v(x)$, а её производная вдоль решений удовлетворяет $\dot v\le-w(x)$ с непрерывной положительно определённой $w$, то нулевое решение асимптотически устойчиво. Здесь $w(x)=\tfrac12|x|^2$, поэтому критерий выполнен.</p></section></div></div>
