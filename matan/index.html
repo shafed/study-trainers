@@ -116,7 +116,7 @@ function undoMatanGrade(){
  try{trainerStorage.setItem(KEY,JSON.stringify(S))}catch{a[u.key]=entry;S[u.kind][u.id]=u.after;return false}
  lastGradeUndo=null;graded.delete(kf(u.kind,u.id,u.d));progress();renderThMap();renderPMap();redrawKeepingJournal();return true
 }
-function chunks(s){const out=[];let buf="",inside=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==="$"&&s[i-1]!=="\\")inside=!inside;buf+=c;if(!inside&&/[.!?]/.test(c)&&/\s/.test(s[i+1]||"")&&!/\d\.$/.test(buf)){out.push(buf.trim());buf=""}}if(buf.trim())out.push(buf.trim());return out.filter(Boolean)}
+function chunks(s){const out=[];let buf="",delimiter="";for(let i=0;i<s.length;i++){const ch=s[i];if(ch==="$"&&s[i-1]!=="\\"){const token=s[i+1]==="$"?"$":"$";if(!delimiter)delimiter=token;else if(delimiter===token)delimiter="";buf+=token;i+=token.length-1;continue}buf+=ch;if(!delimiter&&/[.!?]/.test(ch)&&/\s/.test(s[i+1]||"")&&!/\d\.$/.test(buf)){out.push(buf.trim());buf=""}}if(buf.trim())out.push(buf.trim());return out.filter(Boolean)}
 function pretty(s){return esc(s).replace(/\$\$[^$]*?\$\$(?:[ \t\r\n]*[.,;:!?])?|\$[^$\n]+\$(?:(?:\s*[,;]\s*)\$[^$\n]+\$)+(?:[ \t]*[.,;:!?])?/g,run=>{if(run.startsWith("$$"))return run.replace(/\$\$([^$]*?)\$\$([ \t\r\n]*)([.,;:!?])/g,(_,body,ws,p)=>"$$"+body+p+"$$"+ws);const m=[...run.matchAll(/\$([^$]+)\$/g)];return m.length>1&&m.every(x=>/[=<>]|\\(?:le|ge|ne|to|Rightarrow|implies)/.test(x[1]))?'<div class="math-lines">'+m.map((x,i)=>{const end=x.index+x[0].length,sep=run.slice(end,i+1<m.length?m[i+1].index:run.length).trim();return "$$"+x[1]+(sep.match(/^[.,;:!?]$/)?sep:"")+"$$"}).join("")+"</div>":run})}
 function draft(k,ph){return ""}
 
