@@ -294,11 +294,74 @@ function undoGrade(id,host){
 }
 $('review-undo').onclick=()=>undoGrade(reviewUndo);
 function displayId(c){return c.type==='З'?'№'+c.id.slice(1):c.id}
+const taskSources={
+ 1:[4,"8–10"],
+ 2:[4,"8–10"],
+ 3:[3,"12–13",4],
+ 4:[3,"12–13",4],
+ 5:[7,"12–13",0,"метод Лагранжа упомянут, без алгоритма"],
+ 6:[7,"12–13",0,"метод Лагранжа упомянут, без алгоритма"],
+ 7:[9,"12",10],
+ 8:[9,"12–13",10],
+ 9:[10,"2–4",11],
+ 10:[10,"2–4",11],
+ 11:[14,"2",14],
+ 12:[14,"3–4",14],
+ 13:[14,"3",14,"в лекции выбор точек по симметрии; в задаче заданы доли интервала"],
+ 14:[14,"4–5",14],
+ 15:[14,"7–8"],
+ 16:[1,"4–5",1],
+ 17:[1,"8–10",1],
+ 18:[2,"1–2",2],
+ 19:[2,"6–8",2],
+ 20:[2,"10–12",3],
+ 21:[2,"10–12",3],
+ 22:[3,"3–5",4],
+ 23:[3,"13–15",4],
+ 24:[4,"2–3",5],
+ 25:[5,"3",6],
+ 26:[5,"5–6, 10",6,"ортогональность и нормирование, без алгоритма Грама–Шмидта"],
+ 27:[5,"6–9",7],
+ 28:[5,"15–16",7],
+ 29:[7,"1–3",8],
+ 30:[7,"6–8",8],
+ 31:[8,"1–3",9],
+ 32:[8,"2–4",9],
+ 33:[8,"5–7",9],
+ 34:[10,"5–7",11],
+ 35:[10,"5–8",11],
+ 36:[11,"8–9",12],
+ 37:[11,"8–9",12],
+ 38:[13,"7–9",13],
+ 39:[12,"5–7",13],
+ 40:[14,"1–2"],
+ 41:[14,"14–16"],
+ 42:[13,"1–2"],
+ 43:[13,"1–2",0,"критерий устойчивости; таблица Рауса в лекции не разобрана"],
+ 44:[13,"2–4"],
+ 45:[13,"4–6"],
+ 46:[11,"17"],
+ 47:[13,"11–12"],
+ 48:[14,"3",14],
+ 49:[14,"4–5",14],
+ 50:[14,"4–6",14],
+ 51:[14,"8–9"],
+ 52:[14,"10–11"],
+ 53:[14,"6–7"]
+};
 function source(c){
+ const resourceLink=(practice,num,pages='')=>{
+  const page=pages&&parseInt(pages,10);
+  return '<a target="_blank" rel="noopener"'+(page?' data-archive-page="'+page+'"':'')+' href="https://online-edu.mirea.ru/mod/resource/view.php?id='+(practice?practices:lectures)[num-1]+(page?'#page='+page:'')+'">'+(practice?'Практика ':'Лекция ')+num+(pages?', с. '+pages:'')+'</a>';
+ };
+ const task=c.type==='З'&&taskSources[Number(c.id.slice(1))];
+ if(task){
+  const [lecture,pages,practice,note]=task;
+  return resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+(c.book?' · § '+c.book:'')+(c.focus?' · Возможная тема':'');
+ }
  const practice=c.type==='З'&&c.n>0;
  const num=Math.abs(c.n);
- const link=num?'<a target="_blank" rel="noopener" href="https://online-edu.mirea.ru/mod/resource/view.php?id='+(practice?practices:lectures)[num-1]+'">'+(practice?'Практика ':'Лекция ')+num+'</a>':'Оптимизация';
- return link+(c.book?' · § '+c.book:c.type==='Т'?' · СДО':' · Дополнение')+(c.focus?' · Возможная тема':'');
+ return (num?resourceLink(practice,num):'Оптимизация')+(c.book?' · § '+c.book:c.type==='Т'?' · СДО':' · Дополнение')+(c.focus?' · Возможная тема':'');
 }
 function math(tex,displayMode){
  if(!window.katex)return '<code>'+esc(tex)+'</code>';
