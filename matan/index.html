@@ -134,12 +134,17 @@ function proofWithNotes(t){
  const used=new Set(),refs=[];
  const ids=n=>Array.isArray(n.body)?n.body:typeof n.body==='number'?[n.body]:[];
  for(const m of t.p.matchAll(/(?<![\p{L}\d])вопрос(?:а|у|е|ом|ы|ов|ам|ах)?\s+(\d+)(?:[–—-](\d+))?(?!\d)/giu)){
-  const first=+m[1],last=m[2]?+m[2]:first,stop=m.index+m[0].length;
+  const first=+m[1],last=m[2]?+m[2]:first;let start=m.index,stop=m.index+m[0].length;
+  const before=t.p.slice(0,start);
+  const named=before.match(/(?:гармонический ряд расходится|критерию сходимости неотрицательного ряда|прямой признак сравнения|прямому признаку сравнения|геометрический|критерию монотонной ограниченной последовательности|теореме о монотонной ограниченной последовательности|числовому критерию Коши|равномерному критерию Коши|критерию Коши|критерий Коши|по Дирихле|члены стремятся к нулю|теоремы Абеля и определения радиуса|признаку Вейерштрасса|теореме о почленном дифференцировании степенного ряда|формуле Тейлора с остатком Лагранжа|ортогональности(?: синусов)?)\s*\($/iu);
+  const direct=before.match(/(?:критерию разложимости|формулы коэффициентов Фурье)\s+из\s+$/iu);
+  if(named||direct){start-=(named||direct)[0].length;if(named&&t.p[stop]===')')stop++}
+  const label=t.p.slice(start,stop);
   if(!T.some(q=>q.n===first)||!T.some(q=>q.n===last))continue;
   const candidates=notes.map((n,i)=>({n,i})).filter(({n})=>ids(n).includes(first)&&ids(n).includes(last));
   let chosen=markers.filter(x=>candidates.some(y=>y.i===x.i)&&!used.has(x)).sort((x,y)=>Math.abs(x.at-stop)-Math.abs(y.at-stop))[0];
   let index;if(chosen){index=chosen.i;used.add(chosen)}else if(candidates.length){index=candidates[0].i}else{index=notes.length;notes.push({title:'Связанные вопросы',body:first===last?first:T.filter(q=>q.n>=first&&q.n<=last).map(q=>q.n)})}
-  refs.push({start:m.index,end:stop,index,label:m[0]});
+  refs.push({start,end:stop,index,label});
  }
  for(const [index,note] of notes.entries())for(const label of note.inlineLabels||[]){
   const matches=[];for(let start=t.p.indexOf(label);start>=0;start=t.p.indexOf(label,start+label.length))matches.push(start);
