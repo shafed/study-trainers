@@ -829,7 +829,9 @@ $$\mathcal L\{t^nf(t)\}(p)=(-1)^nF^{(n)}(p).$$</div><div class="proof-note-bank"
 <p>Доказательство уже приведено в <button type="button" class="equation-ref" data-du-k4-matrix aria-label="Перейти к доказательству К4 для системы">К4 (матричный способ)</button>.</p>
 <h5>Лемма 3</h5>
 <p>Доказательство аналогично <button type="button" class="equation-ref" data-proof-note="2" aria-label="Открыть К7">К7</button>, но для векторных решений системы.</p>
-<p>Пусть $W(t_1)=0$. Из алгебры известно, что тогда столбцы детерминанта, то есть векторы $x^1(t_1),\ldots,x^n(t_1)$ линейно зависимы. Значит, существуют такие числа $c_1,\ldots,c_n$, из которых хоть одно не равно нулю, что</p>
+<p>Пусть $W(t_1)=0$. Обозначим через $X(t_1)$ квадратную матрицу, столбцы которой — векторы решений $x^1(t_1),\ldots,x^n(t_1)$. По определению вронскиана</p>
+$$W(t_1)=\det X(t_1)=\det[x^1(t_1)\;\cdots\;x^n(t_1)]=0.$$
+<p>Определитель матрицы равен нулю, поэтому её столбцы линейно зависимы: однородная алгебраическая система $X(t_1)c=0$ имеет ненулевое решение $c=(c_1,\ldots,c_n)^{\mathsf T}$. Иными словами, существуют коэффициенты $c_1,\ldots,c_n$, не все равные нулю, такие что</p>
 <div class="equation-target" data-equation-target="6" tabindex="-1" role="group" aria-label="Формула (6)"><div class="equation-expression">$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0.$$</div><span class="equation-number" aria-hidden="true">(6)</span></div>
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
 <div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)"><div class="equation-expression">$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t).$$</div><span class="equation-number" aria-hidden="true">(7)</span></div>
