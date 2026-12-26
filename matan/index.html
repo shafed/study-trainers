@@ -149,7 +149,7 @@ function proofWithNotes(t){
    const distance=Math.abs(m.at-(start+label.length));
    if(!chosen||distance<chosen.distance)chosen={start,mark:m,distance};
   }
-  if(chosen){used.add(chosen.mark);refs.push({start:chosen.start,end:chosen.start+label.length,index,label})}
+  if(chosen){used.add(chosen.mark);refs.push({start:chosen.start,end:chosen.start+label.length,index,label:label+' ('+ids(note).map(n=>'№'+n).join(', ')+')'})}
  }
  refs.sort((x,y)=>x.start-y.start);
  const linkText=(start,end)=>{
