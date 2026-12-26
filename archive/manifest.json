@@ -1,0 +1,2881 @@
+{
+  "format": "mirea-study-archive-v1",
+  "created_date": "2026-12-26",
+  "scope": "Основные учебные материалы текущих курсов, без дополнительных книг и материалов других групп; архив для личной подготовки.",
+  "courses": {
+    "matan": {
+      "name": "Математический анализ",
+      "id": 18113
+    },
+    "diffeq": {
+      "name": "Дифференциальные уравнения",
+      "id": 18971
+    },
+    "mots": {
+      "name": "МОТС",
+      "id": 18110
+    },
+    "java": {
+      "name": "АиСД",
+      "id": 18288
+    },
+    "electrical": {
+      "name": "Электротехника",
+      "id": 19072
+    },
+    "scilab": {
+      "name": "Scilab",
+      "id": 18197
+    }
+  },
+  "files": [
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "Содержание лекций третьего семестра.docx",
+      "path": "matan/Лекции/Содержание лекций третьего семестра.docx",
+      "size_bytes": 15782,
+      "sha256": "0ba8f13ba4f549b98da3b951af6930ade32f92194c443a87e2796e5ab7579d45",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 1 матан-3.pdf",
+      "path": "matan/Лекции/лекция 1 матан-3.pdf",
+      "size_bytes": 466789,
+      "sha256": "6d626683133d78be4ad68272f5bf645638258892c0c7f0b6dc9e1e3313c43fc7",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 2 матан-3.pdf",
+      "path": "matan/Лекции/лекция 2 матан-3.pdf",
+      "size_bytes": 506104,
+      "sha256": "bd715ebaffb0d5923f5a1290d64e41881d17c6a23e4bbd3a9e493b3e146a689a",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 3 матан-3.pdf",
+      "path": "matan/Лекции/лекция 3 матан-3.pdf",
+      "size_bytes": 345235,
+      "sha256": "ad0a92e1803fc40bceece4704a40e88c02665ee71c555597c26795201ee18c43",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 4 матан-3.pdf",
+      "path": "matan/Лекции/лекция 4 матан-3.pdf",
+      "size_bytes": 528067,
+      "sha256": "01b4388ace528d1d5740ce0473c70ef5bfc3a111f33ff360b9aeaab285385f84",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 5 матан-3.pdf",
+      "path": "matan/Лекции/лекция 5 матан-3.pdf",
+      "size_bytes": 419409,
+      "sha256": "b2686ab6cb5720511187228b376dbc5bcd537ec3159ac275d6d35f26f15d0135",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 6 матан-3.pdf",
+      "path": "matan/Лекции/лекция 6 матан-3.pdf",
+      "size_bytes": 462085,
+      "sha256": "70a70d4016cd976b2f5918ba48d7d07447c76ca4bdad673967c2ac2b2cac3cae",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 7 матан-3.pdf",
+      "path": "matan/Лекции/лекция 7 матан-3.pdf",
+      "size_bytes": 421230,
+      "sha256": "8e4a646dac8bc529295f97f10f4eeda0cd4590c25a1ba8bae4020d9eb53423a6",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 8 матан-3.pdf",
+      "path": "matan/Лекции/лекция 8 матан-3.pdf",
+      "size_bytes": 340653,
+      "sha256": "7ee69b2d0709a3ffd1a882497c30248df2dbaeca0aeb7b197f6056a93b548d3a",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 9 матан-3.pdf",
+      "path": "matan/Лекции/лекция 9 матан-3.pdf",
+      "size_bytes": 296023,
+      "sha256": "899b8424bbdd7775110e93c791d70cbec7773e048b58badd7fb2680d1b7d430a",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 10 матан-3.pdf",
+      "path": "matan/Лекции/лекция 10 матан-3.pdf",
+      "size_bytes": 562532,
+      "sha256": "c22c0a260b6242c0eae2ab0de41d0fdf91c314ab8377227427b425f9ead1c98a",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 11 матан-3.pdf",
+      "path": "matan/Лекции/лекция 11 матан-3.pdf",
+      "size_bytes": 354941,
+      "sha256": "f9ee0b36e4629f151aed44ff682b43374cedfcb7b758c45cc87ca543c076a1dd",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 12 матан-3.pdf",
+      "path": "matan/Лекции/лекция 12 матан-3.pdf",
+      "size_bytes": 411430,
+      "sha256": "3d2be85f8126270ad8afb9b6c186263c87e908fc64fef6af35720e269f6ebd90",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 13 матан-3.pdf",
+      "path": "matan/Лекции/лекция 13 матан-3.pdf",
+      "size_bytes": 317379,
+      "sha256": "3d41b921944db455aa9261b0cdc3262061ebc5e51eb0e596d105b6e5dcf9c159",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 14 матан-3.pdf",
+      "path": "matan/Лекции/лекция 14 матан-3.pdf",
+      "size_bytes": 858617,
+      "sha256": "31f784c39e50212a7ecad4e65a8d70a02eb99e7658b09644a2c4ef3a04fb3fd6",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 15 матан-3.pdf",
+      "path": "matan/Лекции/лекция 15 матан-3.pdf",
+      "size_bytes": 948352,
+      "sha256": "677b0a8d9be963882c70d53209e7b11b4c91fc1642a939c035a2810f6c66fec8",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Лекции",
+      "name": "лекция 16 матан-3.pdf",
+      "path": "matan/Лекции/лекция 16 матан-3.pdf",
+      "size_bytes": 765895,
+      "sha256": "f85b2fe7aaee2f2546108ad91067c4f94bd404223367d1194488f5695e0ec19b",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 1_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 1_матан3_Потепалова.pdf",
+      "size_bytes": 366921,
+      "sha256": "a781d14df16c71138a350a9143dbffd512dea0502cd4b5cc3bf475146486ba41",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 2_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 2_матан3_Потепалова.pdf",
+      "size_bytes": 412837,
+      "sha256": "2924bdfe6c9f69f3ddb1457c59ec41dfa2e3ef1d951f42e6a4466a7b23dc76aa",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 3_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 3_матан3_Потепалова.pdf",
+      "size_bytes": 353014,
+      "sha256": "33551a3e3c91589744ed826f47cb0d8b8aa892bc124b01506015049374407b3e",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 4_матан3 Потепалова.pdf",
+      "path": "matan/Практики/Занятие 4_матан3 Потепалова.pdf",
+      "size_bytes": 337576,
+      "sha256": "518785c6468dfa04a8a5878bae4ba0f37536872c73d846a825b836f20cb1ae1c",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 5_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 5_матан3_Потепалова.pdf",
+      "size_bytes": 371811,
+      "sha256": "6e291b9a81b66dc23c3a51381c94660f3e6f3cb1ae42a33835493d2021f6b0ff",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 6_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 6_матан3_Потепалова.pdf",
+      "size_bytes": 465532,
+      "sha256": "4fbb9c9ac5f4c7e5c3fc59c8519a9f84f528de0456f14c6985edfede91888f8c",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 7_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 7_матан3_Потепалова.pdf",
+      "size_bytes": 161873,
+      "sha256": "e88dcc8c1b771b717d68e8faff3478e2c3f46c5a9aa35587b302f3ccf53cbbf8",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 8_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 8_матан3_Потепалова.pdf",
+      "size_bytes": 348134,
+      "sha256": "82f35143a32c6074fcfc43c3a8e858f6bbe54587fad40699cfb4a2f423421646",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 9_матан3_Потепаловаpdf.pdf",
+      "path": "matan/Практики/Занятие 9_матан3_Потепаловаpdf.pdf",
+      "size_bytes": 465346,
+      "sha256": "4c748d54f5718ed8d8205e98ebd71faa86b07900fb4f8e7427ed0e0eb4fdb47b",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 10_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 10_матан3_Потепалова.pdf",
+      "size_bytes": 297764,
+      "sha256": "070e141ce82427c7cf14455ff2e41ea1f254f6a56133ff6c4916f3ec71fbbbef",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие 11_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие 11_матан3_Потепалова.pdf",
+      "size_bytes": 290441,
+      "sha256": "2c8b6fc8c2a18506905e2c412ca51ddd603981d3692185cacd2f92076c7fb382",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие12_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие12_матан3_Потепалова.pdf",
+      "size_bytes": 332175,
+      "sha256": "843727de4b6b04ab28f02a7447daa81ad2ac097675f99937b0d87123c75044e1",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие13_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие13_матан3_Потепалова.pdf",
+      "size_bytes": 315379,
+      "sha256": "3d522cdc64e578c07a8159b4f58110ce245176737fcdb949c98e68a4d3dcc505",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Занятие14_матан3_Потепалова.pdf",
+      "path": "matan/Практики/Занятие14_матан3_Потепалова.pdf",
+      "size_bytes": 340169,
+      "sha256": "18cae799942e91e5b0ef35e3dee934a26da195abf06d3326588de06eaae19567",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "План пр. занятий по мат. анализу.pdf",
+      "path": "matan/Практики/План пр. занятий по мат. анализу.pdf",
+      "size_bytes": 109153,
+      "sha256": "924d061803c0485f94acd5eabf975ea52a0c448137547d4d3f21ba91bba58d58",
+      "source_ids": [
+        928682
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928682"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Практики",
+      "name": "Типовой расчёт, 3 семестр (2023).pdf",
+      "path": "matan/Практики/Типовой расчёт, 3 семестр (2023).pdf",
+      "size_bytes": 221257,
+      "sha256": "94631a739641703c76d240c98cfd278a4b464bcfc05276fc310b5073ba9520d1",
+      "source_ids": [
+        943401
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=943401"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Разбор типового расчёта",
+      "name": "ЛЕКЦИЯ №13_V13.pdf",
+      "path": "matan/Разбор типового расчёта/ЛЕКЦИЯ №13_V13.pdf",
+      "size_bytes": 1195777,
+      "sha256": "8878a8edb3af371d1457c2f1e844571c4c7b3a88d29aac3431afb53c2ea0428b",
+      "source_ids": [
+        996344
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=996344"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Разбор типового расчёта",
+      "name": "ЛЕКЦИЯ №14_V14.pdf",
+      "path": "matan/Разбор типового расчёта/ЛЕКЦИЯ №14_V14.pdf",
+      "size_bytes": 911318,
+      "sha256": "8b38350b1ec6c70769c36e6bd068ed051b5236b56d8e1d53165c2122cc7a48dd",
+      "source_ids": [
+        996344
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=996344"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №1.pdf",
+      "path": "matan/Семинары/Семинар №1.pdf",
+      "size_bytes": 447691,
+      "sha256": "86a09989db20be1800799990db51fd4fd8f68fab8e516cf469ca4b1e2e0eb6bf",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №2.pdf",
+      "path": "matan/Семинары/Семинар №2.pdf",
+      "size_bytes": 510060,
+      "sha256": "e4be1efa7720d458c4dcf2c86db8f46e4ea220e0d3a14a7247f96bed1805e4e6",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №3.pdf",
+      "path": "matan/Семинары/Семинар №3.pdf",
+      "size_bytes": 271251,
+      "sha256": "2ff38321e7dd90d4af276545053f0903a9b59ef47639a6987f76d34da407aefe",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №4.pdf",
+      "path": "matan/Семинары/Семинар №4.pdf",
+      "size_bytes": 469544,
+      "sha256": "a23f26fcca08c454545b2520214c26e36a132cd2f4229ec729cd873ca5fe14ee",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №5.pdf",
+      "path": "matan/Семинары/Семинар №5.pdf",
+      "size_bytes": 443396,
+      "sha256": "7f402a6d1c01ef95f279a0c8f9622c04ccb85832d992f2fd64f9358e419f3ca8",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №6.pdf",
+      "path": "matan/Семинары/Семинар №6.pdf",
+      "size_bytes": 514663,
+      "sha256": "9ea33f5e5a78608d4b087053baf920c226be185d4c9a64cbf69b6c3b222df3c9",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №7.pdf",
+      "path": "matan/Семинары/Семинар №7.pdf",
+      "size_bytes": 523949,
+      "sha256": "70f08c0a755628f6fa8273bdc08629ce962970e9e87985d0c4325b8aa75df70f",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №8.pdf",
+      "path": "matan/Семинары/Семинар №8.pdf",
+      "size_bytes": 512777,
+      "sha256": "ec057e8e8e26de619f407e8a8d64c8290bee747656ca9dd5c328037959edafd4",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №9.pdf",
+      "path": "matan/Семинары/Семинар №9.pdf",
+      "size_bytes": 511262,
+      "sha256": "17c57e477b755235636707b0414fea84a86b75991067a6f705ade4d456a9ab51",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №10.pdf",
+      "path": "matan/Семинары/Семинар №10.pdf",
+      "size_bytes": 554415,
+      "sha256": "197f5ecc270408a24d37d0280acd12e680eafb1c6bffdd3f6b64fd95ca55cb7f",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №11.pdf",
+      "path": "matan/Семинары/Семинар №11.pdf",
+      "size_bytes": 468244,
+      "sha256": "c92e381ca62aa660852d634488fc3df3930dddef61c6d285d50f52b1293b8138",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №12.pdf",
+      "path": "matan/Семинары/Семинар №12.pdf",
+      "size_bytes": 344902,
+      "sha256": "39b02f2f4516672f0492d868bf99d7b471a1196190b1e6f69d1d550cce0a8c9e",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №13.pdf",
+      "path": "matan/Семинары/Семинар №13.pdf",
+      "size_bytes": 497643,
+      "sha256": "80aba59a9de1cb3ded9e62b474f72dc0b2245967082fc812c1d49692bf35397d",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №14.pdf",
+      "path": "matan/Семинары/Семинар №14.pdf",
+      "size_bytes": 668842,
+      "sha256": "a5056f4bb02442dd652667824f882e14815c71aa4b8f0226e69be2af4f1ca983",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №15.pdf",
+      "path": "matan/Семинары/Семинар №15.pdf",
+      "size_bytes": 466627,
+      "sha256": "2e29af43cb0065570273430eff4eed0b3ddcfd596ebf4b9b24c9654bd70b1c5f",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Семинары",
+      "name": "Семинар №16.pdf",
+      "path": "matan/Семинары/Семинар №16.pdf",
+      "size_bytes": 293757,
+      "sha256": "6d2ce7ecdde0d16cf697966e6f6c94f970e11374773762918d03f0141f847413",
+      "source_ids": [
+        983348,
+        928681
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928681"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзамен",
+      "name": "Вопросы к экз.  матан 3 сем.docx",
+      "path": "matan/Экзамен/Вопросы к экз.  матан 3 сем.docx",
+      "size_bytes": 12689,
+      "sha256": "eb6134e32bd12aef9694ced23ea215149eff98ad66cd11266f3e69cdbec55f1f",
+      "source_ids": [
+        928680
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=928680"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзамен",
+      "name": "Вопросы к экз.  матан 3-ий сем. 2006.pdf",
+      "path": "matan/Экзамен/Вопросы к экз.  матан 3-ий сем. 2006.pdf",
+      "size_bytes": 227993,
+      "sha256": "74c4e3883d67cee1d7a7429c9d295883cc5a762bdbf96f6c096351dad30d5ba3",
+      "source_ids": [
+        943400
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=943400"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзамен",
+      "name": "Вопросы к экзамену 3 сем.pdf",
+      "path": "matan/Экзамен/Вопросы к экзамену 3 сем.pdf",
+      "size_bytes": 247122,
+      "sha256": "d32887f1e8a83db5fc4ecdc7c41d114603a1cf8f96bba77f8e2721e26f247015",
+      "source_ids": [
+        983348
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзамен",
+      "name": "Пример контрольной работы_3сем.docx",
+      "path": "matan/Экзамен/Пример контрольной работы_3сем.docx",
+      "size_bytes": 16606,
+      "sha256": "c2df87d1638ad0b0a9c46c02699b8115c5937fda5a7f5547d75cff9e2b57398a",
+      "source_ids": [
+        943402
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=943402"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзамен",
+      "name": "Теоретические вопросы и задачи к защите типового расчета 2026-2027.pdf",
+      "path": "matan/Экзамен/Теоретические вопросы и задачи к защите типового расчета 2026-2027.pdf",
+      "size_bytes": 247735,
+      "sha256": "ac7161ae9f94f656ddb2e7133ccbc467926ac255efded7a35860f4c712fac4ae",
+      "source_ids": [
+        995139
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=995139"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзаменационные варианты",
+      "name": "Демоверсия 2025.pdf",
+      "path": "matan/Экзаменационные варианты/Демоверсия 2025.pdf",
+      "size_bytes": 121433,
+      "sha256": "650cd378f731d6cc41ed7d9d2004085b54e2d10293394c696f856e3f6fdb618e",
+      "source_ids": [
+        983348
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзаменационные варианты",
+      "name": "Демоверсия 2026.pdf",
+      "path": "matan/Экзаменационные варианты/Демоверсия 2026.pdf",
+      "size_bytes": 432188,
+      "sha256": "58cdb2a8d32b640f82e66f08138f30f97f72ec3e3cc40942c0ebbd45df7d7f02",
+      "source_ids": [
+        983348
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзаменационные варианты",
+      "name": "Задания для тренировки.pdf",
+      "path": "matan/Экзаменационные варианты/Задания для тренировки.pdf",
+      "size_bytes": 314431,
+      "sha256": "fceb4f43bb643569bd41e769bd710240d42c1b5828624aa83edac81571dafaa0",
+      "source_ids": [
+        983348
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348"
+      ]
+    },
+    {
+      "course": "matan",
+      "category": "Экзаменационные варианты",
+      "name": "Разбор демоверсии 2025.pdf",
+      "path": "matan/Экзаменационные варианты/Разбор демоверсии 2025.pdf",
+      "size_bytes": 340366,
+      "sha256": "7ad910da3a6d1f9ae89b9e3be33aa74d871a69ab8532bb98d2404464748db900",
+      "source_ids": [
+        983348
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=983348"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекции.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекции.pdf",
+      "size_bytes": 13805731,
+      "sha256": "61e52c9a26b99287f3648fe01568059857c65a6f3d67e3a5eda7b2467f0852bf",
+      "source_ids": [
+        903994
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903994"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_01.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_01.pdf",
+      "size_bytes": 2610925,
+      "sha256": "6289ceb5cf55b203ae0001c28eda9f0cbe667a83cfae777b48c40e6cbb3d1be2",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_02.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_02.pdf",
+      "size_bytes": 1853441,
+      "sha256": "9be66fefe176f7eb312c4c73e9e1333bdf53feef037ea665776c3b13e1c468ea",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_03.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_03.pdf",
+      "size_bytes": 3401953,
+      "sha256": "75bfa910b37de01005c402c0f85a033555385f92815426c4e07a2f290f91a6bd",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_04.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_04.pdf",
+      "size_bytes": 3014585,
+      "sha256": "607de418595706111ffb26a48595e2b8b8ed1736e43e87937b6e710eaca13ecf",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_05.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_05.pdf",
+      "size_bytes": 3782798,
+      "sha256": "1b441c0a1a38214782e498287f37442f0d2a3f74d259da5411bdacb3a2d88103",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_06.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_06.pdf",
+      "size_bytes": 5531820,
+      "sha256": "7e1dd376f78f760e48e8a1f065fed2d3ebfa4735184c5746f7904bf012c6ce05",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_07.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_07.pdf",
+      "size_bytes": 3329293,
+      "sha256": "7eadc3cc7778b4e749828ce8c035c6e848e1e600f0eb7bb431c08562837b9e45",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_08.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_08.pdf",
+      "size_bytes": 3787297,
+      "sha256": "6b777096677b6fd08448612a8d072a0b654631dc09e2fba476319c6326a034fc",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_09.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_09.pdf",
+      "size_bytes": 2326283,
+      "sha256": "2e759ea2329b6a8c32d4a7caf860f24e8505957973b7a18aa80fbcdca12584f6",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_10.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_10.pdf",
+      "size_bytes": 3357755,
+      "sha256": "cb157647a7f9a42cfebe5eb7541dca0cf30e37003aea0f32097d1631b0d33d5e",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_11.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_11.pdf",
+      "size_bytes": 2027694,
+      "sha256": "4869cf64f9268abf1139f2c99fe61198d14c1ac713deeec0121fd8dd185d7718",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_12.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_12.pdf",
+      "size_bytes": 2263291,
+      "sha256": "a7a41a245067e1c1826e992b3e90c944a1be7101b9e6da2029b34a54d6910185",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_13.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_13.pdf",
+      "size_bytes": 2851498,
+      "sha256": "b0826f6a2e5f50de9dcd452f7e76be55489e1737904b35d3d449938cccda32a4",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_14.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_14.pdf",
+      "size_bytes": 4156159,
+      "sha256": "94562f112b24be0344cc2ae44b7fee6c2242ee7d97e0ffa6940198b40bba1f23",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_15.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_15.pdf",
+      "size_bytes": 4863163,
+      "sha256": "5529737be0b0478268ee4676b9244c717f8f14657a1fa44089d45b4f2f933cae",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Лекции",
+      "name": "ДУ_Лекция_16.pdf",
+      "path": "diffeq/Лекции/ДУ_Лекция_16.pdf",
+      "size_bytes": 3793562,
+      "sha256": "5be17676eca753c1c9371c4cd925f16becda7c9543757945d00c968ea91d9845",
+      "source_ids": [
+        903995
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903995"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 1 (Занятия 1-2).docx",
+      "path": "diffeq/Практики/ЛИСТ 1 (Занятия 1-2).docx",
+      "size_bytes": 63166,
+      "sha256": "80b68d08a4e46da6a3e76aa0af7b418c18c6643f64a2567b97162ac95d2ac547",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 2 (Занятия 3-4).docx",
+      "path": "diffeq/Практики/ЛИСТ 2 (Занятия 3-4).docx",
+      "size_bytes": 98428,
+      "sha256": "af71ab6be46c7d2be7e5031a1aff4ae6c93636f2ee58203bc36f2543e7748c6d",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 3 (Занятия 5-6).docx",
+      "path": "diffeq/Практики/ЛИСТ 3 (Занятия 5-6).docx",
+      "size_bytes": 59998,
+      "sha256": "8461aac1a9c06986028a5cc24f158f816bf76c52d2820e448d986536f10659c6",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 4 (Занятия 7-8).docx",
+      "path": "diffeq/Практики/ЛИСТ 4 (Занятия 7-8).docx",
+      "size_bytes": 49049,
+      "sha256": "9198fd75d63ad885212d7190b3e4fbee3a784da25ae89a0e13b8cc00212240b9",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 5 (Занятия 9-10).docx",
+      "path": "diffeq/Практики/ЛИСТ 5 (Занятия 9-10).docx",
+      "size_bytes": 37154,
+      "sha256": "4495eed95f7c09f24f2c44a863038e07e3747e4833ace22b433f9c1caf1d0239",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 6 (Занятие 11)  Контрольная работа по дифференциальным уравнениям Пример варианта.docx",
+      "path": "diffeq/Практики/ЛИСТ 6 (Занятие 11)  Контрольная работа по дифференциальным уравнениям Пример варианта.docx",
+      "size_bytes": 18154,
+      "sha256": "1f8453f9ae51913fa7e80c7424e002ce499cca61fb5151242d6b15add45a9d27",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 7 (Занятия 11-12-13).docx",
+      "path": "diffeq/Практики/ЛИСТ 7 (Занятия 11-12-13).docx",
+      "size_bytes": 67682,
+      "sha256": "e8743aa335f09281d8f76f1da10fada11330f1f1ee739f3cd5e12766e36b9f8e",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 8 (Занятия 14-15).docx",
+      "path": "diffeq/Практики/ЛИСТ 8 (Занятия 14-15).docx",
+      "size_bytes": 51720,
+      "sha256": "1bdf7951e95ea87b23b006799f318f0f746ff8651bb280463e38c3335954a42d",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 9 (Занятия 16-17).docx",
+      "path": "diffeq/Практики/ЛИСТ 9 (Занятия 16-17).docx",
+      "size_bytes": 99394,
+      "sha256": "9cd9938c54653732a5ac1632e06de21d99b47b98a487036bdcaa54aa83e6afa4",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 10 (Занятия 18-19).doc",
+      "path": "diffeq/Практики/ЛИСТ 10 (Занятия 18-19).doc",
+      "size_bytes": 69120,
+      "sha256": "e805e17c9fff5760cdc60dc2a93e5543069317dd8ed52bdad3023bd48f28a756",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Практики",
+      "name": "ЛИСТ 11 (Занятия 20-21).docx",
+      "path": "diffeq/Практики/ЛИСТ 11 (Занятия 20-21).docx",
+      "size_bytes": 31492,
+      "sha256": "418e887c5c2f59858ae98593556129494241f56e642c4ea70dcefaa63f9f1583",
+      "source_ids": [
+        903996
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=903996"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Экзамен",
+      "name": "Вопросы к экзамену.pdf",
+      "path": "diffeq/Экзамен/Вопросы к экзамену.pdf",
+      "size_bytes": 130334,
+      "sha256": "969001c475a3a08296fb6119a2e9c8462a3b1ae6dc5d7ca161370b9e19b6e445",
+      "source_ids": [
+        953979
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=953979"
+      ]
+    },
+    {
+      "course": "diffeq",
+      "category": "Экзамен",
+      "name": "Преобразование Лапласа.pdf",
+      "path": "diffeq/Экзамен/Преобразование Лапласа.pdf",
+      "size_bytes": 193634,
+      "sha256": "9b3109db005423ff3ed93009d1e0646946e3eca9007b211eed45377dea6bd9aa",
+      "source_ids": [
+        953963
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=953963"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 1Р.pdf",
+      "path": "mots/Лекции/Лекция 1Р.pdf",
+      "size_bytes": 623846,
+      "sha256": "792c1ff94060e60849e472ead7fcda696f4981afea3e9269e3eb9d28bd8c9192",
+      "source_ids": [
+        985870
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985870"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 2Р.pdf",
+      "path": "mots/Лекции/Лекция 2Р.pdf",
+      "size_bytes": 865501,
+      "sha256": "3f4540d16c6a9c5bfb835b4357b5770e801934206fc7730b881e594cb43465df",
+      "source_ids": [
+        985871
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985871"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 3Р.pdf",
+      "path": "mots/Лекции/Лекция 3Р.pdf",
+      "size_bytes": 802673,
+      "sha256": "4948eaa516cb860e15fdd174fbab9ee168f48ea24f6ea964814d0c44959fcfc4",
+      "source_ids": [
+        985872
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985872"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 4Р.pdf",
+      "path": "mots/Лекции/Лекция 4Р.pdf",
+      "size_bytes": 676216,
+      "sha256": "61f794817dd662b0cee8b6a2d44abc0c6061f1b7e9410e59d913f0863ebe9dc3",
+      "source_ids": [
+        985873
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985873"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 5Р.pdf",
+      "path": "mots/Лекции/Лекция 5Р.pdf",
+      "size_bytes": 594183,
+      "sha256": "7bbaa1976fb953e1160ce8a9b124fd8409b33e3f23b4e6a41f79ee1e68615219",
+      "source_ids": [
+        985875
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985875"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 6Р.pdf",
+      "path": "mots/Лекции/Лекция 6Р.pdf",
+      "size_bytes": 717494,
+      "sha256": "47741331c1cc7dccd945f20575c3ec86a5eaf374e66edde68e82a1f49252af97",
+      "source_ids": [
+        987734
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=987734"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 7Р.pdf",
+      "path": "mots/Лекции/Лекция 7Р.pdf",
+      "size_bytes": 523601,
+      "sha256": "4de5b66bf8000064beeb70102dfefd862ae7a4254186dfb498f58e05b2481681",
+      "source_ids": [
+        989719
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=989719"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 8Р.pdf",
+      "path": "mots/Лекции/Лекция 8Р.pdf",
+      "size_bytes": 895704,
+      "sha256": "1ae8ab07abc3dd4ff99cf289d64fe001698375a623c376f5e33d75939d63ed53",
+      "source_ids": [
+        992431
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=992431"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 9Р.pdf",
+      "path": "mots/Лекции/Лекция 9Р.pdf",
+      "size_bytes": 662370,
+      "sha256": "e0a293e3dbb78b459dbd7e96718704c76760c7e3911029a07f37012d8b6cd7a7",
+      "source_ids": [
+        992432
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=992432"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 10Р.pdf",
+      "path": "mots/Лекции/Лекция 10Р.pdf",
+      "size_bytes": 1391244,
+      "sha256": "60c1d68d228092945957b6a4489bd1d4a7011db48820da80d8f56988708359c3",
+      "source_ids": [
+        994338
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=994338"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 11Р.pdf",
+      "path": "mots/Лекции/Лекция 11Р.pdf",
+      "size_bytes": 1333466,
+      "sha256": "114621cd645fa8dfceea72a625ffe7d3785d225421f4d584748f3ef95e934b90",
+      "source_ids": [
+        994339
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=994339"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 12Р.pdf",
+      "path": "mots/Лекции/Лекция 12Р.pdf",
+      "size_bytes": 862191,
+      "sha256": "ec93c5058d08a46d2a6a454dacd0076ecc1a7968db37c07a95eb28c8328e392b",
+      "source_ids": [
+        996210
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=996210"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 13Р.pdf",
+      "path": "mots/Лекции/Лекция 13Р.pdf",
+      "size_bytes": 1567759,
+      "sha256": "92a52bbfb0ddcbe84f964fcc5a6fa34c42a5b076d6112d0fffe678efefbf1022",
+      "source_ids": [
+        996211
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=996211"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Лекции",
+      "name": "Лекция 14Р.pdf",
+      "path": "mots/Лекции/Лекция 14Р.pdf",
+      "size_bytes": 880084,
+      "sha256": "701e25e2f29a64a2be79c9108dd4e45d658645b60e24104d3d2134c159db715c",
+      "source_ids": [
+        997022
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=997022"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 1РР.pdf",
+      "path": "mots/Практики/Пр 1РР.pdf",
+      "size_bytes": 290596,
+      "sha256": "50ab9b2ee0a42dbba791346c371a76fedb38db2bff1a21b912dc5f72bf5ae8af",
+      "source_ids": [
+        985876
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985876"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 2РР.pdf",
+      "path": "mots/Практики/Пр 2РР.pdf",
+      "size_bytes": 276360,
+      "sha256": "a0122ea1d2bc60dc7270e0df6ea275c136430a5424525fd40f477b0f476b67ee",
+      "source_ids": [
+        985878
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985878"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 3РР.pdf",
+      "path": "mots/Практики/Пр 3РР.pdf",
+      "size_bytes": 219278,
+      "sha256": "dbd8d019ff7a74b23265ebcae89b30c6a089f06c870d5e2988c344247ab67b36",
+      "source_ids": [
+        985879
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985879"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 4РР.pdf",
+      "path": "mots/Практики/Пр 4РР.pdf",
+      "size_bytes": 329326,
+      "sha256": "c3ec787c955a14261fc3f82b21012d2f60f861f8fbd49b11349d47172e7a0ab9",
+      "source_ids": [
+        985880
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985880"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 5РР.pdf",
+      "path": "mots/Практики/Пр 5РР.pdf",
+      "size_bytes": 344733,
+      "sha256": "74cb5fc56d2b2902b52f5e2560c634fc49eae1472585094bc05e7fa4b50e1ec1",
+      "source_ids": [
+        985882
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=985882"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 6РР.pdf",
+      "path": "mots/Практики/Пр 6РР.pdf",
+      "size_bytes": 238518,
+      "sha256": "4cb413cb3754dfbf5e242a6c836aea3f67fb2d150242e8c888ae968df73eacd0",
+      "source_ids": [
+        987771
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=987771"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр 7РР.pdf",
+      "path": "mots/Практики/Пр 7РР.pdf",
+      "size_bytes": 185850,
+      "sha256": "de53d4e6de4786243cf860050c1d46a5a34422f99ccb6171bd7d788a5a872af1",
+      "source_ids": [
+        989720
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=989720"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр. 8РР.docx",
+      "path": "mots/Практики/Пр. 8РР.docx",
+      "size_bytes": 95525,
+      "sha256": "e2467919e68b8fb98e47a85fd137e163a99363d5605c36035534b42e3033fb8d",
+      "source_ids": [
+        992438
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=992438"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр. 9РР.pdf",
+      "path": "mots/Практики/Пр. 9РР.pdf",
+      "size_bytes": 238853,
+      "sha256": "f7cd8e2baedde626d7c0cce8827e2e9f6c738309e59f20a465e844f0e094e95c",
+      "source_ids": [
+        992440
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=992440"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр. 10РР.pdf",
+      "path": "mots/Практики/Пр. 10РР.pdf",
+      "size_bytes": 196626,
+      "sha256": "a10b3f6dd00a76aa8f4e09e1b4ae3c3dd4bfc3aa0821c44656bb9e179af21742",
+      "source_ids": [
+        994341
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=994341"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр.11РР.pdf",
+      "path": "mots/Практики/Пр.11РР.pdf",
+      "size_bytes": 133796,
+      "sha256": "f5ccdff57f13782b172a3ce22e7a8ccbf3f920df4a7de9ff69c8746762147846",
+      "source_ids": [
+        994342
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=994342"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр.12РР.pdf",
+      "path": "mots/Практики/Пр.12РР.pdf",
+      "size_bytes": 129524,
+      "sha256": "47b540c907e6362682a41dee01677dd09e6b8a08e8436649fd60afb0171489a8",
+      "source_ids": [
+        996227
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=996227"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр.13РР.pdf",
+      "path": "mots/Практики/Пр.13РР.pdf",
+      "size_bytes": 224222,
+      "sha256": "5f76632db9b1c171549bdf220624242b3d3ab00b67df3483cdc4f929c86c6f8f",
+      "source_ids": [
+        996228
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=996228"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Практики",
+      "name": "Пр.14РР.pdf",
+      "path": "mots/Практики/Пр.14РР.pdf",
+      "size_bytes": 206920,
+      "sha256": "e87c901d4d814d260d7186fe2c03dd6f3cfd5ff88dbbef3137765975ded44f58",
+      "source_ids": [
+        997023
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=997023"
+      ]
+    },
+    {
+      "course": "mots",
+      "category": "Экзамен",
+      "name": "Вопросы на сессию.pdf",
+      "path": "mots/Экзамен/Вопросы на сессию.pdf",
+      "size_bytes": 165543,
+      "sha256": "5bb97433bb59d03a438c0079b97848b070b051a6444f30a00e4cb5220bea4277",
+      "source_ids": [
+        948614
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=948614"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Дополнительные занятия",
+      "name": "ЛК 10 РАСРВ Gradle.pptx",
+      "path": "java/Дополнительные занятия/ЛК 10 РАСРВ Gradle.pptx",
+      "size_bytes": 586926,
+      "sha256": "5ed23992b1f7ab16200563bad6983c559440d5d5f96014243e0c0e4f769d3de1",
+      "source_ids": [
+        948696
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=948696"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Дополнительные занятия",
+      "name": "ЛК7 абота с БД. SOLID.pdf",
+      "path": "java/Дополнительные занятия/ЛК7 абота с БД. SOLID.pdf",
+      "size_bytes": 4116506,
+      "sha256": "db41b883331e1b05cba3c438bc9ba0401adca7aff4a09bf913bd2253bb2146f2",
+      "source_ids": [
+        948696
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=948696"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Дополнительные занятия",
+      "name": "Тестирование.pdf",
+      "path": "java/Дополнительные занятия/Тестирование.pdf",
+      "size_bytes": 4650616,
+      "sha256": "5c4ac005b81a8d9ad26590ed0f84240ff7861f969317b0ec30ae37bea7f381e2",
+      "source_ids": [
+        948696
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=948696"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "1. Лекция 1 - АиСД - Введение в дисциплину.pdf",
+      "path": "java/Лекции/1. Лекция 1 - АиСД - Введение в дисциплину.pdf",
+      "size_bytes": 4321823,
+      "sha256": "21a6adca6cf16d6712e644ffe7568f7afa0b393a77c5b2157bfdd613809c57f9",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "2. Лекция 2 - АиСД - Основы ООП. АТД.pdf",
+      "path": "java/Лекции/2. Лекция 2 - АиСД - Основы ООП. АТД.pdf",
+      "size_bytes": 9049324,
+      "sha256": "20808f0e44b50797f5d701c9660fdb2e002747866dc7d8a38e59ed5ea0ca4773",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "4. Лекция 4_5 - АиСД - Полиморфизм. Интерфейс. Список. Исключения.pdf",
+      "path": "java/Лекции/4. Лекция 4_5 - АиСД - Полиморфизм. Интерфейс. Список. Исключения.pdf",
+      "size_bytes": 7514914,
+      "sha256": "82934d696078cbcb5ed89e0018217f5eeb1841bab98121bd7598a2844165a41f",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "5. Лекция 6 - АиСД - Дженерики. Абстрактные типы данных. Контейнерные интерфейсы.pdf",
+      "path": "java/Лекции/5. Лекция 6 - АиСД - Дженерики. Абстрактные типы данных. Контейнерные интерфейсы.pdf",
+      "size_bytes": 4127283,
+      "sha256": "d0e93e35cef1f308ecb36e4b396bb7c69d76b98f69eded802117cd518c66f716",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "6. Лекция 7 - АиСД - Алгоритмы сортировки и поиска.pdf",
+      "path": "java/Лекции/6. Лекция 7 - АиСД - Алгоритмы сортировки и поиска.pdf",
+      "size_bytes": 8009700,
+      "sha256": "8afb8151da61a2cee331a775aa6d3f3ae4cf439c0961a2f46d8be6d04bc0f50b",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "7. Лекция 8 - АиСД - Нелинейные структуры данных. Деревья.pdf",
+      "path": "java/Лекции/7. Лекция 8 - АиСД - Нелинейные структуры данных. Деревья.pdf",
+      "size_bytes": 2662130,
+      "sha256": "673e47992334931d2327a774d191cbdef437ed57eb6299e4b4bf69d6245923dd",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "КонспектЛекций - Введение в алгоритмы и структуры данных систем реального времени.pdf",
+      "path": "java/Лекции/КонспектЛекций - Введение в алгоритмы и структуры данных систем реального времени.pdf",
+      "size_bytes": 4738837,
+      "sha256": "f919b825234628516d392f84b4fbcdabd555a32ae8197b865fccd05ccea20f86",
+      "source_ids": [
+        923505
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923505"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "ЛК 15нед 15 декабря 2026 Введ в АиСДРВ окончат.pptx",
+      "path": "java/Лекции/ЛК 15нед 15 декабря 2026 Введ в АиСДРВ окончат.pptx",
+      "size_bytes": 8509626,
+      "sha256": "0d3f05d0c882d6b94392108e39e044e30152cdc5d1017030cb0b92076524e696",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "ЛК Введ в АиСДРВ Деревья .pdf",
+      "path": "java/Лекции/ЛК Введ в АиСДРВ Деревья .pdf",
+      "size_bytes": 7382659,
+      "sha256": "71e7981426507da4ca1a775e265700d1ce40fcb09447571daed218569da47925",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "ЛК3 ВведАиСДРВ 2026.pdf",
+      "path": "java/Лекции/ЛК3 ВведАиСДРВ 2026.pdf",
+      "size_bytes": 3061724,
+      "sha256": "a3ed15bc7ffdcaf7478e1a1aad6b5755a1e63d4540fe66b443b896e9167aee78",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Лекции",
+      "name": "ЛК7 Введ в АиСДРВ 2025.pptx",
+      "path": "java/Лекции/ЛК7 Введ в АиСДРВ 2025.pptx",
+      "size_bytes": 7151702,
+      "sha256": "1725f1c3e78b06c84597025ff1f2ca155d9f35884baf72fc6d9558db9e5c0b53",
+      "source_ids": [
+        923506
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923506"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 1.pdf",
+      "path": "java/Практики/Практическая работа 1.pdf",
+      "size_bytes": 660607,
+      "sha256": "d0d1ad690610b8588c585148084541d863bd17b74d5cd8130de97392a389502e",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 2.pdf",
+      "path": "java/Практики/Практическая работа 2.pdf",
+      "size_bytes": 658533,
+      "sha256": "87eeb3de86374be35b48b0c1860ded1b644766febd7588dfa756d6696edb62f3",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 3.pdf",
+      "path": "java/Практики/Практическая работа 3.pdf",
+      "size_bytes": 420339,
+      "sha256": "e0fe3c2f1214f00f2b2a69d7e89d4d5822a306a565700fe2a78ab4aadb57abde",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 4.pdf",
+      "path": "java/Практики/Практическая работа 4.pdf",
+      "size_bytes": 559100,
+      "sha256": "db1a43db4a3f927e46ca7dbaefe41a3fa7ac1a6a8bf5fcc3c3ef7da3b497723e",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 5.pdf",
+      "path": "java/Практики/Практическая работа 5.pdf",
+      "size_bytes": 924473,
+      "sha256": "aaa547dea3aad6fdbe1bdd85d7b78898d519be31ea633665b3d3d6347b2e7f4f",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 6.pdf",
+      "path": "java/Практики/Практическая работа 6.pdf",
+      "size_bytes": 813883,
+      "sha256": "ec6cac28c4a457dc0ca6cb4cb441125e552fe43f4ecb42950b5e78e1abed5c08",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 7.pdf",
+      "path": "java/Практики/Практическая работа 7.pdf",
+      "size_bytes": 352452,
+      "sha256": "b030dabb0e462c7c746cd5033600c3fd1d265a4c197a72eb7e75bf35a582e3ca",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 8.pdf",
+      "path": "java/Практики/Практическая работа 8.pdf",
+      "size_bytes": 337859,
+      "sha256": "25fcccabe58d0c5c073b0780b1dfc481cc74cabe86aa1b5ac38833e0d97e926c",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 9.pdf",
+      "path": "java/Практики/Практическая работа 9.pdf",
+      "size_bytes": 290616,
+      "sha256": "79a9a4a6847a7be0b3c5779aa8982258d14d1cb08466a328a7fefc1d6c828705",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 10.pdf",
+      "path": "java/Практики/Практическая работа 10.pdf",
+      "size_bytes": 306620,
+      "sha256": "ef73a0927f49738596a68e0691cddce333d45df1eaa901473c67c95e01f5ad88",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 11.pdf",
+      "path": "java/Практики/Практическая работа 11.pdf",
+      "size_bytes": 301258,
+      "sha256": "c276ddab8d599a6db6b5a4ac57a6b59c35494c999542eb72b5fee7a99c536ec8",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 12.pdf",
+      "path": "java/Практики/Практическая работа 12.pdf",
+      "size_bytes": 438579,
+      "sha256": "e602009e08e13b717b2d5198b431ce0fc645fa77d0cc76412ca96f0c16cdf3a4",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 13.pdf",
+      "path": "java/Практики/Практическая работа 13.pdf",
+      "size_bytes": 492961,
+      "sha256": "06eed7beb57e6fa69cb81289d21b6971e97833a7bb30aab07835b619ea7b64d1",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 14.pdf",
+      "path": "java/Практики/Практическая работа 14.pdf",
+      "size_bytes": 320802,
+      "sha256": "926ba48ee278e66ce31b6e7645266ea9df3d92c645e2bb9ae4a8bc0dedc7cd57",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 15.pdf",
+      "path": "java/Практики/Практическая работа 15.pdf",
+      "size_bytes": 950791,
+      "sha256": "2564e9ad5a769a90b704561eed4f3bed3411f3b686d606fec075e023c213e190",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 16.pdf",
+      "path": "java/Практики/Практическая работа 16.pdf",
+      "size_bytes": 1337641,
+      "sha256": "7997bda69475a6913e4aac13806695a1efde6349fd4b80c65a2204abd3522199",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 17 (СПИСКИ).pdf",
+      "path": "java/Практики/Практическая работа 17 (СПИСКИ).pdf",
+      "size_bytes": 154377,
+      "sha256": "df0d09e22a8198dd5daedd76a540415e68655a93f90881fdcd9db1db3d76b628",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 18.pdf",
+      "path": "java/Практики/Практическая работа 18.pdf",
+      "size_bytes": 337598,
+      "sha256": "dab0e8cd396ef9790da653fc5af5a4a8a841df8639635cc6666735198d73be4c",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 19.pdf",
+      "path": "java/Практики/Практическая работа 19.pdf",
+      "size_bytes": 180387,
+      "sha256": "931a9bee18905433edb35add714e11897f371d27554d7b3f230db28afe7d74b6",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 20.pdf",
+      "path": "java/Практики/Практическая работа 20.pdf",
+      "size_bytes": 250035,
+      "sha256": "c1465cad4b81f33fb7ddec68ff08ad32c52fbfda9facd93952dd73a18f54997a",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 21.pdf",
+      "path": "java/Практики/Практическая работа 21.pdf",
+      "size_bytes": 236469,
+      "sha256": "23243e11d168107abf544c56517700503ce8bb15c38fd288e184fdcb88fbe339",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 22.pdf",
+      "path": "java/Практики/Практическая работа 22.pdf",
+      "size_bytes": 314703,
+      "sha256": "ad726277682baf41da6ff969529697cd82408887cc69618a5c733d514e015757",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 23.pdf",
+      "path": "java/Практики/Практическая работа 23.pdf",
+      "size_bytes": 504480,
+      "sha256": "9a12d0dc8b083268c640c21de3f7a23f24b33a990f754ac88f2c522dcfb024b6",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 24.pdf",
+      "path": "java/Практики/Практическая работа 24.pdf",
+      "size_bytes": 340405,
+      "sha256": "71f128a4207ab70679de81e66203e24822a8bcb1255635bfb70103992ab2d616",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 27.pdf",
+      "path": "java/Практики/Практическая работа 27.pdf",
+      "size_bytes": 277001,
+      "sha256": "3cf02e00a35047204907a7c79882d71b4bb97179fb1c0734e984a15af2599364",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 28.pdf",
+      "path": "java/Практики/Практическая работа 28.pdf",
+      "size_bytes": 612077,
+      "sha256": "3a93d35c343d52c697b4508aef02c604bbbfc4a75f3ab9bc3ad6ba310ad0c526",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 29.pdf",
+      "path": "java/Практики/Практическая работа 29.pdf",
+      "size_bytes": 463674,
+      "sha256": "c6987b9b01821bddd34f8f0572bba0fd4a074cfdc799c84144882cedd5e9185b",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 30.pdf",
+      "path": "java/Практики/Практическая работа 30.pdf",
+      "size_bytes": 885625,
+      "sha256": "534309cb83edda6eea024586f8e0a3a5a999884c96a8d946c28ec1aa94d1f029",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 31.pdf",
+      "path": "java/Практики/Практическая работа 31.pdf",
+      "size_bytes": 432096,
+      "sha256": "ca9b956c0700b0ace516afc384480b6f1dd8b77cba3f901fcdd358e72674cda4",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Практики",
+      "name": "Практическая работа 32.pdf",
+      "path": "java/Практики/Практическая работа 32.pdf",
+      "size_bytes": 934079,
+      "sha256": "4e651994a112f4b33941494e3335109f406ba293f98f9a00c29d0f7aefb2bf01",
+      "source_ids": [
+        923507
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=923507"
+      ]
+    },
+    {
+      "course": "java",
+      "category": "Экзамен",
+      "name": "Вопросы на сессию.pdf",
+      "path": "java/Экзамен/Вопросы на сессию.pdf",
+      "size_bytes": 63052,
+      "sha256": "d29f8d057b4b3f62c1d638d5f56641b94199fbfdf18c45e5f1607e3226157829",
+      "source_ids": [
+        948823
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=948823"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лабораторные",
+      "name": "ЛР1-Бланк-TINA_2024-09-21.pdf",
+      "path": "electrical/Лабораторные/ЛР1-Бланк-TINA_2024-09-21.pdf",
+      "size_bytes": 255551,
+      "sha256": "16458aeb4fe68c796e0e10736ed53b30b02d26f925091cb8dbb8e06481d6a051",
+      "source_ids": [
+        964572
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=964572"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лабораторные",
+      "name": "ЛР1_МУ_TINA_2024-09-18_100v.pdf",
+      "path": "electrical/Лабораторные/ЛР1_МУ_TINA_2024-09-18_100v.pdf",
+      "size_bytes": 830012,
+      "sha256": "cc547a58b5a43d60085ec7c2b87629c7de58afd6e0df47f3af7813a5adfa7bde",
+      "source_ids": [
+        964572
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=964572"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лабораторные",
+      "name": "ЛР2_Бланк_TINA_-2024-10-08.pdf",
+      "path": "electrical/Лабораторные/ЛР2_Бланк_TINA_-2024-10-08.pdf",
+      "size_bytes": 210966,
+      "sha256": "6c8284ccde2bd238ed3e120689847074ecc63e14e55ae6dcc8418bcd9ed1b31c",
+      "source_ids": [
+        964572
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=964572"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лабораторные",
+      "name": "ЛР2_МУ_TINA_v4-2024-10-08_100v.pdf",
+      "path": "electrical/Лабораторные/ЛР2_МУ_TINA_v4-2024-10-08_100v.pdf",
+      "size_bytes": 1051760,
+      "sha256": "c17db1119f7e00b0ef6f13df5a92afa643740549004614850ee0e8c695fa3540",
+      "source_ids": [
+        964572
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=964572"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лабораторные",
+      "name": "ЛР3-ПП-Бланк_TINA-2024-09-21.pdf",
+      "path": "electrical/Лабораторные/ЛР3-ПП-Бланк_TINA-2024-09-21.pdf",
+      "size_bytes": 534050,
+      "sha256": "52a8b692d2d6d4290e6fcf2ceb61fc13eb8a9bc1c03b743fe3ee51d018a317bb",
+      "source_ids": [
+        964572
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=964572"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лабораторные",
+      "name": "ЛР3-ПП-МУ_TINA-2024-09-21.pdf",
+      "path": "electrical/Лабораторные/ЛР3-ПП-МУ_TINA-2024-09-21.pdf",
+      "size_bytes": 955704,
+      "sha256": "c797a390d3786308cc8b35d6bf619d4a92098dcd60d3a7a77c3e4f97060e7445",
+      "source_ids": [
+        964572
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=964572"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "1 лекция электротехника.pptx",
+      "path": "electrical/Лекции/1 лекция электротехника.pptx",
+      "size_bytes": 816499,
+      "sha256": "6c7344762a6b69a9e04614423a8d3bfde85683b16a5593ff09c3a2611d4ed87b",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "1-Электротехника-1-v_23_04-handout.pdf",
+      "path": "electrical/Лекции/1-Электротехника-1-v_23_04-handout.pdf",
+      "size_bytes": 5237784,
+      "sha256": "d872c82f268040a6d89a0e34d56ee4d23849ecd06efd449b15617437f223ee69",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "2 лекция электротехника.pptx",
+      "path": "electrical/Лекции/2 лекция электротехника.pptx",
+      "size_bytes": 510619,
+      "sha256": "317869cf47fe93b75b84cc325c4fb415a9acf7d05e256ffce5b7308f0f91ba98",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "2-Электротехника-2-v_23_06-handout.pdf",
+      "path": "electrical/Лекции/2-Электротехника-2-v_23_06-handout.pdf",
+      "size_bytes": 5216169,
+      "sha256": "80a57295192a829995de9f695995a72e981b4acc5b924e010ef17b518edeaf42",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "3 лекция электротехника.pptx",
+      "path": "electrical/Лекции/3 лекция электротехника.pptx",
+      "size_bytes": 221024,
+      "sha256": "6bd92a40b61cde557b3271a5f6b374b6c8b64b2bc4fa2f0e64b9e1f6879b0183",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "3-Электротехника-3-v_23_04-handout.pdf",
+      "path": "electrical/Лекции/3-Электротехника-3-v_23_04-handout.pdf",
+      "size_bytes": 3955015,
+      "sha256": "9f21c54e325fc16c0a22809f3bc2347ce76c49bde461d725a3b4a947611643d2",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "4 лекция электротехника.pptx",
+      "path": "electrical/Лекции/4 лекция электротехника.pptx",
+      "size_bytes": 289685,
+      "sha256": "684996c290f372ed496c517795565592e57785075ed9f3b784572559b931e3f7",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "4-Электротехника-4-v_23_02-handout.pdf",
+      "path": "electrical/Лекции/4-Электротехника-4-v_23_02-handout.pdf",
+      "size_bytes": 3889578,
+      "sha256": "f2486d7057410752284a4c967dc0b980b92ce281aa5462322e1d28981d376672",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "5 лекция электротехника.pptx",
+      "path": "electrical/Лекции/5 лекция электротехника.pptx",
+      "size_bytes": 220606,
+      "sha256": "710ce352966c3f6c812a4b2e0b433be999483ba8f84e40e6f8501d7d19ef525d",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "5-Электротехника-5-v_23_01-handout.pdf",
+      "path": "electrical/Лекции/5-Электротехника-5-v_23_01-handout.pdf",
+      "size_bytes": 2791561,
+      "sha256": "11cd5ccc24036c7abbd23e0ccbb87fbbb3071d622b833dd0872d792b28a41edc",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "6  лекция электротехника.pptx",
+      "path": "electrical/Лекции/6  лекция электротехника.pptx",
+      "size_bytes": 260385,
+      "sha256": "741bd2e06a2306afc9c2cd35671ca178cb12db5d5a4e88a4263ae8aec3af79f1",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "6-Электротехника-6-v_23_05-handout.pdf",
+      "path": "electrical/Лекции/6-Электротехника-6-v_23_05-handout.pdf",
+      "size_bytes": 5496628,
+      "sha256": "6f43a154faa01040b7822d1e769a095bc0a0b91f024384c4e4ffecdc4bffdc07",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "7  лекция электротехника.pptx",
+      "path": "electrical/Лекции/7  лекция электротехника.pptx",
+      "size_bytes": 205561,
+      "sha256": "edebc32c475acddd8654ffd9a232593b4a9daaad5400b9482a3adbc8a8541882",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "8 лекция электротехника.pptx",
+      "path": "electrical/Лекции/8 лекция электротехника.pptx",
+      "size_bytes": 261537,
+      "sha256": "f2318fb737a205353aefb2f2b54de091ac966e40693833639aec390c9fcbce34",
+      "source_ids": [
+        918483
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918483"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "08-Электротехника.pdf",
+      "path": "electrical/Лекции/08-Электротехника.pdf",
+      "size_bytes": 1629159,
+      "sha256": "457c9cbbdaa83bf1e760a744720434f7c963a35b2ccfc5dc9c0b00049313b6df",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "ЭиС Лекция 1 - ПП,диод.pdf",
+      "path": "electrical/Лекции/ЭиС Лекция 1 - ПП,диод.pdf",
+      "size_bytes": 1627378,
+      "sha256": "23320a98c135996d0e07fa307ea941873e866982329dfa993c9125770442f9b7",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "ЭиС Лекция 2 - Транзисторы и др.pdf",
+      "path": "electrical/Лекции/ЭиС Лекция 2 - Транзисторы и др.pdf",
+      "size_bytes": 1894669,
+      "sha256": "4f6ed6d9a8e0f1cd0984bdecd7f0244739b4b67cfd8ba86bbc7031ea80229296",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "ЭиС Лекция 3 - Усилители на БТ.pdf",
+      "path": "electrical/Лекции/ЭиС Лекция 3 - Усилители на БТ.pdf",
+      "size_bytes": 1761238,
+      "sha256": "fa11e3d06809584bf3dff34f0da1cd6729e6f68f21a61e5dde1cd8849431afa4",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "ЭиС Лекция 4 - Усилители на полевых транзисторах. Усилители мощности. Диф каскады.pdf",
+      "path": "electrical/Лекции/ЭиС Лекция 4 - Усилители на полевых транзисторах. Усилители мощности. Диф каскады.pdf",
+      "size_bytes": 1720705,
+      "sha256": "1d3866ae88d093febfba5bf553ed089fc4c610b8641550d80caabfc951146fe7",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "ЭиС Лекция 6 - ОУ2.pdf",
+      "path": "electrical/Лекции/ЭиС Лекция 6 - ОУ2.pdf",
+      "size_bytes": 1493744,
+      "sha256": "6d9b9db78ff5dbe848d1fa5f19d69d7553950f838827686c9d98c9da6999074d",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Лекции",
+      "name": "ЭиС Лекция 7 - Генераторы. Источники. Импульсные.pdf",
+      "path": "electrical/Лекции/ЭиС Лекция 7 - Генераторы. Источники. Импульсные.pdf",
+      "size_bytes": 1672051,
+      "sha256": "ebd4ec4e501e961b270e1902a266f482309a83999098cd969ea46de50415b44e",
+      "source_ids": [
+        918484
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918484"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Практики",
+      "name": "ДЗ 1 - варианты v1.01.pdf",
+      "path": "electrical/Практики/ДЗ 1 - варианты v1.01.pdf",
+      "size_bytes": 338567,
+      "sha256": "f91187e006455e2c2201642438af3fc67a072c416af4d03b84123eaf877a42f8",
+      "source_ids": [
+        918485
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918485"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Практики",
+      "name": "ДЗ 1 - образец и методические указания v2.21.pdf",
+      "path": "electrical/Практики/ДЗ 1 - образец и методические указания v2.21.pdf",
+      "size_bytes": 418843,
+      "sha256": "0792fe2766a8de2ce1fc3989499f869f284966c8fd4b13705edc64160319b5b8",
+      "source_ids": [
+        918485
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918485"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Практики",
+      "name": "ДЗ 2 - варианты v2.00.pdf",
+      "path": "electrical/Практики/ДЗ 2 - варианты v2.00.pdf",
+      "size_bytes": 557854,
+      "sha256": "2460e7d9d8ab7d42c2c81584ea3b69fd8b0dab800e1b3b18e143df7f807b5fc7",
+      "source_ids": [
+        918485
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918485"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Практики",
+      "name": "ДЗ 2 - образец и методические указания v2-31.pdf",
+      "path": "electrical/Практики/ДЗ 2 - образец и методические указания v2-31.pdf",
+      "size_bytes": 361049,
+      "sha256": "0a0d1da66b62e6fe59fc3dbecbc461c4c80e4dd9b615c22838b4b8ba30b8b507",
+      "source_ids": [
+        918485
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918485"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Практики",
+      "name": "ДЗ 3 - варианты.pdf",
+      "path": "electrical/Практики/ДЗ 3 - варианты.pdf",
+      "size_bytes": 50154,
+      "sha256": "cb7a97aa6cee5e4f6de0e091f6b01e845ae31f859800ff91b356d3a04651b7d8",
+      "source_ids": [
+        918485
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918485"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Практики",
+      "name": "ДЗ 3_1,2 - образец и методические указания (полные).pdf",
+      "path": "electrical/Практики/ДЗ 3_1,2 - образец и методические указания (полные).pdf",
+      "size_bytes": 6087453,
+      "sha256": "d2d44e636214ed7c6ded139deb4defe064485dcf08b01419c047952f8abf0298",
+      "source_ids": [
+        918485
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=918485"
+      ]
+    },
+    {
+      "course": "electrical",
+      "category": "Экзамен",
+      "name": "Вопросы к промежуточной аттестации.docx",
+      "path": "electrical/Экзамен/Вопросы к промежуточной аттестации.docx",
+      "size_bytes": 11933,
+      "sha256": "08e9d7ff7fa228217f339fe1fbfd7c0fd25e95f34bf75f0e1af2d3d1d6a2c3f5",
+      "source_ids": [
+        982607
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=982607"
+      ]
+    },
+    {
+      "course": "scilab",
+      "category": "Лекции",
+      "name": "Лекционные материалы.pptx",
+      "path": "scilab/Лекции/Лекционные материалы.pptx",
+      "size_bytes": 14725272,
+      "sha256": "20e039794ed9a885e5c39b35f2bf99630c1e6f0a1c8ec02e13889b3d946fa2f6",
+      "source_ids": [
+        929940,
+        929941
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=929940",
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=929941"
+      ]
+    },
+    {
+      "course": "scilab",
+      "category": "Практики",
+      "name": "Практические занятия.pdf",
+      "path": "scilab/Практики/Практические занятия.pdf",
+      "size_bytes": 1451241,
+      "sha256": "ed5f67110bc6984acef8b594a9b42434c210a630af4a2b4559cc97c69bf79a41",
+      "source_ids": [
+        929942
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/folder/view.php?id=929942"
+      ]
+    },
+    {
+      "course": "scilab",
+      "category": "Экзамен",
+      "name": "Аттестация_Вопросы на сессию.docx",
+      "path": "scilab/Экзамен/Аттестация_Вопросы на сессию.docx",
+      "size_bytes": 15384,
+      "sha256": "ce3053d135dfdeba07f6662ee73971c29724a7703e60011c8543bd586a041beb",
+      "source_ids": [
+        945400
+      ],
+      "source_urls": [
+        "https://online-edu.mirea.ru/mod/resource/view.php?id=945400"
+      ]
+    }
+  ]
+}
