@@ -101,7 +101,7 @@ summary:has(>.theorem-copy){min-height:30px}
 <section id="study">
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
-<div id="legend" class="proof-with-notes"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ указывает номер параграфа по этой теме в практикуме Л. Д. Певзнера по МОТС (2013). <a href="https://www.publ.lib.ru/ARCHIVES/U/%27%27Uchebniki_dlya_vuzov%27%27_%28seriya%29/%cf%e5%e2%e7%ed%e5%f0%20%cb.%c4._%20%cf%f0%e0%ea%f2%e8%ea%f3%ec%20%ef%ee%20%ec%e0%f2%e5%ec%e0%f2%e8%f7%e5%f1%ea%e8%ec%20%ee%f1%ed%ee%e2%e0%ec%20%f2%e5%ee%f0%e8%e8%20%f1%e8%f1%f2%e5%ec.(2013).pdf" target="_blank" rel="noopener">Открыть практикум (PDF)</a>.</p><p>Чтобы скачать без открытия, нажми на ссылку правой кнопкой и выбери «Сохранить ссылку как…».</p></div></div></div>
+<div id="legend" class="proof-with-notes"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С помощью</span><span data-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ — параграф в практикуме Л. Д. Певзнера по МОТС (2013, 400 с.). Ссылки открывают конкретную страницу PDF.</p><p><label>Выбрать скачанный практикум (PDF): <input type="file" accept=".pdf,application/pdf" data-mots-book-input></label></p><p data-mots-book-status aria-live="polite">PDF пока не выбран.</p><p><a data-mots-book-download download="Практикум Певзнера (2013).pdf" hidden>Скачать выбранный PDF</a> <button type="button" data-mots-book-clear hidden>Сбросить выбор</button></p><p>Файл хранится только в этом браузере, не загружается на сервер. Можно заменить его, выбрав другой файл.</p><p><a href="https://www.publ.lib.ru/ARCHIVES/U/%27%27Uchebniki_dlya_vuzov%27%27_%28seriya%29/%cf%e5%e2%e7%ed%e5%f0%20%cb.%c4._%20%cf%f0%e0%ea%f2%e8%ea%f3%ec%20%ef%ee%20%ec%e0%f2%e5%ec%e0%f2%e8%f7%e5%f1%ea%e8%ec%20%ee%f1%ed%ee%e2%e0%ec%20%f2%e5%ee%f0%e8%e8%20%f1%e8%f1%f2%e5%ec.(2013).pdf" target="_blank" rel="noopener">Внешняя копия PDF</a> (доступ не подтверждён) · <a href="https://e.lanbook.com/book/10254" target="_blank" rel="noopener">Издание в ЭБС «Лань»</a>.</p></div></div></div>
 <div id="layout"><aside id="browser"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="compact-view" aria-pressed="false" aria-controls="pick">Свернуть</button><button id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
 <div class="row" id="move"><button id="prev">← Назад</button><button id="random">Случайная</button><button id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
@@ -349,6 +349,132 @@ const taskSources={
  52:[14,"10–11"],
  53:[14,"6–7"]
 };
+// PDF pages of L. D. Pevzner (Lan, 2013), checked against the 400-page edition.
+const bookMirror="https://www.publ.lib.ru/ARCHIVES/U/%27%27Uchebniki_dlya_vuzov%27%27_%28seriya%29/%cf%e5%e2%e7%ed%e5%f0%20%cb.%c4._%20%cf%f0%e0%ea%f2%e8%ea%f3%ec%20%ef%ee%20%ec%e0%f2%e5%ec%e0%f2%e8%f7%e5%f1%ea%e8%ec%20%ee%f1%ed%ee%e2%e0%ec%20%f2%e5%ee%f0%e8%e8%20%f1%e8%f1%f2%e5%ec.(2013).pdf";
+const bookPages={"1.1":8,"1.2":13,"2.1":42,"2.2":49,"3.1":93,"3.2":100,"3.3":108,"4.1":142,"4.2":152,"4.3":160,"5.2":199,"5.3":206,"7.1":274,"7.2":276,"8.1":302,"8.2":306,"8.3":308,"9.1":334,"9.2":338,"10.1":369};
+const taskBookPages={
+ 1:[277,"7.2"],
+ 2:[277,"7.2"],
+ 3:[105],
+ 4:[101],
+ 5:[171,null,"квадратичные формы"],
+ 6:[171,null,"квадратичные формы"],
+ 7:[303],
+ 8:[303],
+ 9:[306],
+ 10:[306],
+ 11:[335],
+ 12:[335],
+ 13:[335],
+ 14:[336],
+ 15:[336],
+ 16:[8],
+ 17:[17],
+ 18:[42],
+ 19:[50],
+ 20:[51],
+ 21:[51],
+ 22:[94],
+ 23:[108],
+ 24:[275,"7.1"],
+ 25:[142],
+ 26:[152,null,"ортогональность"],
+ 27:[158],
+ 28:[158,"4.2","задание на нормы"],
+ 29:[160],
+ 30:[162],
+ 31:[203],
+ 32:[200],
+ 33:[207],
+ 34:[302,null,"общая модель"],
+ 35:[302,null,"общая модель"],
+ 36:[302,null,"общая модель"],
+ 37:[302,null,"общая модель"],
+ 38:[308],
+ 39:[309],
+ 40:[334],
+ 41:[369],
+ 42:[302,null,"общая модель"],
+ 43:[302,null,"общая модель"],
+ 44:[302,null,"общая модель"],
+ 45:[302,null,"общая модель"],
+ 46:[302,null,"общая модель"],
+ 47:[308,null,"общая модель"],
+ 48:[335],
+ 49:[336],
+ 50:[336],
+ 51:[338,"9.2"],
+ 52:[339,"9.2"],
+ 53:[336]
+};
+let localBookUrl='', localBookStatus='PDF пока не выбран.';
+function bookHref(page){return (localBookUrl||bookMirror)+'#page='+page}
+function bookSource(c){
+ if(!c.book)return '';
+ const [page,section,note]=taskBookPages[Number(c.id.slice(1))]||[bookPages[c.book]];
+ const label='§ '+(section||c.book);
+ return page?' · <a data-mots-book-page="'+page+'" target="_blank" rel="noopener" href="'+bookHref(page)+'">'+label+', с. '+page+'</a>'+(note?' ('+note+')':''):' · '+label;
+}
+function bookDb(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('mots-local-book-v1',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('files');
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+  request.onblocked=()=>reject(new Error('Хранилище занято'));
+ });
+}
+async function bookStorage(action,file){
+ const db=await bookDb();
+ try{
+  return await new Promise((resolve,reject)=>{
+   const tx=db.transaction('files',action==='get'?'readonly':'readwrite'), store=tx.objectStore('files');
+   const request=action==='get'?store.get('practicum'):action==='put'?store.put(file,'practicum'):store.delete('practicum');
+   tx.oncomplete=()=>resolve(request.result);
+   tx.onabort=tx.onerror=()=>reject(tx.error||request.error);
+  });
+ }finally{db.close()}
+}
+function refreshBookLinks(){
+ document.querySelectorAll('[data-mots-book-page]').forEach(a=>a.href=bookHref(a.dataset.motsBookPage));
+ document.querySelectorAll('[data-mots-book-status]').forEach(p=>p.textContent=localBookStatus);
+ document.querySelectorAll('[data-mots-book-download]').forEach(a=>{
+  a.hidden=!localBookUrl;if(localBookUrl)a.href=localBookUrl;else a.removeAttribute('href');
+ });
+ document.querySelectorAll('[data-mots-book-clear]').forEach(b=>b.hidden=!localBookUrl);
+}
+function applyLocalBook(file,status){
+ if(localBookUrl)URL.revokeObjectURL(localBookUrl);
+ localBookUrl=file?URL.createObjectURL(file):'';localBookStatus=status;
+ refreshBookLinks();
+}
+let bookChoiceVersion=0;
+bookStorage('get').then(file=>{
+ if(!bookChoiceVersion&&file instanceof Blob)applyLocalBook(file,'Выбран: '+(file.name||'Практикум')+'. PDF сохранён в этом браузере.');
+}).catch(()=>{});
+document.addEventListener('change',async e=>{
+ const input=e.target.closest('[data-mots-book-input]');if(!input||!input.files.length)return;
+ const file=input.files[0];input.value='';const version=++bookChoiceVersion;
+ if(await file.slice(0,5).text()!=='%PDF-'){
+  localBookStatus='Выберите корректный PDF (Певзнер, 2013).';refreshBookLinks();return;
+ }
+ if(version!==bookChoiceVersion)return;
+ applyLocalBook(file,'Выбран: '+file.name+'. Сохраняем в браузере…');
+ try{
+  await bookStorage('put',file);
+  if(version===bookChoiceVersion){localBookStatus='Выбран: '+file.name+'. PDF сохранён в этом браузере.';refreshBookLinks()}
+ }catch{
+  if(version===bookChoiceVersion){localBookStatus='Выбран: '+file.name+'. PDF доступен до закрытия этой страницы.';refreshBookLinks()}
+ }
+});
+document.addEventListener('click',async e=>{
+ if(!e.target.closest('[data-mots-book-clear]'))return;
+ const version=++bookChoiceVersion;
+ applyLocalBook(null,'PDF пока не выбран.');
+ try{await bookStorage('delete')}catch{
+  if(version===bookChoiceVersion){localBookStatus='Выбор сброшен для этой страницы; не удалось очистить сохранённую копию.';refreshBookLinks()}
+ }
+});
 function source(c){
  const resourceLink=(practice,num,pages='')=>{
   const page=pages&&parseInt(pages,10);
@@ -357,11 +483,11 @@ function source(c){
  const task=c.type==='З'&&taskSources[Number(c.id.slice(1))];
  if(task){
   const [lecture,pages,practice,note]=task;
-  return resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+(c.book?' · § '+c.book:'')+(c.focus?' · Возможная тема':'');
+  return resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus?' · Возможная тема':'');
  }
  const practice=c.type==='З'&&c.n>0;
  const num=Math.abs(c.n);
- return (num?resourceLink(practice,num):'Оптимизация')+(c.book?' · § '+c.book:c.type==='Т'?' · СДО':' · Дополнение')+(c.focus?' · Возможная тема':'');
+ return (num?resourceLink(practice,num):'Оптимизация')+(c.book?bookSource(c):c.type==='Т'?' · СДО':' · Дополнение')+(c.focus?' · Возможная тема':'');
 }
 function math(tex,displayMode){
  if(!window.katex)return '<code>'+esc(tex)+'</code>';
