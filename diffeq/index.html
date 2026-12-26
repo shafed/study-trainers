@@ -819,15 +819,16 @@ $$\mathcal L\{t^nf(t)\}(p)=(-1)^nF^{(n)}(p).$$</div><div class="proof-note-bank"
 </div>
 <div class="proof-idea">
 <ol>
-<li>Структура: прибавить однородное к частному; вычесть частное из любого решения.</li>
+<li>Структура общего решения: по <button type="button" class="equation-ref" data-du-theory-ref="К4" aria-label="Перейти к К4">К4</button>.</li>
 <li>Вронскиан: при $W(t_0)=0$ взять нетривиальную комбинацию с нулевым начальным вектором.</li>
 <li>По единственности комбинация тождественно нулевая, значит, решения зависимы.</li>
 </ol>
 </div>
 <div class="proof-with-notes"><div class="pf">
 <h5>Теорема 5</h5>
-<p>Сумма решений неоднородной и однородной линейных систем есть решение неоднородной системы. Поэтому формула <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button> представляет только решения неоднородной системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button>. Покажем, что эта формула содержит все решения. Пусть $v$ — любое решение системы <button type="button" class="equation-ref" data-equation-ref="2" aria-label="Перейти к формуле (2)">(2)</button>, а $w$ — ее частное решение, входящее в формулу <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button>. Тогда $v-w$ есть решение однородной системы, значит $v-w$ содержится в $u_{\text{общ. одн.}}$. Поэтому $v$ содержится в сумме $w+u_{\text{общ. одн.}}$, стоящей в правой части <button type="button" class="equation-ref" data-equation-ref="12" aria-label="Перейти к формуле (12)">(12)</button>.</p>
+<p>Доказательство уже приведено в <button type="button" class="equation-ref" data-du-theory-ref="К4" aria-label="Перейти к К4">К4</button> (пункт 2: линейная система в матричном виде).</p>
 <h5>Лемма 3</h5>
+<p>Доказательство аналогично <button type="button" class="equation-ref" data-du-theory-ref="К7" aria-label="Перейти к К7">К7</button>, но для векторных решений системы.</p>
 <p>Пусть $W(t_1)=0$. Из алгебры известно, что тогда столбцы детерминанта, то есть векторы $x^1(t_1),\ldots,x^n(t_1)$ линейно зависимы. Значит, существуют такие числа $c_1,\ldots,c_n$, из которых хоть одно не равно нулю, что</p>
 <div class="equation-target" data-equation-target="6" tabindex="-1" role="group" aria-label="Формула (6)"><div class="equation-expression">$$c_1x^1(t_1)+\ldots+c_nx^n(t_1)=0.$$</div><span class="equation-number" aria-hidden="true">(6)</span></div>
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
@@ -2006,6 +2007,7 @@ function wireTheoryAssessment(el,id){
 }
 let curQ=broad.some(q=>q.id===savedPosition.broad)?savedPosition.broad:'Q1';
 function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${details('Ответ',q.answer)}${grading(q.id)}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireTheoryAssessment(el,q.id);}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-du-theory-ref]');if(!b)return;e.preventDefault();jump(b.dataset.duTheoryRef);});
 function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
 function wireStepToggles(el){
   const steps=[...el.querySelectorAll('ol.steps>li')], allBtn=el.querySelector('.reveal.all'), revealed=new Set();
