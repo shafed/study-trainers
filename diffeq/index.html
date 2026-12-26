@@ -483,7 +483,7 @@ y_1^{(n-1)}(t_0)&amp;\ldots&amp;y_n^{(n-1)}(t_0)
 <p>Функции $y$ и $z$ решают одно и то же уравнение и имеют одинаковые начальные данные. По теореме единственности задачи Коши они совпадают на всём интервале:</p>
 $$y\equiv z=c_1y_1+\ldots+c_ny_n.$$
 <p>Другой набор коэффициентов для того же $y$ тоже должен удовлетворять выписанной системе, а у неё только одно решение. Итак, ФСР образует базис пространства решений.</p>
-</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 1: существование и единственность (К3 — единственность)</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section><section data-note="2"><h4>Почему вронскиан не равен нулю</h4><p>Если бы $W(t_0)=0$, у выписанной системы с нулевой правой частью был бы ненулевой набор коэффициентов. Соответствующая линейная комбинация решений имела бы нулевые начальные данные и по единственности совпала бы с нулевым решением. Это противоречит линейной независимости ФСР. См. также лемму 3 Филиппова (§ 9, с. 72) для систем.</p></section></div></div>
+</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 1: существование и единственность (К3 — единственность)</h4><p><button type="button" class="equation-ref" data-du-note-card="К3" aria-label="Открыть карточку К3">Открыть К3</button></p><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section><section data-note="2"><h4>Почему вронскиан не равен нулю</h4><p>Если бы $W(t_0)=0$, у выписанной системы с нулевой правой частью был бы ненулевой набор коэффициентов. Соответствующая линейная комбинация решений имела бы нулевые начальные данные и по единственности совпала бы с нулевым решением. Это противоречит линейной независимости ФСР. См. также лемму 3 Филиппова (§ 9, с. 72) для систем.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Зависимость ⇒ W≡0" id="qk6" data-card-reworked data-star="1" data-name="Линейно зависимые функции имеют W ≡ 0">
@@ -538,9 +538,9 @@ $$\sum_{i=1}^{n}c_i y_i^{(k)}(t_0)=0,\qquad k=0,\ldots,n-1.$$
 $$y(t_0)=y'(t_0)=\cdots=y^{(n-1)}(t_0)=0.$$
 <p><b>3.</b> Нулевая функция решает то же уравнение и имеет те же начальные данные. По <button type="button" class="equation-ref" data-proof-note="2" aria-label="Открыть пояснение: теореме единственности задачи Коши (К3)">теореме единственности задачи Коши (К3)</button> $y\equiv0$ на $(a,b)$. Значит, $\sum_{i=1}^{n}c_i y_i(t)\equiv0$ при не всех нулевых $c_i$, то есть функции линейно зависимы.</p>
 <p><b>4.</b> По <button type="button" class="equation-ref" data-proof-note="3" aria-label="Открыть К6">К6</button> из линейной зависимости функций следует $W(t)\equiv0$.</p>
-</div><div class="proof-note-bank" hidden><section data-note="1"><h4>К4: линейность и суперпозиция</h4><p>Обозначим левую часть уравнения через $L[y]$. Уравнение однородное, поэтому $L[y_i]=0$ для каждого $i$. По линейности оператора</p>
+</div><div class="proof-note-bank" hidden><section data-note="1"><h4>К4: линейность и суперпозиция</h4><p><button type="button" class="equation-ref" data-du-note-card="К4" aria-label="Открыть карточку К4">Открыть К4</button></p><p>Обозначим левую часть уравнения через $L[y]$. Уравнение однородное, поэтому $L[y_i]=0$ для каждого $i$. По линейности оператора</p>
 $$L\!\left[\sum_{i=1}^{n}c_i y_i\right]=\sum_{i=1}^{n}c_i L[y_i]=0.$$
-<p>Значит, $y=\sum_{i=1}^{n}c_i y_i$ решает то же уравнение.</p></section><section data-note="2"><h4>К3: единственность задачи Коши</h4><p>Делим уравнение на $a_0(t)$: коэффициенты остаются непрерывными на $(a,b)$. Два решения линейного уравнения порядка $n$ с одинаковыми значениями функции и её производных до порядка $n-1$ в точке $t_0$ совпадают на всём интервале.</p></section><section data-note="3"><h4>К6: вронскиан линейно зависимых функций</h4><p>Если функции $y_1,\ldots,y_n$ класса $C^{n-1}$ линейно зависимы на $(a,b)$, то их вронскиан тождественно равен нулю: $\forall t\in(a,b):\ W(t)=0$.</p></section></div></div>
+<p>Значит, $y=\sum_{i=1}^{n}c_i y_i$ решает то же уравнение.</p></section><section data-note="2"><h4>К3: единственность задачи Коши</h4><p><button type="button" class="equation-ref" data-du-note-card="К3" aria-label="Открыть карточку К3">Открыть К3</button></p><p>Делим уравнение на $a_0(t)$: коэффициенты остаются непрерывными на $(a,b)$. Два решения линейного уравнения порядка $n$ с одинаковыми значениями функции и её производных до порядка $n-1$ в точке $t_0$ совпадают на всём интервале.</p></section><section data-note="3"><h4>К6: вронскиан линейно зависимых функций</h4><p><button type="button" class="equation-ref" data-du-note-card="К6" aria-label="Открыть карточку К6">Открыть К6</button></p><p>Если функции $y_1,\ldots,y_n$ класса $C^{n-1}$ линейно зависимы на $(a,b)$, то их вронскиан тождественно равен нулю: $\forall t\in(a,b):\ W(t)=0$.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Формула Лиувилля и Остроградского" id="qk8" data-star="1" data-name="Формула Лиувилля и Остроградского">
@@ -640,7 +640,7 @@ r_2\\
 r_3
 \end{vmatrix}
 =a_{22}W.$$
-</section><section data-note="4"><h4>К15: лемма 3 о вронскиане решений системы (аналог К7)</h4>
+</section><section data-note="4"><h4>К15: лемма 3 о вронскиане решений системы (аналог К7)</h4><p><button type="button" class="equation-ref" data-du-note-card="К15" aria-label="Открыть карточку К15">Открыть К15</button> · <button type="button" class="equation-ref" data-du-note-card="К7" aria-label="Открыть карточку К7">Открыть К7</button></p>
 <p>Пусть $W$ — вронскиан $n$ решений одной линейной однородной системы с непрерывными коэффициентами. Если $W(t_0)=0$ в одной точке, то решения линейно зависимы и $W\equiv0$ на всём интервале. Поэтому если $W(t_0)\ne0$, то $W$ нигде не обращается в нуль.</p>
 </section><section data-note="5"><h4>Прямое доказательство при $n=2$</h4>
 <p>Берём два решения уравнения $a_0y''+a_1y'+a_2y=0$. При дифференцировании вронскиана получаем</p>
@@ -745,7 +745,7 @@ $$\mathcal L\{f_a\}(p)=e^{-pa}F(p),\qquad \operatorname{Re}p&gt;s_0.$$</div></di
 <li>Применить формулу для изображения производной: $F=pG$, значит, $G=F/p$.</li>
 </ol>
 </div>
-<div class="proof-with-notes"><ol class="pf"><li>$g'=f$, $g(0)=0$.</li><li>По <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть К10">К10</button>: $F=\mathcal L\{g'\}=pG$. Поэтому $G=F/p$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>К10: преобразование производной</h4><p>$\mathcal L\{g'\}=pG(p)-g(0+)$. Здесь $g(0+)=0$.</p></section></div></div>
+<div class="proof-with-notes"><ol class="pf"><li>$g'=f$, $g(0)=0$.</li><li>По <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть К10">К10</button>: $F=\mathcal L\{g'\}=pG$. Поэтому $G=F/p$.</li></ol><div class="proof-note-bank" hidden><section data-note="1"><h4>К10: преобразование производной</h4><p><button type="button" class="equation-ref" data-du-note-card="К10" aria-label="Открыть карточку К10">Открыть К10</button></p><p>$\mathcal L\{g'\}=pG(p)-g(0+)$. Здесь $g(0+)=0$.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Теорема о свёртке" id="qk13" data-star="1" data-name="Теорема о свёртке">
@@ -836,7 +836,7 @@ $$W(t_1)=\det X(t_1)=\det[x^1(t_1)\;\cdots\;x^n(t_1)]=0.$$
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
 <div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)"><div class="equation-expression">$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t).$$</div><span class="equation-number" aria-hidden="true">(7)</span></div>
 <p>Она является решением системы $x'=A(t)x$. В силу <button type="button" class="equation-ref" data-equation-ref="6" aria-label="Перейти к формуле (6)">(6)</button> $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По <button type="button" class="equation-ref" data-proof-note="3" aria-label="Открыть пояснение: теореме единственности (К3)">теореме единственности (К3)</button> имеем $x(t)=z(t)\equiv0$. Итак, функция <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
-</div><div class="proof-note-bank" hidden><section data-note="2"><h4>К7: вронскиан решений линейного однородного уравнения</h4><p>Из $W(t_0)=0$ получаем нетривиальную линейную комбинацию решений с нулевыми начальными данными. По единственности она тождественно равна нулю, поэтому решения линейно зависимы и $W(t)\equiv0$.</p></section><section data-note="3"><h4>К3: единственность</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
+</div><div class="proof-note-bank" hidden><section data-note="2"><h4>К7: вронскиан решений линейного однородного уравнения</h4><p><button type="button" class="equation-ref" data-du-note-card="К7" aria-label="Открыть карточку К7">Открыть К7</button></p><p>Из $W(t_0)=0$ получаем нетривиальную линейную комбинацию решений с нулевыми начальными данными. По единственности она тождественно равна нулю, поэтому решения линейно зависимы и $W(t)\equiv0$.</p></section><section data-note="3"><h4>К3: единственность</h4><p><button type="button" class="equation-ref" data-du-note-card="К3" aria-label="Открыть карточку К3">Открыть К3</button></p><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Комплексный корень → два решения" id="qk16" data-star="1" data-name="Комплексное собственное значение даёт два вещественных решения">
@@ -892,7 +892,7 @@ $$\frac{dX}{dt}=AX,\qquad X(0)=E.$$
 <p>Решение системы $y'=Ay$ с <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть теорему: К3 — единственность">начальным условием (К3 — единственность)</button> $y(0)=x=(x_1,\ldots,x_n)^{\mathsf T}$ есть</p>
 $$y(t)=e^{tA}x=x_1\psi^1(t)+\ldots+x_n\psi^n(t),$$
 <p>так как $\psi^k(t)$ — решение, у которого $\psi^k(0)$ есть $k$-й столбец единичной матрицы.</p>
-</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 1: существование и единственность (К3 — единственность)</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p><p><b>Свойство 2 (§ 15, К18).</b> Производная матричной экспоненты равна $\frac{d}{dt}e^{tA}=Ae^{tA}$; из её ряда следует $e^{0A}=E$. Поэтому $x(t)=e^{tA}x_0$ удовлетворяет и системе, и условию $x(0)=x_0$. По теореме 1 это решение единственно.</p></section></div></div>
+</div><div class="proof-note-bank" hidden><section data-note="1"><h4>Теорема 1: существование и единственность (К3 — единственность)</h4><p><button type="button" class="equation-ref" data-du-note-card="К3" aria-label="Открыть карточку К3">Открыть К3</button></p><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p><p><b>Свойство 2 (§ 15, К18).</b> Производная матричной экспоненты равна $\frac{d}{dt}e^{tA}=Ae^{tA}$; из её ряда следует $e^{0A}=E$. Поэтому $x(t)=e^{tA}x_0$ удовлетворяет и системе, и условию $x(0)=x_0$. По теореме 1 это решение единственно.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Обратимость e^{At}, сходимость" id="qk18" data-name="Сходимость и обратимость матричной экспоненты" data-math-heading>
@@ -2012,6 +2012,21 @@ function wireTheoryAssessment(el,id){
 }
 let curQ=broad.some(q=>q.id===savedPosition.broad)?savedPosition.broad:'Q1';
 function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${details('Ответ',q.answer)}${grading(q.id)}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireTheoryAssessment(el,q.id);}
+function showDuNoteCard(nav){
+ jump(nav.id,'proof',false);const card=$('prob3'),details=[...card.querySelectorAll('details.u-details')];
+ if(nav.details){details.forEach((d,i)=>d.open=Boolean(nav.details[i]))}
+ else if(details[0])details[0].open=true;
+ requestAnimationFrame(()=>{if(Number.isFinite(nav.top))window.scrollTo({top:nav.top,behavior:'instant'});else{card.scrollIntoView({block:'start',behavior:smooth()});setTimeout(()=>flashDuRef(card.querySelector('h3')||card),220)}});
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-du-note-card]');if(!b)return;e.preventDefault();
+ const id=b.dataset.duNoteCard;if(!TH.some(t=>t.id===id))return;
+ const origin={id:curT,noteCard:true,top:window.scrollY,details:[...$('prob3').querySelectorAll('details.u-details')].map(d=>d.open)};
+ if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';
+ window.history.replaceState({...window.history.state,duProofNav:origin},'');
+ const nav={id,noteCard:true};window.history.pushState({...window.history.state,duProofNav:nav},'');
+ const dialog=b.closest('dialog');if(dialog?.open)dialog.close();showDuNoteCard(nav);
+});
 function showK4MatrixProof(keyboard=false){
  jump('К4','proof',false);
  const card=$('prob3'),target=card.querySelector('[data-du-matrix-proof]');if(!target)return;
@@ -2028,6 +2043,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('popstate',e=>{
  const nav=e.state?.duProofNav;if(!nav){if('scrollRestoration' in window.history)window.history.scrollRestoration='auto';return;}
+ if(nav.noteCard){showDuNoteCard(nav);return;}
  if(nav.id==='К4'&&nav.matrix){showK4MatrixProof();return}
  if(nav.id!=='К15')return;
  jump('К15','proof',false);const card=$('prob3');
