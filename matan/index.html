@@ -124,19 +124,36 @@ function dictate(target,b,status){TrainerShared.dictate(target,b,status)}
 function gradeBox(kind,id,d,used){const k=kf(kind,id,d),a=stats(k);return '<div class="study"><b>'+dl[d]+' · закрепление: '+a.level+'/5</b>' +(readyToCheck.has(k)?'<p class="muted">Самостоятельная попытка зафиксирована.</p>':used?'<p class="muted">Подсказка открывалась.</p>':'')+''+(!used&&!graded.has(k)&&!readyToCheck.has(k)?'<button class="btn" data-ready="'+esc(k)+'">Закончил сам — теперь сверяюсь</button>':'')+'<label><input type="checkbox" class="attest"> Воспроизвёл самостоятельно до сверки</label><div class="controls">'+[["0","Не получилось"],["1","С подсказкой"],["2","Самостоятельно"]].map(([v,l])=>'<button class="btn" data-grade="'+kind+':'+id+':'+d+':'+v+'" '+(graded.has(k)?"disabled":"")+'>'+l+'</button>').join("")+undoGradeHTML(kind,id)+'</div><small class="grade-status" role="status">'+(graded.has(k)?"Попытка сохранена. Открой задание заново для новой попытки.":"")+'</small></div>'}
 function noteBox(kind,id){const entries=Object.entries(study().notes).filter(([,n])=>n&&n.kind===kind&&String(n.id)===String(id)&&!n.deleted).sort((a,b)=>b[1].time-a[1].time).map(([key,n])=>({...n,key}));return '<details class="compact-journal"><summary>Журнал ошибок</summary>'+TrainerShared.journalMarkup(entries,{mode:"matan",scope:kind+":"+id,draft:study().drafts["note:"+kind+":"+id]||""})+'</details>'}
 function proofWithNotes(t){
- const notes=t.notes||[];let cursor=0;
+ const notes=[...(t.notes||[])];let cursor=0;
  const headings=new Set([...t.p.matchAll(/^## (\d+)\./gm)].map(x=>x[1]));
- const linkText=s=>pretty(s).replace(/(?<![\p{L}\d])пункт(?:а|у|е|ом)?\s+(\d+)(?![\d–—-])/giu,(label,num)=>{
+ const pointText=s=>pretty(s).replace(/(?<![\p{L}\d])пункт(?:а|у|е|ом)?\s+(\d+)(?![\d–—-])/giu,(label,num)=>{
   if(!headings.has(num))return label;
   return '<button type="button" class="matan-proof-ref" data-matan-point="'+num+'" aria-label="Перейти к пункту '+num+'">'+label+'</button>';
  });
- const markers=notes.flatMap((note,i)=>[note.at,...(note.alsoAt||[])].map(at=>({at,note,i}))).sort((a,b)=>a.at-b.at);
+ const markers=notes.flatMap((note,i)=>[note.at,...(note.alsoAt||[])].filter(Number.isFinite).map(at=>({at,note,i}))).sort((a,b)=>a.at-b.at);
+ const used=new Set(),refs=[];
+ const ids=n=>Array.isArray(n.body)?n.body:typeof n.body==='number'?[n.body]:[];
+ for(const m of t.p.matchAll(/(?<![\p{L}\d])вопрос(?:а|у|е|ом|ы|ов|ам|ах)?\s+(\d+)(?:[–—-](\d+))?(?!\d)/giu)){
+  const first=+m[1],last=m[2]?+m[2]:first,stop=m.index+m[0].length;
+  if(!T.some(q=>q.n===first)||!T.some(q=>q.n===last))continue;
+  const candidates=notes.map((n,i)=>({n,i})).filter(({n})=>ids(n).includes(first)&&ids(n).includes(last));
+  let chosen=markers.filter(x=>candidates.some(y=>y.i===x.i)&&!used.has(x)).sort((x,y)=>Math.abs(x.at-stop)-Math.abs(y.at-stop))[0];
+  let index;if(chosen){index=chosen.i;used.add(chosen)}else if(candidates.length){index=candidates[0].i}else{index=notes.length;notes.push({title:'Связанные вопросы',body:first===last?first:T.filter(q=>q.n>=first&&q.n<=last).map(q=>q.n)})}
+  refs.push({start:m.index,end:stop,index,label:m[0]});
+ }
+ const linkText=(start,end)=>{
+  let result='',cursor=start;
+  for(const ref of refs.filter(r=>r.start>=start&&r.end<=end)){
+   result+=pointText(t.p.slice(cursor,ref.start))+'<button type="button" class="matan-proof-ref" data-proof-note="'+(ref.index+1)+'" aria-label="Открыть пояснение: '+esc(ref.label)+'">'+esc(ref.label)+'</button>';cursor=ref.end;
+  }
+  return result+pointText(t.p.slice(cursor,end));
+ };
  const paras=chunks(t.p).map(part=>{
   const begin=t.p.indexOf(part,cursor),end=begin+part.length;cursor=end;
   if(part.startsWith("## ")){const num=part.match(/^## (\d+)\./)?.[1];return '<h5'+(num?' data-matan-point-target="'+num+'" tabindex="-1"':'')+'>'+esc(part.slice(3))+'</h5>'}
   let p=begin,html='';
-  for(const {at,note,i} of markers)if(at>begin&&at<=end){html+=linkText(t.p.slice(p,at))+'<sup><button type="button" class="proof-footnote" data-proof-note="'+(i+1)+'" aria-label="'+esc(note.title)+'">'+(i+1)+'</button></sup>';p=at}
-  return '<p class="study-text">'+html+linkText(t.p.slice(p,end))+'</p>';
+  for(const mark of markers){const {at,note,i}=mark;if(used.has(mark)||at<=begin||at>end)continue;html+=linkText(p,at)+'<sup><button type="button" class="proof-footnote" data-proof-note="'+(i+1)+'" aria-label="'+esc(note.title)+'">'+(i+1)+'</button></sup>';p=at}
+  return '<p class="study-text">'+html+linkText(p,end)+'</p>';
  }).join('');
  const text=n=>typeof n.body==='string'?'<p>'+pretty(n.body)+'</p>':(Array.isArray(n.body)?n.body:[n.body]).map(id=>{const a=T.find(q=>q.n===id);return a?'<p><b>№ '+id+'. '+esc(a.t)+'</b></p><p>'+pretty(a.s)+'</p>'+sourceMarkup(a):''}).join('');
  return '<div class="proof-with-notes">'+paras+(notes.length?'<div class="proof-note-bank" hidden>'+notes.map((n,i)=>'<section data-note="'+(i+1)+'"><h4>'+esc(n.title)+'</h4>'+text(n)+'</section>').join('')+'</div>':'')+'</div>';
