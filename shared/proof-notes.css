@@ -3,3 +3,6 @@
 
 html:has(.proof-note-dialog[open]){overflow:hidden;overscroll-behavior:none}
 .proof-note-dialog{overscroll-behavior:contain}
+
+/* Link headings should align with ordinary note text, not button padding. */
+.proof-note-dialog .proof-note-content button:is([data-matan-note-card],[data-du-note-card],[data-du-k4-matrix]){display:inline;box-sizing:border-box;max-width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:start;vertical-align:baseline;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
