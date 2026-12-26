@@ -2018,13 +2018,13 @@ function showK4MatrixProof(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-du-k4-matrix]');if(!b)return;e.preventDefault();
  const details=[...$('prob3').querySelectorAll('details.u-details')].map(d=>d.open);
- if('scrollRestoration' in history)history.scrollRestoration='manual';
- history.replaceState({...history.state,duProofNav:{id:'К15',top:window.scrollY,details}},'');
- history.pushState({...history.state,duProofNav:{id:'К4',matrix:true}},'');
+ if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';
+ window.history.replaceState({...window.history.state,duProofNav:{id:'К15',top:window.scrollY,details}},'');
+ window.history.pushState({...window.history.state,duProofNav:{id:'К4',matrix:true}},'');
  showK4MatrixProof();
 });
 window.addEventListener('popstate',e=>{
- const nav=e.state?.duProofNav;if(!nav){if('scrollRestoration' in history)history.scrollRestoration='auto';return;}
+ const nav=e.state?.duProofNav;if(!nav){if('scrollRestoration' in window.history)window.history.scrollRestoration='auto';return;}
  if(nav.id==='К4'&&nav.matrix){showK4MatrixProof();return}
  if(nav.id!=='К15')return;
  jump('К15','proof',false);const card=$('prob3');
