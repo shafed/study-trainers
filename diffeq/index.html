@@ -2010,7 +2010,7 @@ function wireTheoryAssessment(el,id){
 let curQ=broad.some(q=>q.id===savedPosition.broad)?savedPosition.broad:'Q1';
 function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${details('Ответ',q.answer)}${grading(q.id)}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireTheoryAssessment(el,q.id);}
 function showK4MatrixProof(){
- jump('К4','proof');
+ jump('К4','proof',false);
  const card=$('prob3'),target=card.querySelector('[data-du-matrix-proof]');if(!target)return;
  for(let el=target.parentElement;el&&el!==card;el=el.parentElement){if(el.tagName==='DETAILS')el.open=true}
  requestAnimationFrame(()=>{target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:smooth()});setTimeout(()=>flashDuRef(target.querySelector('[data-du-matrix-label]')||target),220)});
@@ -2018,19 +2018,20 @@ function showK4MatrixProof(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-du-k4-matrix]');if(!b)return;e.preventDefault();
  const details=[...$('prob3').querySelectorAll('details.u-details')].map(d=>d.open);
+ if('scrollRestoration' in history)history.scrollRestoration='manual';
  history.replaceState({...history.state,duProofNav:{id:'К15',top:window.scrollY,details}},'');
  history.pushState({...history.state,duProofNav:{id:'К4',matrix:true}},'');
  showK4MatrixProof();
 });
 window.addEventListener('popstate',e=>{
- const nav=e.state?.duProofNav;if(!nav)return;
+ const nav=e.state?.duProofNav;if(!nav){if('scrollRestoration' in history)history.scrollRestoration='auto';return;}
  if(nav.id==='К4'&&nav.matrix){showK4MatrixProof();return}
  if(nav.id!=='К15')return;
- jump('К15','proof');const card=$('prob3');
+ jump('К15','proof',false);const card=$('prob3');
  [...card.querySelectorAll('details.u-details')].forEach((d,i)=>{d.open=Boolean(nav.details?.[i])});
  requestAnimationFrame(()=>{const link=card.querySelector('[data-du-k4-matrix]');link?.focus({preventScroll:true});window.scrollTo({top:Number(nav.top)||0,behavior:'auto'})});
 });
-function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
+function jump(id,dim,scroll=true){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);if(scroll)$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
 function wireStepToggles(el){
   const steps=[...el.querySelectorAll('ol.steps>li')], allBtn=el.querySelector('.reveal.all'), revealed=new Set();
   const setOpen=(li,open,i,count)=>{
