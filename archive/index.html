@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Архив материалов · Тренажёры</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+main{max-width:1180px;margin:auto;padding:14px 18px 40px}h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:8px 0 10px}h2{font-size:20px;margin:12px 0}h3{font-size:16px;margin:15px 0 6px}
+p{margin:8px 0}a{color:inherit}.panel{background:var(--panel);border:1px solid var(--line);padding:16px;margin:12px 0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+button,.button,input,select{font:inherit;background:var(--panel);color:inherit;min-height:44px;border:1px solid var(--line);padding:8px 12px;max-width:100%}button,.button,select{cursor:pointer}.button{display:inline-flex;align-items:center;text-decoration:none}.subject[aria-current=true]{background:var(--ink);color:var(--inv)}button:hover,.button:hover{border-color:var(--ink)}#search{flex:1 1 200px}#status,.meta{color:var(--soft);font-size:14px}#status[data-error]{color:var(--brick)}
+#fileList article{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere}#fileList article a{flex:none}
+@media(max-width:550px){main{padding:10px}.panel{padding:12px}#fileList article{flex-wrap:wrap}.subject{font-size:14px}}
+</style>
+</head><body>
+<nav class="trainer-nav" data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a id="courseBack" hidden>← К тренажёру</a></nav>
+<main>
+<h1>Архив материалов</h1>
+<p>Лекции, практики, методические материалы и экзаменационные документы по предметам.</p>
+<p id="status" role="status" aria-live="polite">Загружаем каталог…</p>
+<section class="panel" id="catalog" hidden aria-label="Каталог материалов">
+ <div class="row" id="subjects" aria-label="Предметы"></div>
+ <div class="row"><input type="search" id="search" placeholder="Найти лекцию, практику, файл…" aria-label="Поиск материалов"><select id="category" aria-label="Категория"><option value="">Все категории</option></select></div>
+ <div class="row"><span id="matchStatus" class="meta"></span><button id="resetSource" hidden>Показать весь предмет</button></div>
+ <div id="fileList"></div>
+</section>
+</main>
+<script src="../shared/source-archive.js?v=1"></script><script src="archive.js?v=1"></script>
+</body></html>

@@ -112,5 +112,10 @@ function mountJournal(host,scope){
  if(state){const entries=list(state);el.querySelector(".u-note-list").innerHTML=journalEntries(entries);el.querySelector("h4").textContent="Журнал ошибок · "+entries.filter(n=>!n.closed).length+" открытых";status.textContent="Сохранено в браузере."}
  });
 }
+// Load course-source routing independently of the progress system.
+const archivedSources=document.createElement("script");
+archivedSources.src=new URL("source-archive.js?v=1",document.currentScript.src).href;
+archivedSources.onload=()=>window.StudyArchive?.mountTrainer();
+document.head.append(archivedSources);
 window.TrainerShared=Object.freeze({dictate,journalMarkup,journalEntries,mountJournal,intervals:INTERVALS,uid,esc});
 })();
