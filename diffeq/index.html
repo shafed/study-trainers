@@ -169,7 +169,7 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(3){grid-column:3}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(4){grid-column:4}
 }
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"><script src="../shared/trainer-view.js?v=1"></script></head>
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"><script src="../shared/trainer-view.js?v=1"></script><style>.trainer-ref-highlight{background-color:color-mix(in srgb,var(--brick) 20%,transparent);transition:background-color .45s ease;border-radius:4px}</style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -1827,6 +1827,7 @@ const grid=()=>{
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
 
+const duRefTimers=new WeakMap();function flashDuRef(el){if(!el)return;clearTimeout(duRefTimers.get(el));el.classList.add("trainer-ref-highlight");duRefTimers.set(el,setTimeout(()=>el.classList.remove("trainer-ref-highlight"),2400));}
 document.addEventListener('click',e=>{
  const ref=e.target.closest('button[data-equation-ref]');
  if(!ref)return;
@@ -1838,6 +1839,7 @@ document.addEventListener('click',e=>{
  for(let el=target.parentElement;el&&el!==scope;el=el.parentElement){
   if(el.tagName==='DETAILS')el.open=true;
  }
+ flashDuRef(target);
  target.focus({preventScroll:true});
  target.scrollIntoView({block:'center',behavior:smooth()});
 });
@@ -2007,7 +2009,7 @@ function wireTheoryAssessment(el,id){
 }
 let curQ=broad.some(q=>q.id===savedPosition.broad)?savedPosition.broad:'Q1';
 function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${details('Ответ',q.answer)}${grading(q.id)}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireTheoryAssessment(el,q.id);}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-du-theory-ref]');if(!b)return;e.preventDefault();jump(b.dataset.duTheoryRef);});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-du-theory-ref]');if(!b)return;e.preventDefault();jump(b.dataset.duTheoryRef);flashDuRef(document.querySelector('#prob3 h3,#prob3 h4')||document.getElementById('prob3'));});
 function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
 function wireStepToggles(el){
   const steps=[...el.querySelectorAll('ol.steps>li')], allBtn=el.querySelector('.reveal.all'), revealed=new Set();
