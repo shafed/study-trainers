@@ -172,7 +172,7 @@ function proofWithNotes(t){
   for(const mark of markers){const {at,note,i}=mark;if(used.has(mark)||at<=begin||at>end)continue;html+=linkText(p,at)+'<sup><button type="button" class="proof-footnote" data-proof-note="'+(i+1)+'" aria-label="'+esc(note.title)+'">'+(i+1)+'</button></sup>';p=at}
   return '<p class="study-text">'+html+linkText(p,end)+'</p>';
  }).join('');
- const text=n=>typeof n.body==='string'?'<p>'+pretty(n.body)+'</p>':(Array.isArray(n.body)?n.body:[n.body]).map(id=>{const a=T.find(q=>q.n===id);return a?'<p><b>'+theoryCode(id)+'. '+esc(a.t)+'</b></p><p>'+pretty(a.s)+'</p>'+sourceMarkup(a):''}).join('');
+ const text=n=>typeof n.body==='string'?'<p>'+pretty(n.body)+'</p>':(Array.isArray(n.body)?n.body:[n.body]).map(id=>{const a=T.find(q=>q.n===id);return a?'<p><b><button type="button" class="matan-proof-ref" data-matan-note-card="'+id+'" aria-label="Открыть карточку '+theoryCode(id)+'">'+theoryCode(id)+'. '+esc(a.t)+'</button></b></p><p>'+pretty(a.s)+'</p>'+sourceMarkup(a):''}).join('');
  return '<div class="proof-with-notes">'+paras+(notes.length?'<div class="proof-note-bank" hidden>'+notes.map((n,i)=>'<section data-note="'+(i+1)+'"><h4>'+esc(n.title)+'</h4>'+text(n)+'</section>').join('')+'</div>':'')+'</div>';
 }
 function sourceMarkup(t){
@@ -444,7 +444,24 @@ document.addEventListener('change',async e=>{if(e.target.id==='thfilter')renderT
 document.addEventListener("input",e=>{const x=e.target;if(x.dataset.draft){study().drafts[x.dataset.draft]=x.value;save()}if(x.dataset.noteDraft){study().drafts["note:"+x.dataset.noteDraft]=x.value;save()}});
 document.addEventListener("change",e=>{if(e.target.id==="reviewdate"||e.target.id==="reviewminutes"){study().settings={date:$("reviewdate").value||"2027-01-13",minutes:Math.max(5,Math.min(240,+$("reviewminutes").value||30))};save();renderReview()}});
 const refTimers=new WeakMap();function flashTrainerRef(el){if(!el)return;clearTimeout(refTimers.get(el));el.classList.add("trainer-ref-highlight");refTimers.set(el,setTimeout(()=>el.classList.remove("trainer-ref-highlight"),850));}
+function showMatanNoteCard(nav){
+ if(active!=='theory')showTab("theory");
+ openTh(nav.id,false);const card=$('thcard'),details=[...card.querySelectorAll('details.study')];
+ if(nav.details){details.forEach((el,i)=>el.open=Boolean(nav.details[i]))}
+ else{const form=details.find(el=>el.querySelector('summary')?.textContent.startsWith("Формулировка"));if(form)form.open=true}
+ requestAnimationFrame(()=>{if(Number.isFinite(nav.top))window.scrollTo({top:nav.top,behavior:'instant'});else{card.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>flashTrainerRef(card.querySelector('h3')||card),220)}});
+}
+window.addEventListener('popstate',e=>{const nav=e.state?.matanNoteNav;if(nav){showMatanNoteCard(nav)}else if('scrollRestoration' in window.history){window.history.scrollRestoration='auto'}});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.matanNoteCard){
+ const id=Number(d.matanNoteCard);if(!T.some(t=>t.n===id))return;
+ const origin={id:tn,top:window.scrollY,details:[...$('thcard').querySelectorAll('details.study')].map(el=>el.open)};
+ if('scrollRestoration' in window.history)window.history.scrollRestoration='manual';
+ window.history.replaceState({...window.history.state,matanNoteNav:origin},'');
+ const nav={id};window.history.pushState({...window.history.state,matanNoteNav:nav},'');
+ const dialog=b.closest('dialog');if(dialog?.open)dialog.close();showMatanNoteCard(nav);return;
+}
+
 if(d.matanPoint){
  const scope=b.closest('.proof-with-notes'),target=scope?.querySelector('[data-matan-point-target="'+d.matanPoint+'"]');
  if(!target)return;for(let el=target.parentElement;el&&el!==$('thcard');el=el.parentElement){if(el.tagName==='DETAILS')el.open=true}
