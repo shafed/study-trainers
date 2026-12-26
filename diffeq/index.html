@@ -169,7 +169,7 @@ html:not([data-compact-picker]) .compact-picker>summary{display:none}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(3){grid-column:3}
  html:not([data-compact-picker]) body #tgrid:not(.th-results)> .trainer-topic:nth-child(4){grid-column:4}
 }
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"><script src="../shared/trainer-view.js?v=1"></script><style>.trainer-ref-highlight{background-color:color-mix(in srgb,var(--brick) 20%,transparent);transition:background-color .45s ease;border-radius:4px}</style></head>
+</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=3"><script src="../shared/trainer-view.js?v=1"></script><style>.trainer-ref-highlight{background-color:color-mix(in srgb,var(--ink) 10%,transparent);transition:background-color .15s ease;border-radius:3px}</style></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
 <h1>ДУ: тренажёр к экзамену</h1>
@@ -389,7 +389,7 @@ $$L[y_{\text{ч}}+u]=L[y_{\text{ч}}]+L[u]=f(t)+0=f(t).$$
 <p><b>Формула даёт все решения.</b> Возьмём произвольное решение $v$ неоднородного уравнения и положим $u=v-y_{\text{ч}}$. Тогда</p>
 $$L[u]=L[v]-L[y_{\text{ч}}]=f(t)-f(t)=0.$$
 <p>Значит, $u$ решает однородное уравнение и $v=y_{\text{ч}}+u$. Итак, любая сумма такого вида является решением и любое решение имеет этот вид.</p>
-<h5 data-du-matrix-proof tabindex="-1">2. Линейная система в матричном виде: почленное сложение и вычитание</h5>
+<h5 data-du-matrix-proof tabindex="-1"><span data-du-matrix-label>2. Линейная система в матричном виде: почленное сложение и вычитание</span></h5>
 <p>Рассмотрим на одном интервале неоднородную систему $\dot x=A(t)x+f(t)$ и соответствующую однородную систему $\dot u=A(t)u$, где $x,u,f(t)$ — столбцы из $n$ компонент, а $A(t)$ — матрица $n\times n$. Зафиксируем частное решение $\varphi$: $\dot\varphi=A(t)\varphi+f(t)$.</p>
 <p><b>Формула даёт только решения.</b> Для любого решения $u$ однородной системы положим $x=\varphi+u$. Тогда</p>
 $$\begin{aligned}
@@ -1827,7 +1827,7 @@ const grid=()=>{
   document.getElementById('tally').textContent=`${k} из ${TH.length} отмечено (включая старые отметки)`+(r?` · ${r} повторить`:'');
 };
 
-const duRefTimers=new WeakMap();function flashDuRef(el){if(!el)return;clearTimeout(duRefTimers.get(el));el.classList.add("trainer-ref-highlight");duRefTimers.set(el,setTimeout(()=>el.classList.remove("trainer-ref-highlight"),2400));}
+const duRefTimers=new WeakMap();function flashDuRef(el){if(!el)return;clearTimeout(duRefTimers.get(el));el.classList.add("trainer-ref-highlight");duRefTimers.set(el,setTimeout(()=>el.classList.remove("trainer-ref-highlight"),850));}
 document.addEventListener('click',e=>{
  const ref=e.target.closest('button[data-equation-ref]');
  if(!ref)return;
@@ -2013,7 +2013,7 @@ function showK4MatrixProof(){
  jump('К4','proof');
  const card=$('prob3'),target=card.querySelector('[data-du-matrix-proof]');if(!target)return;
  for(let el=target.parentElement;el&&el!==card;el=el.parentElement){if(el.tagName==='DETAILS')el.open=true}
- requestAnimationFrame(()=>{target.focus({preventScroll:true});flashDuRef(target);target.scrollIntoView({block:'center',behavior:smooth()})});
+ requestAnimationFrame(()=>{target.focus({preventScroll:true});target.scrollIntoView({block:'center',behavior:smooth()});setTimeout(()=>flashDuRef(target.querySelector('[data-du-matrix-label]')||target),220)});
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-du-k4-matrix]');if(!b)return;e.preventDefault();
