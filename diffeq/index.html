@@ -389,7 +389,7 @@ $$L[y_{\text{ч}}+u]=L[y_{\text{ч}}]+L[u]=f(t)+0=f(t).$$
 <p><b>Формула даёт все решения.</b> Возьмём произвольное решение $v$ неоднородного уравнения и положим $u=v-y_{\text{ч}}$. Тогда</p>
 $$L[u]=L[v]-L[y_{\text{ч}}]=f(t)-f(t)=0.$$
 <p>Значит, $u$ решает однородное уравнение и $v=y_{\text{ч}}+u$. Итак, любая сумма такого вида является решением и любое решение имеет этот вид.</p>
-<h5>2. Линейная система в матричном виде: почленное сложение и вычитание</h5>
+<h5 data-du-matrix-proof tabindex="-1">2. Линейная система в матричном виде: почленное сложение и вычитание</h5>
 <p>Рассмотрим на одном интервале неоднородную систему $\dot x=A(t)x+f(t)$ и соответствующую однородную систему $\dot u=A(t)u$, где $x,u,f(t)$ — столбцы из $n$ компонент, а $A(t)$ — матрица $n\times n$. Зафиксируем частное решение $\varphi$: $\dot\varphi=A(t)\varphi+f(t)$.</p>
 <p><b>Формула даёт только решения.</b> Для любого решения $u$ однородной системы положим $x=\varphi+u$. Тогда</p>
 $$\begin{aligned}
@@ -826,7 +826,7 @@ $$\mathcal L\{t^nf(t)\}(p)=(-1)^nF^{(n)}(p).$$</div><div class="proof-note-bank"
 </div>
 <div class="proof-with-notes"><div class="pf">
 <h5>Теорема 5</h5>
-<p>Доказательство уже приведено в <button type="button" class="equation-ref" data-proof-note="1" aria-label="Открыть К4">К4</button> (пункт 2: линейная система в матричном виде).</p>
+<p>Доказательство уже приведено в <button type="button" class="equation-ref" data-du-k4-matrix aria-label="Перейти к доказательству К4 для системы">К4 (матричный способ)</button>.</p>
 <h5>Лемма 3</h5>
 <p>Доказательство аналогично <button type="button" class="equation-ref" data-proof-note="2" aria-label="Открыть К7">К7</button>, но для векторных решений системы.</p>
 <p>Пусть $W(t_1)=0$. Из алгебры известно, что тогда столбцы детерминанта, то есть векторы $x^1(t_1),\ldots,x^n(t_1)$ линейно зависимы. Значит, существуют такие числа $c_1,\ldots,c_n$, из которых хоть одно не равно нулю, что</p>
@@ -834,7 +834,7 @@ $$\mathcal L\{t^nf(t)\}(p)=(-1)^nF^{(n)}(p).$$</div><div class="proof-note-bank"
 <p>С этими $c_1,\ldots,c_n$ рассмотрим вектор-функцию</p>
 <div class="equation-target" data-equation-target="7" tabindex="-1" role="group" aria-label="Формула (7)"><div class="equation-expression">$$x(t)=c_1x^1(t)+\ldots+c_nx^n(t).$$</div><span class="equation-number" aria-hidden="true">(7)</span></div>
 <p>Она является решением системы $x'=A(t)x$. В силу <button type="button" class="equation-ref" data-equation-ref="6" aria-label="Перейти к формуле (6)">(6)</button> $x(t_1)=0$. Функция $z(t)\equiv0$ удовлетворяет той же системе и начальному условию $z(t_1)=0$. По <button type="button" class="equation-ref" data-proof-note="3" aria-label="Открыть пояснение: теореме единственности (К3)">теореме единственности (К3)</button> имеем $x(t)=z(t)\equiv0$. Итак, функция <button type="button" class="equation-ref" data-equation-ref="7" aria-label="Перейти к формуле (7)">(7)</button> всюду равна нулю, и решения $x^1(t),\ldots,x^n(t)$ линейно зависимы.</p>
-</div><div class="proof-note-bank" hidden><section data-note="1"><h4>К4: структура общего решения линейной неоднородной системы</h4><p>Если $\varphi'=A(t)\varphi+f(t)$ и $u'=A(t)u$, то $(\varphi+u)'=A(t)(\varphi+u)+f(t)$. Обратно, для любого решения $v$ неоднородной системы разность $u=v-\varphi$ удовлетворяет $u'=A(t)u$. Следовательно, $x_{\text{общ. неодн.}}=\varphi+u_{\text{общ. одн.}}$.</p></section><section data-note="2"><h4>К7: вронскиан решений линейного однородного уравнения</h4><p>Из $W(t_0)=0$ получаем нетривиальную линейную комбинацию решений с нулевыми начальными данными. По единственности она тождественно равна нулю, поэтому решения линейно зависимы и $W(t)\equiv0$.</p></section><section data-note="3"><h4>К3: единственность</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
+</div><div class="proof-note-bank" hidden><section data-note="2"><h4>К7: вронскиан решений линейного однородного уравнения</h4><p>Из $W(t_0)=0$ получаем нетривиальную линейную комбинацию решений с нулевыми начальными данными. По единственности она тождественно равна нулю, поэтому решения линейно зависимы и $W(t)\equiv0$.</p></section><section data-note="3"><h4>К3: единственность</h4><p><b>Теорема 1 (§ 9, с. 69).</b> Для линейной системы с непрерывными коэффициентами каждое начальное условие задаёт единственное решение на всём рассматриваемом интервале. Поэтому совпадение двух решений в одной точке влечёт их совпадение на интервале.</p></section></div></div>
 </details>
 <div class="rate"><button data-s="know">Знаю</button><button data-s="rep">Повторить</button><a class="tomap" href="#groups">к карте</a></div>
 </article><article class="q" data-b="K" data-src="lec" data-t="Комплексный корень → два решения" id="qk16" data-star="1" data-name="Комплексное собственное значение даёт два вещественных решения">
@@ -2009,6 +2009,13 @@ function wireTheoryAssessment(el,id){
 }
 let curQ=broad.some(q=>q.id===savedPosition.broad)?savedPosition.broad:'Q1';
 function showBroad(){const q=broad.find(x=>x.id===curQ)||broad[0],el=$('broadCard');$('broadSelect').value=q.id;el.innerHTML=`<div class="ph"><h3>${q.id}. ${q.title}</h3><span>${q.tags}</span></div><div class="enhance u-work"><p>Старая отметка: ${esc(read('du-theory-v1',{})[q.id.slice(1)]||'нет')} (не считается новым освоением).</p>${details('Ответ',q.answer)}${grading(q.id)}</div>${noteMarkup(q.id)}`;math(el);wireNotes(el,q.id);wireTheoryAssessment(el,q.id);}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-du-k4-matrix]');if(!b)return;e.preventDefault();
+ jump('К4','proof');
+ const card=$('prob3'),target=card.querySelector('[data-du-matrix-proof]');if(!target)return;
+ for(let el=target.parentElement;el&&el!==card;el=el.parentElement){if(el.tagName==='DETAILS')el.open=true}
+ requestAnimationFrame(()=>{target.focus({preventScroll:true});flashDuRef(target);target.scrollIntoView({block:'center',behavior:smooth()})});
+});
 function jump(id,dim){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);all();select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
 function wireStepToggles(el){
   const steps=[...el.querySelectorAll('ol.steps>li')], allBtn=el.querySelector('.reveal.all'), revealed=new Set();
