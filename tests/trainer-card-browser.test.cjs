@@ -210,6 +210,15 @@ const server=http.createServer((req,res)=>{
     await go('mots/?ticket=Z'+n);
     await checkFrequencyPlot(p.locator('#paper article').first(),n,'variant');
   }
+  await go('mots/?ticket=T%3AD11');const phaseCard=p.locator('#paper article').first(),phaseMaterial=fold(phaseCard,'material');await open(phaseMaterial);
+  const phaseNote=phaseMaterial.locator('.mots-math-note-phase .proof-footnote');assert.equal(await phaseNote.innerText(),'1');
+  const phaseFormula=phaseMaterial.locator('.mots-math-note-phase .katex-display');
+  assert.ok(await phaseFormula.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'phase formula must fit, including mobile');
+  assert.ok((await phaseFormula.locator('annotation[encoding="application/x-tex"]').allTextContents()).some(x=>x.includes('\\arg W(j\\omega)')),'phase argument visible');
+  await phaseNote.click();const phaseDialog=p.locator('.proof-note-dialog[open]');assert.ok(await phaseDialog.isVisible());
+  assert.ok((await phaseDialog.locator('annotation[encoding="application/x-tex"]').allTextContents()).some(x=>x.includes('begin{cases}')&&x.includes('mathrm{IV}')));
+  assert.equal(await phaseDialog.locator('.katex-error').count(),0);
+  await shot(phaseDialog,'mots-d11-phase-note');await phaseDialog.locator('.proof-note-close').click();assert.equal(await p.locator('.proof-note-dialog[open]').count(),0);
   await go('mots/?ticket=Z48');await unifiedVariant('mots');await compact(p.locator('#paper article').first(),'mots-variant');
   assert.match(await fold(p.locator('#paper article').first(),'answer').locator('.trainer-fold-body').textContent(),/глобальным минимумом/);
   await go('mots/?ticket=Z52');const lpCard=p.locator('#paper article').first(),lpPlot=lpCard.locator('.trainer-linear-plot');assert.equal(await lpPlot.isVisible(),false);await open(fold(lpCard,'solution'));assert.equal(await lpPlot.isVisible(),true);assert.match(await lpPlot.getAttribute('aria-label'),/\(3; 1\).*11/);
