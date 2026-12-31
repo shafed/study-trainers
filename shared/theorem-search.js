@@ -15,7 +15,11 @@ function build(items,fields){
 function mount({input,status,target,items,fields,redraw}){
  let find;const active=()=>Boolean(norm(input.value));
  const filter=(bank=items)=>active()?(find ||= build(items,fields))(input.value,bank):bank;
- input.addEventListener('input',()=>{const fold=target.closest('details');if(fold)fold.open=true;redraw()});
+ input.addEventListener('input',()=>{
+  const fold=target.closest('details'),body=target.closest('.picker-body');if(fold)fold.open=true;redraw();
+  // The best match comes first, so the list starts from the top. A field inside the list keeps its place.
+  target.scrollTop=0;if(body&&!body.contains(input))body.scrollTop=0;
+ });
  input.addEventListener('keydown',event=>{
   if(event.isComposing)return;
   if(event.key==='Escape'){event.preventDefault();input.value='';redraw();}

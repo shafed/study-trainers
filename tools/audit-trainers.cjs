@@ -404,7 +404,7 @@ function checkStylesheetLayering() {
 }
 
 function checkTrainerParity() {
-  const canonical = ['theme.css', 'escape.js', 'storage.js', 'dom.js', 'labels.js', 'trainer-shell.js', 'trainer-card.js', 'trainer-assessment.js', 'trainer-journal.js', 'trainer-clipboard.js', 'trainer-variants.js', 'trainer-session.js', 'trainer-grade-store.js', 'study.js', 'sync.js'];
+  const canonical = ['theme.css', 'escape.js', 'storage.js', 'dom.js', 'labels.js', 'trainer-shell.js', 'trainer-picker.js', 'trainer-card.js', 'trainer-assessment.js', 'trainer-journal.js', 'trainer-clipboard.js', 'trainer-variants.js', 'trainer-session.js', 'trainer-grade-store.js', 'study.js', 'sync.js'];
   const roles=Object.fromEntries((POLICY.pageRoles||[]).map(role=>[role.subject,role]));
   for (const subject of SUBJECTS) {
     const page = `${subject}/index.html`;

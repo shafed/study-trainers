@@ -38,10 +38,6 @@ select:focus-visible{outline:2px solid var(--brick);outline-offset:3px}
 .res b{margin-right:auto}
 .btn[aria-pressed=true][data-val=ok]{background:var(--ink);color:var(--inv)}
 .btn[aria-pressed=true][data-val=bad]{background:var(--brick);color:white}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.gbox{border:1px solid var(--line);padding:12px;background:var(--panel)}
-.gbox .grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
-.gbox h3{margin:0 0 5px;font-size:17px}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .katex{font-size:1.06em}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft)}

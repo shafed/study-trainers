@@ -82,7 +82,7 @@ test('оценки, навигация и раскрытия берут подп
 test('модули инициализируются как обычные скрипты без require',()=>{
   const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
   const root={},context=vm.createContext({window:root});
-  for(const name of ['escape','storage','dom','labels','trainer-assessment','trainer-card','trainer-clipboard','trainer-journal','trainer-shell','trainer-variants']){
+  for(const name of ['escape','storage','dom','labels','trainer-assessment','trainer-card','trainer-clipboard','trainer-journal','trainer-shell','trainer-picker','trainer-variants']){
     vm.runInContext(fs.readFileSync(path.join(__dirname,'../shared',name+'.js'),'utf8'),context,{filename:name+'.js'});
   }
   assert.equal(root.TrainerCard.labels,root.TrainerLabels.folds);

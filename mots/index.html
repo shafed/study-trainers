@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>МОТС · Тренажёр к экзамену</title>
 <link rel="stylesheet" href="../shared/theme.css">
-<link rel="stylesheet" href="../shared/math-layout.css?v=2">
+<link rel="stylesheet" href="../shared/math-layout.css?v=3">
 <link rel="stylesheet" href="../shared/vendor/katex-0.16.9/katex.min.css">
 <style>
 main,.trainer-nav{max-width:none;margin:auto;padding:12px 18px}
@@ -37,46 +37,10 @@ article .katex-display>.katex{width:max-content;margin:auto;text-align:left}
 article .katex{font-size:1.12em}
 article code{white-space:pre-wrap;display:block}
 @media(max-width:550px){article .katex{font-size:1em}.work.result{padding:12px 8px}}
-#layout.empty aside{display:none}
-#browse[hidden],#pick[hidden]{display:none}
-#browser:not(.compact-view) #pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start;gap:8px;border:0;background:transparent;overflow:visible;max-height:none}
-#browser:not(.compact-view) #pick[hidden]{display:none}
-.topic-overview{padding:9px 10px 10px;border:1px solid var(--line);background:var(--panel)}
-.topic-overview.active{border-color:var(--soft)}
-.topic-overview h3{display:flex;justify-content:space-between;align-items:baseline;gap:5px;margin:0 0 7px;font-size:14px;line-height:1.3}
-.topic-overview h3 small{white-space:nowrap;color:var(--soft);font-size:11px;font-weight:400}
-.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(45px,1fr));gap:4px}
-.choice.overview-tile{min-height:44px;grid-template-columns:1fr;justify-items:center;gap:0;padding:4px 2px;border:1px solid var(--line);background-color:var(--panel);text-align:center;line-height:1.15}
-.choice.overview-tile:hover{border-color:var(--ink)}
-.choice.overview-tile b{font-size:13px;font-weight:700;color:inherit}
-.choice.overview-tile i,.choice.overview-tile strong{font-size:11px;line-height:1}
-.choice.overview-tile[aria-current=true]{background:var(--selection-bg);box-shadow:inset 0 0 0 1px var(--ink)}
-#browse{scroll-margin:10px}#layout article{margin-top:0}
-#browser{margin-bottom:10px}
-#pick{max-height:52dvh;overflow-y:auto;scrollbar-width:thin;background:var(--panel);border:1px solid var(--line);border-top:0;overscroll-behavior:contain}
-.topic+.topic{border-top:1px solid var(--line)}
-.topic summary,#browse{display:flex;align-items:center;text-align:left;gap:8px;list-style:none;padding:11px 12px;font-size:15px;line-height:1.35;min-height:46px}
-.topic summary::-webkit-details-marker{display:none}
-.topic summary:before,#browse:after{content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px}
-.topic[open] summary:before,#browse[aria-expanded=true]:after{transform:rotate(45deg)}
-.topic summary small{margin-left:auto;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
-.topic.active summary{background:var(--tint)}
-.topic summary:focus-visible,.choice:focus-visible{outline:2px solid var(--brick);outline-offset:-2px}
-.choice{display:grid;width:100%;grid-template-columns:37px 1fr 18px;gap:6px;align-items:center;border:0;border-top:1px solid var(--line);padding:9px 10px;text-align:left;font-size:14px;line-height:1.35}
-.choice b,.choice i{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
-.choice strong,#legend strong{color:var(--brick)}
-.choice i{font-style:normal;text-align:center;font-size:17px}
-.choice:hover{background:var(--tint)}
-.choice[aria-current=true]{box-shadow:inset 4px 0 var(--ink);background:var(--selection-bg);color:var(--selection-ink);font-weight:600}
-.choice[aria-current=true] b{color:inherit}
-[data-mark="1"]{--status:var(--brick)}
-[data-mark="2"]{--status:light-dark(#885907,#f6c575)}
-[data-mark="3"]{--status:light-dark(#176346,#8fd8b6)}
-.choice[data-mark]:not([data-mark="0"]) i,#legend b{color:var(--status);font-weight:700}
-.choice:not([data-mark="0"]):not([aria-current=true]){background:color-mix(in srgb,var(--status) 8%,var(--panel))}
-#legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px;font-size:13px;color:var(--soft);margin:0 0 10px}
-#browse{display:flex;justify-content:space-between;width:100%;font-weight:600}
-@media(max-width:800px){#group{width:100%}#legend{gap:2px 10px}}
+#layout.empty>:is(.trainer-overview-bar,.compact-picker){display:none}
+#layout article{margin-top:0}
+#legend strong,html body #pick button small{color:var(--brick)}
+@media(max-width:800px){#group{width:100%}}
 #legend .proof-footnote{min-height:0;padding:0 3px;line-height:inherit;vertical-align:baseline;color:inherit;font-weight:400;text-decoration:none}#legend .proof-footnote .footnote-label{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}#legend .proof-footnote:focus{outline:none}#legend .proof-footnote:hover .footnote-label,#legend .proof-footnote:focus-visible .footnote-label{text-decoration-thickness:2px}
 .undo-grade{font-size:13px;padding:5px 8px}
 .task-copy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
@@ -89,7 +53,7 @@ article code{white-space:pre-wrap;display:block}
 .optimization-steps{margin:8px 0 12px;padding-inline-start:24px}
 .optimization-steps li{padding-left:3px;margin:0 0 9px}
 .optimization-steps li p{margin:0;line-height:1.55}
-</style><link rel="stylesheet" href="../shared/proof-notes.css?v=9"><link rel="stylesheet" href="../shared/trainer-overview.css?v=5"><link rel="stylesheet" href="../shared/trainer-variants.css?v=6"><script src="../shared/trainer-view.js?v=5"></script><script src="../shared/editor-links.js?v=1"></script><link rel="stylesheet" href="../shared/trainer-card.css?v=6"><script src="../shared/trainer-card.js?v=5"></script><link rel="stylesheet" href="../shared/trainer-assessment.css?v=4"><script src="../shared/trainer-assessment.js?v=6"></script><link rel="stylesheet" href="../shared/trainer-shell.css?v=1"><link rel="stylesheet" href="../shared/trainer-journal.css?v=2"><link rel="stylesheet" href="../shared/trainer-clipboard.css?v=1"><script src="../shared/trainer-clipboard.js?v=2"></script></head>
+</style><link rel="stylesheet" href="../shared/proof-notes.css?v=9"><link rel="stylesheet" href="../shared/trainer-picker.css?v=3"><link rel="stylesheet" href="../shared/trainer-overview.css?v=5"><link rel="stylesheet" href="../shared/trainer-variants.css?v=6"><script src="../shared/trainer-view.js?v=5"></script><script src="../shared/editor-links.js?v=2"></script><link rel="stylesheet" href="../shared/trainer-card.css?v=6"><script src="../shared/trainer-card.js?v=5"></script><link rel="stylesheet" href="../shared/trainer-assessment.css?v=4"><script src="../shared/trainer-assessment.js?v=6"></script><link rel="stylesheet" href="../shared/trainer-shell.css?v=1"><link rel="stylesheet" href="../shared/trainer-journal.css?v=2"><link rel="stylesheet" href="../shared/trainer-clipboard.css?v=1"><script src="../shared/trainer-clipboard.js?v=2"></script></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
 <div id="stats" aria-live="polite"></div><progress max="115" value="0" aria-label="Самостоятельно"></progress>
@@ -97,10 +61,10 @@ article code{white-space:pre-wrap;display:block}
 <section id="study">
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
-<div id="legend" class="proof-with-notes"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С подсказкой</span><span data-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ — параграф в практикуме Л. Д. Певзнера «Практикум по математическим основам теории систем» (Лань, 2013, 400 с.). Ссылки открывают нужную страницу сохранённой копии PDF.</p><p><a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" target="_blank" rel="noopener">Открыть практикум (PDF)</a> · <a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" download="Практикум Певзнера (2013).pdf">Скачать практикум (PDF)</a>.</p></div></div></div>
-<div id="layout"><aside id="browser"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="compact-view" aria-pressed="false" aria-controls="pick">Свернуть</button><button type="button" id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div>
+<div id="legend" class="trainer-progress-key proof-with-notes"><span data-progress-mark="3"><b>✓</b> Самостоятельно</span><span data-progress-mark="2"><b>◐</b> С подсказкой</span><span data-progress-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ — параграф в практикуме Л. Д. Певзнера «Практикум по математическим основам теории систем» (Лань, 2013, 400 с.). Ссылки открывают нужную страницу сохранённой копии PDF.</p><p><a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" target="_blank" rel="noopener">Открыть практикум (PDF)</a> · <a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" download="Практикум Певзнера (2013).pdf">Скачать практикум (PDF)</a>.</p></div></div></div>
+<div id="layout"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" data-study-overview-toggle aria-pressed="false" aria-controls="card-picker">Свернуть</button></div><details id="card-picker" class="compact-picker" open><summary>Выбрать карточку</summary><div class="picker-body"><nav id="pick" class="trainer-topic-panels" aria-label="Темы и карточки"></nav></div></details><div id="view" tabindex="-1"></div>
 <div class="row" id="move"><button type="button" id="prev">← Назад</button><button type="button" id="random">Случайная</button><button type="button" id="next">Далее →</button></div>
-<small>← → смена карточки</small></div></div>
+<small>← → смена карточки</small></div>
 </section>
 <section id="exam" hidden><div id="ticket-header"></div><div id="paper"></div>
 </section>
@@ -111,7 +75,7 @@ article code{white-space:pre-wrap;display:block}
 <p>Задачи тренировочные. Номера параграфов относятся к практикуму Л. Д. Певзнера по математическим основам теории систем, 2013. Ссылки на занятия ведут к общим темам.</p>
 </details></footer></main>
 <script src="../shared/vendor/katex-0.16.9/katex.min.js"></script>
-<script src="../shared/sync.js?v=6"></script><script src="../shared/voice.js?v=1"></script><script src="../shared/journal-store.js?v=1"></script><script src="../shared/journal-view.js?v=2"></script><script src="../shared/source-archive.js?v=2" data-mount-trainer></script><script src="../shared/study.js?v=8"></script><script src="../shared/trainer-journal.js?v=3"></script><script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script><script type="module" src="../shared/proof-notes.js?v=10"></script>
+<script src="../shared/sync.js?v=6"></script><script src="../shared/voice.js?v=1"></script><script src="../shared/journal-store.js?v=1"></script><script src="../shared/journal-view.js?v=2"></script><script src="../shared/source-archive.js?v=2" data-mount-trainer></script><script src="../shared/study.js?v=8"></script><script src="../shared/trainer-journal.js?v=3"></script><script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script><script src="../shared/trainer-picker.js?v=3"></script><script type="module" src="../shared/proof-notes.js?v=10"></script>
 <script src="../shared/trainer-linear-plot.js?v=3"></script>
 <script src="../shared/trainer-frequency-plot.js?v=1"></script>
 <script src="bank.js"></script>
@@ -615,97 +579,14 @@ topics.forEach(([name,ranges],index)=>{
   }
  }
 });
-const narrow=matchMedia('(max-width: 800px)');
-const opened=new Set();
-let anchor=-1,compactView=false;
-const compactViewKey='mots-compact-view-v1';
-try{compactView=localStorage.getItem(compactViewKey)==='1'}catch{}
-function applyViewMode(){
- $('browser').classList.toggle('compact-view',compactView);
- $('compact-view').setAttribute('aria-pressed',String(compactView));
- $('compact-view').textContent=compactView?'Развернуть':'Свернуть';
-}
-applyViewMode();
-$('compact-view').onclick=()=>{
- compactView=!compactView;
- try{localStorage.setItem(compactViewKey,compactView?'1':'0')}catch{}
- applyViewMode();opened.clear();anchor=-1;options();toggleMenu(false);
-};
-function toggleMenu(open){
- $('pick').hidden=!list.length||(compactView&&!open);
- $('browse').setAttribute('aria-expanded',String(compactView&&!$('pick').hidden));
-}
-function syncMenu(){
- opened.clear();anchor=-1;options();toggleMenu(false);
-}
-narrow.addEventListener('change',syncMenu);
-$('browse').onclick=()=>{
- const open=$('pick').hidden;
- if(open&&current){opened.add(current.topic);options()}
- toggleMenu(open);
- if(open)revealSelection();
-};
+const viewKey='study-compact-view-mots-v1';
+// Until the shared picker the view was saved under another key.
+try{const old=localStorage.getItem('mots-compact-view-v1');if(old!==null&&localStorage.getItem(viewKey)===null)localStorage.setItem(viewKey,old==='1'?'yes':'no')}catch{}
+const picker=TrainerPicker.create({key:viewKey,onChange:()=>options()});
 function options(){
- const nav=$('pick'),active=current?.topic;
- const groups=topics.map(()=>[]);
- for(const c of list)groups[c.topic].push(c);
- if(active!==anchor){
-  if(compactView&&narrow.matches)opened.clear();
-  if(current)opened.add(active);
-  anchor=active;
- }
- $('browse').hidden=!current||!compactView;
- $('browse').textContent=current?'Темы · '+topics[active][0]:'Темы';
- nav.replaceChildren();
- nav.hidden=!current||(compactView&&$('browse').getAttribute('aria-expanded')!=='true');
- groups.forEach((items,i)=>{
-  if(!items.length)return;
-  const section=document.createElement(compactView?'details':'section'),head=document.createElement(compactView?'summary':'h3');
-  section.className=compactView?'topic':'topic-overview';
-  if(compactView)section.open=opened.has(i);
-  if(i===active)section.classList.add('active');
-  const count=items.filter(c=>scores[c.id]===3).length;
-  head.innerHTML='<span>'+esc(topics[i][0])+'</span><small title="Самостоятельно">'+count+' / '+items.length+'</small>';
-  section.append(head);
-  const choices=compactView?section:document.createElement('div');
-  if(!compactView){choices.className='overview-grid';section.append(choices)}
-  section.ontoggle=()=>{
-   if(!section.isConnected||!compactView)return;
-   if(!section.open){opened.delete(i);return}
-   if(narrow.matches){
-    for(const other of nav.querySelectorAll('details[open]'))if(other!==section)other.open=false;
-    opened.clear();
-   }
-   opened.add(i);
-  };
-  items.forEach(c=>{
-   const b=document.createElement('button'),score=scores[c.id]||0;
-   b.className=compactView?'choice':'choice overview-tile';b.dataset.item=c.id;b.dataset.mark=score;
-   b.setAttribute('aria-current',String(c===current));
-   const name=c.title||c.q,mark=marks[score]||'Не проверено';
-   b.setAttribute('aria-label',[displayId(c),name,c.focus?'Возможная тема':'',mark].filter(Boolean).join(', '));
-   const number='<b>'+esc(displayId(c))+'</b>',star=c.focus?'<strong title="Возможная тема">★</strong>':'',status='<i title="'+mark+'">'+['','↻','◐','✓'][score]+'</i>';
-   b.title=displayId(c)+' · '+name+' · '+mark;
-   b.innerHTML=compactView?number+'<span>'+esc(name)+(star?' '+star:'')+'</span>'+status:number+'<span>'+star+status+'</span>';
-   b.onclick=()=>{
-    show(c);toggleMenu(false);
-    $('view').focus({preventScroll:true});
-    $('view').scrollIntoView({block:'start'});
-   };
-   choices.append(b);
-  });
-  nav.append(section);
- });
- if(compactView)revealSelection();
-}
-function revealSelection(){
- const nav=$('pick');
- if(current&&!nav.hidden){
-  const button=nav.querySelector('[aria-current=true]');
-  if(!button)return;
-  const frame=nav.getBoundingClientRect(),box=button.getBoundingClientRect();
-  if(box.bottom>frame.bottom||box.top<frame.top)nav.scrollTop+=box.top-frame.top-60;
- }
+ const groups=topics.map(([title])=>({title,items:[],count:true}));
+ for(const c of list)groups[c.topic].items.push({id:displayId(c),key:c.id,card:c,title:c.title||c.q,mark:scores[c.id]||0,current:c===current,...(c.focus&&{badge:'★',note:'Возможная тема'})});
+ picker.render($('pick'),groups,item=>show(item.card));
 }
 function show(c){
  current=c;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
@@ -731,7 +612,7 @@ function openMode(m){
  Array.from($('tabs').children).forEach(b=>{const active=Number(b.dataset.mode)===m;b.setAttribute('aria-pressed',active);b.setAttribute('aria-selected',active)});
  if(m===3){paper();TrainerVariants.replaceTicketURL(ticketStore.view,{stateKey:ticketStateKey});return}
  TrainerVariants.replaceTicketURL(null,{stateKey:ticketStateKey});
- $('search').value='';opened.clear();anchor=-1;toggleMenu(false);
+ $('search').value='';picker.close();
  const groups=m===0?[['','Вся теория · 56'],['base','40 вопросов СДО'],['extra','16 дополнений']]:[['','Все '+bank.filter(c=>c.type==='З').length+' задач'],['focus','6 возможных тем · 16 задач'],...focusNames.slice(1).map((t,i)=>['f:'+(i+1),t])];
  for(const n of [...new Set(bank.filter(c=>(c.type==='З')===(m===1)).map(c=>c.n))].sort((a,b)=>a-b)){
  groups.push(['n:'+n,n===0?'Оптимизация':(m===1&&n>0?'Практика ':'Лекция ')+Math.abs(n)]);
@@ -769,20 +650,20 @@ const tabConfig=[
  {id:'mots-tab-variants',mode:3,role:'variants',panel:'exam',attrs:'data-mode="3"'}
 ];
 $('tabs').setAttribute('role','tablist');$('tabs').innerHTML=TrainerShell.tabs(tabConfig);
-TrainerShell.mount({nav:'#tabs',tabs:tabConfig,pickerToggle:'#compact-view',hasPicker:role=>role!=='variants',onSelect:(_,spec)=>openMode(spec.mode)});
-function filterCards(){opened.clear();anchor=-1;refresh();toggleMenu(true)}
+TrainerShell.mount({nav:'#tabs',tabs:tabConfig,pickerToggle:'#picker-view-toggle',hasPicker:role=>role!=='variants',onSelect:(_,spec)=>openMode(spec.mode)});
+function filterCards(){refresh();$('card-picker').open=true}
 $('search').oninput=filterCards;$('group').onchange=filterCards;
-function step(d){if(!list.length)return;show(list[(list.indexOf(current)+d+list.length)%list.length]);toggleMenu(false);if($('view').getBoundingClientRect().top<0)$('view').scrollIntoView()}
+function step(d){if(!list.length)return;show(list[(list.indexOf(current)+d+list.length)%list.length]);picker.close();if($('view').getBoundingClientRect().top<0)$('view').scrollIntoView()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('random').onclick=()=>step(1+Math.floor(Math.random()*(list.length-1)));
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-mots-note-card]');if(!button)return;
  const c=bank.find(x=>x.id===button.dataset.motsNoteCard&&x.type!=='З');if(!c)return;
- e.preventDefault();button.closest('dialog')?.close();openMode(0);show(c);toggleMenu(false);
+ e.preventDefault();button.closest('dialog')?.close();openMode(0);show(c);
  $('view').focus({preventScroll:true});$('view').scrollIntoView({block:'start'});
 });
 document.addEventListener('keydown',e=>{
- if(mode!==3&&current&&e.target.closest('.choice')&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();step(e.key==='ArrowRight'?1:-1);$('view').focus({preventScroll:true});return}
+ if(mode!==3&&current&&e.target.closest('.trainer-picker-row')&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();step(e.key==='ArrowRight'?1:-1);$('view').focus({preventScroll:true});return}
  if(mode===3||!current||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,summary,button,a'))return;
  if(e.key==='ArrowRight')step(1);
  if(e.key==='ArrowLeft')step(-1);
@@ -809,8 +690,7 @@ window.TrainerView?.mount({
  preferInitial,
  acceptSaved:v=>initialCode===null||(v?.mode===3&&v?.attemptId===initialAttemptId),
  capture:()=>({mode,group:$('group').value,search:$('search').value,
-   current:current?.id, menu:$('browse').getAttribute('aria-expanded')==='true',
-   opened:[...opened],attemptId:ticketStore.view?.id}),
+   current:current?.id,menu:$('card-picker').open,attemptId:ticketStore.view?.id}),
  route:v=>[v.mode,v.mode===3?v.attemptId:v.current,v.mode===3?null:v.group],
  restore:v=>{
    if(!tabConfig.some(tab=>tab.mode===v.mode))return;
@@ -826,8 +706,7 @@ window.TrainerView?.mount({
    refresh();
    const selected=list.find(c=>c.id===v.current);
    if(selected)show(selected);
-   toggleMenu(v.menu===true);
-   if(Array.isArray(v.opened)){opened.clear();for(const topic of v.opened)opened.add(topic);options()}
+   if(v.menu===true)$('card-picker').open=true;
  }
 });
 })();

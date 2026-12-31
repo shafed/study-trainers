@@ -15,7 +15,7 @@
    return el;
   }
   panel.append(' · ',link('Редактор',protocol+'pick/0'),' · ',link('Веб-редактор',web,true));
-  const selector={matan:'#thcard,#pcard',diffeq:'.prob,#broadCard',mots:'#content article',electrical:'#task',scilab:'#thcard,#tkcard',java:'#practice article,#qPrompt',glossary:'article.card'}[subject];
+  const selector={matan:'#thcard,#pcard',diffeq:'.prob,#broadCard',mots:'#view article',electrical:'#task',scilab:'#thcard,#tkcard',java:'#practice article,#qPrompt',glossary:'article.card'}[subject];
   function attach(){
    for(const node of document.querySelectorAll(selector)){
     const card=node.id==='qPrompt'?node.closest('article'):node;
