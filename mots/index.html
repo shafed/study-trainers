@@ -460,15 +460,22 @@ function solution(c,part='all'){
  const ctx=cardTerms(c,part);
  const linearOptions=c.a.some(row=>row.includes('@linear'))?window.TrainerLinearPlot?.parseCondition(c.q):null;
  // A named concluding section (e.g. «Итог двух шагов») is also a result.
- // Keep the original bank and its lines unchanged in both practice and variants.
  const hasExplicitResult=c.a.some(([title])=>!title);
- const body=c.a.map(([title,...lines],i)=>{
-  const isResult=!title||(!hasExplicitResult&&i===c.a.length-1);
-  if(part==='answer'&&!isResult||part==='steps'&&isResult)return '';
-  return '<section class="work'+(isResult?' result':'')+'">'+
-   (part==='answer'?'':isResult?'<h3>Ответ</h3>':'<h3><span>'+(i+1)+'</span> '+markTerms(title,ctx)+'</h3>')+blocks(lines,ctx,linearOptions,c.q)+'</section>';
+ const isResult=(title,i)=>!title||(!hasExplicitResult&&i===c.a.length-1);
+ const selected=c.a.map((row,i)=>({row,i})).filter(({row,i})=>part!=='answer'||isResult(row[0],i));
+ const body=selected.map(({row:[title,...lines],i})=>{
+  const result=isResult(title,i);
+  return '<section class="work'+(result?' result':'')+'">'+
+   (part==='answer'?'':result?'<h3>Ответ</h3>':'<h3><span>'+(i+1)+'</span> '+markTerms(title,ctx)+'</h3>')+blocks(lines,ctx,linearOptions,c.q)+'</section>';
  }).join('');
- return wrapTerms(body,ctx);
+ // The complete solution ends with the original result. A plot is one bank
+ // directive with one renderer, visible in either fold.
+ // If a plot already occurs in the selected material, do not insert it twice.
+ const graph=line=>/^@(frequency-[a-z]+|locus|phase|nyquist|linear)$/.test(line);
+ const rendered=new Set(selected.flatMap(({row})=>row.slice(1)).filter(graph));
+ const missing=[...new Set(c.a.flatMap(row=>row.slice(1)).filter(graph))].filter(line=>!rendered.has(line));
+ const graphs=missing.length&&part!=='all'?'<section class="work">'+blocks(missing,ctx,linearOptions,c.q)+'</section>':'';
+ return wrapTerms(body+graphs,ctx);
 }
 function taskDetails(c){
  const ctx=cardTerms(c,'hint');

@@ -144,7 +144,7 @@ const server=http.createServer((req,res)=>{
   const answerPlots={37:'locus',39:'phase',45:'nyquist'};
   const checkAnswerPlot=async(card,name)=>{
     const a=fold(card,'answer'),s=fold(card,'solution'),canvas=a.locator('canvas[data-plot="'+name+'"]');
-    assert.equal(await canvas.count(),1,name+' graph belongs to answer');
+    assert.equal(await canvas.count(),1,name+' graph in answer');
     assert.equal(await canvas.isVisible(),false,name+' hidden before answer');
     assert.equal(await s.evaluate(e=>e.open),false,name+' solution closed');
     await open(a);
@@ -152,7 +152,11 @@ const server=http.createServer((req,res)=>{
     assert.ok(await canvas.evaluate(e=>e.getContext('2d').getImageData(0,0,e.width,e.height).data.some((v,i)=>i%4===3&&v>0)),name+' canvas actually drawn');
     assert.equal(await s.evaluate(e=>e.open),false,name+' still no solution open');
     await open(s);
-    assert.equal(await card.locator('canvas[data-plot="'+name+'"]').count(),1,name+' no duplicate in solution');
+    const solutionCanvas=s.locator('canvas[data-plot="'+name+'"]');
+    assert.equal(await solutionCanvas.count(),1,name+' graph also in breakdown');
+    assert.equal(await solutionCanvas.isVisible(),true,name+' visible in breakdown');
+    assert.equal(await canvas.evaluate(e=>e.toDataURL()),await solutionCanvas.evaluate(e=>e.toDataURL()),name+' both graphs identical');
+    await shot(solutionCanvas,'mots-breakdown-'+name);
     await shot(a,'mots-answer-'+name);
   };
   const freqKinds={44:'mikhailov',54:'inertial',55:'bode',56:'allpass',57:'integral',58:'delay',59:'mikhailov'};
@@ -169,7 +173,11 @@ const server=http.createServer((req,res)=>{
     assert.ok(size.width<=bounds.width&&size.width<=width,'frequency graph fits layout #'+n);
     assert.equal(await s.evaluate(e=>e.open),false,'still no solution open #'+n);
     await open(s);
-    assert.equal(await s.locator('.trainer-frequency-plots').count(),0,'no duplicate graph in solution #'+n);
+    const solutionPlot=s.locator('.trainer-frequency-plots[data-frequency-kind="'+freqKinds[n]+'"]');
+    assert.equal(await solutionPlot.count(),1,'one graph in breakdown #'+n);
+    assert.ok(await solutionPlot.isVisible(),'breakdown graph visible #'+n);
+    assert.equal(await plot.innerHTML(),await solutionPlot.innerHTML(),'identical data-driven graphs #'+n);
+    await shot(solutionPlot,'mots-'+mode+'-breakdown-frequency-'+n);
     if(n===54){
       const expressions=await s.locator('annotation[encoding="application/x-tex"]').allTextContents();
       assert.ok(expressions.some(x=>x.includes('P(\\omega)=\\frac{k}')));
@@ -200,7 +208,20 @@ const server=http.createServer((req,res)=>{
     else await open(a);
     assert.ok((await a.locator('.trainer-fold-body').innerText()).trim(),'МОТС №'+n+' visible answer');
     if(n===48){assert.match(await a.locator('.trainer-fold-body').textContent(),/глобальным минимумом/);await shot(p.locator('#view article'),'mots-48-answer');}
-    if(n===52){const card=p.locator('#view article'),plot=card.locator('.trainer-linear-plot');assert.equal(await plot.isVisible(),false);await open(fold(card,'solution'));assert.equal(await plot.isVisible(),true);assert.match(await plot.getAttribute('aria-label'),/\(3; 1\).*11/);const size=await plot.boundingBox(),bounds=await card.boundingBox();assert.ok(size.width<=bounds.width&&size.width<=width,'LP graph fits layout');await shot(card,'mots-52-graph');}
+    if(n===52){const card=p.locator('#view article'),plot=fold(card,'solution').locator('.trainer-linear-plot');assert.equal(await plot.isVisible(),false);await open(fold(card,'solution'));assert.equal(await plot.isVisible(),true);assert.match(await plot.getAttribute('aria-label'),/\(3; 1\).*11/);const size=await plot.boundingBox(),bounds=await card.boundingBox();assert.ok(size.width<=bounds.width&&size.width<=width,'LP graph fits layout');await shot(card,'mots-52-graph');}
+
+    const practiceCard=p.locator('#view article'),full=fold(practiceCard,'solution');
+    await open(full);
+    assert.ok((await full.locator('.trainer-fold-body').innerText()).trim(),'МОТС №'+n+' visible breakdown');
+    const result=full.locator('.work.result').last();
+    assert.equal(await result.locator('h3').innerText(),'Ответ','МОТС №'+n+' explicit final answer in breakdown');
+    assert.equal(await result.evaluate(e=>e.nextElementSibling?.classList.contains('work')||false),false,'МОТС №'+n+' result is last');
+    const answerText=el=>{const copy=el.cloneNode(true);copy.querySelectorAll('h3,.proof-footnote,.katex-html,canvas,svg').forEach(n=>n.remove());return copy.textContent.trim();};
+    const original=await a.locator('.work.result').last().evaluate(answerText);
+    const repeated=await result.evaluate(answerText);
+    assert.equal(repeated,original,'МОТС №'+n+' final result uses identical answer content');
+    assert.equal(await practiceCard.locator('.katex-error').count(),0,'МОТС №'+n+' valid KaTeX');
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'МОТС №'+n+' page fits viewport');
   }
   for(const [n,name] of Object.entries(answerPlots)){
     await go('mots/?ticket=Z'+n);
@@ -221,12 +242,12 @@ const server=http.createServer((req,res)=>{
   await shot(phaseDialog,'mots-d11-phase-note');await phaseDialog.locator('.proof-note-close').click();assert.equal(await p.locator('.proof-note-dialog[open]').count(),0);
   await go('mots/?ticket=Z48');await unifiedVariant('mots');await compact(p.locator('#paper article').first(),'mots-variant');
   assert.match(await fold(p.locator('#paper article').first(),'answer').locator('.trainer-fold-body').textContent(),/глобальным минимумом/);
-  await go('mots/?ticket=Z52');const lpCard=p.locator('#paper article').first(),lpPlot=lpCard.locator('.trainer-linear-plot');assert.equal(await lpPlot.isVisible(),false);await open(fold(lpCard,'solution'));assert.equal(await lpPlot.isVisible(),true);assert.match(await lpPlot.getAttribute('aria-label'),/\(3; 1\).*11/);
+  await go('mots/?ticket=Z52');const lpCard=p.locator('#paper article').first(),lpPlot=fold(lpCard,'solution').locator('.trainer-linear-plot');assert.equal(await lpPlot.isVisible(),false);await open(fold(lpCard,'solution'));assert.equal(await lpPlot.isVisible(),true);assert.match(await lpPlot.getAttribute('aria-label'),/\(3; 1\).*11/);await open(fold(lpCard,'answer'));assert.equal(await fold(lpCard,'answer').locator('.trainer-linear-plot').innerHTML(),await lpPlot.innerHTML());
   // Simulate editing only the condition in bank.js; the old explanation stays unchanged.
   const lpSource=fs.readFileSync(path.join(repo,'mots/bank.js'),'utf8'),lpEdited=lpSource.split('\n').map(line=>line.startsWith('["З52"')?line.replace('F=3x+2y','F=x+4y').replace('y\\\\le3','y\\\\le2'):line).join('\n');
   assert.notEqual(lpEdited,lpSource);
   const lpRoute='**/mots/bank.js*';await p.route(lpRoute,r=>r.fulfill({body:lpEdited,contentType:'application/javascript'}));
-  await go('mots/?ticket=Z52');const changedCard=p.locator('#paper article').first();await open(fold(changedCard,'solution'));assert.match(await changedCard.locator('.trainer-linear-plot').getAttribute('aria-label'),/\(2; 2\).*10/);
+  await go('mots/?ticket=Z52');const changedCard=p.locator('#paper article').first();await open(fold(changedCard,'solution'));assert.match(await fold(changedCard,'solution').locator('.trainer-linear-plot').getAttribute('aria-label'),/\(2; 2\).*10/);
   await p.unroute(lpRoute);
 
   await go('electrical/');await p.locator('#tiles button[data-card="19"]').click();const ep=p.locator('#task');await compact(ep,'electrical-practice');assert.ok(await ep.locator('#steps .step').count()>1);assert.equal(await ep.locator('.ee-card-meta a').filter({hasText:'Шпаргалка'}).count(),1);await shot(ep,'electrical-breakdown');await ep.locator('[data-manual-grade="1"]').click();assert.equal(await ep.locator('#practice-grade-status').textContent(),'Оценка: С подсказкой');assert.equal(await ep.locator('#feedback').textContent(),'');assert.equal(await ep.locator('#practice-undo').textContent(),'Отменить оценку');assert.ok(await ep.locator('#practice-rating #practice-grade-status').count());await ep.locator('#practice-undo').click();assert.equal(await ep.locator('#practice-grade-status').textContent(),'Не оценено');
