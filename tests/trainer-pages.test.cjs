@@ -58,6 +58,15 @@ test('пять тренажёров собраны из одного набор�
   }
 });
 
+test('каждый предмет использует один общий просмотрщик PDF-источников',()=>{
+ for(const subject of SUBJECTS){
+  const html=read(subject+'/index.html'),assets=sharedAssets(html);
+  assert.equal(assets.filter(x=>x==='scan-viewer.js').length,1,subject);
+  assert.equal(assets.filter(x=>x==='scan-viewer.css').length,1,subject);
+  assert.match(html,/scan-viewer\.js\?v=11/,subject);
+ }
+});
+
 test('модуль оценок подключён до модуля вариантов (он читает подписи оценок при инициализации)', () => {
   for (const page of TEMPLATE_PAGES) {
     const html = read(page);

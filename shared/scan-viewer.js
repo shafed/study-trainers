@@ -30,13 +30,21 @@ dialog.addEventListener('click',e=>{
  backdropPress=false;
  if(dialog.open&&dismiss)dialog.close();
 });
-function showPdfSource(a,e){
- const url=new URL(a.href), match=url.hash.match(/^#page=(\d+)$/), page=match?Number(match[1]):1;
- // Only trusted same-origin archived PDFs and the previously supported Pozharsky lecture.
- const archived=url.origin===location.origin&&/^\/study-trainers\/(?:session\/)?archive\/files\/.+\.pdf$/i.test(decodeURIComponent(url.pathname))&&(!url.hash||Boolean(match))&&Number.isSafeInteger(page)&&page>=1;
+// Every trainer uses the same policy for trusted source PDFs, including links
+// rewritten from Moodle by source-archive.js. Unknown links retain native navigation.
+function resolvePdfSource(href){
+ let url,path;
+ try{url=new URL(href,location.href);path=decodeURIComponent(url.pathname)}catch{return null}
+ const match=url.hash.match(/^#page=(\d+)$/),page=match?Number(match[1]):1;
+ const archived=url.origin===location.origin&&/^\/study-trainers\/(?:session\/)?archive\/files\/.+\.pdf$/i.test(path)&&(!url.hash||Boolean(match))&&Number.isSafeInteger(page)&&page>=1;
  const pozharsky=url.origin==='https://mph1.phys.spbu.ru'&&url.pathname==='/~ivanov/3kypc/Files/s5_Lectures.pdf'&&Boolean(match)&&page>=99&&page<=102;
- const filippov=url.origin===location.origin&&/^\/study-trainers\/(?:session\/)?filippov-2007\.pdf$/i.test(decodeURIComponent(url.pathname))&&Boolean(match)&&page>=1&&page<=242;
- if(!archived&&!pozharsky&&!filippov)return;
+ const filippov=url.origin===location.origin&&/^\/study-trainers\/(?:session\/)?filippov-2007\.pdf$/i.test(path)&&Boolean(match)&&page>=1&&page<=242;
+ return archived||pozharsky||filippov?{url,page,filippov}:null;
+}
+function showPdfSource(a,e){
+ const source=resolvePdfSource(a.href);
+ if(!source)return false;
+ const {url,page,filippov}=source;
  e.preventDefault();
  previous=a;
  document.getElementById('fv-title').textContent=a.textContent.trim();
@@ -59,11 +67,15 @@ function showPdfSource(a,e){
  pages.append(frame);
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0;
+ return true;
 }
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[data-scan-pdf],a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]');
- if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- if(a.hasAttribute('data-scan-pdf')){showPdfSource(a,e);return;}
+ const a=e.target.closest('a[href]');
+ // Download and the viewer's explicit external link must keep working, as
+ // must ctrl/meta/shift-click and ordinary non-PDF source links.
+ if(!a||dialog.contains(a)||a.hasAttribute('download')||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ if(showPdfSource(a,e))return;
+ if(!a.matches('a[data-scan-pages],a.filippov-ref[data-filippov],a[data-scan-group]'))return;
  let refs;
  try{refs=a.dataset.scanGroup?JSON.parse(a.dataset.scanGroup):[[a.href,a.textContent.trim(),a.dataset.filippov||a.dataset.scanPages]];}catch{return}
  const legacy=Boolean(a.dataset.filippov),groups=new Map();
