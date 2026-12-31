@@ -52,7 +52,7 @@ def run(page):
         return text
     # Capture real writeText calls without requiring system clipboard permission in headless mode.
     page.evaluate('()=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.copiedMath=text}}})}')
-    page.locator('[data-th="31"]').click()
+    page.locator('[data-card="Д31"]').click()
     proof = page.locator('#thcard details').filter(has=page.locator('summary', has_text='Доказательство')).first
     proof.locator('summary').click()
     heading = proof.get_by_role('heading', name='3. Коэффициент при синусе')
@@ -66,7 +66,7 @@ def run(page):
     proof.get_by_role('button', name='Почему остаётся только частота m').last.click()
     assert page.get_by_role('dialog').is_visible()
     page.keyboard.press('Escape')
-    page.locator('[data-th="36"]').click()
+    page.locator('[data-card="Д36"]').click()
     refs = page.locator('#thcard .matan-scan-source').first
     assert refs.get_by_role('link', name='Пискунов', exact=False).get_attribute('href').endswith('NGnF1PX5bb55s')
     assert refs.get_by_role('link', name='Тихонов, Самарский', exact=False).get_attribute('href').endswith('pFkSAmhejIbzU')
@@ -74,13 +74,13 @@ def run(page):
     refs.get_by_role('link',name='Тихонов, Самарский',exact=False).click()
     assert page.get_by_role('dialog').get_by_text('Тихонов, Самарский, с. 82',exact=True).is_visible()
     page.keyboard.press('Escape')
-    page.locator('[data-th="32"]').click()
+    page.locator('[data-card="Ф32"]').click()
     refs=page.locator('#thcard .matan-scan-source').first
     assert refs.get_by_role('link', name='Фихтенгольц', exact=False).get_attribute('href').endswith('4xdJjwkeLXujC')
     assert refs.get_by_role('link', name='Пискунов', exact=False).get_attribute('href').endswith('NGnF1PX5bb55s')
     # Fresh worked example is a genuinely independent attempt; answer and solution are closed.
     page.locator('[data-tab="practice"]').click()
-    page.locator('[data-p="A1"]').click()
+    page.locator('[data-card="A1"]').click()
     assert page.locator('#pcard .problem-answer').get_attribute('open') is None
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is None
     assert not page.locator('#pcard .step').first.is_visible()
@@ -116,8 +116,8 @@ def run(page):
     assert page.locator('#pcard .step').count() == 4
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is not None
     page.locator('#psearch').fill('I9')
-    assert page.locator('#pmap [data-p]').count() == 1
-    assert page.locator('#pmap [data-p="I9"]').is_visible()
+    assert page.locator('#pmap [data-card]').count() == 1
+    assert page.locator('#pmap [data-card="I9"]').is_visible()
     shot('matan-group-search.png',1366)
     page.locator('#psearch').press('Enter')
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is None
@@ -129,10 +129,10 @@ def run(page):
     assert page.locator('#pcard .step').count() == 5
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is not None
     page.locator('#psearch').fill('Тейлор')
-    assert page.locator('#pmap [data-p]').count() >= 6
+    assert page.locator('#pmap [data-card]').count() >= 6
     assert page.locator('#pmap h3', has_text='Тейлор').is_visible()
     page.locator('#psearch').press('Escape')
-    assert page.locator('#pmap [data-p]').count() == 66
+    assert page.locator('#pmap [data-card]').count() == 66
     # Opening the ticket tab is read-only; user explicitly starts a ticket.
     page.locator('[data-tab="ticket"]').click()
     assert page.locator('#ticket-history-count').inner_text() == '(0)'
@@ -286,7 +286,7 @@ def run_legacy(page,url):
     assert 'I9' not in saved['p'] and saved['study']['attempts']==legacy['study']['attempts']
     assert active()['results']==history['active']['results']
     # Normal card grade uses the very same shared receipt; old card-grade, note and draft stay intact.
-    page.locator('[data-tab="practice"]').click();page.locator('[data-p="A2"]').click()
+    page.locator('[data-tab="practice"]').click();page.locator('[data-card="A2"]').click()
     page.locator('#pcard [data-assessment-grade="0"]').click()
     saved=progress();preserved(saved);assert saved['p']['A2']=='bad'
     page.locator('#pcard [data-undo-grade]').click()

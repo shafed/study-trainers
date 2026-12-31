@@ -85,7 +85,7 @@ table.cheat th{width:24%;font-weight:700}
 footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 @media(max-width:600px){ol.steps>li{padding-left:38px}table.cheat th,table.cheat td{display:block;width:auto}table.cheat td{border-top:none;padding-top:0}}
 </style>
-<link rel="stylesheet" href="../shared/trainer-picker.css?v=1"><link rel="stylesheet" href="../shared/trainer-overview.css?v=4">
+<link rel="stylesheet" href="../shared/trainer-picker.css?v=2"><link rel="stylesheet" href="../shared/trainer-overview.css?v=5">
 <link rel="stylesheet" href="../shared/trainer-variants.css?v=6"><script src="../shared/trainer-view.js?v=5"></script><script src="../shared/editor-links.js?v=1"></script><link rel="stylesheet" href="../shared/trainer-card.css?v=6"><script src="../shared/trainer-card.js?v=5"></script><link rel="stylesheet" href="../shared/trainer-assessment.css?v=4"><script src="../shared/trainer-assessment.js?v=6"></script><link rel="stylesheet" href="../shared/trainer-shell.css?v=1"><link rel="stylesheet" href="../shared/trainer-journal.css?v=2"><link rel="stylesheet" href="../shared/trainer-clipboard.css?v=1"><script src="../shared/trainer-clipboard.js?v=2"></script></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
@@ -104,7 +104,7 @@ footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 </div>
 <script src="../shared/sync.js?v=6"></script>
 <script src="../shared/voice.js?v=1"></script><script src="../shared/journal-store.js?v=1"></script><script src="../shared/journal-view.js?v=2"></script><script src="../shared/source-archive.js?v=2" data-mount-trainer></script><script src="../shared/study.js?v=8"></script><script src="../shared/trainer-journal.js?v=3"></script>
-<script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script><script src="../shared/trainer-picker.js?v=1"></script>
+<script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script><script src="../shared/trainer-picker.js?v=2"></script>
 <script src="bank.js"></script>
 <script data-trainer-adapter>
 (async () => {
@@ -236,9 +236,9 @@ const savedPosition=readPosition();
 let curQ=TH.some(q=>q.id===savedPosition.theory)?savedPosition.theory:TH[0].id;
 const picker=TrainerPicker.create({key:'study-compact-view-scilab-v1',onChange:()=>{thGrid();tkGrid()}});
 const theoryTopics=[['Scilab: среда и вычисления',[1,3,4]],['Xcos: блоки и схемы',[2,5,7,10]],['Симуляция и результаты',[6,8,9]]];
-const scilabMark=value=>{const v=gradeOf(value);return v===undefined?{mark:0,label:'Не проверено'}:{mark:v+1,label:TrainerAssessment.labels[v]}};
+const scilabMark=value=>(gradeOf(value)??-1)+1;
 function thGrid(){
- picker.render($('thgrid'),theoryTopics.map(([title,ids])=>({title,items:ids.map(n=>TH[n-1]).map(q=>({id:q.id,title:q.q,current:q.id===curQ,...scilabMark(S.th[q.id])}))})),item=>{curQ=item.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
+ picker.render($('thgrid'),theoryTopics.map(([title,ids])=>({title,items:ids.map(n=>TH[n-1]).map(q=>({id:q.id,title:q.q,current:q.id===curQ,mark:scilabMark(S.th[q.id])}))})),item=>{curQ=item.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
 }
 function renderQ(box,id,attempt=null){
   const q=TH.find(x=>x.id===id);
@@ -252,7 +252,7 @@ function renderQ(box,id,attempt=null){
 /* code */
 let curT=TK.some(t=>t.id===savedPosition.task)?savedPosition.task:TK[0].id;
 function tkGrid(){
- const row=t=>{const {mark,label}=scilabMark(S.tk[t.id]);return {id:t.id,title:t.t,current:t.id===curT,mark,label:(t.ex?'Разбор · ':'')+label}};
+ const row=t=>({id:t.id,title:t.t,mark:scilabMark(S.tk[t.id]),current:t.id===curT,badge:t.ex&&'разбор'});
  picker.render($('topics'),TOP.map(p=>({title:p.name,items:TK.filter(t=>t.id[0]===p.k).map(row)})),item=>{curT=item.id;savePosition('task',curT);tkGrid();renderT($('tkcard'),curT)});
 }
 function renderT(box,id,attempt=null){

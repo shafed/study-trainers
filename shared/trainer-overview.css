@@ -22,7 +22,6 @@ html body button.trainer-topic-tile:not([data-progress-mark="0"]):not([aria-curr
 html body button.trainer-topic-tile:hover{border-color:var(--ink)}
 html[data-compact-picker] body .trainer-topic-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 html[data-compact-picker] body .trainer-topic{margin:0 0 7px;padding:7px}
-.th-results button .trainer-progress-glyph{margin-inline-start:.5em}
 
 /* Align topic headings and tiles by the tallest heading in each visual row. */
 html:not([data-compact-picker]) body .trainer-topic-panels:not(.th-results){align-items:stretch}

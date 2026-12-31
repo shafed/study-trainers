@@ -40,7 +40,7 @@ const REFUSED=/Не удалось сохранить/,DAMAGED=/Сохранён
  { // Матан: заметка, сброс и импорт при отказе записи; журнал не раскрывается сам.
   const KEY='matan-exam-trainer-2027-v1',t=await open('matan/'),p=t.p,journal=p.locator('#pcard .compact-journal'),field=journal.locator('textarea');
   const saved=async()=>Object.values(Object.values(JSON.parse(await t.raw(KEY))).find(v=>v?.notes)?.notes||{}).filter(n=>!n.deleted).map(n=>n.text);
-  await p.locator('[data-tab="practice"]').click();await p.locator('[data-p="A1"]').click();
+  await p.locator('[data-tab="practice"]').click();await p.locator('[data-card="A1"]').click();
   await p.locator('#pcard [data-grade="p:A1:problem:2"]').click();await p.locator('#pcard').getByRole('button',{name:'Отменить оценку'}).click();
   assert.equal(await journal.evaluate(n=>n.open),false,'отмена оценки не раскрывает журнал');
   await journal.locator('summary').click();await field.fill('первая');await journal.locator('[data-note-save]').click();
@@ -59,7 +59,7 @@ const REFUSED=/Не удалось сохранить/,DAMAGED=/Сохранён
  { // Матан: повреждённая запись.
   const KEY='matan-exam-trainer-2027-v1',broken='{"p":{"A1":"ok"',t=await open('matan/',{[KEY]:broken}),p=t.p;
   assert.match(await p.locator('#storage-warning').innerText(),DAMAGED);
-  await p.locator('[data-tab="practice"]').click();await p.locator('[data-p="A1"]').click();await p.locator('#pcard [data-grade="p:A1:problem:2"]').click();
+  await p.locator('[data-tab="practice"]').click();await p.locator('[data-card="A1"]').click();await p.locator('#pcard [data-grade="p:A1:problem:2"]').click();
   await p.locator('#pcard .compact-journal summary').click();await p.locator('#pcard .compact-journal textarea').fill('текст');await p.locator('#pcard [data-note-save]').click();
   assert.equal(await t.raw(KEY),broken);assert.equal(await p.locator('#pcard .compact-journal textarea').inputValue(),'текст');
   await p.locator('[data-tab="ref"]').click();await p.locator('#import').setInputFiles(file({th:{},p:{A2:'ok'},mode:{}}));await p.waitForFunction(()=>document.getElementById('storage-warning').hidden);
@@ -99,7 +99,7 @@ const REFUSED=/Не удалось сохранить/,DAMAGED=/Сохранён
   const KEY='matan-exam-trainer-2027-v1';
   for(const broken of ['{"revision":6,"th":{},"p":[],"mode":{}}','{"revision":6,"th":{},"p":{},"mode":{},"study":{"attempts":[],"notes":{}}}','{"th":"text","p":{},"mode":{}}']){
    const t=await open('matan/',{[KEY]:broken}),p=t.p;assert.match(await p.locator('#storage-warning').innerText(),DAMAGED,broken);
-   await p.locator('[data-tab="practice"]').click();await p.locator('[data-p="A1"]').click();await p.locator('#pcard [data-grade="p:A1:problem:2"]').click();
+   await p.locator('[data-tab="practice"]').click();await p.locator('[data-card="A1"]').click();await p.locator('#pcard [data-grade="p:A1:problem:2"]').click();
    assert.equal(await t.raw(KEY),broken);await t.close();
   }
   const EKEY='du-learning-v3',note={key:'n',id:'Q1',kind:'note',time:1,text:'целая'},events={n:note,empty:null,text:'мусор',bare:{},late:{key:'late',id:'Q1',kind:'attempt',time:'x',dim:'theory',grade:9}};

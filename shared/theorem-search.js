@@ -11,23 +11,18 @@ function build(items,fields){
   return bank.map(item=>{const {title,statement,full}=idx.get(item);return {item,score:!words.every(w=>full.includes(w))?0:title===q?5:title.includes(q)?4:words.every(w=>title.includes(w))?3:statement.includes(q)?2:1}}).filter(x=>x.score).sort((a,b)=>b.score-a.score).map(x=>x.item);
  };
 }
-function mount({input,status,target,items,fields,id,label,selected,attribute,redraw,first,open}){
+// `target` is the card picker's box: `redraw` fills it with what has been found.
+function mount({input,status,target,items,fields,redraw}){
  let find;const active=()=>Boolean(norm(input.value));
  const filter=(bank=items)=>active()?(find ||= build(items,fields))(input.value,bank):bank;
- input.addEventListener('input',redraw);
+ input.addEventListener('input',()=>{const fold=target.closest('details');if(fold)fold.open=true;redraw()});
  input.addEventListener('keydown',event=>{
   if(event.isComposing)return;
   if(event.key==='Escape'){event.preventDefault();input.value='';redraw();}
-  if(event.key==='Enter'&&active()){const item=first();if(item){event.preventDefault();open(item);}}
+  if(event.key==='Enter'&&active()){const card=target.querySelector('button');if(card){event.preventDefault();card.click();}}
  });
- function render(matches){
-  const on=active();target.classList.toggle('th-results',on);
-  status.textContent=!on?'':matches.length?'Найдено: '+matches.length:'Ничего не найдено';
-  if(!on)return false;
-  target.replaceChildren(...matches.map(item=>{const b=document.createElement('button');b.type='button';b.className='btn';b.setAttribute(attribute,id(item));b.setAttribute('aria-current',String(selected(item)));b.textContent=label(item);return b;}));
-  return true;
- }
- return {active,filter,render};
+ const report=count=>{status.textContent=!active()?'':count?'Найдено: '+count:'Ничего не найдено'};
+ return {active,filter,report};
 }
 root.TheoremSearch=Object.freeze({build,mount});
 })(window);

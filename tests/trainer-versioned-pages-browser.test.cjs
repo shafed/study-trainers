@@ -144,10 +144,10 @@ const server=http.createServer((req,res)=>{
     assert.deepEqual(await p.evaluate(()=>({mark:JSON.parse(localStorage.getItem('matan-exam-trainer-2027-v1')).p.I9,id:history.state.matanTicketAttemptId})),oldState);
     const newScripts=await p.locator('script[src]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')));
     assert.ok(newScripts.some(x=>/trainer-session\.[a-f0-9]+\.js/.test(x)),'new session module actually loaded');
-    await p.locator('[data-tab="practice"]').click();await p.locator('[data-p="A1"]').click();
+    await p.locator('[data-tab="practice"]').click();await p.locator('[data-card="A1"]').click();
     assert.match(await p.locator('#pcard h3').textContent(),/контроль манифеста/);
     assert.ok(requests.some(u=>u.endsWith('/trainer-live.'+revision+'.json')),'pinned live manifest actually requested');
-    corruptManifest=true;await go('session/matan/');await p.locator('[data-tab="practice"]').click();await p.locator('[data-p="A1"]').click();
+    corruptManifest=true;await go('session/matan/');await p.locator('[data-tab="practice"]').click();await p.locator('[data-card="A1"]').click();
     assert.doesNotMatch(await p.locator('#pcard h3').textContent(),/контроль манифеста/,'invalid manifest failed closed to embedded bank');
     corruptManifest=false;await go('session/diffeq/');
     assert.ok(await p.evaluate(()=>!!window.TrainerGradeStore&&!!window.TrainerSession),'new DU dependencies loaded');

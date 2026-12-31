@@ -54,7 +54,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await p.locator('#theorySource .q').count(),articleCount);
    assert.equal(await p.locator('#theorySource #qk1 header h4').textContent(),expected);
    assert.equal(await p.locator('#theorySource #qk1').getAttribute('data-name'),expectedName);
-   await p.locator('#du-theory-tab').click();await p.locator('#t3').click();await p.locator('#tgrid [data-t="К1"]').click();
+   await p.locator('#du-theory-tab').click();await p.locator('#t3').click();await p.locator('#tgrid [data-card="К1"]').click();
    assert.ok((await p.locator('#prob3 h3').textContent()).includes(expectedName));
    assert.equal(await p.locator('#prob3 [data-act="simple-grade"]').count(),3);
   };
@@ -62,7 +62,7 @@ const server=http.createServer((req,res)=>{
   await go('session/diffeq/');await check(editedTitle,editedTitle);
   assert.match(await p.locator('#theorySource #qk1 .f').textContent(),/Проверка живой формулировки/);
   await p.locator('#du-practice-tab').click();await p.locator('#t1').click();
-  assert.match(await p.locator('#ladA [data-id="A1"]').getAttribute('title'),/Проверка задачи/);
+  assert.match(await p.locator('#tasks1 [data-card="A1"]').getAttribute('title'),/Проверка задачи/);
   remote=malicious;
   await go('session/diffeq/');await check(title.value,oldName);
   assert.equal(await p.evaluate(()=>globalThis.BAD_DU),undefined);
