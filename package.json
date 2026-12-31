@@ -8,7 +8,7 @@
   "scripts": {
     "test": "bash tools/check-deterministic.sh",
     "audit": "node tools/audit-trainers.cjs",
-    "test:browser": "node tests/trainer-template-browser.test.cjs && node tests/trainer-card-browser.test.cjs && node tests/trainer-variants-browser.test.cjs && node tests/trainer-versioned-pages-browser.test.cjs && node tests/diffeq-bank-source-browser.test.cjs && node tests/trainer-storage-browser.test.cjs"
+    "test:browser": "node tests/trainer-template-browser.test.cjs && node tests/trainer-card-browser.test.cjs && node tests/trainer-variants-browser.test.cjs && node tests/trainer-versioned-pages-browser.test.cjs && node tests/diffeq-bank-source-browser.test.cjs && node tests/trainer-storage-browser.test.cjs && node tests/trainer-picker-browser.test.cjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"

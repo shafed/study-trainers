@@ -85,17 +85,7 @@ table.cheat th{width:24%;font-weight:700}
 footer{margin-top:28px;font-size:14px;color:var(--soft);max-width:860px}
 @media(max-width:600px){ol.steps>li{padding-left:38px}table.cheat th,table.cheat td{display:block;width:auto}table.cheat td{border-top:none;padding-top:0}}
 </style>
-<style>
-html:not([data-compact-picker]) .compact-picker>summary{display:none}
-html[data-compact-picker] .compact-picker{margin:10px 0 14px;border:1px solid var(--line);background:var(--panel)}
-html[data-compact-picker] .compact-picker>summary{cursor:pointer;padding:9px 13px;font-weight:650}
-html[data-compact-picker] .compact-picker>.picker-body{padding:0 12px 12px;max-height:min(56vh,480px);overflow:auto;overscroll-behavior:contain}
-html[data-compact-picker] .trainer-topic-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-html[data-compact-picker] .trainer-topic-grid{gap:4px}
-html body button.study-picker-item{display:grid;width:100%;min-height:44px;padding:5px 8px;grid-template-columns:3em minmax(0,1fr) 1.4em;align-items:center;gap:8px;text-align:left;overflow-wrap:anywhere;white-space:normal}
-html body button.study-picker-item:hover{background:var(--tint)}
-.study-picker-title{min-width:0}
-</style><link rel="stylesheet" href="../shared/trainer-overview.css?v=4">
+<link rel="stylesheet" href="../shared/trainer-picker.css?v=1"><link rel="stylesheet" href="../shared/trainer-overview.css?v=4">
 <link rel="stylesheet" href="../shared/trainer-variants.css?v=6"><script src="../shared/trainer-view.js?v=5"></script><script src="../shared/editor-links.js?v=1"></script><link rel="stylesheet" href="../shared/trainer-card.css?v=6"><script src="../shared/trainer-card.js?v=5"></script><link rel="stylesheet" href="../shared/trainer-assessment.css?v=4"><script src="../shared/trainer-assessment.js?v=6"></script><link rel="stylesheet" href="../shared/trainer-shell.css?v=1"><link rel="stylesheet" href="../shared/trainer-journal.css?v=2"><link rel="stylesheet" href="../shared/trainer-clipboard.css?v=1"><script src="../shared/trainer-clipboard.js?v=2"></script></head>
 <body><nav class="trainer-nav" data-quiet-sync-success data-close-to-title aria-label="Навигация по тренажёрам"><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <div class="wrap">
@@ -114,7 +104,7 @@ html body button.study-picker-item:hover{background:var(--tint)}
 </div>
 <script src="../shared/sync.js?v=6"></script>
 <script src="../shared/voice.js?v=1"></script><script src="../shared/journal-store.js?v=1"></script><script src="../shared/journal-view.js?v=2"></script><script src="../shared/source-archive.js?v=2" data-mount-trainer></script><script src="../shared/study.js?v=8"></script><script src="../shared/trainer-journal.js?v=3"></script>
-<script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script>
+<script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script><script src="../shared/trainer-picker.js?v=1"></script>
 <script src="bank.js"></script>
 <script data-trainer-adapter>
 (async () => {
@@ -244,34 +234,11 @@ const positionKey='study-position-scilab-v1';
 const {read:readPosition,save:savePosition}=TrainerStorage.position(positionKey);
 const savedPosition=readPosition();
 let curQ=TH.some(q=>q.id===savedPosition.theory)?savedPosition.theory:TH[0].id;
-const compactOverview=()=>document.documentElement.hasAttribute('data-compact-picker');
-function initStudyOverview(){
- const key='study-compact-view-scilab-v1',buttons=[...document.querySelectorAll('[data-study-overview-toggle]')];
- const apply=value=>{document.documentElement.toggleAttribute('data-compact-picker',value);buttons.forEach(b=>{b.textContent=value?'Развернуть':'Свернуть';b.setAttribute('aria-pressed',String(value));document.getElementById(b.getAttribute('aria-controls')).open=!value})};
- let pref=false;try{pref=localStorage.getItem(key)==='yes'}catch{}apply(pref);
- buttons.forEach(b=>b.onclick=()=>{const v=!compactOverview();apply(v);try{localStorage.setItem(key,v?'yes':'no')}catch{}thGrid();tkGrid();});
-}
-function studyTopic(box,title,items,choose){
- if(!items.length)return;
- const section=document.createElement('section'),heading=document.createElement('h3'),grid=document.createElement('div');
- section.className='trainer-topic';heading.textContent=title;grid.className='trainer-topic-grid';section.append(heading,grid);box.append(section);
- for(const item of items){
-  const button=document.createElement('button'),num=document.createElement('span'),icon=document.createElement('span');
-  button.type='button';button.className='trainer-picker-row '+(compactOverview()?'study-picker-item':'trainer-topic-tile');
-  button.setAttribute('aria-current',String(item.current));button.dataset.progressMark=item.mark;
-  button.setAttribute('aria-label',[item.id,item.title,item.label].filter(Boolean).join(' · '));button.title=[item.title,item.label].filter(Boolean).join(' · ');
-  num.textContent=item.id;button.append(num);
-  if(compactOverview()){const title=document.createElement('span');title.className='study-picker-title';title.textContent=item.title;button.append(title)}
-  icon.className='picker-status trainer-progress-glyph';icon.setAttribute('aria-hidden','true');icon.textContent=item.mark===3?'✓':item.mark===2?'◐':item.mark===1?'↻':'';button.append(icon);
-  button.onclick=()=>{const picker=box.closest('.compact-picker');if(compactOverview()&&picker)picker.open=false;choose(item);const card=picker?.nextElementSibling;if(card?.matches('article')){card.focus({preventScroll:true});card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
-  grid.append(button);
- }
-}
+const picker=TrainerPicker.create({key:'study-compact-view-scilab-v1',onChange:()=>{thGrid();tkGrid()}});
 const theoryTopics=[['Scilab: среда и вычисления',[1,3,4]],['Xcos: блоки и схемы',[2,5,7,10]],['Симуляция и результаты',[6,8,9]]];
 const scilabMark=value=>{const v=gradeOf(value);return v===undefined?{mark:0,label:'Не проверено'}:{mark:v+1,label:TrainerAssessment.labels[v]}};
 function thGrid(){
- const box=$('thgrid');box.replaceChildren();
- for(const [name,ids] of theoryTopics)studyTopic(box,name,ids.map(n=>TH[n-1]).map(q=>({id:q.id,title:q.q,current:q.id===curQ,...scilabMark(S.th[q.id])})),item=>{curQ=item.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
+ picker.render($('thgrid'),theoryTopics.map(([title,ids])=>({title,items:ids.map(n=>TH[n-1]).map(q=>({id:q.id,title:q.q,current:q.id===curQ,...scilabMark(S.th[q.id])}))})),item=>{curQ=item.id;savePosition('theory',curQ);thGrid();renderQ($('thcard'),curQ)});
 }
 function renderQ(box,id,attempt=null){
   const q=TH.find(x=>x.id===id);
@@ -285,8 +252,8 @@ function renderQ(box,id,attempt=null){
 /* code */
 let curT=TK.some(t=>t.id===savedPosition.task)?savedPosition.task:TK[0].id;
 function tkGrid(){
- const box=$('topics');box.replaceChildren();
- for(const p of TOP)studyTopic(box,p.name,TK.filter(t=>t.id[0]===p.k).map(t=>({id:t.id,title:t.t,current:t.id===curT,...scilabMark(S.tk[t.id]),label:(t.ex?'Разбор · ':'')+scilabMark(S.tk[t.id]).label})),item=>{curT=item.id;savePosition('task',curT);tkGrid();renderT($('tkcard'),curT)});
+ const row=t=>{const {mark,label}=scilabMark(S.tk[t.id]);return {id:t.id,title:t.t,current:t.id===curT,mark,label:(t.ex?'Разбор · ':'')+label}};
+ picker.render($('topics'),TOP.map(p=>({title:p.name,items:TK.filter(t=>t.id[0]===p.k).map(row)})),item=>{curT=item.id;savePosition('task',curT);tkGrid();renderT($('tkcard'),curT)});
 }
 function renderT(box,id,attempt=null){
   const t=TK.find(x=>x.id===id),tp=TOP.find(p=>p.k===t.id[0]),ex=!!t.ex,isX=t.id[0]==='X';
@@ -431,7 +398,7 @@ const tabs=[...$("scilab-tabs").querySelectorAll("[role=tab]")];
 function sel(tab,{updateURL=true}={}){gradeWarning("");if(refreshCanonical()){thGrid();tkGrid();prog();$("thcard").refreshGrade?.();$("tkcard").refreshGrade?.()}savePosition("tab",tab.id);tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$(t.getAttribute("aria-controls")).hidden=!on});if(tab.id==="t4")paper();if(updateURL)syncTicketURL()}
 tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();sel(n)}}});
 TrainerShell.mount({nav:"#scilab-tabs",tabs:tabConfig});
-initStudyOverview();thGrid();renderQ($("thcard"),curQ);tkGrid();renderT($("tkcard"),curT);prog();
+thGrid();renderQ($("thcard"),curQ);tkGrid();renderT($("tkcard"),curT);prog();
 const initialCode=new URLSearchParams(location.search).get("ticket"),savedView=history.state?.trainerViewV2?.view?.extra;
 const initialAttemptId=history.state?.[ticketStateKey];
 if(ticketStore.state.active&&!ticketStore.state.viewClosed)ticketSession.setView(ticketStore.state.active.id);
