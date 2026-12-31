@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta name="trainer-card-source" content="bank.js"><script src="../shared/escape.js?v=1"></script><script src="../shared/storage.js?v=2"></script><script src="../shared/dom.js?v=1"></script><script src="../shared/labels.js?v=2"></script>
+<html lang="ru"><head><meta name="trainer-card-source" content="bank.js"><script src="../shared/escape.js?v=1"></script><script src="../shared/storage.js?v=2"></script><script src="../shared/dom.js?v=1"></script><script src="../shared/labels.js?v=3"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>МОТС · Тренажёр к экзамену</title>
 <link rel="stylesheet" href="../shared/theme.css">
@@ -98,7 +98,7 @@ article code{white-space:pre-wrap;display:block}
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
 <p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
 <div id="legend" class="proof-with-notes"><span data-mark="3"><b>✓</b> Самостоятельно</span><span data-mark="2"><b>◐</b> С подсказкой</span><span data-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ — параграф в практикуме Л. Д. Певзнера «Практикум по математическим основам теории систем» (Лань, 2013, 400 с.). Ссылки открывают нужную страницу сохранённой копии PDF.</p><p><a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" target="_blank" rel="noopener">Открыть практикум (PDF)</a> · <a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" download="Практикум Певзнера (2013).pdf">Скачать практикум (PDF)</a>.</p></div></div></div>
-<div id="layout"><aside id="browser"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="compact-view" aria-pressed="false" aria-controls="pick">Свернуть</button><button type="button" id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div><button id="review-undo" type="button" class="undo-grade" hidden>Отменить оценку</button>
+<div id="layout"><aside id="browser"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="compact-view" aria-pressed="false" aria-controls="pick">Свернуть</button><button type="button" id="browse" aria-controls="pick" aria-expanded="false">Темы</button></div><nav id="pick" aria-label="Темы и карточки"></nav></aside><div id="content"><div id="view" tabindex="-1"></div>
 <div class="row" id="move"><button type="button" id="prev">← Назад</button><button type="button" id="random">Случайная</button><button type="button" id="next">Далее →</button></div>
 <small>← → смена карточки</small></div></div>
 </section>
@@ -134,7 +134,7 @@ function journal(){
  if(!TrainerStorage.shape('notes','drafts','motsRatings','motsRatingVersions')(j)||!j.notes||!j.drafts)throw Error();
  return j;
 }
-let scores={},last={},mode=0,list=[],current,reviewUndo;
+let scores={},last={},mode=0,list=[],current;
 const ticketUndo=new Map(),ticketStateKey='motsTicketAttemptId';
 function ticketEntry(c){return {kind:c.type==='З'?'p':'statement',id:c.id}}
 function ticketEntryKey(c){return TrainerVariants.entryKey(ticketEntry(c))}
@@ -179,7 +179,7 @@ function deleteTicket(id){
  for(const k of ticketUndo.keys())if(k.startsWith(id+':'))ticketUndo.delete(k);
 }
 function currentTicketActive(){return ticketStore.reload()&&!!ticketStore.view&&!ticketStore.view.finishedAt&&ticketStore.state.active?.id===ticketStore.view.id}
-const gradeUndo=new Map(),reviewUndoKey='mots-review-undo-v1';
+const gradeUndo=new Map();
 // The shared transaction store operates on complete versioned snapshots. Keep
 // MOTS's historic numeric ratings and revision keys in the shared journal.
 function journalRating(j,id){return {grade:j.motsRatings?.[id]??null,version:j.motsRatingVersions?.[id]??null}}
@@ -200,17 +200,7 @@ function setCanonical(id,grade,expected=null){
  return receipt?{id:receipt.key,before:receipt.before,after:receipt.after}:false;
 }
 function rollbackCanonical(receipt){return gradeStore.rollback({key:receipt.id,before:receipt.before,after:receipt.after,changed:true})}
-function saveReviewUndo(id,undo){
- reviewUndo=id||undefined;
- try{if(id)localStorage.setItem(reviewUndoKey,JSON.stringify({id,undo}));else localStorage.removeItem(reviewUndoKey)}catch{}
-}
-function loadReviewUndo(){
- try{const item=JSON.parse(localStorage.getItem(reviewUndoKey)||'null');
-  if(!item||!bank.some(c=>c.id===item.id)||!item.undo?.receipt||item.undo.receipt.id!==item.id||!TrainerGradeStore.same(gradeStore.snapshot(item.id),item.undo.receipt.after)){saveReviewUndo();return}
-  reviewUndo=item.id;gradeUndo.set(item.id,item.undo);
- }catch{saveReviewUndo()}
-}
-try{scores=journal().motsRatings||{};last=TrainerStorage.readJSON(localStorage,pos,{})||{};loadReviewUndo()}catch{$('warning').textContent='Не удалось прочитать прогресс.'}
+try{scores=journal().motsRatings||{};last=TrainerStorage.readJSON(localStorage,pos,{})||{}}catch{$('warning').textContent='Не удалось прочитать прогресс.'}
 function stats(){
  const count=n=>bank.filter(c=>scores[c.id]===n).length;
  $('stats').textContent='Самостоятельно '+count(3)+' из '+bank.length+' · '+marks[2]+' '+count(2)+' · Повторить '+count(1);
@@ -231,15 +221,15 @@ function rate(c,n,host){
   if(inTicket){
    const k=ticketEntryKey(c);
    if(!TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>receipt=setCanonical(c.id,n),rollbackCanonical,change:a=>{previous=a.results[k];attemptId=a.id;a.results[k]={grade:n-1,at:Date.now(),attemptId:a.id}}})){if(!$('warning').textContent)$('warning').textContent='Не удалось сохранить оценку.';return;}
-   ticketUndo.set(attemptId+':'+k,{receipt,previous});gradeUndo.delete(c.id);if(reviewUndo===c.id)saveReviewUndo();ticketControls.render();
+   ticketUndo.set(attemptId+':'+k,{receipt,previous});gradeUndo.delete(c.id);ticketControls.render();
   }else{
    if(gradeStore.snapshot(c.id).grade===n)return;
-   receipt=setCanonical(c.id,n);if(!receipt)throw Error();gradeUndo.set(c.id,{receipt});if(reviewUndo===c.id)saveReviewUndo();
+   receipt=setCanonical(c.id,n);if(!receipt)throw Error();gradeUndo.set(c.id,{receipt});
   }
   $('warning').textContent='';
  }catch{$('warning').textContent='Не удалось сохранить оценку.';return}
  stats();syncGradeUndo(host,c.id);
- if(mode!==3){if(mode===2&&n===3){saveReviewUndo(c.id,gradeUndo.get(c.id));refresh();return}options()}
+ if(mode!==3)options();
 }
 function undoGrade(id,host){
  const inTicket=Boolean(host?.hasAttribute('data-ticket-entry')),c=bank.find(x=>x.id===id);
@@ -247,21 +237,23 @@ function undoGrade(id,host){
  const undo=inTicket?ticketUndo.get(ticketStore.view?.id+':'+ticketEntryKey(c)):gradeUndo.get(id);
  if(!undo)return;
  try{
-  if(!TrainerGradeStore.same(gradeStore.snapshot(id),undo.receipt.after)){$('warning').textContent='Оценка уже изменилась. Отменить её не удалось.';if(reviewUndo===id)saveReviewUndo();gradeUndo.delete(id);$('review-undo').hidden=true;return}
+  if(!TrainerGradeStore.same(gradeStore.snapshot(id),undo.receipt.after)){
+   $('warning').textContent='Оценка уже изменилась. Отменить её не удалось.';
+   if(inTicket)ticketUndo.delete(ticketStore.view.id+':'+ticketEntryKey(c));else gradeUndo.delete(id);
+   scores=journal().motsRatings||{};stats();if(host)syncGradeUndo(host,id);if(mode!==3)options();
+   return;
+  }
   if(inTicket){
    const k=ticketEntryKey(c),attemptId=ticketStore.view.id;
    if(!TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>setCanonical(id,undo.receipt.before.grade,undo.receipt.after),rollbackCanonical,change:a=>{if(undo.previous===undefined)delete a.results[k];else a.results[k]=undo.previous}})){if(!$('warning').textContent)$('warning').textContent='Не удалось отменить оценку.';return;}
    ticketUndo.delete(attemptId+':'+k);ticketControls.render();
   }else{if(!setCanonical(id,undo.receipt.before.grade,undo.receipt.after))throw Error();gradeUndo.delete(id)}
  }catch{$('warning').textContent='Не удалось отменить оценку.';return}
- if(reviewUndo===id)saveReviewUndo();
- $('warning').textContent='';$('review-undo').hidden=mode!==2||!reviewUndo;
+ $('warning').textContent='';
  stats();
  if(host)syncGradeUndo(host,id);
- if(mode===2){last[2]=id;refresh();return}
  if(mode!==3)options();
 }
-$('review-undo').onclick=()=>undoGrade(reviewUndo);
 function displayId(c){return c.type==='З'?'№'+c.id.slice(1):c.id}
 const taskSources={
  1:[4,"8–10"],
@@ -716,8 +708,8 @@ function revealSelection(){
  }
 }
 function show(c){
- current=c;$('review-undo').hidden=mode!==2||!reviewUndo;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
- if(!c){TrainerCard.begin($('view'),'empty');$('view').textContent=mode===2&&!$('search').value?'Пока нечего повторять. Сюда попадают карточки с оценкой «Повторить» или «С подсказкой».':'Ничего не найдено.';return}
+ current=c;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
+ if(!c){TrainerCard.begin($('view'),'empty');$('view').textContent='Ничего не найдено.';return}
  TrainerCard.begin($('view'),mode+':'+c.id);$('view').replaceChildren(card(c));TrainerCard.end($('view'));last[mode]=c.id;
  try{TrainerStorage.writeJSON(localStorage,pos,last)}catch{}
 }
@@ -726,7 +718,7 @@ function refresh(){
  const g=$('group').value,s=norm($('search').value).replace(/^№\s*(\d+)$/, 'з$1');
  $('focus-note').hidden=mode!==1||!(g==='focus'||g.startsWith('f:'));
  list=ordered.filter(c=>{
- if(mode===2? ![1,2].includes(scores[c.id]):mode===1?c.type!=='З':c.type==='З')return false;
+ if(mode===1?c.type!=='З':c.type==='З')return false;
  if(g==='focus'&&!c.focus||g.startsWith('f:')&&c.focus!==+g.slice(2)||g==='base'&&c.type!=='Т'||g==='extra'&&c.type!=='Д'||g.startsWith('n:')&&c.n!==+g.slice(2))return false;
  return !s||(/^з\d+$/.test(s)?norm(c.id)===s:/^\d+$/.test(s)?c.id.slice(1)===s:norm([c.id,c.q,c.title,topics[c.topic][0],focusNames[c.focus],c.a].join(' ')).includes(s));
  });
@@ -740,8 +732,8 @@ function openMode(m){
  if(m===3){paper();TrainerVariants.replaceTicketURL(ticketStore.view,{stateKey:ticketStateKey});return}
  TrainerVariants.replaceTicketURL(null,{stateKey:ticketStateKey});
  $('search').value='';opened.clear();anchor=-1;toggleMenu(false);
- const groups=m===0?[['','Вся теория · 56'],['base','40 вопросов СДО'],['extra','16 дополнений']]:m===1?[['','Все '+bank.filter(c=>c.type==='З').length+' задач'],['focus','6 возможных тем · 16 задач'],...focusNames.slice(1).map((t,i)=>['f:'+(i+1),t])]:[['','Все на повторение']];
- if(m!==2)for(const n of [...new Set(bank.filter(c=>(c.type==='З')===(m===1)).map(c=>c.n))].sort((a,b)=>a-b)){
+ const groups=m===0?[['','Вся теория · 56'],['base','40 вопросов СДО'],['extra','16 дополнений']]:[['','Все '+bank.filter(c=>c.type==='З').length+' задач'],['focus','6 возможных тем · 16 задач'],...focusNames.slice(1).map((t,i)=>['f:'+(i+1),t])];
+ for(const n of [...new Set(bank.filter(c=>(c.type==='З')===(m===1)).map(c=>c.n))].sort((a,b)=>a-b)){
  groups.push(['n:'+n,n===0?'Оптимизация':(m===1&&n>0?'Практика ':'Лекция ')+Math.abs(n)]);
  }
  $('group').replaceChildren(...groups.map(([v,t])=>new Option(t,v)));refresh();
@@ -774,8 +766,7 @@ const ticketControls=TrainerShell.mountVariants('#ticket-header',{
 const tabConfig=[
  {id:'mots-tab-theory',mode:0,role:'theory',panel:'study',attrs:'data-mode="0"'},
  {id:'mots-tab-practice',mode:1,role:'practice',panel:'study',attrs:'data-mode="1"'},
- {id:'mots-tab-variants',mode:3,role:'variants',panel:'exam',attrs:'data-mode="3"'},
- {id:'mots-tab-review',mode:2,role:'review',panel:'study',attrs:'data-mode="2"'}
+ {id:'mots-tab-variants',mode:3,role:'variants',panel:'exam',attrs:'data-mode="3"'}
 ];
 $('tabs').setAttribute('role','tablist');$('tabs').innerHTML=TrainerShell.tabs(tabConfig);
 TrainerShell.mount({nav:'#tabs',tabs:tabConfig,pickerToggle:'#compact-view',hasPicker:role=>role!=='variants',onSelect:(_,spec)=>openMode(spec.mode)});
@@ -822,7 +813,7 @@ window.TrainerView?.mount({
    opened:[...opened],attemptId:ticketStore.view?.id}),
  route:v=>[v.mode,v.mode===3?v.attemptId:v.current,v.mode===3?null:v.group],
  restore:v=>{
-   if(![0,1,2,3].includes(v.mode))return;
+   if(!tabConfig.some(tab=>tab.mode===v.mode))return;
    if(v.mode===3){
      mode=3;ticketStore.reload();
      if(v.attemptId)ticketSession.restore(v.attemptId);

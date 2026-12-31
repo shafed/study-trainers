@@ -108,7 +108,7 @@ def run(size):
                 assert js("return typeof katex==='object' && document.querySelector('#paper .katex')!==null")
                 assert not js("return Boolean(document.querySelector('#paper .katex-error'))")
                 assert js("return document.documentElement.scrollWidth <= innerWidth+1")
-                assert js("return [...document.querySelectorAll('#tabs button')].map(e=>e.textContent.trim()).join('|')==='Теория|Задачи|Варианты|Повторение'")
+                assert js("return [...document.querySelectorAll('#tabs button')].map(e=>e.textContent.trim()).join('|')==='Теория|Задачи|Варианты'")
                 assert js("return document.querySelectorAll('#finish').length===1 && document.querySelector('#ticket-header').contains(document.querySelector('#finish')) && document.querySelector('#finish').compareDocumentPosition(document.querySelector('#paper'))&Node.DOCUMENT_POSITION_FOLLOWING")
                 assert js("return document.querySelector('#pool').options.length===2 && document.querySelector('#finish').disabled")
                 assert js("return [...document.querySelectorAll('#paper article')].every(a=>[...a.querySelectorAll('[data-assessment-grade]')].map(b=>b.textContent.trim()).join('|')==='Повторить|С подсказкой|Самостоятельно'&&!a.querySelector('.log').open)")

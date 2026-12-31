@@ -127,13 +127,12 @@ def run(size):
                 assert js("return document.querySelector('.proof-note-content').textContent.includes('совпала с сохранённой')")
                 shot('fibonacci-algorithm');click('.proof-note-close')
                 ordinary(1,'З40');assert js("return !new URLSearchParams(location.search).has('ticket')")
-                click('#view [data-score="1"]');ordinary(2,'');click('#view [data-score="3"]')
-                assert js("return !document.querySelector('#review-undo').hidden")
-                request("POST",endpoint+"/refresh",{});wait("window.TrainerView?.ready && !document.querySelector('#review-undo').hidden")
-                shot('repeat-undo');click('#review-undo');assert journal()['motsRatings']['З40']==1
+                assert js("return [...document.querySelectorAll('#tabs [data-mode]')].map(b=>b.dataset.mode)")==['0','1','3']
+                click('#view [data-score="1"]');click('#view [data-score="3"]');shot('undo');click('#view [data-undo-grade]');assert journal()['motsRatings']['З40']==1
                 click('#view [data-score="3"]')
                 js("const j=JSON.parse(localStorage.getItem(arguments[0]));j.motsRatings['З40']=2;j.motsRatingVersions['З40']='other-tab-revision';localStorage.setItem(arguments[0],JSON.stringify(j))",JOURNAL)
-                click('#review-undo');assert journal()['motsRatings']['З40']==2
+                click('#view [data-undo-grade]');assert journal()['motsRatings']['З40']==2
+                assert js("return document.querySelector('#view [data-score=\"2\"]').getAttribute('aria-pressed')==='true' && document.querySelector('#view [data-undo-grade]').hidden")
                 click('#tabs button[data-mode="3"]');wait("new URLSearchParams(location.search).has('ticket')")
                 score=p40+' [data-score="3"]';before=journal();attempt=history()['active']
                 def fail_history_once():
@@ -146,18 +145,15 @@ def run(size):
                 click(score);assert journal()['motsRatings']['З40']==3 and history()['active']['results']['p:З40']['grade']==2
                 rated=journal();rated_attempt=history()['active'];fail_history_once();click(p40+' [data-undo-grade]');assert journal()==rated and history()['active']==rated_attempt
                 click(p40+' [data-undo-grade]');assert journal()['motsRatings']['З40']==2 and 'p:З40' not in history()['active']['results']
-                # Legacy shared-journal grades without revision tokens and an old review receipt remain usable.
+                # Legacy shared-journal grades without revision tokens remain usable.
                 ordinary(1,'З40')
                 js("const j=JSON.parse(localStorage.getItem(arguments[0]));j.motsRatings['З40']=2;delete j.motsRatingVersions['З40'];j.notes['old-mots-note']={scope:'mots:З40',text:'Старая ошибка',time:1700000000000,closed:false};j.drafts['mots:З40']='Старый черновик';localStorage.setItem(arguments[0],JSON.stringify(j))",JOURNAL)
                 request("POST",endpoint+"/refresh",{});wait("""window.TrainerView?.ready && document.querySelector('#view [data-score="2"]').getAttribute('aria-pressed')==='true'""")
-                legacy=journal();ordinary(2,'');assert js("""return document.querySelector('#tabs [data-mode="2"]').getAttribute('aria-selected')==='true' && document.querySelectorAll('#tabs [aria-selected=true]').length===1""")
-                click('#view [data-score="3"]');review=js("return JSON.parse(localStorage.getItem('mots-review-undo-v1'))")
-                assert review['id']=='З40' and review['undo']['receipt']['id']=='З40' and review['undo']['receipt']['before']=={'grade':2,'version':None}
-                request("POST",endpoint+"/refresh",{});wait("window.TrainerView?.ready && !document.querySelector('#review-undo').hidden")
-                click('#review-undo');current=journal();assert current['motsRatings']['З40']==2 and current['motsRatingVersions']['З40']!=review['undo']['receipt']['after']['version']
+                legacy=journal();click('#view [data-score="3"]');rated=journal();assert rated['motsRatings']['З40']==3
+                click('#view [data-undo-grade]');current=journal();assert current['motsRatings']['З40']==2 and current['motsRatingVersions']['З40']!=rated['motsRatingVersions']['З40']
                 assert current['notes']==legacy['notes'] and current['drafts']==legacy['drafts']
                 assert js("return document.documentElement.scrollWidth <= innerWidth+1")
-                print(f'MOTS audit actual browser {width}×{height}: source methods, Fibonacci terminal, URL, persisted review undo, scoped transaction rollback and retry PASS')
+                print(f'MOTS audit actual browser {width}×{height}: source methods, Fibonacci terminal, URL, card undo, scoped transaction rollback and retry PASS')
             finally:
                 if session:
                     with contextlib.suppress(Exception):

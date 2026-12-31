@@ -9,7 +9,7 @@
   const grades=Object.freeze(['Повторить','С подсказкой','Самостоятельно']);
   const undoGrade='Отменить оценку',assessment='Самооценка',journal='Журнал ошибок';
   const tabs=Object.freeze({
-    theory:'Теория',practice:'Задачи',variants:'Варианты',review:'Повторение',progress:'Прогресс',
+    theory:'Теория',practice:'Задачи',variants:'Варианты',progress:'Прогресс',
     reference:'Шпаргалка',sources:'Источники',examples:'Разбор задач'
   });
   const copy=Object.freeze({condition:'Условие',answer:folds.answer,solution:folds.solution,statement:folds.statement,proof:folds.proof,scheme:'Схема'});
