@@ -170,6 +170,16 @@ const server=http.createServer((req,res)=>{
     assert.equal(await s.evaluate(e=>e.open),false,'still no solution open #'+n);
     await open(s);
     assert.equal(await s.locator('.trainer-frequency-plots').count(),0,'no duplicate graph in solution #'+n);
+    if(n===54){
+      const expressions=await s.locator('annotation[encoding="application/x-tex"]').allTextContents();
+      assert.ok(expressions.some(x=>x.includes('P(\\omega)=\\frac{k}')));
+      assert.ok(expressions.some(x=>x.includes('Q(\\omega)=-\\frac{kT\\omega}')));
+      assert.ok(expressions.some(x=>x.includes('A(\\omega)=\\sqrt')&&x.includes('=\\frac{k}{\\sqrt')));
+      assert.ok(expressions.some(x=>x.includes('=-\\arctan(T\\omega)')));
+      assert.ok(expressions.some(x=>x.includes('L(\\omega)=20\\lg A(\\omega)')&&x.includes('-10\\lg')));
+      assert.equal(await s.locator('.katex-error').count(),0);
+      assert.ok((await a.locator('annotation[encoding="application/x-tex"]').allTextContents()).some(x=>x.includes('L=20\\lg k-10\\lg')));
+    }
     if(sourceExpected[n]){
       const source=card.locator('.meta a').filter({hasText:'Практика 12, с. 1 · №'+sourceExpected[n]});
       assert.equal(await source.count(),1,'practice source #'+n);

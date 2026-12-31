@@ -24,7 +24,9 @@
       ['inertial','bode','allpass','integral','delay'].includes(kind)?[kind]:[];
     for(const k of kinds){
       const [heading,formula]=formulas[k],f=norm(lines[1]),expected=norm(formula);
-      if(lines[0].trim()===heading&&(f===expected||(k==='mikhailov3'&&f===expected+'$')))return k;
+      const statement=lines[0].trim();
+      const headingMatches=statement===heading||(k==='inertial'&&statement===heading+' Дополнительно найди логарифмическую амплитудную характеристику.');
+      if(headingMatches&&(f===expected||(k==='mikhailov3'&&f===expected+'$')))return k;
     }
     return null;
   }

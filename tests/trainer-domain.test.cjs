@@ -160,6 +160,10 @@ test('frequency plots use the current formula and fail closed',()=>{
     assert.equal(FrequencyPlot.sample(kind,lines,-0.1),null);
     assert.equal(FrequencyPlot.sample(kind,lines,NaN),null);
   });
+  const extendedInertial=[frequencyCases[0][1][0]+' Дополнительно найди логарифмическую амплитудную характеристику.',frequencyCases[0][1][1]];
+  assert.equal(FrequencyPlot.parseCondition('inertial',extendedInertial),'inertial');
+  assert.equal(FrequencyPlot.render('inertial',extendedInertial),FrequencyPlot.render(...frequencyCases[0]));
+  assert.equal(FrequencyPlot.parseCondition('inertial',[extendedInertial[0]+' Дополнительно x=0.',extendedInertial[1]]),null);
   assert.equal(FrequencyPlot.render('mikhailov3',frequencyCases[5][1]),'');
   assert.equal(FrequencyPlot.render('inertial',frequencyCases[1][1]),'');
   assert.equal(FrequencyPlot.render('delay',[frequencyCases[4][1][0],frequencyCases[4][1][1].replace('>0','<0')]),'');
