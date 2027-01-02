@@ -55,6 +55,7 @@ article code{white-space:pre-wrap;display:block}
 .task-copy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .task-copy-heading .theorem-copy{float:none;flex:none;margin-left:0}
 .optimization-note{margin:8px 0 12px;color:var(--soft);font-size:14px}
+.exam-practice-links .mots-note-link{display:inline;min-height:0;padding:0;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:.18em;font:inherit}
 .optimization-note .proof-footnote{display:inline;min-height:0;padding:0 2px;color:var(--ink);font-weight:500;line-height:inherit;vertical-align:baseline}
 .optimization-note .footnote-label{text-decoration:underline;text-underline-offset:.18em}
 .proof-with-notes sup{line-height:0}.proof-with-notes sup .proof-footnote{display:inline;min-height:0;margin:0;padding:0 2px;font:inherit;line-height:1;vertical-align:baseline}
@@ -66,12 +67,12 @@ article code{white-space:pre-wrap;display:block}
 </style><link rel="stylesheet" href="../shared/proof-notes.css?v=9"><link rel="stylesheet" href="../shared/trainer-picker.css?v=3"><link rel="stylesheet" href="../shared/trainer-overview.css?v=5"><link rel="stylesheet" href="../shared/trainer-variants.css?v=6"><script src="../shared/trainer-view.js?v=5"></script><script src="../shared/editor-links.js?v=2"></script><link rel="stylesheet" href="../shared/trainer-card.css?v=6"><script src="../shared/trainer-card.js?v=5"></script><link rel="stylesheet" href="../shared/trainer-assessment.css?v=4"><script src="../shared/trainer-assessment.js?v=6"></script><link rel="stylesheet" href="../shared/trainer-shell.css?v=1"><link rel="stylesheet" href="../shared/trainer-journal.css?v=2"><link rel="stylesheet" href="../shared/trainer-clipboard.css?v=1"><script src="../shared/trainer-clipboard.js?v=2"></script></head>
 <body><nav class="trainer-nav" data-quiet-sync-success><a href="../">← Все тренажёры</a><a href="../account/">Аккаунт и синхронизация</a></nav>
 <main><h1>Математические основы теории систем</h1>
-<div id="stats" aria-live="polite"></div><progress max="115" value="0" aria-label="Самостоятельно"></progress>
+<div id="stats" aria-live="polite"></div><progress max="1" value="0" aria-label="Самостоятельно по экзаменационной программе"></progress><p id="reserve-progress" class="meta"></p>
 <nav class="row" id="tabs"></nav>
 <section id="study">
 <div class="row"><select id="group" aria-label="Раздел"></select><input type="search" id="search" placeholder="Номер или тема" aria-label="Поиск"></div>
-<p id="focus-note" class="meta" hidden>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p>
-<div id="legend" class="trainer-progress-key proof-with-notes"><span data-progress-mark="3"><b>✓</b> Самостоятельно</span><span data-progress-mark="2"><b>◐</b> С подсказкой</span><span data-progress-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Шесть тем из моих записей о том, что может попасться на экзамене. Я начал записывать не сразу, поэтому список неполный.</p></div><div data-note="mots-paragraph"><p>§ — параграф в практикуме Л. Д. Певзнера «Практикум по математическим основам теории систем» (Лань, 2013, 400 с.). Ссылки открывают нужную страницу сохранённой копии PDF.</p><p><a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" target="_blank" rel="noopener">Открыть практикум (PDF)</a> · <a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" download="Практикум Певзнера (2013).pdf">Скачать практикум (PDF)</a>.</p></div></div></div>
+<p id="exam-source" class="meta"><a target="_blank" rel="noopener" href="https://online-edu.mirea.ru/mod/resource/view.php?id=1014853">Перечень 36 экзаменационных вопросов (СДО)</a></p><p id="focus-note" class="meta" hidden>Старые отметки о возможных темах относятся к прежнему перечню.</p>
+<div id="legend" class="trainer-progress-key proof-with-notes"><span data-progress-mark="3"><b>✓</b> Самостоятельно</span><span data-progress-mark="2"><b>◐</b> С подсказкой</span><span data-progress-mark="1"><b>↻</b> Повторить</span><button id="star-key" type="button" class="proof-footnote" aria-label="Возможная тема: почему тема отмечена" data-proof-note="mots-star"><strong aria-hidden="true">★</strong> <span class="footnote-label">Возможная тема</span></button><button id="paragraph-key" type="button" class="proof-footnote" aria-label="Что означают номера параграфов" data-proof-note="mots-paragraph" hidden><span aria-hidden="true">§</span> <span class="footnote-label">Параграфы</span></button><div class="proof-note-bank" hidden><div data-note="mots-star"><p>Это отметки из прежних записей о возможных темах; они не являются частью официального перечня из 36 вопросов.</p></div><div data-note="mots-paragraph"><p>§ — параграф в практикуме Л. Д. Певзнера «Практикум по математическим основам теории систем» (Лань, 2013, 400 с.). Ссылки открывают нужную страницу сохранённой копии PDF.</p><p><a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" target="_blank" rel="noopener">Открыть практикум (PDF)</a> · <a href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D1%83%D0%BC%20%D0%9F%D0%B5%D0%B2%D0%B7%D0%BD%D0%B5%D1%80%D0%B0%20%282013%29.pdf" download="Практикум Певзнера (2013).pdf">Скачать практикум (PDF)</a>.</p></div></div></div>
 <div id="layout"><div class="trainer-overview-bar"><button type="button" class="trainer-overview-toggle" id="picker-view-toggle" data-study-overview-toggle aria-pressed="false" aria-controls="card-picker">Свернуть</button></div><details id="card-picker" class="compact-picker" open><summary>Выбрать карточку</summary><div class="picker-body"><nav id="pick" class="trainer-topic-panels" aria-label="Темы и карточки"></nav></div></details><div id="view" tabindex="-1"></div>
 <div class="row" id="move"><button type="button" id="prev">← Назад</button><button type="button" id="random">Случайная</button><button type="button" id="next">Далее →</button></div>
 <small>← → смена карточки</small></div>
@@ -80,7 +81,7 @@ article code{white-space:pre-wrap;display:block}
 </section>
 <p id="warning" role="status"></p>
 <footer><details><summary>Источники и охват курса</summary>
-<p><a href="https://online-edu.mirea.ru/mod/resource/view.php?id=948614">Вопросы на сессию</a> · Внутри PDF стоит заголовок «Вопросы на зачёт». Нумерация сохранена. Точный список на экзамен не подтверждён. Д1–Д16 дополняют темы лекций.</p>
+<p><a href="https://online-edu.mirea.ru/mod/resource/view.php?id=1014853">Вопросы к экзамену (СДО, Певзнер)</a> · Основной теоретический раздел содержит 36 вопросов в нумерации этого перечня.</p><p><a href="https://online-edu.mirea.ru/mod/resource/view.php?id=948614">Прежний список вопросов на зачёт</a> и дополнительные карточки Т/Д сохранены в разделе «Запасные» со своими оценками и кодами.</p>
 <p>В <a href="https://online-edu.mirea.ru/course/view.php?id=18110">курсе СДО</a> учтены лекции и практики 1–14. Вопросы 37–40 уточнены по лекции №14 и практикуму.</p>
 <p>Задачи тренировочные. Номера параграфов относятся к практикуму Л. Д. Певзнера по математическим основам теории систем, 2013. Ссылки на занятия ведут к общим темам.</p>
 </details></footer></main>
@@ -95,7 +96,14 @@ article code{white-space:pre-wrap;display:block}
 const taskMethod={"З11":"dichotomy","З12":"golden","З13":"fibonacci","З48":"fibonacci","З14":"cauchyFixed","З49":"cauchyFixed","З50":"cauchyVariable","З15":"coordinate","З53":"newton","З40":"analytic","З51":"lagrange","З52":"linear","З41":"functional"};
 const theoryMethod={"Т37":["analytic","lagrange","linear"],"Т38":["dichotomy","golden","fibonacci"],"Т39":["cauchyFixed","cauchyVariable","coordinate","newton"],"Т40":["functional"]};
 const lectures=[985870,985871,985872,985873,985875,987734,989719,992431,992432,994338,994339,996210,996211,997022], practices=[985876,985878,985879,985880,985882,987771,989720,992438,992440,994341,994342,996227,996228,997023];
-const bank=rows.map(([id,n,q,h,a,title,book,focus])=>({id,n,q,h,a,title,book,focus,type:id[0]}));
+const examTaskSet=new Set(Object.values(examPracticeByQuestion).flat());
+const bank=rows.map(([id,n,q,h,a,title,book,focus])=>({
+ id,n,q,h,a,title,book,focus,type:id.startsWith('Э')?'Т':id[0],
+ exam:id.startsWith('Э'),examTask:examTaskSet.has(id)
+}));
+const isExam=c=>c.exam||c.examTask;
+const examCards=bank.filter(isExam),reserveCards=bank.filter(c=>!isExam(c));
+const areaFor=c=>isExam(c)?'exam':'reserve';
 const $=TrainerDom.byId, esc=TrainerShared.esc;
 const focusNames=['','Эквивалентность автоматов','Алгоритм Форда','Метод Лагранжа','Из состояния в W','Из W в состояние','Минимизация функции'];
 const marks=['',...TrainerAssessment.labels];
@@ -113,7 +121,7 @@ const ticketStateKey='motsTicketAttemptId';
 function ticketEntry(c){return {kind:c.type==='З'?'p':'statement',id:c.id}}
 function ticketEntryKey(c){return TrainerVariants.entryKey(ticketEntry(c))}
 function resolveTicketEntry(e){return bank.find(c=>c.id===e.id&&ticketEntry(c).kind===e.kind)}
-function ticketItemCode(c){return c.type==='З'?'Z'+c.id.slice(1):'T:'+(c.type==='Т'?'T':'D')+c.id.slice(1)}
+function ticketItemCode(c){return c.type==='З'?'Z'+c.id.slice(1):'T:'+(c.exam?'E':c.type==='Т'?'T':'D')+c.id.slice(1)}
 const ticketStore=TrainerVariants.create({
  slug:'mots',resolveEntry:resolveTicketEntry,codeFor:entries=>entries.map(e=>ticketItemCode(resolveTicketEntry(e))).join('-'),
  uid:TrainerShared.uid,onStorageError:()=>{$('warning').textContent='Не удалось прочитать или сохранить историю вариантов. Прежние записи не изменены.'}
@@ -125,8 +133,8 @@ function setTicketCodeError(message){
  if(message)$('ticket-code-disclosure').open=true;
 }
 function resolveTicketToken(token){
- const theory=token.match(/^(?:[TТ]:)?([TТDД])(\d+)$/u),task=token.match(/^(?:[ZЗ№])?(\d+)$/u);
- const id=theory?(/[TТ]/u.test(theory[1])?'Т':'Д')+Number(theory[2]):task?'З'+Number(task[1]):'';
+ const theory=token.match(/^(?:[TТ]:)?([EЭTТDД])(\d+)$/u),task=token.match(/^(?:[ZЗ№])?(\d+)$/u);
+ const id=theory?(/[EЭ]/u.test(theory[1])?'Э':/[TТ]/u.test(theory[1])?'Т':'Д')+Number(theory[2]):task?'З'+Number(task[1]):'';
  const c=bank.find(x=>x.id===id);return c?ticketEntry(c):null;
 }
 function showAttempt(){
@@ -135,7 +143,7 @@ function showAttempt(){
  TrainerVariants.replaceTicketURL(a,{stateKey:ticketStateKey});paper();
 }
 const ticketSession=TrainerSession.create({
- store:ticketStore,parseError:'Не удалось открыть вариант.',parseOptions:{resolveToken:resolveTicketToken,errors:{unknown:'Неизвестный номер карточки. Например, T:T38, T:D1 или Z11.'}},
+ store:ticketStore,parseError:'Не удалось открыть вариант.',parseOptions:{resolveToken:resolveTicketToken,errors:{unknown:'Неизвестный номер карточки. Например, T:E1, T:T38, T:D1 или Z11.'}},
  render:({operation,view,previous})=>{
   if(operation==='complete'){
    $('paper').querySelectorAll('[data-score],[data-undo-grade]').forEach(b=>{b.disabled=true;if(b.hasAttribute('data-undo-grade'))b.hidden=true});
@@ -175,10 +183,11 @@ function setCanonical(id,grade,expected=null){
 function rollbackCanonical(receipt){return gradeStore.rollback({key:receipt.id,before:receipt.before,after:receipt.after,changed:true})}
 try{scores=journal().motsRatings||{};last=TrainerStorage.readJSON(localStorage,pos,{})||{}}catch{$('warning').textContent='Не удалось прочитать прогресс.'}
 function stats(){
- const count=n=>bank.filter(c=>scores[c.id]===n).length;
- $('stats').textContent='Самостоятельно '+count(3)+' из '+bank.length+' · '+marks[2]+' '+count(2)+' · Повторить '+count(1);
- document.querySelector('progress').max=bank.length;
- document.querySelector('progress').value=count(3);
+ const count=(cards,n)=>cards.filter(c=>scores[c.id]===n).length;
+ $('stats').textContent='Экзамен: Самостоятельно '+count(examCards,3)+' из '+examCards.length+' · '+marks[2]+' '+count(examCards,2)+' · Повторить '+count(examCards,1);
+ document.querySelector('progress').max=examCards.length||1;
+ document.querySelector('progress').value=count(examCards,3);
+ $('reserve-progress').textContent='Запасные: самостоятельно '+count(reserveCards,3)+' из '+reserveCards.length+' · '+marks[2]+' '+count(reserveCards,2)+' · Повторить '+count(reserveCards,1);
 }
 function syncGradeUndo(host,id){
  const c=bank.find(x=>x.id===id),inTicket=host.hasAttribute('data-ticket-entry');
@@ -234,7 +243,7 @@ function undoGrade(id,host){
  $('warning').textContent='';scores=journal().motsRatings||{};stats();
  if(host)syncGradeUndo(host,id);if(mode!==3)options();
 }
-function displayId(c){return c.type==='З'?'№'+c.id.slice(1):c.id}
+function displayId(c){return c.type==='З'||c.exam?'№'+c.id.slice(1):c.id}
 const taskSources={
  1:[4,"8–10"],
  2:[4,"8–10"],
@@ -356,6 +365,11 @@ function bookSource(c){
  return page?' · <a data-mots-book-page="'+page+'" target="_blank" rel="noopener" href="'+bookHref(page)+'">'+label+', с. '+page+'</a>'+(note?' ('+note+')':''):' · '+label;
 }
 function source(c){
+ if(c.exam){
+  const n=Number(c.id.slice(1)),refs=examSourceMap[c.id]||[];
+  const items=refs.map(ref=>ref.url?'<a target="_blank" rel="noopener" href="'+esc(ref.url)+'"'+(ref.page?' data-archive-page="'+esc(String(ref.page))+'"':'')+'>'+esc(ref.label)+'</a>':esc(ref.label));
+  return '<a target="_blank" rel="noopener" href="https://online-edu.mirea.ru/mod/resource/view.php?id=1014853">Вопросы к экзамену, №'+n+'</a>'+(items.length?' · '+items.join(' · '):'');
+ }
  const resourceLink=(practice,num,pages='')=>{
   const page=pages&&parseInt(pages,10);
   return '<a target="_blank" rel="noopener"'+(page?' data-archive-page="'+page+'"':'')+' href="https://online-edu.mirea.ru/mod/resource/view.php?id='+(practice?practices:lectures)[num-1]+(page?'#page='+page:'')+'">'+(practice?'Практика ':'Лекция ')+num+(pages?', с. '+pages:'')+'</a>';
@@ -367,11 +381,11 @@ function source(c){
  const task=c.type==='З'&&taskSources[Number(c.id.slice(1))];
  if(task){
   const [lecture,pages,practice,note]=task;
-  return resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus?' · Возможная тема':'');
+  return resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus&&!c.examTask?' · Возможная тема прежнего перечня':'');
  }
  const practice=c.type==='З'&&c.n>0;
  const num=Math.abs(c.n);
- return (num?resourceLink(practice,num):'Оптимизация')+(c.book?bookSource(c):c.type==='Т'?' · СДО':' · Дополнение')+(c.focus?' · Возможная тема':'');
+ return (num?resourceLink(practice,num):'Оптимизация')+(c.book?bookSource(c):c.type==='Т'?' · СДО':' · Дополнение')+(c.focus&&!c.examTask?' · Возможная тема прежнего перечня':'');
 }
 const conceptNotes={"phaseArgument":{"title":"Как вычислить аргумент в четырёх четвертях","pattern":"(?!)","mathSuffix":"\\arg W(j\\omega)","lines":["$W=U+jV$","$\\varphi=\\begin{cases}\\arctan\\dfrac{V}{U},&\\mathrm{I}:\\ U>0,\\ V\\ge0,\\\\[4pt]\\arctan\\dfrac{V}{U}+\\pi,&\\mathrm{II}:\\ U<0,\\ V\\ge0,\\\\[4pt]\\arctan\\dfrac{V}{U}-\\pi,&\\mathrm{III}:\\ U<0,\\ V<0,\\\\[4pt]\\arctan\\dfrac{V}{U},&\\mathrm{IV}:\\ U>0,\\ V<0.\\end{cases}$","На мнимой оси ($U=0$): $\\varphi=\\pi/2$ при $V>0$ и $\\varphi=-\\pi/2$ при $V<0$. В начале координат аргумент не определён."],"theory":null,"lecture":false},"mealy":{"title":"Автомат Мили","pattern":"автомат[а-яё]*\\s+Мили","lines":["Автомат хранит состояние, по входному символу одновременно выдаёт выход и переходит к новому состоянию.","$(q,x)\\mapsto(\\delta(q,x),\\lambda(q,x))$","Запись B/1 означает перейти в B и выдать 1."],"theory":"Т22","lecture":false},"automataEq":{"title":"Эквивалентность автоматов","pattern":"эквивалентн[а-яё]*|различающ[а-яё]*\\s+слов[а-яё]*|достижим[а-яё]*\\s+пар[а-яё]*","lines":["Два состояния эквивалентны, если на любом входном слове выходные слова совпадают. Достаточно одного различающего слова, чтобы опровергнуть эквивалентность. Проверяют пары состояний, достижимые из стартовой пары."],"theory":"Т23","lecture":false},"ford":{"title":"Метка Форда","pattern":"алгоритм[а-яё]*\\s+Форда|метк[а-яё]*\\s+Форда|метк[а-яё]*\\s+конца|начальн[а-яё]*\\s+метк[а-яё]*|стабилизац[а-яё]*","lines":["Метка $\\nu_j$ — лучшая найденная длина пути от начальной вершины до $x_j$. Сначала $\\nu_s=0$, остальные метки бесконечны.","Для дуги с весом $\\lambda_{ij}$ и конечной меткой начала:","$\\nu_j-\\nu_i>\\lambda_{ij}\\quad\\Rightarrow\\quad\\nu'_j=\\nu_i+\\lambda_{ij}","Это та же операция, что $d(v)=\\min\\{d(v),d(u)+w_{uv}\\}$, где $d(v)=\\nu_j$, $d(u)=\\nu_i$.","Проход без уменьшений завершает поиск. Путь восстанавливают от цели по входящим дугам, для которых $\\nu_j-\\nu_i=\\lambda_{ij}$. При достижимом отрицательном цикле конечный кратчайший путь может отсутствовать."],"theory":"Т20","lecture":false},"lagrangeForm":{"title":"Метод Лагранжа для квадратичной формы","pattern":"метод[а-яё]*\\s+Лагранжа|каноническ[а-яё]*\\s+вид[а-яё]*|диагональн[а-яё]*\\s+вид[а-яё]*","lines":["Квадратичная форма содержит члены второй степени, например x², xy, y². Выделение полных квадратов и обратимая замена переменных позволяют убрать смешанные произведения.","$x^2+2xy=(x+y)^2-y^2$","Это не метод множителей Лагранжа с ограничениями."],"theory":"Д6","lecture":false},"formSign":{"title":"Знак квадратичной формы","pattern":"знак\\s+форм[а-яё]*|форм[а-яё]*\\s+знакопеременн[а-яё]*|форм[а-яё]*\\s+положительно\\s+определ[её]н[а-яё]*","lines":["Положительно определённая форма строго положительна при любом ненулевом векторе; знакопеременная принимает значения разных знаков.","$Q=2u^2-3v^2:\\quad Q(1,0)=2,\\quad Q(0,1)=-3$","В диагональном виде знак виден по коэффициентам при квадратах, если замена обратима."],"theory":"Д6","lecture":false},"transfer":{"title":"Передаточная функция и модель состояния","pattern":"передаточн[а-яё]*\\s+функц[а-яё]*|внешн[а-яё]*\\s+модел[а-яё]*|внутренн[а-яё]*\\s+модел[а-яё]*|реализац[а-яё]*\\s+третьего\\s+порядка","lines":["Внутренняя модель описывает состояния, вход и выход уравнениями движения; внешняя связывает вход и выход без внутренних координат.","$\\dot x=Ax+Bu,\\ y=Cx+Du$","$W(s)=Y(s)/U(s)$ при нулевых начальных условиях."],"theory":"Т31","lecture":false},"laplace":{"title":"Преобразование Лапласа: оригинал и изображение","pattern":"изображен[а-яё]*\\s+Лапласа|преобразован[а-яё]*\\s+Лапласа|образ[а-яё]*\\s+Лапласа|табличн[а-яё]*\\s+пар[а-яё]*|нулев[а-яё]*\\s+начальн[а-яё]*\\s+услов[а-яё]*","lines":["$F(s)=\\mathcal L\\{f(t)\\}=\\int_0^\\infty f(t)e^{-st}\\,dt$","f(t) — сигнал во времени, F(s) — его изображение.","$\\mathcal L\\{f^{\\prime}\\}=sF(s)-f(0)$","При нулевом начальном значении остаётся только sF(s)."],"theory":"Т29","lecture":false},"integrator":{"title":"Интегратор","pattern":"интегратор[а-яё]*","lines":["При нулевом начальном состоянии выход интегратора — интеграл от входа.","$x(t)=\\int_0^t u(\\tau)\\,d\\tau,\\quad X(s)=U(s)/s$","Множитель 1/s соответствует одному интегратору."],"theory":"Т31","lecture":false},"unimodal":{"title":"Строгая унимодальность","pattern":"унимодаль[а-яё]*","lines":["Строго унимодальная функция имеет единственный экстремум: минимум или максимум. До минимума функция строго убывает, после него строго возрастает; для максимума — наоборот. Экстремум может находиться и на конце отрезка.","Например, $f(x)=(x-2)^2$ на $[0,4]$: $f(0)=4$, $f(1)=1$, $f(2)=0$, $f(3)=1$, $f(4)=4$.","Поэтому, если $x_1<x_2$ и $f(x_1)<f(x_2)$, минимум не может находиться правее $x_2$: эту часть можно отбросить."],"theory":"Т38","lecture":false},"gradient":{"title":"Градиент","pattern":"(?:анти)?градиент[а-яё]*|стационарн[а-яё]*\\s+точк[а-яё]*","lines":["Градиент — вектор первых частных производных скалярной функции. При вычислении каждой производной остальные переменные считаются постоянными.","$\\nabla f(x,y)=\\binom{f_x}{f_y}=\\binom{\\frac{\\partial f}{\\partial x}}{\\frac{\\partial f}{\\partial y}}","Например, для $f=x^2+xy$ получаем $f_x=2x+y$, $f_y=x$. Градиент показывает направление наибольшего локального роста, антиградиент $-\\nabla f$ — направление спуска.","Для внутреннего экстремума дифференцируемой функции необходимо $\\nabla f=0$. Такую точку называют стационарной; одного этого условия недостаточно для минимума."],"theory":"Т37","lecture":true},"hessian":{"title":"Матрица Гессе (гессиан)","pattern":"гессиан[а-яё]*|матриц[а-яё]*\\s+Гессе","lines":["Гессиан — матрица вторых частных производных. Для двух переменных берём ещё одну производную от каждой компоненты градиента:","$H=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{yx}&f_{yy}\\end{pmatrix}","Если вторые производные непрерывны, то $f_{xy}=f_{yx}$. Например, для $f=x^2+xy+y^2$ получаем $H=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$.","$D=\\det H=f_{xx}f_{yy}-f_{xy}^2$","В стационарной точке: $D>0,\\ f_{xx}>0$ — строгий локальный минимум; $D>0,\\ f_{xx}<0$ — максимум; $D<0$ — седловая точка; $D=0$ — нужен дополнительный анализ. Для положительной определённости симметричной матрицы критерий Сильвестра требует положительности всех её ведущих главных миноров.","Если гессиан положительно определён во всей выпуклой области, функция строго выпукла. Найденная стационарная точка тогда является единственным глобальным минимумом."],"theory":"Т37","lecture":true},"vectorNorm":{"title":"Евклидова норма","pattern":"евклидов[а-яё]*\\s+норм[а-яё]*|единичн[а-яё]*\\s+направлен[а-яё]*|норм(?:а|ы|у|е|ой|ою)(?![а-яё])","lines":["Норма вещественного вектора — его длина; деление ненулевого вектора на норму оставляет направление и даёт единичную длину.","$\\|g\\|_2=\\sqrt{g_1^2+\\cdots+g_n^2},\\quad\\left\\|g/\\|g\\|_2\\right\\|_2=1$","Нормированный антиградиент задаёт направление, длина шага выбирается отдельно."],"theory":"Т39","lecture":false},"coordinate":{"title":"Покоординатный спуск","pattern":"покоординатн[а-яё]*\\s+спуск[а-яё]*|покоординатн[а-яё]*\\s+метод[а-яё]*","lines":["Меняем одну координату, остальные фиксируем. После минимизации по x обновлённый x используется при минимизации по y. Полный цикл обновляет каждую координату один раз."],"theory":"Т39","lecture":false},"equivalence":{"title":"Отношение эквивалентности","pattern":"отношени[а-яё]*\\s+эквивалентност[а-яё]*|класс[а-яё]*\\s+эквивалентност[а-яё]*","lines":["Отношение эквивалентности рефлексивно, симметрично и транзитивно.","$xRx;\\quad xRy\\Rightarrow yRx;\\quad xRy\\land yRz\\Rightarrow xRz$","Класс $[x]=\\{y:xRy\\}$ — все элементы, эквивалентные x. Классы не пересекаются либо совпадают."],"theory":"Т5","lecture":false},"implication":{"title":"Импликация","pattern":"импликаци[а-яё]*","lines":["x→y читается «если x, то y». Она ложна только при истинной посылке x=1 и ложном заключении y=0.","$x\\to y\\equiv\\overline{x}\\lor y$"],"theory":"Т8","lecture":false},"normalForms":{"title":"СДНФ и СКНФ","pattern":"СДНФ|СКНФ","lines":["СДНФ составляется по единичным строкам таблицы истинности: конъюнкции всех переменных или их отрицаний соединяют операцией ИЛИ. СКНФ — по нулевым строкам: каждая дизъюнкция равна нулю именно на своей строке, скобки соединяют операцией И."],"theory":"Т9","lecture":false},"zhegalkin":{"title":"Полином Жегалкина","pattern":"полином[а-яё]*\\s+Жегалкина","lines":["Булеву функцию записывают через умножение (И) и сложение по модулю 2 (XOR), с коэффициентами 0 или 1.","$P(x,y)=a_0\\oplus a_1x\\oplus a_2y\\oplus a_3xy$","Коэффициенты находят по строкам таблицы истинности; x⊕x=0."],"theory":"Т10","lecture":false},"completeBasis":{"title":"Полный функциональный базис","pattern":"полн[а-яё]*\\s+базис[а-яё]*|полн[а-яё]*\\s+систем[а-яё]*|полнот[а-яё]*\\s+(?:первой\\s+)?систем[а-яё]*","lines":["Система операций полна, если с её помощью можно выразить любую булеву функцию. Достаточно получить отрицание, И и ИЛИ: ими строится СДНФ любой функции."],"theory":"Т11","lecture":false},"post":{"title":"Теорема Поста","pattern":"теорем[а-яё]*\\s+Поста|самодвойственност[а-яё]*","lines":["Пять классов: T₀ сохраняет 0, T₁ сохраняет 1, S — самодвойственные, M — монотонные, L — линейные (аффинные) функции.","Самодвойственность: $f(\\overline x)=\\overline{f(x)}$.","Система полна тогда и только тогда, когда не содержится целиком ни в одном из этих пяти классов. Для одного элемента он должен нарушать каждый класс."],"theory":"Т15","lecture":false},"graphComplement":{"title":"Дополнение графа","pattern":"дополнени[а-яё]*(?:\\s+граф[а-яё]*)?","lines":["Дополнение простого графа имеет те же вершины, но ребро между двумя разными вершинами есть ровно там, где ребра в исходном графе не было. Петли не добавляются."],"theory":"Т19","lecture":false},"adjacency":{"title":"Матрица смежности","pattern":"матриц[а-яё]*\\s+смежност[а-яё]*","lines":["$a_{ij}=1$, если вершины i и j соединены ребром, иначе $a_{ij}=0$. Для простого неориентированного графа матрица симметрична и диагональ нулевая."],"theory":"Т17","lecture":false},"flow":{"title":"Поток и пропускная способность","pattern":"максимальн[а-яё]*\\s+поток[а-яё]*|пропускн[а-яё]*\\s+способност[а-яё]*|остаточн[а-яё]*\\s+[её]мкост[а-яё]*","lines":["Поток по дуге неотрицателен и не превышает её пропускной способности. Во всех промежуточных вершинах входящий поток равен исходящему. Остаточная ёмкость прямой дуги — ещё доступная часть, c−f."],"theory":"Т21","lecture":false},"cut":{"title":"Разрез сети","pattern":"разрез[а-яё]*","lines":["Разрез отделяет источник S от стока T. Суммарная ёмкость дуг из части с S в часть с T ограничивает поток сверху. Если построенный поток достиг ёмкости разреза, он максимален."],"theory":"Т21","lecture":false},"basis":{"title":"Базис и координаты","pattern":"упорядоченн[а-яё]*\\s+базис[а-яё]*|координат[а-яё]*\\s+многочлен[а-яё]*|базисн[а-яё]*\\s+элемент[а-яё]*","lines":["Базис — линейно независимый набор, через который однозначно выражается всякий вектор пространства. Координаты — коэффициенты выражения в заданном порядке.","$v=c_1b_1+\\cdots+c_nb_n$","Для многочленов приравнивают коэффициенты при одинаковых степенях t."],"theory":"Т24","lecture":false},"orthonormal":{"title":"Ортонормированный базис","pattern":"ортонормированн[а-яё]*\\s+базис[а-яё]*|Грама\\s*[—–-]\\s*Шмидта","lines":["Векторы ортогональны, если их скалярное произведение нулевое; нормированный вектор имеет длину 1.","$(e_i,e_j)=0\\ (i\\ne j),\\quad \\|e_i\\|=1$","Метод Грама — Шмидта вычитает проекции на уже построенные векторы и нормирует ненулевые остатки."],"theory":"Т24","lecture":false},"projection":{"title":"Проекция вектора","pattern":"проекци[а-яё]*|составляющ[а-яё]*\\s+вдоль","lines":["Проекция b на ненулевой вектор a — часть b, параллельная a. После её вычитания остаток ортогонален a.","$\\operatorname{proj}_a b=\\frac{(b,a)}{(a,a)}\\,a$"],"theory":"Т24","lecture":false},"metric":{"title":"Метрика","pattern":"метрик[а-яё]*|неравенств[а-яё]*\\s+треугольник[а-яё]*","lines":["Метрика — функция расстояния: неотрицательная, нулевая ровно для совпадающих точек, симметричная и удовлетворяющая неравенству треугольника:","$d(x,z)\\le d(x,y)+d(y,z)$","Одного контрпримера достаточно, чтобы исключить метрику."],"theory":"Т25","lecture":false},"matrixNorm":{"title":"Матричные нормы","pattern":"матричн[а-яё]*\\s+норм[а-яё]*|норм[а-яё]*\\s+Фробениуса","lines":["$\\|A\\|_1=\\max_j\\sum_i|a_{ij}|$ — максимальная сумма модулей по столбцам.","$\\|A\\|_\\infty=\\max_i\\sum_j|a_{ij}|$ — максимальная сумма по строкам.","$\\|A\\|_F=\\sqrt{\\sum_{i,j}|a_{ij}|^2}$ — норма Фробениуса."],"theory":"Д5","lecture":false},"operator":{"title":"Матрица линейного оператора","pattern":"матриц[а-яё]*\\s+линейного\\s+оператора|линейн[а-яё]*\\s+оператор[а-яё]*|образ[а-яё]*\\s+базисн[а-яё]*\\s+элемент[а-яё]*","lines":["Линейный оператор сохраняет сложение и умножение на число. Его матрица в фиксированном базисе состоит из координат образов базисных векторов.","$A_{\\mathcal B}=[\\,[T(b_1)]_{\\mathcal B}\\ \\cdots\\ [T(b_n)]_{\\mathcal B}\\,]$","Координаты образов записывают по столбцам."],"theory":"Т27","lecture":false},"eigen":{"title":"Собственные числа и направления","pattern":"собственн[а-яё]*\\s+(?:числ[а-яё]*|направлен[а-яё]*|вектор[а-яё]*)|характеристическ[а-яё]*\\s+уравнен[а-яё]*","lines":["Ненулевой вектор v — собственный, если $Av=\\lambda v$. Число λ показывает, во сколько раз оператор умножает этот вектор.","$\\det(A-\\lambda I)=0$","Для каждого найденного λ решают (A−λI)v=0, исключая нулевой вектор."],"theory":"Т28","lecture":false},"delay":{"title":"Задержка сигнала","pattern":"задержк[а-яё]*","lines":["Задержка на T означает, что сигнал начинает действовать на T единиц времени позже.","$\\mathcal L\\{f(t-T)\\,\\mathbf1_{t\\ge T}\\}=e^{-Ts}F(s)$","Множитель получается после замены переменной в интеграле Лапласа."],"theory":"Т29","lecture":false},"ztransform":{"title":"Z-преобразование","pattern":"Z-преобразован[а-яё]*|област[а-яё]*\\s+сходимост[а-яё]*","lines":["$X(z)=\\sum_{k=0}^\\infty x_kz^{-k}$ — одностороннее Z-преобразование.","Область сходимости — значения z, для которых ряд сходится. Для геометрической прогрессии со знаменателем q нужно |q|<1."],"theory":"Т30","lecture":false},"control":{"title":"Управляемость","pattern":"управляем[а-яё]*|критери[а-яё]*\\s+Калмана","lines":["Система управляема, если подходящим входом можно за конечное время перевести её состояние из любого начального в любое заданное.","$\\mathcal C=[B\\ AB\\ \\cdots\\ A^{n-1}B],\\quad \\operatorname{rank}\\mathcal C=n$"],"theory":"Т32","lecture":false},"observe":{"title":"Наблюдаемость","pattern":"наблюдаем[а-яё]*","lines":["Система наблюдаема, если по известным входу и выходу за конечный интервал можно однозначно восстановить начальное состояние.","$\\mathcal O=\\begin{pmatrix}C\\\\CA\\\\\\vdots\\\\CA^{n-1}\\end{pmatrix},\\quad \\operatorname{rank}\\mathcal O=n$"],"theory":"Т32","lecture":false},"rank":{"title":"Ранг матрицы","pattern":"полн[а-яё]*\\s+ранг[а-яё]*|ранг[а-яё]*\\s+меньше|ранг[а-яё]*\\s+матриц[а-яё]*","lines":["Ранг — число линейно независимых строк (равно числу независимых столбцов). Для квадратной матрицы n×n полный ранг n эквивалентен ненулевому определителю."],"theory":"Т27","lecture":false},"responses":{"title":"Импульсная и переходная характеристики","pattern":"импульсн[а-яё]*\\s+и\\s+переходн[а-яё]*\\s+характеристик[а-яё]*|единичн[а-яё]*\\s+импульс[а-яё]*|единичн[а-яё]*\\s+ступен[а-яё]*|переходн[а-яё]*\\s+характеристик[а-яё]*","lines":["Импульсная характеристика — реакция на δ(t), переходная — на единичную ступень 1(t), при нулевом начальном состоянии.","$g(t)=\\mathcal L^{-1}\\{W(s)\\},\\qquad h(t)=\\mathcal L^{-1}\\{W(s)/s\\}$","Множитель 1/s соответствует интегрированию импульсной характеристики."],"theory":"Д10","lecture":false},"hodograph":{"title":"Годограф","pattern":"годограф[а-яё]*","lines":["Годограф — траектория точки комплексного значения функции при изменении параметра, например частоты ω.","$W(j\\omega)=U(\\omega)+jV(\\omega)$","По горизонтали откладывают действительную часть U, по вертикали мнимую V, стрелкой отмечают рост частоты."],"theory":"Д11","lecture":false},"jacobian":{"title":"Матрица Якоби и линеаризация","pattern":"якобиан[а-яё]*|матриц[а-яё]*\\s+Якоби|линеаризац[а-яё]*","lines":["Для системы $\\dot x=f(x,y),\\ \\dot y=g(x,y)$ матрица Якоби — матрица первых частных производных правых частей.","$J=\\begin{pmatrix}f_x&f_y\\\\g_x&g_y\\end{pmatrix}","В окрестности равновесия она задаёт линейное приближение. Собственные числа J определяют тип гиперболического равновесия (если действительные части не равны нулю)."],"theory":"Т34","lecture":false},"equilibrium":{"title":"Положения равновесия и их типы","pattern":"положени[а-яё]*\\s+равновеси[а-яё]*|устойчив[а-яё]*\\s+фокус[а-яё]*|устойчив[а-яё]*\\s+центр[а-яё]*|седло","lines":["В положении равновесия все производные состояний нулевые. Для двумерной линейной системы собственные числа разных действительных знаков дают седло; комплексная пара с отрицательной действительной частью — устойчивый фокус.","Центр линейной системы: незатухающие замкнутые траектории, устойчивость без притяжения. Для нелинейной системы чисто мнимые собственные числа линеаризации сами по себе не доказывают центр."],"theory":"Д13","lecture":false},"phase":{"title":"Фазовый портрет","pattern":"фазов[а-яё]*\\s+портрет[а-яё]*|фазов[а-яё]*\\s+траектор[а-яё]*","lines":["Фазовый портрет показывает траектории состояний (x(t), y(t)) на фазовой плоскости и направление движения во времени. Постоянная вдоль движения величина помогает найти уравнение траектории."],"theory":"Д13","lecture":false},"functional":{"title":"Функционал","pattern":"функционал[а-яё]*","lines":["Функционал принимает на вход не число, а целую функцию y(x), возвращает число.","$J[y]=\\int_a^b F(x,y,y^{\\prime})\\,dx$","Минимизировать функционал — выбрать допустимую функцию с наименьшим J."],"theory":"Т40","lecture":false},"eulerLagrange":{"title":"Уравнение Эйлера — Лагранжа","pattern":"уравнени[а-яё]*\\s+Эйлера(?:\\s*[—–-]\\s*Лагранжа)?","lines":["Для достаточно гладкого экстремума функционала с фиксированными концами необходимое условие:","$F_y-\\frac{d}{dx}F_{y^{\\prime}}=0$","Решение даёт кандидата; минимальность проверяется отдельно."],"theory":"Т40","lecture":false},"hurwitz":{"title":"Критерий Гурвица и ведущие миноры","pattern":"критери[а-яё]*\\s+Гурвица|матриц[а-яё]*\\s+Гурвица|ведущ[а-яё]*\\s+(?:главн[а-яё]*\\s+)?минор[а-яё]*","lines":["Для вещественного полинома с положительным старшим коэффициентом все корни имеют отрицательную действительную часть тогда и только тогда, когда все ведущие главные миноры матрицы Гурвица положительны.","Ведущий главный минор порядка k — определитель верхнего левого блока k×k.","$\\Delta_1=a_{11},\\quad\\Delta_2=a_{11}a_{22}-a_{12}a_{21}$"],"theory":"Д14","lecture":false},"routh":{"title":"Таблица Рауса","pattern":"таблиц[а-яё]*\\s+Рауса|нулев[а-яё]*\\s+строк[а-яё]*|вспомогательн[а-яё]*\\s+полином[а-яё]*","lines":["После обработки особых строк число перемен знака в первом столбце равно числу корней в правой полуплоскости.","Полностью нулевая строка: из предыдущей составляют вспомогательный полином, берут производную и заменяют строку её коэффициентами. Мнимые корни проверяют отдельно."],"theory":"Д14","lecture":false},"mikhailov":{"title":"Критерий Михайлова","pattern":"критери[а-яё]*\\s+Михайлова","lines":["Рассматривают годограф характеристического полинома D(jω) при росте ω от нуля до бесконечности.","$\\Delta\\arg D(j\\omega)=n\\pi/2$ для устойчивого полинома степени n с положительным старшим коэффициентом.","Годограф начинается на положительной действительной полуоси, поворачивается против часовой стрелки на требуемый угол и не проходит через начало координат."],"theory":"Д15","lecture":false},"nyquist":{"title":"Критерий Найквиста","pattern":"Найквист[а-яё]*|отрицательн[а-яё]*\\s+обратн[а-яё]*\\s+связ[а-яё]*","lines":["При единичной отрицательной обратной связи характеристическое уравнение замкнутой системы — 1+L(s)=0. Исследуют охваты точки −1 годографом разомкнутой системы.","При обходе от −∞ до +∞ по мнимой оси и замыкании контура справа (без полюсов на мнимой оси) суммарное число охватов −1 против часовой стрелки N связано с правыми полюсами P и правыми корнями замкнутой системы Z:","$N=P-Z$. Для устойчивости требуется Z=0 и отсутствие пограничных корней."],"theory":"Д15","lecture":false},"discrete":{"title":"Устойчивость дискретной системы","pattern":"устойчивост[а-яё]*\\s+нулевого\\s+состояния\\s+дискретной\\s+системы|дискретн[а-яё]*\\s+систем[а-яё]*","lines":["Для линейной дискретной системы x(k+1)=Ax(k) асимптотическая устойчивость означает, что состояния стремятся к нулю.","$|\\lambda_i(A)|<1\\quad\\text{для всех }i$","Модуль больше единицы означает неустойчивость; равенство единице требует отдельного анализа (асимптотической устойчивости уже нет)."],"theory":"Д12","lecture":false},"lyapunov":{"title":"Прямой метод Ляпунова","pattern":"метод[а-яё]*\\s+Ляпунова|функци[а-яё]*\\s+Ляпунова|производн[а-яё]*\\s+вдоль\\s+решени[а-яё]*","lines":["Выбирают функцию V, похожую на энергию: V(0)=0 и V(x)>0 для x≠0. Проверяют её убывание вдоль решений.","$\\dot V=\\nabla V\\cdot\\dot x$","Строго отрицательная производная вне нуля даёт асимптотическую устойчивость при выполнении условий в окрестности. Если условия выполнены всюду и V растёт неограниченно при удалении от нуля, устойчивость глобальная."],"theory":"Д16","lecture":false},"lagrangeMultiplier":{"title":"Метод множителей Лагранжа","pattern":"множител[а-яё]*\\s+Лагранжа|функци[а-яё]*\\s+Лагранжа|условн[а-яё]*\\s+минимум[а-яё]*","lines":["При ограничении G(x)=0 составляют вспомогательную функцию $L(x,\\lambda)=F(x)+\\lambda G(x)$. Неизвестный λ — множитель Лагранжа.","$\\nabla_x L=0,\\qquad G(x)=0$","При регулярном ограничении эти условия дают кандидатов на экстремум. Минимальность проверяется отдельно."],"theory":"Т37","lecture":false},"linearProgramming":{"title":"Линейное программирование","pattern":"линейн[а-яё]*\\s+программирован[а-яё]*|допустим[а-яё]*\\s+многоугольник[а-яё]*|допустим[а-яё]*\\s+област[а-яё]*","lines":["Поиск экстремума линейной целевой функции при линейных равенствах и неравенствах. Допустимая область — пересечение всех ограничений. Для непустого ограниченного многоугольника минимум и максимум достигаются хотя бы в одной вершине."],"theory":"Т37","lecture":false},"newton":{"title":"Метод Ньютона — Рафсона для минимума","pattern":"метод[а-яё]*\\s+Ньютона\\s*[—–-]\\s*Рафсона|метод[а-яё]*\\s+Ньютона","lines":["Шаг Ньютона использует градиент g и гессиан H. Если гессиан обратим, направление d получают из системы:","$Hd=-g,\\qquad X_{k+1}=X_k+d$","Для строго выпуклой квадратичной функции полный шаг приводит к минимуму; для произвольной функции проверяют убывание и характер стационарной точки."],"theory":"Т39","lecture":false}};
 const taskConcepts={"З1":["mealy","automataEq"],"З2":["mealy","automataEq"],"З3":["ford"],"З4":["ford"],"З5":["lagrangeForm","formSign"],"З6":["lagrangeForm","formSign"],"З7":["transfer","laplace"],"З8":["transfer","laplace"],"З9":["transfer","integrator"],"З10":["transfer","laplace"],"З11":["unimodal"],"З12":["unimodal"],"З13":["unimodal"],"З14":["gradient","vectorNorm"],"З15":["coordinate"],"З16":[],"З17":["equivalence"],"З18":["implication"],"З19":["normalForms","zhegalkin"],"З20":["completeBasis","zhegalkin"],"З21":["post","completeBasis"],"З22":["graphComplement","adjacency"],"З23":["flow","cut"],"З24":["mealy"],"З25":["basis"],"З26":["orthonormal","projection"],"З27":["metric"],"З28":["matrixNorm"],"З29":["operator","basis"],"З30":["eigen"],"З31":["laplace"],"З32":["laplace","delay"],"З33":["ztransform"],"З34":["control","rank"],"З35":["observe","rank"],"З36":["responses","transfer"],"З37":["hodograph"],"З38":["equilibrium","jacobian","eigen"],"З39":["phase","equilibrium"],"З40":["gradient","hessian"],"З41":["functional","eulerLagrange"],"З42":["hurwitz"],"З43":["routh"],"З44":["mikhailov","hodograph"],"З45":["nyquist","hodograph"],"З46":["discrete","eigen"],"З47":["lyapunov"],"З48":["unimodal"],"З49":["gradient","vectorNorm"],"З50":["gradient","hessian","vectorNorm"],"З51":["lagrangeMultiplier"],"З52":["linearProgramming"],"З53":["newton","gradient","hessian"],"З54":["transfer","hodograph"],"З55":["transfer","hodograph"],"З56":["hodograph"],"З57":["hodograph"],"З58":["delay","hodograph"],"З59":["mikhailov","hodograph"]};
@@ -661,6 +675,19 @@ function card(c,i){
  if(test)el.dataset.ticketEntry=ticketEntryKey(c);
  el.innerHTML='<div class="meta">'+(test?(i+1)+' · ':'')+displayId(c)+' · '+source(c)+'</div>'+
  (task?taskStatement(c,true,i):'<h2>'+esc(c.q)+'</h2>');
+ if(c.exam){
+  if(examSourceGaps.includes(c.id))el.insertAdjacentHTML('beforeend','<p class="meta">В доступных лекциях СДО тема раскрыта не полностью; использованы дополнительные источники.</p>');
+  if(!test){
+   const links=ids=>ids.map(id=>bank.find(x=>x.id===id)).filter(Boolean).map(t=>'<button type="button" class="mots-note-link" data-mots-note-card="'+esc(t.id)+'">'+esc(displayId(t))+'</button>').join(' · ');
+   const tasks=examPracticeByQuestion[c.id]||[],direct=examPracticeDirect[c.id]||[],partial=tasks.filter(id=>!direct.includes(id));
+   let detail=direct.length?'Задачи по теме: '+links(direct):'Отдельной задачи по этому вопросу пока нет.';
+   if(partial.length)detail+=' Связанные задачи: '+links(partial)+'.';
+   if(examPracticeGaps.includes(c.id)&&direct.length)detail+=' Некоторые части темы пока не охвачены практикой.';
+   el.insertAdjacentHTML('beforeend','<p class="meta exam-practice-links">'+detail+'</p>');
+   const related=examRelatedTheory[c.id]||[];
+   if(related.length)el.insertAdjacentHTML('beforeend','<p class="meta exam-practice-links">Подробнее (запасные карточки): '+links(related)+'</p>');
+  }
+ }
  if(task&&taskMethod[c.id])el.insertAdjacentHTML('beforeend',optimizationFootnote(taskMethod[c.id]));
  if(task)el.insertAdjacentHTML('beforeend',taskDetails(c));
  else{
@@ -700,7 +727,9 @@ const topics=[
  ['Оптимизация','Т37–40 З11–15 З40–41 З48–53']
 ];
 const byId=new Map(bank.map(c=>[c.id,c]));
-const ordered=[];
+const examTheoryTopic=topics.length;
+const ordered=bank.filter(c=>c.exam).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
+for(const c of ordered)c.topic=examTheoryTopic;
 topics.forEach(([name,ranges],index)=>{
  for(const range of ranges.split(' ')){
   const [first,end=first]=range.slice(1).split('–').map(Number);
@@ -715,28 +744,49 @@ const viewKey='study-compact-view-mots-v1';
 try{const old=localStorage.getItem('mots-compact-view-v1');if(old!==null&&localStorage.getItem(viewKey)===null)localStorage.setItem(viewKey,old==='1'?'yes':'no')}catch{}
 const picker=TrainerPicker.create({key:viewKey,onChange:()=>options()});
 function options(){
- const groups=topics.map(([title])=>({title,items:[],count:true}));
- for(const c of list)groups[c.topic].items.push({id:displayId(c),key:c.id,card:c,title:c.title||c.q,mark:scores[c.id]||0,current:c===current,...(c.focus&&{badge:'★',note:'Возможная тема'})});
+ const groups=[...topics.map(([title])=>({title,items:[],count:true})),{title:'Экзамен · 36 вопросов',items:[],count:true}];
+ for(const c of list)groups[c.topic].items.push({id:displayId(c),key:c.id,card:c,title:c.title||c.q,mark:scores[c.id]||0,current:c===current,...(c.focus&&!c.examTask&&{badge:'★',note:'Возможная тема прежнего перечня'})});
  picker.render($('pick'),groups,item=>show(item.card));
+}
+const positionKey=(m,area)=>m+':'+area;
+for(const m of [0,1]){
+ const previous=bank.find(c=>c.id===last[m]);
+ if(previous&&!last[positionKey(m,areaFor(previous))])last[positionKey(m,areaFor(previous))]=previous.id;
 }
 function show(c){
  current=c;$('layout').classList.toggle('empty',!c);options();$('move').hidden=!c;
  if(!c){TrainerCard.begin($('view'),'empty');$('view').textContent='Ничего не найдено.';return}
- TrainerCard.begin($('view'),mode+':'+c.id);$('view').replaceChildren(card(c));TrainerCard.end($('view'));last[mode]=c.id;
+ TrainerCard.begin($('view'),mode+':'+c.id);$('view').replaceChildren(card(c));TrainerCard.end($('view'));last[mode]=c.id;last[positionKey(mode,areaFor(c))]=c.id;
  try{TrainerStorage.writeJSON(localStorage,pos,last)}catch{}
 }
 function norm(s){return s.toLowerCase().replaceAll('ё','е').trim()}
-function refresh(){
- const g=$('group').value,s=norm($('search').value).replace(/^№\s*(\d+)$/, 'з$1');
- $('focus-note').hidden=mode!==1||!(g==='focus'||g.startsWith('f:'));
+// Exact card navigation is independent from the current pool. A textual
+// search remains inside its selected pool, so reserve topics are not mixed
+// into the exam list. Bare number in the practice tab still finds any task.
+function exactSearch(raw){
+ const s=norm(raw);
+ if(mode===1){
+  const m=s.match(/^(?:[zз№]\s*)?(\d+)$/u);
+  return m?'З'+Number(m[1]):null;
+ }
+ const m=s.match(/^(?:[tт]:)?([eэtтdд])(\d+)$/u);
+ if(m)return (/[eэ]/u.test(m[1])?'Э':/[tт]/u.test(m[1])?'Т':'Д')+Number(m[2]);
+ const num=s.match(/^№?\s*(\d+)$/u);
+ return num&&$('group').value==='exam'?'Э'+Number(num[1]):null;
+}
+function refresh(jump=false){
+ const s=norm($('search').value),id=exactSearch(s),exact=id&&bank.find(c=>c.id===id&&(mode===1?c.type==='З':c.type!=='З'));
+ if(jump&&exact)$('group').value=areaFor(exact);
+ const area=$('group').value==='reserve'?'reserve':'exam';
+ $('focus-note').hidden=true;$('exam-source').hidden=mode!==0;
  list=ordered.filter(c=>{
  if(mode===1?c.type!=='З':c.type==='З')return false;
- if(g==='focus'&&!c.focus||g.startsWith('f:')&&c.focus!==+g.slice(2)||g==='base'&&c.type!=='Т'||g==='extra'&&c.type!=='Д'||g.startsWith('n:')&&c.n!==+g.slice(2))return false;
- return !s||(/^з\d+$/.test(s)?norm(c.id)===s:/^\d+$/.test(s)?c.id.slice(1)===s:norm([c.id,c.q,c.title,topics[c.topic][0],focusNames[c.focus],c.a].join(' ')).includes(s));
+ if(areaFor(c)!==area)return false;
+ return !s||(id?c.id===id:/^\d+$/.test(s)?c.id.slice(1)===s:norm([c.id,c.q,c.title, c.exam?'Экзамен':topics[c.topic]?.[0],focusNames[c.focus],c.a].join(' ')).includes(s));
  });
- $('star-key').hidden=!list.some(c=>c.focus);
+ $('star-key').hidden=!list.some(c=>c.focus&&!c.examTask);
  $('paragraph-key').hidden=!list.some(c=>c.book);
- show(list.find(c=>c.id===last[mode])||list[0]);
+ show(list.find(c=>c.id===last[positionKey(mode,area)])||list.find(c=>c.id===last[mode])||list[0]);
 }
 function openMode(m){
  mode=m;$('study').hidden=m===3;$('exam').hidden=m!==3;
@@ -744,32 +794,38 @@ function openMode(m){
  if(m===3){paper();TrainerVariants.replaceTicketURL(ticketStore.view,{stateKey:ticketStateKey});return}
  TrainerVariants.replaceTicketURL(null,{stateKey:ticketStateKey});
  $('search').value='';picker.close();
- const groups=m===0?[['','Вся теория · 56'],['base','40 вопросов СДО'],['extra','16 дополнений']]:[['','Все '+bank.filter(c=>c.type==='З').length+' задач'],['focus','6 возможных тем · 16 задач'],...focusNames.slice(1).map((t,i)=>['f:'+(i+1),t])];
- for(const n of [...new Set(bank.filter(c=>(c.type==='З')===(m===1)).map(c=>c.n))].sort((a,b)=>a-b)){
- groups.push(['n:'+n,n===0?'Оптимизация':(m===1&&n>0?'Практика ':'Лекция ')+Math.abs(n)]);
- }
- $('group').replaceChildren(...groups.map(([v,t])=>new Option(t,v)));refresh();
+ const matches=c=>m===0?c.type!=='З':c.type==='З';
+ const main=examCards.filter(matches).length,reserve=reserveCards.filter(matches).length;
+ $('group').replaceChildren(new Option('Экзамен · '+main+(m===0?' вопросов':' задач'),'exam'),new Option('Запасные · '+reserve,'reserve'));
+ refresh();
+}
+function openOrdinaryCard(c){
+ openMode(c.type==='З'?1:0);$('group').value=areaFor(c);refresh();show(c);
 }
 function draw(items,count){
- const pool=items.slice(),out=[];
+ const pool=items.slice(),out=[],skipped=[];
  while(pool.length&&out.length<count){
  const c=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
- if(c.type==='З'&&out.some(x=>(x.focus||x.n+100)===(c.focus||c.n+100)))continue;
+ if(c.type==='З'&&out.some(x=>x.topic===c.topic)){skipped.push(c);continue}
  out.push(c);
  }
+ // If a pool has fewer distinct topics than requested, fill it with other
+ // unique tasks from that same pool, never silently with reserve cards.
+ while(skipped.length&&out.length<count)out.push(skipped.splice(Math.floor(Math.random()*skipped.length),1)[0]);
  return out;
 }
 function paper(){
  TrainerCard.begin($('paper'),ticketStore.view?.id||'empty');$('paper').replaceChildren(...attemptCards().map(card));TrainerCard.end($('paper'));ticketControls.render();
 }
 function randomTicket(){
- const items=[...draw(bank.filter(c=>c.type==='Т'||($('pool').selectedIndex===1&&c.type==='Д')),2),...draw(bank.filter(c=>c.type==='З'),3)];
+ const pool=$('pool').value==='reserve'?reserveCards:examCards;
+ const items=[...draw(pool.filter(c=>c.type!=='З'),2),...draw(pool.filter(c=>c.type==='З'),3)];
  ticketSession.start(items.map(ticketEntry),{source:'random',fresh:true});
 }
 const ticketControls=TrainerShell.mountVariants('#ticket-header',{
  ids:{random:'new',codeForm:'ticket-code-form',codeInput:'ticket-code',codeButton:'ticket-code-submit',codeSummary:'ticket-code-summary',codeDisclosure:'ticket-code-disclosure',codeError:'ticket-code-error',historySummary:'ticket-history-summary',historyCounter:'ticket-history-count',historyHost:'ticket-history-list',close:'ticket-close',complete:'finish',repeat:'ticket-repeat',status:'ticket-progress'},
- settingsHTML:'<select aria-label="Теория в варианте" id="pool"><option>40 вопросов СДО</option><option>СДО и дополнения по лекциям</option></select>',
- codeHelp:'Код открывает выбранные карточки в указанном порядке вместо случайного варианта. Например: <code>T:T38-T:D1-Z11-Z48</code>, где <code>T:T38</code> — вопрос Т38, <code>T:D1</code> — дополнительная теория Д1, <code>Z11</code> и <code>Z48</code> — задачи №11 и №48. Можно использовать кириллицу: <code>Т38-Д1-З11-З48</code>. До 30 разных карточек, через дефис, запятую или пробел.',
+ settingsHTML:'<select aria-label="Карточки в варианте" id="pool"><option value="exam">Экзамен · 36 вопросов</option><option value="reserve">Запасные</option></select>',
+ codeHelp:'Код открывает выбранные карточки в указанном порядке. Например: <code>T:E1-T:E12-Z7</code>, где <code>T:E1</code> и <code>T:E12</code> — экзаменационные вопросы №1 и №12, <code>Z7</code> — задача №7. Старые коды <code>T:T38</code> и <code>T:D1</code> открывают прежние карточки. Можно использовать кириллицу: <code>Э1-Э12-З7</code>. До 30 разных карточек, через дефис, запятую или пробел.',
  extraHTML:'<p class="meta">Случайный вариант: два вопроса и три задачи.</p>'
 },{store:ticketStore,
  onRandom:randomTicket,onCode:loadTicketCode,onClose:()=>ticketSession.close(),onComplete:()=>ticketSession.complete(),onRepeat:()=>ticketSession.repeat(),
@@ -782,15 +838,15 @@ const tabConfig=[
 ];
 $('tabs').setAttribute('role','tablist');$('tabs').innerHTML=TrainerShell.tabs(tabConfig);
 TrainerShell.mount({nav:'#tabs',tabs:tabConfig,pickerToggle:'#picker-view-toggle',hasPicker:role=>role!=='variants',onSelect:(_,spec)=>openMode(spec.mode)});
-function filterCards(){refresh();$('card-picker').open=true}
-$('search').oninput=filterCards;$('group').onchange=filterCards;
+function filterCards(jump=false){refresh(jump);$('card-picker').open=true}
+$('search').oninput=()=>filterCards(true);$('group').onchange=()=>{$('search').value='';filterCards()};
 function step(d){if(!list.length)return;show(list[(list.indexOf(current)+d+list.length)%list.length]);picker.close();if($('view').getBoundingClientRect().top<0)$('view').scrollIntoView()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('random').onclick=()=>step(1+Math.floor(Math.random()*(list.length-1)));
 document.addEventListener('click',e=>{
  const button=e.target.closest('button[data-mots-note-card]');if(!button)return;
- const c=bank.find(x=>x.id===button.dataset.motsNoteCard&&x.type!=='З');if(!c)return;
- e.preventDefault();button.closest('dialog')?.close();openMode(0);show(c);
+ const c=bank.find(x=>x.id===button.dataset.motsNoteCard);if(!c)return;
+ e.preventDefault();button.closest('dialog')?.close();openOrdinaryCard(c);
  $('view').focus({preventScroll:true});$('view').scrollIntoView({block:'start'});
 });
 document.addEventListener('keydown',e=>{
@@ -832,11 +888,13 @@ window.TrainerView?.mount({
    }
    openMode(v.mode);
    if(v.mode===3)return;
-   if([...$('group').options].some(o=>o.value===v.group))$('group').value=v.group;
+   const savedCard=bank.find(c=>c.id===v.current&&(v.mode===1?c.type==='З':c.type!=='З'));
+   if(v.group==='exam'||v.group==='reserve')$('group').value=v.group;
+   else if(savedCard)$('group').value=areaFor(savedCard);
    if(typeof v.search==='string')$('search').value=v.search;
    refresh();
    const selected=list.find(c=>c.id===v.current);
-   if(selected)show(selected);
+   if(selected)show(selected);else if(savedCard)openOrdinaryCard(savedCard);
    if(v.menu===true)$('card-picker').open=true;
  }
 });
