@@ -249,7 +249,7 @@ const server=http.createServer((req,res)=>{
     }
     await shot(a,'mots-'+mode+'-frequency-'+n);
   };
-  for(let n=1;n<=59;n++){
+  for(let n=1;n<=66;n++){
     await p.locator('#search').fill(String(n));
     const a=fold(p.locator('#view article'),'answer');
     if(n===3||n===4)await checkFordGraph(p.locator('#view article'),n,'practice');

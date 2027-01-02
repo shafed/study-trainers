@@ -365,6 +365,8 @@ function bookSource(c){
  return page?' · <a data-mots-book-page="'+page+'" target="_blank" rel="noopener" href="'+bookHref(page)+'">'+label+', с. '+page+'</a>'+(note?' ('+note+')':''):' · '+label;
 }
 function source(c){
+ const taskRef=examTaskSources[c.id];
+ if(taskRef)return '<a target="_blank" rel="noopener" href="'+esc(taskRef.url)+'" data-archive-page="'+esc(String(taskRef.page))+'">'+esc(taskRef.label)+'</a>';
  if(c.exam){
   const n=Number(c.id.slice(1)),refs=examSourceMap[c.id]||[];
   const items=refs.map(ref=>ref.url?'<a target="_blank" rel="noopener" href="'+esc(ref.url)+'"'+(ref.page?' data-archive-page="'+esc(String(ref.page))+'"':'')+'>'+esc(ref.label)+'</a>':esc(ref.label));
@@ -719,17 +721,25 @@ const topics=[
  ['Линейные пространства (ЛВП)','Т24–26 Д4 З25–27'],
  ['Операторы и квадратичные формы','Т27–28 Д5–6 З5–6 З28–30'],
  ['Функциональные преобразования','Т29–30 Д7–8 З31–33'],
- ['Модели линейных систем','Т31 Д9 З7–10'],
- ['Управляемость и наблюдаемость','Т32 З34–35'],
+ ['Модели линейных систем','Т31 Д9 З7–10 З60–63'],
+ ['Управляемость и наблюдаемость','Т32 З34–35 З64–65'],
  ['Характеристики и дискретные системы','Д10–12 З36–37 З46 З54–58'],
- ['Устойчивость линейных систем','Т33 Д14–15 З42–45 З59'],
+ ['Устойчивость линейных систем','Т33 Д14–15 З42–45 З59 З66'],
  ['Нелинейные системы','Т34–36 Д13 Д16 З38–39 З47'],
  ['Оптимизация','Т37–40 З11–15 З40–41 З48–53']
 ];
 const byId=new Map(bank.map(c=>[c.id,c]));
+const examTheoryGroups=[
+ ['Модели и основные свойства',1,8],
+ ['Динамические характеристики и типовые звенья',9,15],
+ ['Устойчивость и частотные критерии',16,23],
+ ['Переходные процессы, точность и качество',24,29],
+ ['Случайные процессы',30,31],
+ ['Синтез и регуляторы',32,36]
+];
 const examTheoryTopic=topics.length;
 const ordered=bank.filter(c=>c.exam).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)));
-for(const c of ordered)c.topic=examTheoryTopic;
+for(const c of ordered){const n=Number(c.id.slice(1));c.topic=examTheoryTopic+examTheoryGroups.findIndex(([,first,last])=>n>=first&&n<=last)}
 topics.forEach(([name,ranges],index)=>{
  for(const range of ranges.split(' ')){
   const [first,end=first]=range.slice(1).split('–').map(Number);
@@ -744,7 +754,7 @@ const viewKey='study-compact-view-mots-v1';
 try{const old=localStorage.getItem('mots-compact-view-v1');if(old!==null&&localStorage.getItem(viewKey)===null)localStorage.setItem(viewKey,old==='1'?'yes':'no')}catch{}
 const picker=TrainerPicker.create({key:viewKey,onChange:()=>options()});
 function options(){
- const groups=[...topics.map(([title])=>({title,items:[],count:true})),{title:'Экзамен · 36 вопросов',items:[],count:true}];
+ const groups=[...topics,...examTheoryGroups].map(([title])=>({title,items:[],count:true}));
  for(const c of list)groups[c.topic].items.push({id:displayId(c),key:c.id,card:c,title:c.title||c.q,mark:scores[c.id]||0,current:c===current,...(c.focus&&!c.examTask&&{badge:'★',note:'Возможная тема прежнего перечня'})});
  picker.render($('pick'),groups,item=>show(item.card));
 }
