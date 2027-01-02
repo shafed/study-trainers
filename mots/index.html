@@ -90,6 +90,8 @@ article code{white-space:pre-wrap;display:block}
 <script src="../shared/trainer-linear-plot.js?v=3"></script>
 <script src="../shared/trainer-frequency-plot.js?v=2"></script>
 <script src="exam-practice-svg.js?v=1"></script>
+<script src="exam-characteristics-svg.js?v=1"></script>
+<script src="exam-structure-svg.js?v=1"></script>
 <script src="bank.js"></script>
 <script data-trainer-adapter>
 (async()=>{
@@ -540,6 +542,8 @@ function blocks(lines,ctx,linearOptions,condition){
   if(stage)return renderFordGraph('ford'+stage[1],false,Number(stage[2]));
   if(['@ford3','@best3','@ford4','@best4'].includes(line))return renderFordGraph(line.endsWith('3')?'ford3':'ford4',line.startsWith('@best'));
   if(line==='@linear')return linearOptions?window.TrainerLinearPlot?.render(linearOptions)||'':'';
+  if(line.startsWith('@structure:'))return window.MotsExamStructures?.render(line.slice('@structure:'.length))||'';
+  if(line.startsWith('@mots-exam-svg:'))return window.MotsExamCharacteristics?.render(line.slice('@mots-exam-svg:'.length))||'';
   if(line.startsWith('@exam-practice-'))return window.MotsExamPractice?.render(line.slice('@exam-practice-'.length),condition)||'';
   if(line.startsWith('@frequency-'))return condition?window.TrainerFrequencyPlot?.render(line.slice('@frequency-'.length),condition)||'':'';
   if(line.startsWith('@')){

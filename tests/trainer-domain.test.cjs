@@ -305,3 +305,25 @@ test('MOTS exam syllabus has independent IDs and exact verified practice pools',
  assert.ok(!eligible.has('З36'));assert.ok(!eligible.has('З37'));
  for(let n=1;n<=36;n++)assert.ok(model.examSourceMap['Э'+n].length);
 });
+
+test('MOTS exam diagrams have valid renderers and original task conditions',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const read=f=>fs.readFileSync(path.join(__dirname,'../mots',f),'utf8');
+ const context=vm.createContext({});context.window=context;
+ vm.runInContext(read('exam-structure-svg.js'),context);vm.runInContext(read('exam-characteristics-svg.js'),context);vm.runInContext(read('exam-practice-svg.js'),context);
+ const rows=vm.runInContext(read('bank.js')+';rows',context);
+ let theoryCount=0,taskCount=0;
+ for(const row of rows){
+  if(row[0].startsWith('Э'))for(const line of row[4]){
+   const match=line.match(/^@(structure|mots-exam-svg):(.+)$/);if(!match)continue;
+   const renderer=match[1]==='structure'?context.MotsExamStructures:context.MotsExamCharacteristics;const svg=renderer.render(match[2]);assert.match(svg,/<svg /);assert.match(svg,/role="img"/);theoryCount++;
+  }
+  if(row[0].startsWith('З'))for(const line of row[4].flat()){
+   if(typeof line!=='string'||!line.startsWith('@exam-practice-'))continue;
+   const key=line.slice('@exam-practice-'.length),svg=context.MotsExamPractice.render(key,row[2]);assert.match(svg,/<svg /);assert.equal(context.MotsExamPractice.render(key,['changed mathematical task']), '');taskCount++;
+  }
+ }
+ assert.equal(theoryCount,46);assert.equal(taskCount,3);
+ assert.match(context.MotsExamStructures.render('observer-loop'),/G\(y/);
+ assert.doesNotMatch(context.MotsExamStructures.render('observer-loop'),/Lₒ/);
+});
