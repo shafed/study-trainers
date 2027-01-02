@@ -1348,7 +1348,7 @@ const S=[
 {id:'C6',tr:'C',rung:4,short:R`$\lambda=0,\ \pm i$`,
  cond:R`$$\dot X=AX$$ $$A=${pm('0&-1&1','1&-1&0','-1&0&1')}.$$ Найти общее решение и исследовать устойчивость нулевого решения.`,hide:99,
  steps:[
- ["Характеристическое уравнение",R`$$\begin{aligned}\det(A-\lambda E)&=-\lambda(-1-\lambda)(1-\lambda)\\&\quad+(1-\lambda)+(-1-\lambda)\\&=-\lambda^3-\lambda=-\lambda(\lambda^2+1).\end{aligned}$$ Корни $0$, $\pm i$.`,''],
+ ["Характеристическое уравнение",R`Обозначим $\Delta=\det(A-\lambda E)$. Раскрываем определитель: $$\begin{aligned}\Delta&=-\lambda(-1-\lambda)(1-\lambda)\\&\quad+(1-\lambda)+(-1-\lambda)\\&=-\lambda^3-\lambda\\&=-\lambda(\lambda^2+1).\end{aligned}$$ Корни $0$, $\pm i$.`,''],
  [R`$\lambda=0$`,R`$A\mathbf v=0$: $$\begin{cases}-y+z=0,\\x-y=0,\\-x+z=0.\end{cases}$$ Значит, $x=y=z$. При $x=1$ получаем $\mathbf v_1=(1,1,1)^T$.`,''],
  [R`$\lambda=i$`,R`$(A-iE)\mathbf v=0$: $$\begin{cases}-ix-y+z=0,\\x-(1+i)y=0,\\-x+(1-i)z=0.\end{cases}$$ Берём $z=1$: из третьей строки $x=1-i$, из второй $y=(1-i)/(1+i)=-i$. Первая строка также выполнена. $\mathbf v=(1-i,-i,1)^T$: $\mathbf a=(1,0,1)^T$, $\mathbf b=(-1,-1,0)^T$. Из $e^{(\alpha+i\beta)t}(\mathbf a+i\mathbf b)$ берём вещественную и мнимую части: $$e^{\alpha t}(\mathbf a\cos\beta t-\mathbf b\sin\beta t),$$ $$e^{\alpha t}(\mathbf a\sin\beta t+\mathbf b\cos\beta t).$$`,''],
  ["Ответ",R`$$\begin{aligned}X&=C_1\begin{pmatrix}1\\1\\1\end{pmatrix}\\&+C_2\begin{pmatrix}\cos t+\sin t\\\sin t\\\cos t\end{pmatrix}\\&+C_3\begin{pmatrix}\sin t-\cos t\\-\cos t\\\sin t\end{pmatrix}.\end{aligned}$$ $\operatorname{Re}\lambda\le0$, корни $0$, $\pm i$ простые ⇒ <b>устойчиво, но не асимптотически</b>: решения ограничены, но $C_1(1,1,1)^T$ к нулю не стремится.`,"Для нелинейной системы с такой линейной частью теорема Ляпунова ответа не даёт."]]},
@@ -1428,12 +1428,12 @@ const X=[
 {id:'F4',tr:'F',rung:4,short:R`$3\times3$, $\lambda=0$ кратный`,
  cond:R`$$\dot X=AX$$ $$A=${pm('0&-1&1','1&-1&0','1&-1&0')}.$$ Найти общее решение и исследовать устойчивость нулевого решения.`,
  steps:[
- ["Характеристическое уравнение",R`Раскрываем по первой строке: $$\begin{aligned}\det(A-\lambda E)&=-\lambda^2(1+\lambda)-\lambda+\lambda\\&=-\lambda^2(\lambda+1).\end{aligned}$$ Корни $0$ (кратности 2) и $-1$.`,''],
+ ["Характеристическое уравнение",R`Обозначим $\Delta=\det(A-\lambda E)$. Раскрываем по первой строке: $$\begin{aligned}\Delta&=-\lambda^2(1+\lambda)-\lambda+\lambda\\&=-\lambda^2(\lambda+1).\end{aligned}$$ Корни $0$ (кратности 2) и $-1$.`,''],
  [R`$\lambda=-1$`,R`$(A+E)\mathbf v=0$: из второй строки $x=0$, из первой $-y+z=0$. Берём $y=1$, тогда $z=1$ (третья строка также выполнена): $\mathbf v=(0,1,1)^T$.`,''],
  [R`$\lambda=0$`,R`$A\mathbf v_0=0$: $-y+z=0$, $x-y=0$; третья строка повторяет вторую. Один независимый вектор: $\mathbf v_0=(1,1,1)^T$. Для двукратного корня нужен присоединённый вектор. Решаем $A\mathbf v_1=\mathbf v_0$: $$\begin{cases}-y+z=1,\\x-y=1.\end{cases}$$ Выберем $y=0$, тогда $x=z=1$: $\mathbf v_1=(1,0,1)^T$. Решения для $\lambda=0$: $\mathbf v_0$ и $t\mathbf v_0+\mathbf v_1$.`,''],
  ["Ответ",R`$$\begin{aligned}X&=C_1\begin{pmatrix}1\\1\\1\end{pmatrix}\\&+C_2\begin{pmatrix}t+1\\t\\t+1\end{pmatrix}\\&+C_3e^{-t}\begin{pmatrix}0\\1\\1\end{pmatrix}.\end{aligned}$$ $\operatorname{Re}\lambda\le0$, но у $\lambda=0$ жорданова клетка размера 2: решение $t\mathbf v_0+\mathbf v_1$ растёт ⇒ <b>неустойчиво</b>.`,"Ловушка: положительных корней нет, а система всё равно неустойчива (К19, лекция 13)."]]},
 {id:'F5',tr:'F',rung:4,short:"нелинейная, два равновесия",
- cond:R`$$\dot x=y,\quad \dot y=z,\quad \dot z=-2x-y-2z+2x^2.$$ Найти все положения равновесия и исследовать их устойчивость по первому приближению.`,
+ cond:R`$$\begin{cases}\dot x=y,\\\dot y=z,\\\dot z=-2x-y-2z+2x^2.\end{cases}$$ Найти все положения равновесия и исследовать их устойчивость по первому приближению.`,
  steps:[
  ["Особые точки",R`$y=z=0$, $2x(x-1)=0$: $O(0,0,0)$, $P(1,0,0)$.`,''],
  [R`Точка $O$`,R`Линейная часть в $O$: $\dot x=y$, $\dot y=z$, $\dot z=-2x-y-2z$. Матрица $$A=\begin{pmatrix}0&1&0\\0&0&1\\-2&-1&-2\end{pmatrix}.$$ Характеристическое уравнение: $$\begin{aligned}\lambda^3+2\lambda^2+\lambda+2&=0,\\(\lambda+2)(\lambda^2+1)&=0.\end{aligned}$$ Корни $-2$, $\pm i$.`,''],
