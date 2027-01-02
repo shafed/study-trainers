@@ -89,7 +89,7 @@ article code{white-space:pre-wrap;display:block}
 <script src="../shared/sync.js?v=6"></script><script src="../shared/voice.js?v=1"></script><script src="../shared/journal-store.js?v=1"></script><script src="../shared/journal-view.js?v=2"></script><script src="../shared/source-archive.js?v=2" data-mount-trainer></script><script src="../shared/study.js?v=8"></script><script src="../shared/trainer-journal.js?v=3"></script><script src="../shared/trainer-variants.js?v=9"></script><script src="../shared/trainer-session.js?v=1"></script><script src="../shared/trainer-grade-store.js?v=1"></script><script src="../shared/trainer-shell.js?v=3"></script><script src="../shared/trainer-picker.js?v=3"></script><script type="module" src="../shared/proof-notes.js?v=10"></script>
 <script src="../shared/trainer-linear-plot.js?v=3"></script>
 <script src="../shared/trainer-frequency-plot.js?v=2"></script>
-<script src="exam-practice-svg.js?v=1"></script>
+<script src="exam-practice-svg.js?v=2"></script>
 <script src="exam-characteristics-svg.js?v=1"></script>
 <script src="exam-structure-svg.js?v=1"></script>
 <script src="bank.js"></script>
@@ -386,7 +386,7 @@ function source(c){
   return '<a target="_blank" rel="noopener"'+(page?' data-archive-page="'+page+'"':'')+' href="https://online-edu.mirea.ru/mod/resource/view.php?id='+(practice?practices:lectures)[num-1]+(page?'#page='+page:'')+'">'+(practice?'Практика ':'Лекция ')+num+(pages?', с. '+pages:'')+'</a>';
  };
  if(c.id==='З36'||c.id==='З37')return resourceLink(true,12,'1')+' · тренировочная адаптация чисел, не оригинальное условие';
- if(c.id==='З43'||c.id==='З45')return 'Точный оригинал не подтверждён · тренировочная задача';
+ if(c.id==='З28'||c.id==='З43'||c.id==='З45')return 'Точный оригинал не подтверждён · тренировочная задача';
  if(c.id==='З3')return resourceLink(false,3,'12')+' · рис. 12 · '+resourceLink(true,4,'3')+' · №8, рис. 7';
  const originalTask={'З54':2,'З55':3,'З56':5,'З57':6,'З58':7}[c.id];
  if(originalTask)return '<a target="_blank" rel="noopener" href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8/%D0%9F%D1%80.12%D0%A0%D0%A0.pdf#page=1">Практика 12, с. 1 · №'+originalTask+'</a>';
@@ -394,7 +394,7 @@ function source(c){
  const task=c.type==='З'&&taskSources[Number(c.id.slice(1))];
  if(task){
   const [lecture,pages,practice,note]=task;
-  return (['З7','З8','З9','З10','З34','З35','З39','З42','З44'].includes(c.id)?'Тренировочная адаптация · материал по теме: ':'')+resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus&&!c.examTask?' · Возможная тема':'');
+  return (['З1','З2','З4','З5','З6','З7','З8','З9','З10','З22','З23','З24','З25','З26','З27','З29','З30','З34','З35','З39','З42','З44'].includes(c.id)?'Тренировочная адаптация · материал по теме: ':c.type==='З'&&!originalTasks.includes(c)?'Тренировочная задача · оригинал не подтверждён: ':'')+resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus&&!c.examTask?' · Возможная тема':'');
  }
  const practice=c.type==='З'&&c.n>0;
  const num=Math.abs(c.n);
@@ -704,6 +704,11 @@ function card(c,i){
    if(related.length)el.insertAdjacentHTML('beforeend','<p class="meta exam-practice-links">Подробнее (МОТС и дополнительная теория): '+links(related)+'</p>');
   }
  }
+ if(!task&&!c.exam&&!test){
+  const ids=motsPracticeByQuestion[c.id]||[];
+  const links=ids.map(id=>bank.find(x=>x.id===id)).filter(Boolean).map(t=>'<button type="button" class="mots-note-link" data-mots-note-card="'+esc(t.id)+'">'+esc(displayId(t))+'</button>').join(' · ');
+  el.insertAdjacentHTML('beforeend','<p class="meta exam-practice-links">'+(links?'Оригинальные задачи по теме: '+links:'Оригинальная задача по этому вопросу пока не добавлена.')+'</p>');
+ }
  if(task&&taskMethod[c.id])el.insertAdjacentHTML('beforeend',optimizationFootnote(taskMethod[c.id]));
  if(task)el.insertAdjacentHTML('beforeend',taskDetails(c));
  else{
@@ -728,17 +733,17 @@ function card(c,i){
  return el;
 }
 const topics=[
- ['Множества и отношения','Т1–5 Д1–2 З16–17'],
- ['Алгебра логики','Т6–15 З18–21'],
+ ['Множества и отношения','Т1–5 Д1–2 З16–17 З84'],
+ ['Алгебра логики','Т6–15 З18–21 З85–87'],
  ['Графы и сети','Т16–21 З3–4 З22–23'],
- ['Конечные автоматы','Т22–23 Д3 З1–2 З24'],
- ['Линейные пространства (ЛВП)','Т24–26 Д4 З25–27'],
+ ['Конечные автоматы','Т22–23 Д3 З1–2 З24 З88'],
+ ['Линейные пространства (ЛВП)','Т24–26 Д4 З25–27 З89–91'],
  ['Операторы и квадратичные формы','Т27–28 Д5–6 З5–6 З28–30'],
  ['Функциональные преобразования','Т29–30 Д7–8 З31–33'],
  ['Модели линейных систем','Т31 Д9 З7–10 З60–63'],
  ['Управляемость и наблюдаемость','Т32 З34–35 З64–65'],
  ['Характеристики и дискретные системы','Д10–12 З36–37 З46 З54–58'],
- ['Устойчивость линейных систем','Т33 Д14–15 З42–45 З59 З66 З71–74'],
+ ['Устойчивость линейных систем','Т33 Д14–15 З42–45 З59 З66 З71–74 З81–83'],
  ['Нелинейные системы','Т34–36 Д13 Д16 З38–39 З47'],
  ['Оптимизация','Т37–40 З11–15 З40–41 З48–53'],
  ['Случайные процессы','З67–70'],

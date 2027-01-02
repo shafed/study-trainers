@@ -109,7 +109,40 @@
     a.label(0,0,'μ = 0',10,-14,'start');
     return a.svg('Корневой годограф: полюса −1 и 0 движутся к −1/2, затем расходятся по вертикали.');
   }
+
+  let autoSequence=0;
+  function automaton88(){
+    const nodes={q0:[82,122],q1:[220,54],q2:[358,122]}, R=20, uid='mots-automaton-'+(++autoSequence);
+    const parts=[], label=(x,y,text,size=15)=>parts.push('<text x="'+n(x)+'" y="'+n(y)+'" text-anchor="middle" dominant-baseline="middle" fill="'+ink+'" font-size="'+size+'">'+text+'</text>');
+    const path=(d)=>parts.push('<path d="'+d+'" fill="none" stroke="'+ink+'" stroke-width="1.7" marker-end="url(#'+uid+')" stroke-linecap="round"/>');
+    function directed(from,to,bend,dy,text){
+      const [x,y]=nodes[from],[u,v]=nodes[to],dx=u-x,delta=v-y,len=Math.hypot(dx,delta),nx=-delta/len,ny=dx/len;
+      const cx=(x+u)/2+bend*nx,cy=(y+v)/2+bend*ny;
+      const l1=Math.hypot(cx-x,cy-y),l2=Math.hypot(cx-u,cy-v);
+      const start=[x+R*(cx-x)/l1,y+R*(cy-y)/l1],end=[u+R*(cx-u)/l2,v+R*(cy-v)/l2];
+      path('M'+start.map(n).join(' ')+' Q'+n(cx)+' '+n(cy)+' '+end.map(n).join(' '));
+      const mx=(start[0]+2*cx+end[0])/4,my=(start[1]+2*cy+end[1])/4;
+      label(mx+dy*nx,my+dy*ny,text,14);
+    }
+    function loop(key,side,text){
+      const [x,y]=nodes[key],a=x+side*13;
+      path('M'+a+' '+(y-15)+' C'+(x+side*65)+' '+(y-62)+' '+(x+side*65)+' '+(y+62)+' '+a+' '+(y+15));
+      label(x+side*48,y-40,text,14);
+    }
+    // Same transition table as the condition; opposite edges curve into opposite half-planes.
+    directed('q0','q1',26,11,'y/b, z/b');
+    directed('q1','q0',26,10,'x/b, z/b');
+    directed('q1','q2',26,11,'y/a');
+    directed('q2','q1',26,10,'y/b');
+    directed('q2','q0',-26,-11,'x/a');
+    loop('q0',-1,'x/a');loop('q2',1,'z/a');
+    for(const [key,[x,y]] of Object.entries(nodes)){parts.push('<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="none" stroke="'+ink+'" stroke-width="1.7"/>');label(x,y,{'q0':'q₀','q1':'q₁','q2':'q₂'}[key],17);}
+    // Initial state annotation, anchored to q0 rather than absolute screenshot coordinates.
+    const [x,y]=nodes.q0;path('M'+x+' '+(y+56)+' L'+x+' '+(y+R+2));label(x,y+64,'начало',12);
+    return '<svg class="mots-exam-practice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 202" role="img" aria-label="Граф Мили: q0 — x/a в себя, y/b и z/b в q1; q1 — x/b и z/b в q0, y/a в q2; q2 — x/a в q0, y/b в q1, z/a в себя." style="display:block;width:100%;height:auto;max-width:560px;margin:12px auto;font-family:system-ui,sans-serif"><defs><marker id="'+uid+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="'+ink+'"/></marker></defs>'+parts.join('')+'</svg>';
+  }
   const graphDefinitions={
+    'З88':{render:automaton88,check:"$\\begin{array}{c|ccc}&x&y&z\\\\\\hline q_0&q_0/a&q_1/b&q_1/b\\\\q_1&q_0/b&q_2/a&q_0/b\\\\q_2&q_0/a&q_1/b&q_2/a\\end{array}$"},
     'З71':{render:nichols,check:String.raw`\frac{10}{s(0.2s+1)(0.02s+1)}`},
     'З73':{render:dRegion,check:String.raw`s^3+\mu s^2+11s+\nu`},
     'З74':{render:rootLocus,check:String.raw`\frac{\mu}{s(s+1)}`}

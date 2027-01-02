@@ -297,9 +297,9 @@ test('MOTS Ford graphs reproduce the lecture and fixed task-4 edge order',()=>{
 test('MOTS exam syllabus has independent IDs and exact verified practice pools',()=>{
  const fs=require('node:fs'),vm=require('node:vm');
  const model=JSON.parse(JSON.stringify(vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../mots/bank.js'),'utf8')+';({rows,examPracticeByQuestion,examTaskSources,examSourceMap})')));
- const ids=model.rows.map(r=>r[0]);assert.equal(new Set(ids).size,172);assert.deepEqual(ids.filter(id=>id.startsWith('Э')),Array.from({length:36},(_,i)=>'Э'+(i+1)));
- assert.equal(ids.filter(id=>/^[ТД]/.test(id)).length,56);assert.deepEqual(ids.filter(id=>id.startsWith('З')),Array.from({length:80},(_,i)=>'З'+(i+1)));
- const eligible=new Set(Object.values(model.examPracticeByQuestion).flat());assert.equal(eligible.size,27);assert.ok(!eligible.has('З3'));assert.ok(!eligible.has('З4'));assert.ok(eligible.has('З59'));
+ const ids=model.rows.map(r=>r[0]);assert.equal(new Set(ids).size,183);assert.deepEqual(ids.filter(id=>id.startsWith('Э')),Array.from({length:36},(_,i)=>'Э'+(i+1)));
+ assert.equal(ids.filter(id=>/^[ТД]/.test(id)).length,56);assert.deepEqual(ids.filter(id=>id.startsWith('З')),Array.from({length:91},(_,i)=>'З'+(i+1)));
+ const eligible=new Set(Object.values(model.examPracticeByQuestion).flat());assert.equal(eligible.size,30);assert.ok(!eligible.has('З3'));assert.ok(!eligible.has('З4'));assert.ok(eligible.has('З59'));
  for(let n=60;n<=66;n++){assert.ok(eligible.has('З'+n));assert.match(model.examTaskSources['З'+n].url,/^https:\/\/online-edu\.mirea\.ru\/mod\/resource\/view\.php\?id=99434[12]#page=\d$/);assert.match(model.examTaskSources['З'+n].label,/Практика 1[01], №/)}
  for(let n=67;n<=80;n++){assert.ok(eligible.has('З'+n));assert.ok(model.examTaskSources['З'+n].url.includes('#page='));assert.match(model.examTaskSources['З'+n].label,/№/)}
  assert.ok(!eligible.has('З36'));assert.ok(!eligible.has('З37'));
@@ -323,7 +323,7 @@ test('MOTS exam diagrams have valid renderers and original task conditions',()=>
    const key=line.slice('@exam-practice-'.length),svg=context.MotsExamPractice.render(key,row[2]);assert.match(svg,/<svg /);assert.equal(context.MotsExamPractice.render(key,['changed mathematical task']), '');taskCount++;
   }
  }
- assert.equal(theoryCount,46);assert.equal(taskCount,3);
+ assert.equal(theoryCount,46);assert.equal(taskCount,4);
  assert.match(context.MotsExamStructures.render('observer-loop'),/G\(y/);
  assert.doesNotMatch(context.MotsExamStructures.render('observer-loop'),/Lₒ/);
 });
@@ -335,6 +335,6 @@ test('MOTS and TAU remain separate syllabuses with verified original practice po
  assert.equal(model.rows.filter(r=>r[0].startsWith('Э')).length,36);
  assert.equal(model.rows.filter(r=>r[0].startsWith('Д')).length,16);
  const tau=new Set(Object.values(model.examPracticeByQuestion).flat()),mots=new Set(model.motsOriginalTaskIds);
- assert.equal(tau.size,27);assert.equal(mots.size,18);assert.ok(mots.has('З3'));assert.ok(!tau.has('З3'));
+ assert.equal(tau.size,30);assert.equal(mots.size,29);assert.ok(mots.has('З3'));assert.ok(!tau.has('З3'));
  assert.ok(!mots.has('З36'));assert.ok(!tau.has('З36'));assert.ok(!mots.has('З67'));assert.ok(tau.has('З67'));
 });
