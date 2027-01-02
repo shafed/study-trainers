@@ -150,7 +150,7 @@
     a.line(0,-2.2,0,2.2);a.arrow(0,1.9,0,2.2,ink);
     a.label(6.2,0,'x₁',-4,-15,'end');a.label(0,2.2,'x₂',10,0,'start');a.label(0,0,'0',-9,15,'end');
     const points=Array.from({length:201},(_,i)=>{const c=-2.2+4.4*i/200;return [c*c,c]});
-    a.path(points);a.point(0,0);a.label(3,1.55,'x₁ = x₂²',4,-12,'start','font-weight:600');a.label(3,-1.7,'множество равновесий',15,12,'start');
+    a.path(points);a.point(0,0);a.label(3,1.2,'x₁ = x₂²',4,0,'start','font-weight:600');a.label(2.8,-1.05,'множество равновесий',8,0,'start');
     return a.svg('Множество особых точек — парабола x₁=x₂², а не траектория движения.');
   }
   const graphDefinitions={
