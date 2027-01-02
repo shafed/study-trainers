@@ -32,7 +32,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await link.evaluate(a=>document.activeElement===a),true);
   };
   // Actual MOTS practice, lecture and book links – no per-subject popup.
-  await go('mots/?ticket=Z56-Z59-T%3AD11-Z3');
+  await go('mots/?ticket=Z56-Z59-T%3AD11-Z3-Z84');
   await p.waitForFunction(()=>window.TrainerView?.ready===true);
   const cards=p.locator('#paper article');
   const direct=cards.nth(0).locator('.meta a').first();
@@ -42,8 +42,13 @@ const server=http.createServer((req,res)=>{
   const lecture=cards.nth(2).locator('.meta a').first();
   await p.waitForFunction(()=>document.querySelectorAll('#paper article')[2]?.querySelector('.meta a')?.href.includes('/archive/files/mots/'));
   await open(lecture,/Лекция 11Р\.pdf#page=1&/);
-  const book=cards.nth(3).locator('a[data-mots-book-page]').first();
-  await open(book,/Практикум Певзнера \(2013\)\.pdf#page=\d+&/);
+  assert.equal(await cards.nth(3).getAttribute('data-ticket-entry'),'p:З3');
+  const fordLecture=cards.nth(3).locator('.meta a').first();
+  const fordPractice=cards.nth(3).locator('.meta a').nth(1);
+  await open(fordLecture,/Лекция 3Р\.pdf#page=12&/);
+  await open(fordPractice,/Пр 4РР\.pdf#page=3&/);
+  const book=cards.nth(4).locator('.meta a').first();
+  await open(book,/Практикум Певзнера \(2013\)\.pdf#page=20&/);
   // All other trainer entry points share the handler, including future archive
   // links that don't carry legacy data-scan-pdf attributes.
   for(const subject of ['matan','diffeq','electrical','java','scilab','glossary']){
