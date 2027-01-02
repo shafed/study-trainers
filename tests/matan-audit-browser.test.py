@@ -120,11 +120,14 @@ def run(page):
     page.locator('#psearch').press('Enter')
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is None
     page.locator('#pcard [data-problem-solution] summary').click()
+    i9_steps=page.locator('#pcard .step').count()
+    assert i9_steps >= 5 and 'Ответ в общем виде' in page.locator('#pcard .step').last.inner_text()
     page.locator('#pcard [data-matan-note-card="36"]').click()
     assert page.locator('[data-return-problem]').is_visible()
     page.locator('[data-return-problem]').scroll_into_view_if_needed();shot('matan-return-from-d36.png',393)
     page.locator('[data-return-problem]').click()
-    assert page.locator('#pcard .step').count() == 5
+    assert page.locator('#pcard .step').count() == i9_steps
+    assert 'Ответ в общем виде' in page.locator('#pcard .step').last.inner_text()
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is not None
     page.locator('#psearch').fill('Тейлор')
     assert page.locator('#pmap [data-card]').count() >= 6
@@ -171,7 +174,7 @@ def run(page):
     assert first.locator('[data-reset-help]').count() == 0
     assert stored(HISTORY)['active']['results']=={}
     solution=read_copy(first.locator('[data-ticket-solution] .theorem-copy'))
-    assert 'Шаг 1' in solution and 'Шаг 5' in solution,solution
+    assert 'Шаг 1' in solution and f'Шаг {i9_steps}' in solution and 'Ответ в общем виде' in solution,solution
     assert first.locator('[data-ticket-solution]').get_attribute('open') is None
     assert first.locator('[data-reset-help]').count() == 0
     assert stored(HISTORY)['active']['results']=={}
@@ -182,7 +185,7 @@ def run(page):
     page.locator('[data-return-problem]').click()
     assert stored(HISTORY)['active']['id'] == fixed_id
     assert parse_qs(urlparse(page.url).query)['ticket']==['I9-E8']
-    assert page.locator('#tickets [data-ticket-solution]').first.locator('.step').count() == 5
+    assert page.locator('#tickets [data-ticket-solution]').first.locator('.step').count() == i9_steps
     # Failure injection in this isolated browser: neither canonical card nor ticket may record half a grade.
     def fail(key):
         page.evaluate("key=>{window.originalSetItem ||= Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key||k.startsWith(key+':'))throw new DOMException('test quota','QuotaExceededError');return window.originalSetItem.call(this,k,v)}}",key)
