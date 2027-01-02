@@ -36,7 +36,10 @@ article svg.mots-ford-graph{display:block;width:100%;max-width:660px;height:auto
 article svg.mots-ford-graph.graph-4{max-width:480px}
 .mots-ford-graph text{font:500 24px system-ui;dominant-baseline:middle;text-anchor:middle;fill:currentColor;paint-order:stroke;stroke:var(--tint);stroke-width:2px;stroke-linejoin:round}
 .mots-ford-graph .vertex-label{font-size:27px;font-style:italic;stroke:none}
-.mots-ford-graph .shortest{color:var(--brick)}
+.mots-ford-graph .shortest,.mots-ford-graph .relaxed{color:var(--brick)}
+.mots-ford-graph .pending{color:var(--soft)}
+.mots-ford-graph .ford-value{font-size:23px;font-weight:650;stroke:none}
+.mots-ford-graph.ford-stage .vertex-label{font-size:25px}
 
 article .katex-display{margin:.5em 0 1em;scrollbar-width:thin;padding:5px 0;overflow:auto;overflow-wrap:normal}
 article .katex-display>.katex{width:max-content;margin:auto;text-align:left}
@@ -427,21 +430,39 @@ function displayMath(tex,ctx){
  const split=tex.lastIndexOf('\\quad'),before=split<0?'':math(tex.slice(0,split),true),phase=split<0?html:math(tex.slice(split+5),true);
  return '<div class="mots-math-note">'+before+'<span class="mots-math-note-phase">'+phase+'<sup><button type="button" class="proof-footnote" data-proof-note="'+number+'" aria-label="'+esc(conceptNotes[key].title)+'">'+number+'</button></sup></span></div>';
 }
-// For both Ford exercises the graph and its highlighted path use the same
-// ordered data. The solution bank retains a readable, literal worked derivation.
-function renderFordGraph(key,highlight){
+// Every intermediate graph and the final shortest path use one ordered
+// relaxation trace. The bank's stageStops are the ends of the lecture's
+// left-to-right vertex groups; task 4 snapshots follow its prescribed passes.
+function traceFord(g){
+ const {nodes,edges,start}=g;
+ const d=Object.fromEntries(nodes.map(([id])=>[id,Infinity])),pred={},snapshots=[];d[start]=0;
+ let group=new Set(),updated=new Set();
+ const save=()=>{snapshots.push({d:{...d},edges:new Set(group),nodes:new Set(updated)});group.clear();updated.clear()};
+ for(let pass=0;pass<nodes.length-1;pass++){
+  let changed=false;
+  for(let i=0;i<edges.length;i++){
+   const [u,v,w]=edges[i];
+   if(d[u]+w<d[v]){
+    d[v]=d[u]+w;pred[v]=u;changed=true;group.add(u+'>'+v);updated.add(v);
+   }
+   if(pass===0&&g.stageStops?.includes(i+1))save();
+  }
+  if(!g.stageStops&&changed)save();
+  if(!changed)break;
+ }
+ for(const [u,v,w] of edges)if(d[u]+w<d[v])return null;
+ return {d,pred,snapshots};
+}
+function renderFordGraph(key,highlight,stage=null){
  const g=fordGraphs[key];if(!g)return '';
  const {nodes,edges,width,height,start,target}=g;
+ const trace=highlight||stage!==null?traceFord(g):null;
+ if((highlight||stage!==null)&&!trace)return '';
+ const snapshot=stage===null?null:trace.snapshots[stage-1];
+ if(stage!==null&&!snapshot)return '';
  const shortest=new Set();
  if(highlight){
-  const d=Object.fromEntries(nodes.map(([id])=>[id,Infinity])),pred={};d[start]=0;
-  for(let n=0;n<nodes.length-1;n++){
-   let changed=false;
-   for(const [u,v,w] of edges)if(d[u]+w<d[v]){d[v]=d[u]+w;pred[v]=u;changed=true}
-   if(!changed)break;
-  }
-  for(const [u,v,w] of edges)if(d[u]+w<d[v])return '';
-  const seen=new Set();let cur=target;
+  const {pred}=trace,seen=new Set();let cur=target;
   while(cur!==start&&pred[cur]!==undefined&&!seen.has(cur)){
    seen.add(cur);shortest.add(pred[cur]+'>'+cur);cur=pred[cur];
   }
@@ -455,29 +476,39 @@ function renderFordGraph(key,highlight){
  const edgeLines=[],weightLabels=[],vertexLabels=[];
  for(const [u,v,w,side] of edges){
   const [x,y]=points[u],[X,Y]=points[v],len=Math.hypot(X-x,Y-y),dx=(X-x)/len,dy=(Y-y)/len;
-  const radius=large?6:18,tip=[X-radius*dx,Y-radius*dy],from=[x+radius*dx,y+radius*dy];
+  const radius=snapshot?18:large?6:18,tip=[X-radius*dx,Y-radius*dy],from=[x+radius*dx,y+radius*dy];
   const base=[tip[0]-12*dx,tip[1]-12*dy];
   const arrow=[tip,[base[0]-5*dy,base[1]+5*dx],[base[0]+5*dy,base[1]-5*dx]].map(p=>p.map(round).join(',')).join(' ');
-  const active=shortest.has(u+'>'+v),cls=active?' class="shortest"':'',offset=side*(large?16:21);
+  const active=shortest.has(u+'>'+v)||snapshot?.edges.has(u+'>'+v),cls=active?' class="'+(snapshot?'relaxed':'shortest')+'"':'',offset=side*(large?16:21);
   const props=' data-from="'+u+'" data-to="'+v+'" data-weight="'+w+'"';
   edgeLines.push('<g'+cls+props+'><line x1="'+round(from[0])+'" y1="'+round(from[1])+'" x2="'+round(tip[0])+'" y2="'+round(tip[1])+'" stroke="currentColor" stroke-width="'+(active?5:2)+'" stroke-linecap="round"/><polygon points="'+arrow+'" fill="currentColor"/></g>');
   weightLabels.push('<text'+cls+' x="'+round((x+X)/2-offset*dy)+'" y="'+round((y+Y)/2+offset*dx)+'">'+w+'</text>');
  }
  for(const [id,col,row] of nodes){
-  const [x,y]=points[id],radius=large?6:18,active=highlight&&(id===start||id===target||[...shortest].some(e=>e.startsWith(id+'>')||e.endsWith('>'+id)));
-  const cls=active?' class="shortest"':'';
+  const [x,y]=points[id],radius=snapshot?18:large?6:18;
+  const active=highlight&&(id===start||id===target||[...shortest].some(e=>e.startsWith(id+'>')||e.endsWith('>'+id)));
+  const value=snapshot&&(Number.isFinite(snapshot.d[id])?String(snapshot.d[id]):'∞');
+  const cls=active?' class="shortest"':snapshot?.nodes.has(id)?' class="relaxed"':snapshot&&value==='∞'?' class="pending"':'';
   const up=row<=2;
   let offx=large?(id===start?-24:id===target?23:col<=3?-20:20):0,
       offy=large?(id===start||id===target?0:up?-20:20):1;
-  // Labels of the central high-degree vertices lie in the open sectors
-  // between incident diagonals, not over an arrowhead.
   if(large&&['4','6','7'].includes(id)){offx=0;offy=-30}
   if(large&&id==='9'){offx=0;offy=30}
+  // The number is inside a circle; the name is outside, in an open sector.
+  if(snapshot){
+   if(!large){offx=0;offy=-34}
+   else if(id===start||id===target){offx=0;offy=-34}
+   else if(['4','6','7'].includes(id)){offx=0;offy=-35}
+   else if(id==='9'){offx=0;offy=35}
+   else{offx=col<=3?-26:26;offy=up?-25:25}
+  }
   const name=/^\d+$/.test(id)?'x<tspan baseline-shift="sub" font-size="17">'+id+'</tspan>':id;
-  vertexLabels.push('<g'+cls+'><circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+(large?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"/><text class="vertex-label" x="'+(x+offx)+'" y="'+(y+offy)+'">'+name+'</text></g>');
+  const mark=snapshot?' data-vertex="'+id+'" data-label="'+value+'"':'';
+  const valueText=snapshot?'<text class="ford-value" x="'+x+'" y="'+y+'">'+value+'</text>':'';
+  vertexLabels.push('<g'+cls+mark+'><circle cx="'+x+'" cy="'+y+'" r="'+radius+'" fill="'+(large&&!snapshot?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"'+(snapshot&&value==='∞'?' stroke-dasharray="4 3"':'')+'/>'+valueText+'<text class="vertex-label" x="'+(x+offx)+'" y="'+(y+offy)+'">'+name+'</text></g>');
  }
- const desc='Ориентированный граф: '+edges.map(([u,v,w])=>display(u)+' → '+display(v)+' ('+w+')').join('; ')+(highlight?'. Выделен кратчайший путь.':'');
- return '<svg class="mots-ford-graph '+(large?'graph-3':'graph-4')+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg">'+edgeLines.join('')+weightLabels.join('')+vertexLabels.join('')+'</svg>';
+ const desc='Ориентированный граф: '+edges.map(([u,v,w])=>display(u)+' → '+display(v)+' ('+w+')').join('; ')+(highlight?'. Выделен кратчайший путь.':snapshot?'. Метки этапа '+stage+': '+nodes.map(([id])=>display(id)+'='+ (Number.isFinite(snapshot.d[id])?snapshot.d[id]:'∞')).join('; ')+'. Выделены дуги, уменьшившие метки.':'');
+ return '<svg class="mots-ford-graph '+(large?'graph-3':'graph-4')+(snapshot?' ford-stage':'')+(highlight?' ford-final':'')+'"'+(snapshot?' data-stage="'+stage+'"':'')+' viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg">'+edgeLines.join('')+weightLabels.join('')+vertexLabels.join('')+'</svg>';
 }
 function blocks(lines,ctx,linearOptions,condition){
  return lines.map(line=>{
@@ -486,6 +517,8 @@ function blocks(lines,ctx,linearOptions,condition){
   // Render these exactly like the historical standalone display formulas,
   // without altering bank strings consumed by the graph validators.
   if(ctx?.cardId.startsWith('З')&&/^\$[^$]+\$$/.test(line))return displayMath(line.slice(1,-1),ctx);
+  const stage=line.match(/^@ford([34])-stage(\d+)$/);
+  if(stage)return renderFordGraph('ford'+stage[1],false,Number(stage[2]));
   if(['@ford3','@best3','@ford4','@best4'].includes(line))return renderFordGraph(line.endsWith('3')?'ford3':'ford4',line.startsWith('@best'));
   if(line==='@linear')return linearOptions?window.TrainerLinearPlot?.render(linearOptions)||'':'';
   if(line.startsWith('@frequency-'))return condition?window.TrainerFrequencyPlot?.render(line.slice('@frequency-'.length),condition)||'':'';

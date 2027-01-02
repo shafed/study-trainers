@@ -178,7 +178,11 @@ const server=http.createServer((req,res)=>{
     assert.equal(await edges.count(),n===3?27:4,'Ford graph source edge count');
     assert.equal(await condition.locator('g.shortest[data-from],rect').count(),0,'no answer leak or rectangular backgrounds');
     await open(a);await open(s);
-    const answer=a.locator('svg.mots-ford-graph'),solution=s.locator('svg.mots-ford-graph');
+    const answer=a.locator('svg.mots-ford-graph.ford-final'),solution=s.locator('svg.mots-ford-graph.ford-final');
+    const stages=s.locator('svg.mots-ford-graph.ford-stage');assert.equal(await stages.count(),n===3?4:3,'Ford relaxation stages');assert.equal(await a.locator('.ford-stage').count(),0,'answer contains final graph only');
+    const expected=n===3?['7','14','11','20']:['9','9','6'];
+    assert.deepEqual(await stages.evaluateAll(nodes=>nodes.map(x=>x.querySelector('[data-vertex="'+(x.classList.contains('graph-3')?'t':'T')+'"]').dataset.label)),n===3?['∞','∞','∞','20']:expected,'target labels at each stage');
+    assert.ok(await stages.evaluateAll(nodes=>nodes.every(x=>x.querySelectorAll('g.relaxed[data-from]').length>0)),'each stage highlights improved edges');
     assert.equal(await answer.innerHTML(),await solution.innerHTML(),'identical highlighted Ford paths');
     assert.equal(await answer.locator('g.shortest[data-from]').count(),n===3?5:3);
     const length=await answer.locator('g.shortest[data-from]').evaluateAll(nodes=>nodes.reduce((sum,node)=>sum+Number(node.dataset.weight),0));
