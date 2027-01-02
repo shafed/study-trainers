@@ -297,9 +297,11 @@ test('MOTS Ford graphs reproduce the lecture and fixed task-4 edge order',()=>{
 test('MOTS exam syllabus has independent IDs and exact verified practice pools',()=>{
  const fs=require('node:fs'),vm=require('node:vm');
  const model=JSON.parse(JSON.stringify(vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../mots/bank.js'),'utf8')+';({rows,examPracticeByQuestion,examTaskSources,examSourceMap})')));
- const ids=model.rows.map(r=>r[0]);assert.equal(new Set(ids).size,158);assert.deepEqual(ids.filter(id=>id.startsWith('Э')),Array.from({length:36},(_,i)=>'Э'+(i+1)));
- assert.equal(ids.filter(id=>/^[ТД]/.test(id)).length,56);assert.deepEqual(ids.filter(id=>id.startsWith('З')),Array.from({length:66},(_,i)=>'З'+(i+1)));
- const eligible=new Set(Object.values(model.examPracticeByQuestion).flat());assert.equal(eligible.size,26);assert.ok(!eligible.has('З3'));assert.ok(!eligible.has('З4'));assert.ok(eligible.has('З59'));
+ const ids=model.rows.map(r=>r[0]);assert.equal(new Set(ids).size,172);assert.deepEqual(ids.filter(id=>id.startsWith('Э')),Array.from({length:36},(_,i)=>'Э'+(i+1)));
+ assert.equal(ids.filter(id=>/^[ТД]/.test(id)).length,56);assert.deepEqual(ids.filter(id=>id.startsWith('З')),Array.from({length:80},(_,i)=>'З'+(i+1)));
+ const eligible=new Set(Object.values(model.examPracticeByQuestion).flat());assert.equal(eligible.size,27);assert.ok(!eligible.has('З3'));assert.ok(!eligible.has('З4'));assert.ok(eligible.has('З59'));
  for(let n=60;n<=66;n++){assert.ok(eligible.has('З'+n));assert.match(model.examTaskSources['З'+n].url,/^https:\/\/online-edu\.mirea\.ru\/mod\/resource\/view\.php\?id=99434[12]#page=\d$/);assert.match(model.examTaskSources['З'+n].label,/Практика 1[01], №/)}
+ for(let n=67;n<=80;n++){assert.ok(eligible.has('З'+n));assert.ok(model.examTaskSources['З'+n].url.includes('#page='));assert.match(model.examTaskSources['З'+n].label,/№/)}
+ assert.ok(!eligible.has('З36'));assert.ok(!eligible.has('З37'));
  for(let n=1;n<=36;n++)assert.ok(model.examSourceMap['Э'+n].length);
 });
