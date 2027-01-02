@@ -378,6 +378,7 @@ function source(c){
   return '<a target="_blank" rel="noopener"'+(page?' data-archive-page="'+page+'"':'')+' href="https://online-edu.mirea.ru/mod/resource/view.php?id='+(practice?practices:lectures)[num-1]+(page?'#page='+page:'')+'">'+(practice?'Практика ':'Лекция ')+num+(pages?', с. '+pages:'')+'</a>';
  };
  if(c.id==='З36'||c.id==='З37')return resourceLink(true,12,'1')+' · тренировочная адаптация чисел, не оригинальное условие';
+ if(c.id==='З43'||c.id==='З45')return 'Точный оригинал не подтверждён · тренировочная задача';
  if(c.id==='З3')return resourceLink(false,3,'12')+' · рис. 12 · '+resourceLink(true,4,'3')+' · №8, рис. 7';
  const originalTask={'З54':2,'З55':3,'З56':5,'З57':6,'З58':7}[c.id];
  if(originalTask)return '<a target="_blank" rel="noopener" href="../archive/files/mots/%D0%9F%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%BA%D0%B8/%D0%9F%D1%80.12%D0%A0%D0%A0.pdf#page=1">Практика 12, с. 1 · №'+originalTask+'</a>';
@@ -385,7 +386,7 @@ function source(c){
  const task=c.type==='З'&&taskSources[Number(c.id.slice(1))];
  if(task){
   const [lecture,pages,practice,note]=task;
-  return resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus&&!c.examTask?' · Возможная тема прежнего перечня':'');
+  return (['З7','З8','З9','З10','З34','З35','З39','З42','З44'].includes(c.id)?'Тренировочная адаптация · материал по теме: ':'')+resourceLink(false,lecture,pages)+(note?' ('+note+')':'')+(practice?' · '+resourceLink(true,practice)+' (доп. задачи)':'')+bookSource(c)+(c.focus&&!c.examTask?' · Возможная тема прежнего перечня':'');
  }
  const practice=c.type==='З'&&c.n>0;
  const num=Math.abs(c.n);
