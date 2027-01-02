@@ -16,6 +16,13 @@
 - Pages serve content-addressed shared JS/CSS; do not remove the legacy raw asset compatibility floor or recent hashed assets. Local preview and browser tests stay isolated from the user's session.
 - The independent browser workflow runs on PRs touching trainer/runtime/editor code or manually; documentation-only PRs do not trigger it. Deterministic tests run before publication.
 
+## Practice-card content review
+
+- State explicitly what the student must find, prove, construct, or compare; define unfamiliar symbols and supply the necessary data, units and domain. Preserve the source's mathematical task, stable card ID and references. Do not silently change the problem to suit a convenient solution.
+- In a full worked solution, show the general formula or method first, then substitute the given values and include the key intermediate calculations or logical implications. Explain why the criterion applies (e.g. convergence radius, endpoint behavior, sign of a root or current, and graph shape/direction). When a series is requested, give its general form and, if requested, its first terms before the final result. Follow the lecturer's specific conventions, including retaining the integral form of Fourier coefficients in wave-equation problems when required.
+- End the solution with an explicit, self-contained result answering every part of the condition. The separately collapsed answer must present the same final result, not a hint, a reference to a preceding calculation, or a verification alone. Keep explanations concise and use LaTeX for mathematical expressions; split long calculations into readable lines where practical.
+- Review the mathematics independently from the renderer. Check the actual card in the ordinary and variant views, especially on mobile: answer and solution are independent disclosures, displayed formulas are valid, and relevant diagrams and graph labels match the stated values and direction. Automated structural/browser tests complement but do not replace mathematical and pedagogical review.
+
 ## Content revisions and the «Переработано» badge
 
 - Compare with the cited source, not with the previous version of the trainer. Mark a card «Переработано» only when the owner has substantively changed the statement or proof relative to that source (including changes made at the owner’s direction). Choosing a new source, bringing a card in line with it, or making editorial clarifications is not a reason to add the badge.
