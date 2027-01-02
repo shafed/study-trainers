@@ -14,6 +14,7 @@ node --test \
   tests/trainer-domain.test.cjs \
   tests/trainer-assets.test.cjs \
   tests/trainer-bank-source.test.cjs \
+  tests/trainer-practice-content.test.cjs \
   tests/trainer-parser-parity.test.cjs \
   tests/study-editor-broker.test.mjs \
   tests/trainer-journal-store.test.cjs \
