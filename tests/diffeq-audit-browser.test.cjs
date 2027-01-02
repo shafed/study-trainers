@@ -40,19 +40,18 @@ const server=http.createServer((req,res)=>{
  await p.locator('#prob1 [data-r="0"]').click();
  assert.equal(await p.locator('#tasks1 [data-card=B1]').getAttribute('data-progress-mark'),'1');
  await p.locator('#prob1 [data-act=undo-grade]').click();
- if(await p.locator('#prob1').getByRole('button',{name:'Сбросить просмотр подсказок'}).isVisible())await p.locator('#prob1').getByRole('button',{name:'Сбросить просмотр подсказок'}).click();
  await p.locator('#prob1 [data-r="2"]').click();assert.equal(await p.locator('#tasks1 [data-card=B1]').getAttribute('data-progress-mark'),'3');
  if(process.env.AUDIT_SCREENSHOTS)await p.screenshot({path:process.env.AUDIT_SCREENSHOTS+'/diffeq-three-grades.png',fullPage:true});
  await p.locator('#tasks1 [data-card=B2]').click();
  const condition=p.locator('#prob1 [data-copy-title="Условие"]');
  await condition.click();await p.waitForFunction(()=>document.querySelector('#prob1 [data-copy-title="Условие"]').dataset.copyState==='ok');
  assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/x\^2/);
- assert.equal(await p.locator('#prob1').getByRole('button',{name:'Сбросить просмотр подсказок'}).isVisible(),false);
+ assert.equal(await p.locator('#prob1').getByRole('button',{name:'Сбросить просмотр подсказок'}).count(),0);
  await p.locator('#prob1 [data-copy-title="Ответ"]').click();
  await p.waitForFunction(()=>document.querySelector('#prob1 [data-copy-title="Ответ"]').dataset.copyState==='ok');
  assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/C_1/);
  assert.equal(await p.locator('#prob1 .problem-answer').getAttribute('open'),null);
- assert.equal(await p.locator('#prob1').getByRole('button',{name:'Сбросить просмотр подсказок'}).isVisible(),true);
+ assert.equal(await p.locator('#prob1').getByRole('button',{name:'Сбросить просмотр подсказок'}).count(),0);
  assert.equal(await p.locator('#tasks1 [data-card=B2]').getAttribute('data-progress-mark'),'0');
  await p.locator('#t2').click();
  assert.equal(await p.locator('#prob2 .steps').isVisible(),false);
@@ -87,7 +86,7 @@ const server=http.createServer((req,res)=>{
  assert.match(await tasks.nth(1).innerText(),/Для окончательного ответа нужен другой метод/);
  await p.locator('#du-theory-tab').click();assert.ok(!p.url().includes('ticket='));
  await p.locator('#t4').click();assert.ok(p.url().includes('ticket='));
- await tasks.nth(0).getByRole('button',{name:'Сбросить просмотр подсказок'}).click();
+ assert.equal(await tasks.nth(0).getByRole('button',{name:'Сбросить просмотр подсказок'}).count(),0);
  // Inject one isolated history write failure. No real user progress or account accessed.
  await p.evaluate(()=>{const original=Storage.prototype.setItem;let fail=true;Storage.prototype.setItem=function(k,v){if(fail&&k.startsWith('trainer-ticket-history-v1:diffeq:op:')){fail=false;throw new Error('test quota failure')}return original.call(this,k,v)}});
  await tasks.nth(0).locator('[data-act=ticket-grade][data-grade="2"]').click();

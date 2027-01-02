@@ -48,6 +48,7 @@ const server=http.createServer((req,res)=>{
   const manualGrade=async(card,name,baseline)=>{
     const subject=name.split('-')[0];
     assert.deepEqual(await projection(subject),baseline,name+' reveal/copy changes no canonical grade');
+    assert.equal(await card.getByRole('button',{name:'Сбросить просмотр подсказок',exact:true}).count(),0,name+' no redundant reset button');
     if(name.endsWith('-variant'))assert.match(await p.locator('.trainer-variant-status:visible').innerText(),/^Оценено 0 из /);
     await card.locator('[data-assessment-grade="2"]').click();
     assert.deepEqual(await projection(subject),[...baseline,[2,0]],name+' explicit independent grade after comparison');

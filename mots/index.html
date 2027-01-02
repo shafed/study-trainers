@@ -565,7 +565,7 @@ function card(c,i){
   el.querySelector('.trainer-assessment-actions').append(b);
  });
  const undo=document.createElement('button');undo.type='button';undo.className='undo-grade';undo.dataset.undoGrade='';undo.textContent='Отменить оценку';undo.hidden=test?Boolean(ticketStore.view?.finishedAt)||!ticketUndo.has(ticketStore.view?.id+':'+ticketEntryKey(c)):!gradeUndo.has(c.id);undo.onclick=()=>undoGrade(c.id,el);el.querySelector('.trainer-assessment-actions').append(undo);
- if(task){const key=(test?ticketStore.view?.id:'practice')+':'+c.id,reset=document.createElement('button');reset.type='button';reset.textContent='Сбросить просмотр подсказок';reset.hidden=true;el.querySelector('.trainer-assessment-actions').append(reset);el.helpTracker=TrainerCard.watchHelp(el,{seen:motsHelp.get(key),onChange:v=>motsHelp.set(key,v),resetButton:reset})}
+ if(task){const key=(test?ticketStore.view?.id:'practice')+':'+c.id;el.helpTracker=TrainerCard.watchHelp(el,{seen:motsHelp.get(key),onChange:v=>motsHelp.set(key,v)})}
  drawPlots(el);
  const log=el.querySelector('.log');
  TrainerJournal.mount(log,'mots:'+c.id,{scopeKey:(test?ticketStore.view?.id:'ordinary')+':'+c.id});

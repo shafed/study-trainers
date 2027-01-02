@@ -86,21 +86,19 @@ def run(page):
     assert not page.locator('#pcard .step').first.is_visible()
     assert_grades(page.locator('#pcard'))
     assert page.locator('#pcard .compact-journal').get_attribute('open') is None
-    assert not page.locator('#pcard [data-reset-help]').is_visible()
+    assert page.locator('#pcard [data-reset-help]').count() == 0
     condition=read_copy(page.locator('#pcard [data-copy-section] .theorem-copy'))
     assert 'Исследовать' in condition and 'frac' in condition,condition
-    assert not page.locator('#pcard [data-reset-help]').is_visible()
+    assert page.locator('#pcard [data-reset-help]').count() == 0
     answer=read_copy(page.locator('#pcard .problem-answer .theorem-copy'), math_expected=False)
     assert 'расходится' in answer or 'сходится' in answer,answer
-    assert page.locator('#pcard [data-reset-help]').is_visible()
+    assert page.locator('#pcard [data-reset-help]').count() == 0
     assert page.locator('#pcard .problem-answer').get_attribute('open') is None
     assert page.evaluate('()=>!Object.keys(JSON.parse(localStorage.getItem("matan-exam-trainer-2027-v1")||"{}").study?.attempts||{}).length')
-    page.locator('#pcard [data-reset-help]').click()
     solution=read_copy(page.locator('#pcard [data-problem-solution] .theorem-copy'))
     assert 'Шаг 1' in solution and 'Шаг 4' in solution,solution
     assert page.locator('#pcard [data-problem-solution]').get_attribute('open') is None
-    assert page.locator('#pcard [data-reset-help]').is_visible()
-    page.locator('#pcard [data-reset-help]').click()
+    assert page.locator('#pcard [data-reset-help]').count() == 0
     page.locator('#pcard .compact-journal summary').click()
     page.locator('#pcard .compact-journal textarea').fill('Тест ошибки шаблона')
     page.locator('#pcard .compact-journal [data-note-save]').click()
@@ -168,17 +166,15 @@ def run(page):
     assert_grades(first)
     assert first.locator('.compact-journal').get_attribute('open') is None
     read_copy(first.locator('[data-copy-section] .theorem-copy'))
-    assert not first.locator('[data-reset-help]').is_visible()
+    assert first.locator('[data-reset-help]').count() == 0
     read_copy(first.locator('details[data-trainer-fold="answer"] .theorem-copy'))
-    assert first.locator('[data-reset-help]').is_visible()
+    assert first.locator('[data-reset-help]').count() == 0
     assert stored(HISTORY)['active']['results']=={}
-    first.locator('[data-reset-help]').click()
     solution=read_copy(first.locator('[data-ticket-solution] .theorem-copy'))
     assert 'Шаг 1' in solution and 'Шаг 5' in solution,solution
     assert first.locator('[data-ticket-solution]').get_attribute('open') is None
-    assert first.locator('[data-reset-help]').is_visible()
+    assert first.locator('[data-reset-help]').count() == 0
     assert stored(HISTORY)['active']['results']=={}
-    first.locator('[data-reset-help]').click()
     first.scroll_into_view_if_needed();shot('matan-template-variant-card.png',393)
     page.locator('#tickets [data-ticket-solution] summary').first.click()
     page.locator('#tickets [data-matan-note-card="36"]').click()
@@ -191,7 +187,6 @@ def run(page):
     def fail(key):
         page.evaluate("key=>{window.originalSetItem ||= Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key||k.startsWith(key+':'))throw new DOMException('test quota','QuotaExceededError');return window.originalSetItem.call(this,k,v)}}",key)
     def restore(): page.evaluate('()=>{Storage.prototype.setItem=window.originalSetItem}')
-    page.locator('#tickets [data-reset-help]').first.click()
     grade=page.locator('[data-ticket-grade="0:2"]')
     fail(HISTORY)
     page.locator('#newticket').click()
@@ -239,7 +234,7 @@ def run(page):
     assert stored(HISTORY)['active']['id']==fixed_id
     for i in [0,1]:
         card = page.locator(f'#tickets [data-ticket-card="{i}"]')
-        if card.locator('[data-reset-help]').is_visible(): card.locator('[data-reset-help]').click()
+        assert card.locator('[data-reset-help]').count() == 0
         card.locator('[data-ticket-grade="'+str(i)+':2"]').click()
     assert page.locator('#finish-ticket').is_enabled()
     page.locator('#finish-ticket').click()

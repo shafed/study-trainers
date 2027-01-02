@@ -617,9 +617,7 @@ document.addEventListener('click',e=>{
 function jump(id,dim,scroll=true){const t=TH.find(x=>x.id===id);if(t){curT=id;savePosition('theory',id);mode=dim?'review':'learn';grid();showEnhancedT();select(2);if(scroll)$('prob3').scrollIntoView({block:'start'});return}if(broad.some(q=>q.id===id)){curQ=id;savePosition('broad',id);showBroad();select(4);$('broadCard').scrollIntoView({block:'start'});return}const p=ALL.find(x=>x.id===id);if(p){const n=TAB[p.tr];cur[n]=id;savePosition('p'+n,id);openTask(n);select(n-1);$('prob'+n).scrollIntoView({block:'start'});}}
 const duHelp=new Map();
 function wireStepToggles(el,key){
-  const button=document.createElement('button');button.type='button';button.className='u-btn';button.textContent='Сбросить просмотр подсказок';button.hidden=true;
-  const panel=el.querySelector('.res,.ticket-assessment');panel?.insertAdjacentElement('afterend',button);
-  const tracker=TrainerCard.watchHelp(el,{seen:duHelp.get(key),onChange:v=>duHelp.set(key,v),resetButton:button});
+  const tracker=TrainerCard.watchHelp(el,{seen:duHelp.get(key),onChange:v=>duHelp.set(key,v)});
   return ()=>tracker.seen()?1:0;
 }
 const problemTheory = {

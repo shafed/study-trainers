@@ -144,14 +144,14 @@ const server = http.createServer((req,res)=>{
       await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('ee-exam-trainer-v1'));delete p['19'];delete p.__gradeEvents['19'];localStorage.setItem('ee-exam-trainer-v1',JSON.stringify(p))});
       await manual(1);assert.equal((await progress())['19'],'guided');await undo.click();assert.equal((await progress())['19'],undefined);assert.equal(await tileMark(),'0');assert.equal(await undo.isVisible(),false);
       await openFold(page.locator('#practice-solution'));assert.equal((await progress())['19'],undefined);
-      await page.locator('#practice-reset-hints').click();assert.equal(await page.locator('#steps').isVisible(),false);
+      assert.equal(await page.locator('#practice-reset-hints').count(),0);
       await page.locator('#task [data-manual-grade="2"]').click();assert.equal((await progress())['19'],'ok');
-      await page.locator('#practice-answer summary').click();assert.equal((await progress())['19'],'ok');await page.locator('#practice-reset-hints').click();assert.equal((await progress())['19'],'ok');
+      await page.locator('#practice-answer summary').click();assert.equal((await progress())['19'],'ok');assert.equal(await page.locator('#practice-reset-hints').count(),0);
       await page.locator('#task [data-manual-grade="1"]').click();assert.equal((await progress())['19'],'guided');await page.locator('#task [data-manual-grade="2"]').click();assert.equal((await progress())['19'],'ok');
       assert.equal(await page.evaluate(()=>localStorage.getItem('trainers-journal-v1')),journal);
       await page.goto(base+'?ticket=N48');await page.locator('#mcard-19').waitFor();
       const c=page.locator('#mcard-19');await openFold(c.locator('[data-trainer-fold=solution]'));assert.equal((await history()).active.results['p:19'],undefined);assert.equal((await progress())['19'],'ok');
-      await c.locator('[data-ticket-reset-hints]').click();assert.equal(await c.locator('.ticket-hints').isVisible(),false);
+      assert.equal(await c.locator('[data-ticket-reset-hints]').count(),0);
       await c.locator('[data-ticket-grade="1"]').click();assert.equal((await progress())['19'],'guided');assert.equal((await history()).active.results['p:19'].previousStatus,'ok');
       await page.reload();await c.locator('[data-ticket-undo]').waitFor();await c.locator('[data-ticket-undo]').click();assert.equal((await progress())['19'],'ok');assert.equal((await history()).active.results['p:19'],undefined);assert.equal(await page.locator('#finishMock').isEnabled(),false);
       assert.equal(await c.locator('[data-ticket-undo]').isVisible(),false);assert.equal(await page.evaluate(()=>localStorage.getItem('trainers-journal-v1')),journal);
@@ -194,7 +194,7 @@ const server = http.createServer((req,res)=>{
       await page.reload();await page.locator('#ticket-history-summary').waitFor();assert.equal(await ids().then(x=>x.length),0);assert.equal(await page.locator('#ticket-history-summary').textContent(),'История вариантов (0)');assert.deepEqual(await progress(),p);assert.equal(await page.evaluate(()=>localStorage.getItem('trainers-journal-v1')),journal);
     }
     // Audit regressions: exact worked card exposure is persisted without a grade;
-    // a different similar card remains independent. Explicit reset is reversible.
+    // a different similar card remains independent. Undo clears exposure for a retry.
     await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem('ee-exam-trainer-v1'));delete p['77'];delete p.__gradeEvents?.['77'];localStorage.setItem('ee-exam-trainer-v1',JSON.stringify(p))});
     await page.goto(base);
     await page.locator('[data-tab=practice]').click();
@@ -205,7 +205,7 @@ const server = http.createServer((req,res)=>{
     assert.equal((await progress())['77'],undefined);
     await page.locator('#examples-source-77 button[data-try="77"]').click();
     await page.reload();await page.locator('#task #check').waitFor();
-    assert.equal(await page.locator('#practice-reset-hints').isVisible(),true);
+    assert.equal(await page.locator('#practice-reset-hints').count(),0);
     await page.locator('#task .fields input').fill('0.429');await page.locator('#check').click();
     assert.equal((await progress())['77'],'guided');
     await page.locator('#practice-undo').click();
@@ -214,7 +214,7 @@ const server = http.createServer((req,res)=>{
     await page.locator('[data-tab=examples]').click();
     if(!await page.locator('#examples-basic').evaluate(n=>n.open))await page.locator('#examples-basic>summary').click();
     await page.locator('#examples-basic button[data-try="53"]').click();
-    assert.equal(await page.locator('#practice-reset-hints').isVisible(),false);
+    assert.equal(await page.locator('#practice-reset-hints').count(),0);
     // A same-grade independent mark is a distinct event and cannot be undone by this prior variant.
     await page.goto(base+'?ticket=N8');await page.locator('#mcard-77').waitFor();
     const card77=page.locator('#mcard-77');

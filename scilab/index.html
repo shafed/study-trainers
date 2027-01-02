@@ -203,7 +203,7 @@ function currentCanUndo(kind,id){return gradeOf(rawGrade(kind,id))!==undefined&&
 function resRow(kind,id,attempt=null){
   const st=attempt?ticketRating(attempt,kind,id):gradeOf(rawGrade(kind,id));
   const canUndo=attempt?st!==undefined:currentCanUndo(kind,id),disabled=!!attempt?.finishedAt;
-  return TrainerAssessment.panel({className:"res",actionsHTML:TrainerAssessment.buttons(grade=>({className:"btn",attrs:{"data-r":gradeValues[grade]},pressed:st===grade,disabled}))+`<button type="button" class="btn" data-undo-grade ${canUndo&&!disabled?"":"hidden"}>${TrainerAssessment.undoLabel}</button><button type="button" class="btn" data-reset-help hidden>Сбросить просмотр подсказок</button>`,statusHTML:'<p class="meta" data-grade-message role="alert" hidden></p>'});
+  return TrainerAssessment.panel({className:"res",actionsHTML:TrainerAssessment.buttons(grade=>({className:"btn",attrs:{"data-r":gradeValues[grade]},pressed:st===grade,disabled}))+`<button type="button" class="btn" data-undo-grade ${canUndo&&!disabled?"":"hidden"}>${TrainerAssessment.undoLabel}</button>`,statusHTML:'<p class="meta" data-grade-message role="alert" hidden></p>'});
 }
 function cardGradeMessage(box,message){const el=box.querySelector("[data-grade-message]");if(el){el.textContent=message;el.hidden=!message}}
 function wireRes(box,kind,id,after,attempt=null){
@@ -339,7 +339,7 @@ const HELP_KEY="scilab-card-help-session-v1";
 let ordinaryHelp;try{ordinaryHelp=new Map(JSON.parse(sessionStorage.getItem(HELP_KEY))||[])}catch{ordinaryHelp=new Map()}
 function trackCardHelp(box,attempt,kind,id){
   const key=ticketKey(kind,id),seen=attempt?.reveals?.[key]?.help===true||(!attempt&&ordinaryHelp.get(key)===true);
-  box.helpTracker=TrainerCard.watchHelp(box,{seen,onChange:value=>{if(attempt)rememberTicketReveal(box,attempt.id,kind,id,value);else {ordinaryHelp.set(key,value);try{sessionStorage.setItem(HELP_KEY,JSON.stringify([...ordinaryHelp]))}catch{}}if(!value)cardGradeMessage(box,"")},resetButton:box.querySelector("[data-reset-help]")});
+  box.helpTracker=TrainerCard.watchHelp(box,{seen,onChange:value=>{if(attempt)rememberTicketReveal(box,attempt.id,kind,id,value);else {ordinaryHelp.set(key,value);try{sessionStorage.setItem(HELP_KEY,JSON.stringify([...ordinaryHelp]))}catch{}}if(!value)cardGradeMessage(box,"")}});
 }
 function rememberTicketReveal(box,attemptId,kind,id,helpOverride){
   if(!box.isConnected||!ticketStore.reload()||ticketStore.view?.id!==attemptId)return;

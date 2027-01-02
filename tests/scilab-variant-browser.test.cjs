@@ -83,9 +83,9 @@ const server=http.createServer((req,res)=>{
   assert.equal(await tk.locator("textarea").isVisible(),false);await tk.getByText(/^Журнал ошибок/).first().click();assert.equal(await tk.locator("textarea").inputValue(),"Старый черновик");assert.match(await tk.innerText(),/Старая ошибка/);
   await tk.locator("textarea").fill("Новый черновик");await tk.getByText(/^Журнал ошибок/).first().click();assert.equal(await tk.locator("textarea").isVisible(),false);
   await tk.locator("[data-copy-section=condition] .theorem-copy").click();await tk.locator("[data-copy-section=condition] [data-copy-state=ok]").waitFor();assert.equal(await grade(tk,"bad"),"true");
-  const condition=await p.evaluate(()=>navigator.clipboard.readText());assert.match(condition,/Найдите минимумы/);assert.equal(await tk.locator("[data-reset-help]").isVisible(),false);
+  const condition=await p.evaluate(()=>navigator.clipboard.readText());assert.match(condition,/Найдите минимумы/);assert.equal(await tk.locator("[data-reset-help]").count(),0);
   await tk.locator("details[data-trainer-fold=answer] .theorem-copy").click();await tk.locator("details[data-trainer-fold=answer] [data-copy-state=ok]").waitFor();
-  const answer=await p.evaluate(()=>navigator.clipboard.readText());assert.match(answer,/function \[y, g, ind\] = fmin/);assert.match(answer,/\n/);assert.equal(await grade(tk,"bad"),"true");assert.equal(await tk.locator("[data-reset-help]").isVisible(),true);
+  const answer=await p.evaluate(()=>navigator.clipboard.readText());assert.match(answer,/function \[y, g, ind\] = fmin/);assert.match(answer,/\n/);assert.equal(await grade(tk,"bad"),"true");assert.equal(await tk.locator("[data-reset-help]").count(),0);
   await tk.locator("[data-r=ok]").click();assert.equal(await grade(tk,"ok"),"true");assert.equal((await canonical(p)).tk.G2,"ok");await tk.locator("[data-undo-grade]").click();assert.equal(await grade(tk,"bad"),"true");
   await tk.locator("[data-r=help]").click();assert.equal(await grade(tk,"help"),"true");assert.equal((await canonical(p)).tk.G2,"help");
   await tk.locator("[data-r=bad]").click();assert.equal(await grade(tk,"bad"),"true");await tk.locator("[data-undo-grade]").click();assert.equal(await grade(tk,"help"),"true");
