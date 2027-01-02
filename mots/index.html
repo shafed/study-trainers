@@ -423,6 +423,10 @@ function displayMath(tex,ctx){
 function blocks(lines,ctx,linearOptions,condition){
  return lines.map(line=>{
   if(line.startsWith('$')&&!line.includes('$',1))return displayMath(line.slice(1),ctx);
+  // Newer task bank entries close their standalone formulas with a dollar.
+  // Render these exactly like the historical standalone display formulas,
+  // without altering bank strings consumed by the graph validators.
+  if(ctx?.cardId.startsWith('З')&&/^\$[^$]+\$$/.test(line))return displayMath(line.slice(1,-1),ctx);
   if(line==='@linear')return linearOptions?window.TrainerLinearPlot?.render(linearOptions)||'':'';
   if(line.startsWith('@frequency-'))return condition?window.TrainerFrequencyPlot?.render(line.slice('@frequency-'.length),condition)||'':'';
   if(line.startsWith('@')){
@@ -519,13 +523,28 @@ function plot(canvas){
  }
  const pi=Math.PI;
  if(['phase','nyquist','locus'].includes(name)){
+  // The graph is defined in mathematical coordinates; text offsets are
+  // relative to the corresponding axis or point, not to the canvas.
   const phase=name==='phase',locus=name==='locus';
-  const x=phase?210:locus?80:303,y=locus?52:115;
+  const bounds=phase?[-1.85,1.85,-1.2,1.2]:locus?[-.43,2.50,-1.35,.35]:[-4.55,1.70,-1.83,1.83];
+  const [minX,maxX,minY,maxY]=bounds;
+  const scale=Math.min(388/(maxX-minX),207/(maxY-minY));
+  const map=(u,v)=>[210+scale*(u-(minX+maxX)/2),115-scale*(v-(minY+maxY)/2)];
+  const mark=(u,v,t,dx=0,dy=0,col=ink)=>{const [px,py]=map(u,v);label(px+dx,py+dy,t,col)};
+  const [x,y]=map(0,0);
   line(15,y,403,y);line(x,219,x,12);
-  label(395,y-17,phase?'x':'Re');label(phase?x+38:x+25,phase?12:17,phase?'y':'Im');
-  if(phase){for(const r of [33,64,96])arc(x,y,r,0,2*pi,1);label(x-13,y+15,'0')}
-  else if(locus){arc(210,y,130,0,pi,1);label(68,34,'0');label(340,34,'2');label(210,201,'(1, −1)')}
-  else{arc(210,y,93,0,2*pi,-1);label(104,95,'−3');label(318,133,'0');label(241,94,'−1',accent);ctx.fillStyle=accent;ctx.beginPath();ctx.arc(241,y,4,0,2*pi);ctx.fill()}
+  label(395,y-17,phase?'x':'Re');label(x+25,phase?12:17,phase?'y':'Im');
+  if(phase){
+   for(const r of [.4,.8,1.12])arc(x,y,r*scale,0,2*pi,1);
+   mark(0,0,'0',-13,15);
+  }else if(locus){
+   const [cx,cy]=map(1,0);arc(cx,cy,scale,0,pi,1);
+   mark(0,0,'0',-12,-18);mark(2,0,'2',0,-18);mark(1,-1,'(1, −1)',0,17);
+  }else{
+   const [cx,cy]=map(-1.5,0);arc(cx,cy,1.5*scale,0,2*pi,-1);
+   mark(-3,0,'−3',-10,-20);mark(0,0,'0',14,18);mark(-1,0,'−1',0,-20,accent);
+   const [px,py]=map(-1,0);ctx.fillStyle=accent;ctx.beginPath();ctx.arc(px,py,4,0,2*pi);ctx.fill();
+  }
   return;
  }
  const pts=[[30,115],[210,25],[210,205],[390,115]];
