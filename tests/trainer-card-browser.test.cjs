@@ -129,7 +129,12 @@ const server=http.createServer((req,res)=>{
     await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.TrainerView?.ready===true);
     assert.equal(await first.locator('[data-assessment-grade]:disabled').count(),0,subject+' editable after reload');
     assert.equal(await first.locator('[data-assessment-grade="2"]').getAttribute('aria-pressed'),'true');
-    await press(first,0);
+    await first.getByRole('button',{name:'Отменить оценку',exact:true}).click();
+    assert.equal((await attempts(subject,id)).length,before,subject+' any card can be cancelled after reload');
+    assert.equal(await first.locator('[data-assessment-grade][aria-pressed=true]').count(),0);
+    assert.equal((await attempts(subject,otherId)).length,otherBefore+1);
+    assert.match(await p.locator('.trainer-variant-status:visible').innerText(),/^Оценено 1 из /);
+    await press(first,2);await press(first,0);
     const corrected=await attempts(subject,id);
     assert.equal(corrected.length,before+1,subject+' correction does not duplicate attempt');
     assert.equal(corrected.at(-1).grade,0);
@@ -137,11 +142,11 @@ const server=http.createServer((req,res)=>{
     assert.equal((await attempts(subject,otherId)).length,otherBefore+1);
     assert.equal((await attempts(subject,otherId)).at(-1).grade,1);
     await press(first,0);assert.deepEqual(await attempts(subject,id),corrected,subject+' same grade is no-op');
+    await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.TrainerView?.ready===true);
     await first.getByRole('button',{name:'Отменить оценку',exact:true}).click();
-    assert.equal((await attempts(subject,id)).length,before+1);
-    assert.equal((await attempts(subject,id)).at(-1).grade,2);
-    assert.equal(await first.locator('[data-assessment-grade="2"]').getAttribute('aria-pressed'),'true');
-    assert.match(await p.locator('.trainer-variant-status:visible').innerText(),/^Оценено 2 из /);
+    assert.equal((await attempts(subject,id)).length,before,subject+' cancelling a corrected grade removes only this attempt');
+    assert.equal(await first.locator('[data-assessment-grade][aria-pressed=true]').count(),0);
+    assert.match(await p.locator('.trainer-variant-status:visible').innerText(),/^Оценено 1 из /);
   };
   await go('matan/');
   await p.locator('[data-card="Д31"]').click();const mt=p.locator('#thcard');
@@ -266,6 +271,12 @@ const server=http.createServer((req,res)=>{
   assert.equal(await phaseDialog.locator('.katex-error').count(),0);
   await shot(phaseDialog,'mots-d11-phase-note');await phaseDialog.locator('.proof-note-close').click();assert.equal(await p.locator('.proof-note-dialog[open]').count(),0);
   await go('mots/?ticket=Z48');await unifiedVariant('mots');await compact(p.locator('#paper article').first(),'mots-variant');
+  const mc=p.locator('#paper article').first(),mBefore=await projection('mots');
+  await mc.locator('[data-assessment-grade="2"]').click();await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.TrainerView?.ready===true);
+  await mc.locator('[data-assessment-grade="0"]').click();await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.TrainerView?.ready===true);
+  await mc.getByRole('button',{name:'Отменить оценку',exact:true}).click();
+  assert.deepEqual(await projection('mots'),mBefore,'MOTS cancel after reload restores earlier canonical grade');
+  assert.match(await p.locator('.trainer-variant-status:visible').innerText(),/^Оценено 0 из /);
   assert.match(await fold(p.locator('#paper article').first(),'answer').locator('.trainer-fold-body').textContent(),/глобальным минимумом/);
   await go('mots/?ticket=Z52');const lpCard=p.locator('#paper article').first(),lpPlot=fold(lpCard,'solution').locator('.trainer-linear-plot');assert.equal(await lpPlot.isVisible(),false);await open(fold(lpCard,'solution'));assert.equal(await lpPlot.isVisible(),true);assert.match(await lpPlot.getAttribute('aria-label'),/\(3; 1\).*11/);await open(fold(lpCard,'answer'));assert.equal(await fold(lpCard,'answer').locator('.trainer-linear-plot').innerHTML(),await lpPlot.innerHTML());
   // Simulate editing only the condition in bank.js; the old explanation stays unchanged.

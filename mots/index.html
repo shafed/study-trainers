@@ -100,7 +100,7 @@ function journal(){
  return j;
 }
 let scores={},last={},mode=0,list=[],current;
-const ticketUndo=new Map(),ticketStateKey='motsTicketAttemptId';
+const ticketStateKey='motsTicketAttemptId';
 function ticketEntry(c){return {kind:c.type==='З'?'p':'statement',id:c.id}}
 function ticketEntryKey(c){return TrainerVariants.entryKey(ticketEntry(c))}
 function resolveTicketEntry(e){return bank.find(c=>c.id===e.id&&ticketEntry(c).kind===e.kind)}
@@ -141,7 +141,6 @@ const ticketSession=TrainerSession.create({
 function loadTicketCode(raw){return ticketSession.parse(raw)}
 function deleteTicket(id){
  if(!ticketSession.remove(id))return;
- for(const k of ticketUndo.keys())if(k.startsWith(id+':'))ticketUndo.delete(k);
 }
 function currentTicketActive(){return ticketStore.reload()&&!!ticketStore.view&&!ticketStore.view.finishedAt&&ticketStore.state.active?.id===ticketStore.view.id}
 const gradeUndo=new Map();
@@ -175,18 +174,23 @@ function stats(){
 function syncGradeUndo(host,id){
  const c=bank.find(x=>x.id===id),inTicket=host.hasAttribute('data-ticket-entry');
  const currentScore=inTicket?attemptScore(ticketStore.view,c):scores[id];
- host.querySelector('[data-undo-grade]').hidden=inTicket?Boolean(ticketStore.view?.finishedAt)||!ticketUndo.has(ticketStore.view?.id+':'+ticketEntryKey(c)):!gradeUndo.has(id);
+ host.querySelector('[data-undo-grade]').hidden=inTicket?Boolean(ticketStore.view?.finishedAt)||!ticketStore.view?.results[ticketEntryKey(c)]:!gradeUndo.has(id);
  host.querySelectorAll('[data-score]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.score===currentScore));
 }
 function rate(c,n,host){
  const inTicket=host.hasAttribute('data-ticket-entry');
  if(inTicket&&!currentTicketActive()){$('warning').textContent='Этот вариант изменился в другой вкладке. Возобнови его из истории.';return}
  try{
-  let receipt,previous,attemptId;
+  let receipt;
   if(inTicket){
    const k=ticketEntryKey(c);
-   if(!TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>receipt=setCanonical(c.id,n),rollbackCanonical,change:a=>{previous=a.results[k];attemptId=a.id;a.results[k]={grade:n-1,at:Date.now(),attemptId:a.id}}})){if(!$('warning').textContent)$('warning').textContent='Не удалось сохранить оценку.';return;}
-   ticketUndo.set(attemptId+':'+k,{receipt,previous});gradeUndo.delete(c.id);ticketControls.render();
+   const previous=ticketStore.view.results[k];if(previous?.grade===n-1)return;
+   if(!TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>receipt=setCanonical(c.id,n),rollbackCanonical,change:a=>{
+    if(!TrainerGradeStore.same(a.results[k],previous))return false;
+    const owns=previous?.globalVersion&&previous.globalVersion===receipt.before.version&&previous.grade+1===receipt.before.grade;
+    a.results[k]={grade:n-1,at:Date.now(),attemptId:a.id,globalBefore:owns?previous.globalBefore:receipt.before.grade,globalVersion:receipt.after.version};
+   }})){if(!$('warning').textContent)$('warning').textContent='Не удалось сохранить оценку.';return;}
+   gradeUndo.delete(c.id);ticketControls.render();
   }else{
    if(gradeStore.snapshot(c.id).grade===n)return;
    receipt=setCanonical(c.id,n);if(!receipt)throw Error();gradeUndo.set(c.id,{receipt});
@@ -199,25 +203,27 @@ function rate(c,n,host){
 function undoGrade(id,host){
  const inTicket=Boolean(host?.hasAttribute('data-ticket-entry')),c=bank.find(x=>x.id===id);
  if(inTicket&&!currentTicketActive()){$('warning').textContent='Этот вариант изменился в другой вкладке. Возобнови его из истории.';return}
- const undo=inTicket?ticketUndo.get(ticketStore.view?.id+':'+ticketEntryKey(c)):gradeUndo.get(id);
- if(!undo)return;
  try{
-  if(!TrainerGradeStore.same(gradeStore.snapshot(id),undo.receipt.after)){
-   $('warning').textContent='Оценка уже изменилась. Отменить её не удалось.';
-   if(inTicket)ticketUndo.delete(ticketStore.view.id+':'+ticketEntryKey(c));else gradeUndo.delete(id);
-   scores=journal().motsRatings||{};stats();if(host)syncGradeUndo(host,id);if(mode!==3)options();
-   return;
-  }
   if(inTicket){
-   const k=ticketEntryKey(c),attemptId=ticketStore.view.id;
-   if(!TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>setCanonical(id,undo.receipt.before.grade,undo.receipt.after),rollbackCanonical,change:a=>{if(undo.previous===undefined)delete a.results[k];else a.results[k]=undo.previous}})){if(!$('warning').textContent)$('warning').textContent='Не удалось отменить оценку.';return;}
-   ticketUndo.delete(attemptId+':'+k);ticketControls.render();
-  }else{if(!setCanonical(id,undo.receipt.before.grade,undo.receipt.after))throw Error();gradeUndo.delete(id)}
+   const k=ticketEntryKey(c),r=ticketStore.view.results[k];if(!r)return;
+   if(!TrainerGradeStore.commitVariant(ticketStore,{
+    applyCanonical:()=>{
+     const before=gradeStore.snapshot(id),owns=r.globalVersion&&r.globalVersion===before.version&&r.grade+1===before.grade;
+     // Legacy results or a newer independent mark cannot safely be reverted.
+     return owns?setCanonical(id,r.globalBefore??null,before):{id,before,after:before};
+    },rollbackCanonical,change:a=>{if(!TrainerGradeStore.same(a.results[k],r))return false;delete a.results[k]}
+   })){if(!$('warning').textContent)$('warning').textContent='Не удалось отменить оценку.';return}
+   ticketControls.render();
+  }else{
+   const undo=gradeUndo.get(id);if(!undo)return;
+   if(!TrainerGradeStore.same(gradeStore.snapshot(id),undo.receipt.after)){
+    $('warning').textContent='Оценка уже изменилась. Отменить её не удалось.';gradeUndo.delete(id);scores=journal().motsRatings||{};stats();if(host)syncGradeUndo(host,id);if(mode!==3)options();return;
+   }
+   if(!setCanonical(id,undo.receipt.before.grade,undo.receipt.after))throw Error();gradeUndo.delete(id);
+  }
  }catch{$('warning').textContent='Не удалось отменить оценку.';return}
- $('warning').textContent='';
- stats();
- if(host)syncGradeUndo(host,id);
- if(mode!==3)options();
+ $('warning').textContent='';scores=journal().motsRatings||{};stats();
+ if(host)syncGradeUndo(host,id);if(mode!==3)options();
 }
 function displayId(c){return c.type==='З'?'№'+c.id.slice(1):c.id}
 const taskSources={
@@ -564,7 +570,7 @@ function card(c,i){
   const b=TrainerAssessment.node(k,{attrs:{'data-score':k+1},pressed:(test?attemptScore(ticketStore.view,c):scores[c.id])===k+1,disabled:test&&Boolean(ticketStore.view?.finishedAt)});b.onclick=()=>rate(c,k+1,el);
   el.querySelector('.trainer-assessment-actions').append(b);
  });
- const undo=document.createElement('button');undo.type='button';undo.className='undo-grade';undo.dataset.undoGrade='';undo.textContent='Отменить оценку';undo.hidden=test?Boolean(ticketStore.view?.finishedAt)||!ticketUndo.has(ticketStore.view?.id+':'+ticketEntryKey(c)):!gradeUndo.has(c.id);undo.onclick=()=>undoGrade(c.id,el);el.querySelector('.trainer-assessment-actions').append(undo);
+ const undo=document.createElement('button');undo.type='button';undo.className='undo-grade';undo.dataset.undoGrade='';undo.textContent='Отменить оценку';undo.hidden=test?Boolean(ticketStore.view?.finishedAt)||!ticketStore.view?.results[ticketEntryKey(c)]:!gradeUndo.has(c.id);undo.onclick=()=>undoGrade(c.id,el);el.querySelector('.trainer-assessment-actions').append(undo);
  if(task){const key=(test?ticketStore.view?.id:'practice')+':'+c.id;el.helpTracker=TrainerCard.watchHelp(el,{seen:motsHelp.get(key),onChange:v=>motsHelp.set(key,v)})}
  drawPlots(el);
  const log=el.querySelector('.log');

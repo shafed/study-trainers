@@ -660,7 +660,7 @@ function augmentProblem(el,p){
 document.getElementById('du-variant-header').innerHTML=TrainerShell.variantHeader({ids:{random:'newt',codeForm:'ticket-code-form',codeInput:'ticket-code',codeButton:'ticket-code-submit',codeSummary:'ticket-code-summary',codeDisclosure:'ticket-code-disclosure',codeError:'ticket-code-error',historySummary:'ticket-history-summary',historyCounter:'ticket-history-count',historyHost:'ticket-history-list',close:'ticket-close',complete:'ticket-finish',repeat:'ticket-repeat',status:'ticket-status',empty:'ticket-empty',storageError:'ticket-storage-error'},settingsHTML:'<p class="rule" id="bank"></p>',codeHelp:`Код открывает выбранные задачи и теорию вместо случайного билета. Например: <code>B4-F4-T:K3-T:K20</code>, где <code>B4</code>, <code>F4</code> — задачи, <code>T:K3</code> — формулировка и доказательство К3, <code>T:K20</code> — формулировка К20. <code>T:Q1</code> — вопрос из «Вся теория». Используй до 30 уникальных карточек, разделяя дефисами, запятыми или пробелами. Можно выбрать только задачи или только теорию.`});
 // The shared variant module owns attempt metadata; this adapter resolves DU cards,
  // preserves the established code format, and writes grades to the original learning journal.
-let ticketCodeError=false,ticketUndo=null,ticketGradeError='';
+let ticketCodeError=false,ticketGradeError='';
 function ticketItem(entry){
  if(!entry||typeof entry.id!=='string')return null;
  if(entry.kind==='p')return ALL.find(p=>p.id===entry.id);
@@ -704,9 +704,8 @@ const ticketSession=TrainerSession.create({
    if(!view){clearTicketView();return;}
    if(operation==='close'){renderTicketStatus();return;}
   }
-  if(operation==='complete'){if(result){ticketUndo=null;refreshTicketGrades();}else renderTicketStatus();return;}
+  if(operation==='complete'){if(result){refreshTicketGrades();}else renderTicketStatus();return;}
   if(operation==='remove'){
-   if(ticketUndo&&!variants.find(ticketUndo.id))ticketUndo=null;
    if(previous&&!view)clearTicketView();else if(result&&view)refreshTicketGrades();else renderTicketStatus();return;
   }
   if(result&&view)showTicketAttempt(view);else renderTicketStatus();
@@ -734,7 +733,7 @@ function ticketAnswer(entry,item){
 function ticketAssessment(a,entry){
  const key=ticketEntryKey(entry),result=a.results[key],done=result&&[0,1,2].includes(result.grade);
  const editable=variants.state.active?.id===a.id;
- const undo=editable&&done&&ticketUndo?.id===a.id&&ticketUndo.entry===key&&lastGradeUndo?.meta.eventKey===ticketUndo.eventKey;
+ const undo=editable&&done;
  const gradeButtons=TrainerAssessment.buttons(grade=>({className:"u-btn",attrs:{"data-act":"ticket-grade","data-grade":grade},pressed:!!done&&result.grade===grade,disabled:!editable}));
  return '<div class="ticket-assessment compact-assessment trainer-assessment-panel"><b>Самооценка</b><div class="u-row trainer-assessment-actions">'+gradeButtons+(undo?btn('Отменить оценку','ticket-undo'):'')+'</div><p class="u-result" role="status">'+(done?'Сохранено: '+ticketResultLabels[result.grade]:'')+'</p></div>';
 }
@@ -778,22 +777,32 @@ function recordTicketGrade(entry,grade){
   applyCanonical:()=>rememberGrade(entry.id,{dim,grade,hints:TrainerAssessment.manualHints(grade,guided?1:0),mode:'ticket'},marker===undefined?undefined:{after:marker},undefined,previous),
   rollbackCanonical:rollbackRememberedGrade,
   change:(current,receipt)=>{if(!TrainerGradeStore.same(current.results[key],previous))return false;
-   current.results[key]={grade,at:receipt.meta.time,attemptId:receipt.meta.eventKey};return true;}
+   current.results[key]={grade,at:receipt.meta.time,attemptId:receipt.meta.eventKey,priorMarker:previous?previous.priorMarker:receipt.before.marker};return true;}
  });
- if(saved)ticketUndo={id:a.id,entry:key,eventKey:lastGradeUndo?.meta.eventKey,previous};
- else ticketGradeError='Не удалось сохранить оценку. Повторите попытку.';
+ if(!saved)ticketGradeError='Не удалось сохранить оценку. Повторите попытку.';
  if(saved)ticketGradeError='';
  renderTasks();grid();refreshDashboard();refreshTicketGrades();
 }
 function undoTicketGrade(entry){
- const a=variants.view,key=ticketEntryKey(entry),u=lastGradeUndo;
- if(ticketUndo?.id!==a?.id||ticketUndo.entry!==key||u?.meta.eventKey!==ticketUndo.eventKey)return;
+ const a=variants.view,key=ticketEntryKey(entry),r=a?.results[key];
+ if(!a||variants.state.active?.id!==a.id||!r)return;
+ const dim=entry.kind==='p'?'problem':entry.id.startsWith('Q')?'theory':entry.kind;
  const saved=TrainerGradeStore.commitVariant(variants,{
-  applyCanonical:()=>gradeStore.commit(u.key,u.before,{expected:u.after,meta:{origin:'ticket-undo'}}),
+  applyCanonical:()=>{
+   const before=gradeStore.snapshot(entry.id),attempts={...before.attempts},own=attempts[r.attemptId];
+   if(!own||own.id!==entry.id||own.dim!==dim||own.grade!==r.grade||own.time!==r.at)return gradeStore.commit(entry.id,before,{expected:before});
+   const latest=Object.values(attempts).sort((a,b)=>a.time-b.time).at(-1)===own;
+   delete attempts[r.attemptId];let marker=before.marker;
+   if(latest&&!entry.id.startsWith('Q')&&marker.value===markerFor(dim,r.grade)){
+    const remaining=Object.values(attempts).sort((a,b)=>a.time-b.time).at(-1);
+    marker=remaining?{present:true,value:markerFor(remaining.dim,remaining.grade)}:r.priorMarker??{present:false};
+   }
+   return gradeStore.commit(entry.id,{attempts,marker},{expected:before,meta:{origin:'ticket-undo'}});
+  },
   rollbackCanonical:receipt=>gradeStore.rollback(receipt),
-  change:current=>{if(current.results[key]?.attemptId!==u.meta.eventKey)return false;if(ticketUndo.previous)current.results[key]=ticketUndo.previous;else delete current.results[key];return true;}
+  change:current=>{if(!TrainerGradeStore.same(current.results[key],r))return false;delete current.results[key];return true;}
  });
- if(saved){ticketUndo=null;lastGradeUndo=null;ticketGradeError='';}else ticketGradeError='Не удалось отменить оценку. Повторите попытку.';
+ if(saved){if(lastGradeUndo?.meta.eventKey===r.attemptId)lastGradeUndo=null;ticketGradeError='';}else ticketGradeError='Не удалось отменить оценку. Повторите попытку.';
  renderTasks();grid();refreshDashboard();refreshTicketGrades();
 }
 const ticketStatusOnFailure=result=>{if(!result)renderTicketStatus();return result};

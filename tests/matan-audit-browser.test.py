@@ -286,14 +286,14 @@ def run_legacy(page,url):
     saved=progress();preserved(saved);assert saved['p']['A2']=='bad'
     page.locator('#pcard [data-undo-grade]').click()
     assert 'A2' not in progress()['p'];preserved(progress())
-    # Simulate another tab writing a later attempt for the same card. Undo must refuse rather than erase it.
+    # Simulate another tab writing a later attempt for the same card. Cancelling the variant must preserve the newer independent grade.
     page.locator('[data-tab="ticket"]').click();page.locator('[data-ticket-grade="1:2"]').click()
     previous=active()['results']['p:I9']['attemptId']
     page.evaluate("key=>{const p=JSON.parse(localStorage.getItem(key));p.study.attempts['concurrent-i9']={key:'p:I9:problem',grade:0,hints:0,time:Date.now()+1000};p.p.I9='bad';localStorage.setItem(key,JSON.stringify(p))}",PROGRESS)
     page.locator('[data-ticket-undo="1"]').click()
     saved=progress();preserved(saved)
-    assert saved['p']['I9']=='bad' and saved['study']['attempts']['concurrent-i9']['grade']==0 and previous in saved['study']['attempts']
-    assert active()['results']['p:I9']['attemptId']==previous
+    assert saved['p']['I9']=='bad' and saved['study']['attempts']['concurrent-i9']['grade']==0 and previous not in saved['study']['attempts']
+    assert 'p:I9' not in active()['results']
     print('MatAn legacy snapshot, progress/notes/drafts, ordinary grade/undo and concurrent undo conflict PASS',flush=True)
 
 def main():
