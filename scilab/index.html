@@ -262,9 +262,9 @@ function renderT(box,id,attempt=null){
   TrainerCard.begin(box,id);box.innerHTML=`<div data-copy-section="condition"><div data-copy-heading><h3>${t.id}. ${t.t}</h3>${TrainerClipboard.button('condition',{title:t.id+'. '+t.t})}</div><p class="meta">${tp.name} · ${tp.src} · ${ex?'полный разбор':'решаешь сам'}</p>
   <div class="cond">${t.cond}</div></div>
   ${TrainerCard.fold('answer',`<h4>${isX?'Схема':'Эталон'}</h4>${ref}<h4>Что должно получиться</h4><p class="out">${t.out}</p>`,{className:'task-fold refbox',copy:true})}
-  ${TrainerCard.fold('solution',`<ol class="steps">${steps}</ol>`,{className:'task-fold',copy:true})}
+  ${TrainerCard.fold('solution',`<ol class="steps">${steps}</ol><h4>${isX?'Схема':'Код решения'}</h4>${ref}<h4>Ответ</h4><p class="out">${t.out}</p>`,{className:'task-fold',copy:true})}
   ${resRow('tk',id,attempt)}`;
-  TrainerCard.end(box);trackCardHelp(box,attempt,'tk',id);if(window.renderMathInElement)renderMathInElement(box.querySelector('.cond'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  TrainerCard.end(box);trackCardHelp(box,attempt,'tk',id);if(window.renderMathInElement)renderMathInElement(box,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
   wire(box,attempt?()=>rememberTicketReveal(box,attempt.id,'tk',id):undefined);wireRes(box,'tk',id,()=>{tkGrid();prog()},attempt);TrainerJournal.mount(box,'scilab:task:'+id,{scopeKey:attempt?'scilab:task:'+id+':variant:'+attempt.id:undefined});
 }
 /* cheat */
