@@ -24,7 +24,7 @@ const PAGES=[
  // The bank's own id in data-card differs from the number on the card.
  {page:'electrical/',view:'study-compact-view-electrical-v1',saved:{},open:'[data-tab="practice"]',box:'#tiles',fold:'#electrical-picker',topics:25,cards:96,opened:'#task',grade:'#task [data-assessment-grade="1"]',
   marks:[['52','◐','2','С подсказкой','№1'],['7','','0','Не проверено','№2']]},
- {page:'mots/',view:'study-compact-view-mots-v1',saved:{},open:'#mots-tab-theory',box:'#pick',fold:'#card-picker',topics:13,cards:40,opened:'#view',grade:'#view [data-assessment-grade="2"]',counts:['1 / 5','0 / 10'],
+ {page:'mots/',view:'study-compact-view-mots-v1',saved:{},open:'#mots-tab-theory',box:'#pick',fold:'#card-picker',topics:12,cards:40,opened:'#view',grade:'#view [data-assessment-grade="2"]',counts:['1 / 5','0 / 10'],
   marks:[['Т1','✓','3','Самостоятельно'],['Т2','','0','Не проверено']],oldView:['mots-compact-view-v1','1']}
 ];
 (async()=>{let b;try{

@@ -141,7 +141,20 @@
     const [x,y]=nodes.q0;path('M'+x+' '+(y+56)+' L'+x+' '+(y+R+2));label(x,y+64,'начало',12);
     return '<svg class="mots-exam-practice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 202" role="img" aria-label="Граф Мили: q0 — x/a в себя, y/b и z/b в q1; q1 — x/b и z/b в q0, y/a в q2; q2 — x/a в q0, y/b в q1, z/a в себя." style="display:block;width:100%;height:auto;max-width:560px;margin:12px auto;font-family:system-ui,sans-serif"><defs><marker id="'+uid+'" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L6 3 L0 6 Z" fill="'+ink+'"/></marker></defs>'+parts.join('')+'</svg>';
   }
+
+  function equilibrium93(){
+    const a=canvas(-.5,6.2,-2.2,2.2),g='stroke:'+grid+';stroke-width:.7;opacity:.5';
+    for(let i=0;i<=6;i++){a.line(i,-2.2,i,2.2,g);if(i)a.label(i,0,String(i),0,13);}
+    for(let i=-2;i<=2;i++){a.line(-.5,i,6.2,i,g);if(i)a.label(0,i,minus(i),-8,0,'end');}
+    a.line(-.5,0,6.2,0);a.arrow(5.9,0,6.2,0,ink);
+    a.line(0,-2.2,0,2.2);a.arrow(0,1.9,0,2.2,ink);
+    a.label(6.2,0,'x₁',-4,-15,'end');a.label(0,2.2,'x₂',10,0,'start');a.label(0,0,'0',-9,15,'end');
+    const points=Array.from({length:201},(_,i)=>{const c=-2.2+4.4*i/200;return [c*c,c]});
+    a.path(points);a.point(0,0);a.label(3,1.55,'x₁ = x₂²',4,-12,'start','font-weight:600');a.label(3,-1.7,'множество равновесий',15,12,'start');
+    return a.svg('Множество особых точек — парабола x₁=x₂², а не траектория движения.');
+  }
   const graphDefinitions={
+    'З93':{render:equilibrium93,check:"$\\begin{cases}\\dot x_1=x_1-x_2^2,\\\\\\dot x_2=x_2(x_1-x_2^2).\\end{cases}$"},
     'З88':{render:automaton88,check:"$\\begin{array}{c|ccc}&x&y&z\\\\\\hline q_0&q_0/a&q_1/b&q_1/b\\\\q_1&q_0/b&q_2/a&q_0/b\\\\q_2&q_0/a&q_1/b&q_2/a\\end{array}$"},
     'З71':{render:nichols,check:String.raw`\frac{10}{s(0.2s+1)(0.02s+1)}`},
     'З73':{render:dRegion,check:String.raw`s^3+\mu s^2+11s+\nu`},
