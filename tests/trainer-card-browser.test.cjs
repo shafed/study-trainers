@@ -119,6 +119,30 @@ const server=http.createServer((req,res)=>{
     assert.match(await card.locator('.trainer-assessment-panel [role=status]').innerText(),/^Не удалось изменить оценку/,name+' conflict is reported');
     await undo();assert.deepEqual(await attempts(subject,id),newer,name+' undo keeps the newer attempt');
   };
+  // A grade in an active variant remains editable after other cards and a page reload.
+  const variantEdit=async(subject,selector,id,otherId)=>{
+    const cards=p.locator(selector),first=cards.nth(0),second=cards.nth(1);
+    const press=(card,g)=>card.locator('[data-assessment-grade="'+g+'"]').click();
+    const before=(await attempts(subject,id)).length,otherBefore=(await attempts(subject,otherId)).length;
+    await press(first,2);await press(second,1);
+    assert.equal((await attempts(subject,id)).length,before+1);
+    await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.TrainerView?.ready===true);
+    assert.equal(await first.locator('[data-assessment-grade]:disabled').count(),0,subject+' editable after reload');
+    assert.equal(await first.locator('[data-assessment-grade="2"]').getAttribute('aria-pressed'),'true');
+    await press(first,0);
+    const corrected=await attempts(subject,id);
+    assert.equal(corrected.length,before+1,subject+' correction does not duplicate attempt');
+    assert.equal(corrected.at(-1).grade,0);
+    assert.equal(await first.locator('[data-assessment-grade="0"]').getAttribute('aria-pressed'),'true');
+    assert.equal((await attempts(subject,otherId)).length,otherBefore+1);
+    assert.equal((await attempts(subject,otherId)).at(-1).grade,1);
+    await press(first,0);assert.deepEqual(await attempts(subject,id),corrected,subject+' same grade is no-op');
+    await first.getByRole('button',{name:'Отменить оценку',exact:true}).click();
+    assert.equal((await attempts(subject,id)).length,before+1);
+    assert.equal((await attempts(subject,id)).at(-1).grade,2);
+    assert.equal(await first.locator('[data-assessment-grade="2"]').getAttribute('aria-pressed'),'true');
+    assert.match(await p.locator('.trainer-variant-status:visible').innerText(),/^Оценено 2 из /);
+  };
   await go('matan/');
   await p.locator('[data-card="Д31"]').click();const mt=p.locator('#thcard');
   assert.equal(await fold(mt,'statement').evaluate(e=>e.open),false);assert.equal(await fold(mt,'proof').evaluate(e=>e.open),false);
@@ -129,7 +153,7 @@ const server=http.createServer((req,res)=>{
   await oneGrade(mp,'matan-practice','p:A1:problem',()=>p.locator('[data-card="A1"]').click(),async()=>{await p.locator('[data-tab="theory"]').click();await p.locator('[data-card="Ф1"]').click();await p.locator('[data-tab="practice"]').click()});
   await p.locator('[data-tab="theory"]').click();
   await oneGrade(mt,'matan-theory','th:31:proof',()=>p.locator('[data-card="Д31"]').click(),async()=>{await p.locator('[data-tab="practice"]').click();await p.locator('[data-card="A2"]').click();await p.locator('[data-tab="theory"]').click()});
-  await go('matan/?ticket=I9-E8');await unifiedVariant('matan');await compact(p.locator('#tickets [data-ticket-card]').first(),'matan-variant');
+  await go('matan/?ticket=I9-E8');await unifiedVariant('matan');await compact(p.locator('#tickets [data-ticket-card]').first(),'matan-variant');await variantEdit('matan','#tickets [data-ticket-card]','p:I9:problem','p:E8:problem');
   await go('diffeq/');await p.locator('[data-trainer-tab=theory]').click();await p.locator('#t3').click();const dt=p.locator('#prob3');
   assert.equal(await fold(dt,'statement').evaluate(e=>e.open),false);assert.equal(await fold(dt,'proof').evaluate(e=>e.open),false);
   await shot(dt,'diffeq-theory');await open(fold(dt,'statement'));assert.equal(await fold(dt,'proof').evaluate(e=>e.open),false);await shot(dt,'diffeq-theory-formulation');
@@ -138,7 +162,7 @@ const server=http.createServer((req,res)=>{
   await p.locator('[data-trainer-tab=theory]').click();
   await oneGrade(dt,'diffeq-theory','К2',()=>p.locator('#tgrid [data-card="К2"]').click(),async()=>{await p.locator('[data-trainer-tab=practice]').click();await p.locator('#tasks1 [data-card^=B]').first().click();await p.locator('[data-trainer-tab=theory]').click()});
   await p.locator('#t5').click();await oneGrade(p.locator('#broadCard'),'diffeq-questions','Q2',async()=>{await p.locator('#broadSelect').selectOption('Q1');await p.locator('#broadSelect').selectOption('Q2')});
-  await go('diffeq/?ticket=E3-F5-T:K7');await unifiedVariant('diffeq');await compact(p.locator('#tickets [data-ticket-entry]').first(),'diffeq-variant');
+  await go('diffeq/?ticket=E3-F5-T:K7');await unifiedVariant('diffeq');await compact(p.locator('#tickets [data-ticket-entry]').first(),'diffeq-variant');await variantEdit('diffeq','#tickets [data-ticket-entry]','E3','F5');
   await go('mots/');await p.locator('#tabs button').filter({hasText:'Задачи'}).click();await p.locator('#search').fill('40');const m=p.locator('#view article');await compact(m,'mots-practice');
   assert.equal(await fold(m,'hint').evaluate(e=>e.open),false);assert.ok(await fold(m,'solution').locator('.work').count()>0);await shot(m,'mots-breakdown');
   // Check every real practice answer, including a named concluding section.

@@ -34,8 +34,8 @@
     {
       "file": "diffeq/index.html",
       "name": "rememberGrade",
-      "sha256": "836dd295d6e58434f521e15e4f97204a02b38d34dba14644bf8132175a528384",
-      "reason": "Формирует предметную попытку с payload и legacy-маркером, делегирует commit в TrainerGradeStore."
+      "sha256": "718ed57468f0733216593301bef00b4a6e2eba5fb337fe88ed666ef235ce4e64",
+      "reason": "Формирует предметную попытку с payload и legacy-маркером, при исправлении заменяет только подтверждённую попытку варианта; делегирует commit в TrainerGradeStore."
     }
   ],
   "pageRoles": [

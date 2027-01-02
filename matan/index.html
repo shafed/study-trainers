@@ -135,14 +135,17 @@ const gradeStore=TrainerGradeStore.create({
  }
 });
 // `old` is the receipt of the attempt this one replaces, in the same single write; undo then returns to the state before both.
-function record(kind,id,d,g,used,old,origin='card'){
+function record(kind,id,d,g,used,old,origin='card',previousTicketResult){
  const scope=kind+':'+id;
  let expected;try{expected=old?.after??gradeStore.snapshot(scope)}catch{return false}
  const before=old?.before??expected;used=TrainerAssessment.manualHints(g,used);
  const attemptId=uid(),entry={key:kf(kind,id,d),time:Date.now(),grade:g,hints:used},attempts={...before.attempts,[attemptId]:entry};
+ // A correction to an existing variant replaces only the attempt identified by that result.
+ const replaced=attempts[previousTicketResult?.attemptId];
+ if(replaced?.key===entry.key&&replaced.grade===previousTicketResult.grade&&replaced.time===previousTicketResult.at)delete attempts[previousTicketResult.attemptId];
  const ds=kind==='p'?['problem']:required(T.find(t=>t.n===+id)),mark=ds.every(dim=>lastAttempt(kf(kind,id,dim),attempts)?.grade===2)?'ok':'bad';
  const previousUndo=old?old.meta.previousUndo:lastGradeUndo?{...lastGradeUndo,meta:{...lastGradeUndo.meta,previousUndo:null}}:null;
- const receipt=gradeStore.commit(scope,{mark,attempts},{expected,meta:{origin,kind,id,d,attemptId,entry,grade:g,previousUndo}});
+ const receipt=gradeStore.commit(scope,{mark,attempts},{expected,meta:{origin,kind,id,d,attemptId,entry,grade:g,previousUndo,previousTicketResult}});
  if(!receipt)return false;
  lastGradeUndo={...receipt,before};progress();return lastGradeUndo;
 }
@@ -297,14 +300,14 @@ function finishTicketAttempt(){return ticketSession.complete()}
 function repeatTicketAttempt(id){return ticketSession.repeat(id)}
 function renderTicketSession(){const a=ticketStore.view,el=$('ticket-empty');el.hidden=Boolean(a)||ticketCodeError;el.textContent=el.hidden?'':TrainerVariants.labels.emptyCurrent;ticketControls.render(a)}
 const ticketControls=TrainerVariants.mountControls({random:'newticket',codeForm:'ticket-code-form',codeInput:'ticket-code',codeButton:'ticket-code-submit',codeSummary:'ticket-code-summary',historySummary:'ticket-history-summary',historyCounter:'ticket-history-count',historyHost:'ticket-history-list',close:'close-ticket',complete:'finish-ticket',repeat:'ticket-repeat',status:'ticket-status',store:ticketStore,onRandom:makeTicket,onCode:loadTicketCode,onClose:closeTicketAttempt,onComplete:finishTicketAttempt,onRepeat:()=>repeatTicketAttempt(),historyOptions:{onOpen:openStoredTicket,onDelete:deleteTicketAttempt,onRepeat:repeatTicketAttempt}});
-function ticketAssessment(x,i){const e=ticketEntries([x])[0],r=ticketStore.view?.results?.[ticketEntryKey(e)],done=!!ticketStore.view?.finishedAt;return '<div class="study compact-assessment trainer-assessment-panel" data-ticket-assessment><b>'+TrainerLabels.assessment+'</b><div class="controls trainer-assessment-actions">'+TrainerAssessment.buttons(g=>({className:"btn",attrs:{"data-ticket-grade":i+":"+g},disabled:!!r||done}))+(!done&&r&&r.attemptId===lastGradeUndo?.meta?.attemptId?'<button class="btn" data-ticket-undo="'+i+'">'+TrainerAssessment.undoLabel+'</button>':'')+'</div><p role="status" class="grade-status">'+(r?'Оценка: '+ticketGradeLabels[r.grade]:'')+'</p></div>'}
-function gradeTicket(i,g){const a=ticketStore.view,x=ticket[i];if(!a||a.finishedAt||!x||![0,1,2].includes(g))return;const e=a.entries[i],key=ticketEntryKey(e);if(a.results[key])return;const kind=x.kind==='p'?'p':'th',d=x.kind==='p'?'problem':x.kind;
- const ok=TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>record(kind,e.id,d,g,x.kind==='p'&&(ticketHelp.get(a.id+':'+i)||$('tickets').querySelector('[data-ticket-card="'+i+'"] details[open][data-trainer-fold]'))?1:0,null,'ticket'),rollbackCanonical:rollbackCanonicalGrade,change:(current,r)=>{if(current.finishedAt||current.results[key])return false;current.results[key]={grade:r.meta.grade,at:r.meta.entry.time,attemptId:r.meta.attemptId}}});
+function ticketAssessment(x,i){const e=ticketEntries([x])[0],r=ticketStore.view?.results?.[ticketEntryKey(e)],done=!!ticketStore.view?.finishedAt;return '<div class="study compact-assessment trainer-assessment-panel" data-ticket-assessment><b>'+TrainerLabels.assessment+'</b><div class="controls trainer-assessment-actions">'+TrainerAssessment.buttons(g=>({className:"btn",attrs:{"data-ticket-grade":i+":"+g},pressed:r?.grade===g,disabled:done}))+(!done&&r&&r.attemptId===lastGradeUndo?.meta?.attemptId?'<button class="btn" data-ticket-undo="'+i+'">'+TrainerAssessment.undoLabel+'</button>':'')+'</div><p role="status" class="grade-status">'+(r?'Оценка: '+ticketGradeLabels[r.grade]:'')+'</p></div>'}
+function gradeTicket(i,g){const a=ticketStore.view,x=ticket[i];if(!a||a.finishedAt||!x||![0,1,2].includes(g))return;const e=a.entries[i],key=ticketEntryKey(e);const previous=a.results[key];if(previous?.grade===g)return;const kind=x.kind==='p'?'p':'th',d=x.kind==='p'?'problem':x.kind;
+ const ok=TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>record(kind,e.id,d,g,x.kind==='p'&&(ticketHelp.get(a.id+':'+i)||$('tickets').querySelector('[data-ticket-card="'+i+'"] details[open][data-trainer-fold]'))?1:0,null,'ticket',previous),rollbackCanonical:rollbackCanonicalGrade,change:(current,r)=>{if(current.finishedAt||!TrainerGradeStore.same(current.results[key],previous))return false;current.results[key]={grade:r.meta.grade,at:r.meta.entry.time,attemptId:r.meta.attemptId}}});
  renderThMap();renderPMap();renderTicket();if(ok)$('ticket-storage-error').hidden=true;else ticketGradeError(i,'Не удалось сохранить оценку. Проверь хранилище и повтори.');
 }
 function ticketGradeError(i,text){const el=$('tickets').querySelector('[data-ticket-card="'+i+'"] .grade-status');if(el)el.textContent=text}
 function undoTicket(i){const a=ticketStore.view,e=a?.entries?.[i],key=e&&ticketEntryKey(e),r=key&&a.results[key];if(!a||a.finishedAt||!r||r.attemptId!==lastGradeUndo?.meta?.attemptId)return;
- const ok=TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>removeCanonicalGrade(),rollbackCanonical:rollbackCanonicalUndo,change:(current,u)=>{if(current.finishedAt||current.results[key]?.attemptId!==u.meta.attemptId)return false;delete current.results[key]}});
+ const ok=TrainerGradeStore.commitVariant(ticketStore,{applyCanonical:()=>removeCanonicalGrade(),rollbackCanonical:rollbackCanonicalUndo,change:(current,u)=>{if(current.finishedAt||current.results[key]?.attemptId!==u.meta.attemptId)return false;if(u.meta.previousTicketResult)current.results[key]=u.meta.previousTicketResult;else delete current.results[key]}});
  renderThMap();renderPMap();renderTicket();if(ok)$('ticket-storage-error').hidden=true;else ticketGradeError(i,'Не удалось отменить оценку: состояние изменилось или хранилище недоступно.');
 }
 function makeTicket(){const proof=T.filter(x=>mode(x.n)==='proof'&&x.p),statement=T.filter(x=>mode(x.n)==='statement');const a=pick(proof,x=>S.th[x.n]),b=pick(statement,x=>S.th[x.n]);const count=Number($('ticketn').value);let groups=G.map(x=>x[0]);for(let i=groups.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[groups[i],groups[j]]=[groups[j],groups[i]]}const candidate=[...(a?[{kind:'proof',item:a}]:[]),...(b?[{kind:'statement',item:b}]:[]),...(count===7?['A','E','G','I',...groups.filter(g=>!['A','E','G','I'].includes(g)).slice(0,3)]:groups.slice(0,count)).map(g=>({kind:'p',item:pick(P.filter(x=>x.g===g&&x.id!=='H6'),x=>S.p[x.id])}))];ticketSession.start(ticketEntries(candidate),{source:'random',fresh:true})}

@@ -502,11 +502,13 @@ let lastGradeUndo=null;
 const undoGradeHTML=id=>lastGradeUndo?.key===id&&lastGradeUndo.meta.origin!=='ticket'?btn('Отменить оценку','undo-grade'):'';
 function showUndo(el,id,selector){const target=el.querySelector(selector);if(!target)return;target.querySelector('[data-act="undo-grade"]')?.remove();target.insertAdjacentHTML('beforeend',undoGradeHTML(id))}
 // `given` is the receipt of the attempt this one replaces, in the same single write; undo then returns to the state before both.
-function rememberGrade(id,payload,legacy,given){
+function rememberGrade(id,payload,legacy,given,previousTicketResult){
  let expected;try{expected=given?.after??gradeStore.snapshot(id)}catch{return false}if(!expected)return false;
  const base=given?.before??expected;
  const e={key:uid(),kind:'attempt',id,time:Date.now(),...payload};
- const next={attempts:{...base.attempts,[e.key]:e},marker:legacy?(legacy.after===undefined?{present:false}:{present:true,value:legacy.after}):base.marker};
+ const attempts={...base.attempts,[e.key]:e},replaced=attempts[previousTicketResult?.attemptId];
+ if(replaced?.id===id&&replaced.kind==='attempt'&&replaced.dim===payload.dim&&replaced.grade===previousTicketResult.grade&&replaced.time===previousTicketResult.at)delete attempts[previousTicketResult.attemptId];
+ const next={attempts,marker:legacy?(legacy.after===undefined?{present:false}:{present:true,value:legacy.after}):base.marker};
  const receipt=gradeStore.commit(id,next,{expected,meta:{origin:payload.mode,eventKey:e.key,time:e.time,previousUndo:given?given.meta.previousUndo:lastGradeUndo}});
  if(!receipt)return false;
  return lastGradeUndo={...receipt,before:base};
@@ -733,7 +735,7 @@ function ticketAssessment(a,entry){
  const key=ticketEntryKey(entry),result=a.results[key],done=result&&[0,1,2].includes(result.grade);
  const editable=variants.state.active?.id===a.id;
  const undo=editable&&done&&ticketUndo?.id===a.id&&ticketUndo.entry===key&&lastGradeUndo?.meta.eventKey===ticketUndo.eventKey;
- const gradeButtons=TrainerAssessment.buttons(grade=>({className:"u-btn",attrs:{"data-act":"ticket-grade","data-grade":grade},pressed:!!done&&result.grade===grade,disabled:!editable||!!done}));
+ const gradeButtons=TrainerAssessment.buttons(grade=>({className:"u-btn",attrs:{"data-act":"ticket-grade","data-grade":grade},pressed:!!done&&result.grade===grade,disabled:!editable}));
  return '<div class="ticket-assessment compact-assessment trainer-assessment-panel"><b>Самооценка</b><div class="u-row trainer-assessment-actions">'+gradeButtons+(undo?btn('Отменить оценку','ticket-undo'):'')+'</div><p class="u-result" role="status">'+(done?'Сохранено: '+ticketResultLabels[result.grade]:'')+'</p></div>';
 }
 function renderTicketStatus(){
@@ -768,16 +770,17 @@ function refreshTicketGrades(){
 }
 function recordTicketGrade(entry,grade){
  const a=variants.view,key=ticketEntryKey(entry);
- if(!ticketItem(entry)||variants.state.active?.id!==a?.id||Object.hasOwn(a.results,key)||![0,1,2].includes(grade))return;
+ if(!ticketItem(entry)||variants.state.active?.id!==a?.id||![0,1,2].includes(grade))return;
+ const previous=a.results[key];if(previous?.grade===grade)return;
  const dim=entry.kind==='p'?'problem':entry.id.startsWith('Q')?'theory':entry.kind;const guided=entry.kind==='p'&&(duHelp.get(a.id+':'+key)||$('tickets').querySelector('[data-ticket-entry="'+a.entries.indexOf(entry)+'"] details[data-trainer-fold][open]'));
  const marker=entry.id.startsWith('Q')?undefined:markerFor(dim,grade);
  const saved=TrainerGradeStore.commitVariant(variants,{
-  applyCanonical:()=>rememberGrade(entry.id,{dim,grade,hints:TrainerAssessment.manualHints(grade,guided?1:0),mode:'ticket'},marker===undefined?undefined:{after:marker}),
+  applyCanonical:()=>rememberGrade(entry.id,{dim,grade,hints:TrainerAssessment.manualHints(grade,guided?1:0),mode:'ticket'},marker===undefined?undefined:{after:marker},undefined,previous),
   rollbackCanonical:rollbackRememberedGrade,
-  change:(current,receipt)=>{if(Object.hasOwn(current.results,key))return false;
+  change:(current,receipt)=>{if(!TrainerGradeStore.same(current.results[key],previous))return false;
    current.results[key]={grade,at:receipt.meta.time,attemptId:receipt.meta.eventKey};return true;}
  });
- if(saved)ticketUndo={id:a.id,entry:key,eventKey:lastGradeUndo?.meta.eventKey};
+ if(saved)ticketUndo={id:a.id,entry:key,eventKey:lastGradeUndo?.meta.eventKey,previous};
  else ticketGradeError='Не удалось сохранить оценку. Повторите попытку.';
  if(saved)ticketGradeError='';
  renderTasks();grid();refreshDashboard();refreshTicketGrades();
@@ -788,7 +791,7 @@ function undoTicketGrade(entry){
  const saved=TrainerGradeStore.commitVariant(variants,{
   applyCanonical:()=>gradeStore.commit(u.key,u.before,{expected:u.after,meta:{origin:'ticket-undo'}}),
   rollbackCanonical:receipt=>gradeStore.rollback(receipt),
-  change:current=>{if(current.results[key]?.attemptId!==u.meta.eventKey)return false;delete current.results[key];return true;}
+  change:current=>{if(current.results[key]?.attemptId!==u.meta.eventKey)return false;if(ticketUndo.previous)current.results[key]=ticketUndo.previous;else delete current.results[key];return true;}
  });
  if(saved){ticketUndo=null;lastGradeUndo=null;ticketGradeError='';}else ticketGradeError='Не удалось отменить оценку. Повторите попытку.';
  renderTasks();grid();refreshDashboard();refreshTicketGrades();
