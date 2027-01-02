@@ -52,6 +52,16 @@ test('actual migrated DU route has one empty theory slot and one classic bank pr
  const [p,s,x,rendered]=runtime.runInNewContext({});
  assert.equal(rendered,block.html,'String.raw round-trips exact HTML bytes');
  assert.ok(p.length&&s.length&&x.length);
+ // One canonical complete answer is shared by the separate answer and the final solution block.
+ const tasks=[...p,...s,...x];
+ assert.equal(tasks.length,27);
+ for(const task of tasks){
+  assert.match(task.cond,/Найти|найти/,task.id+' has an explicit instruction');
+  assert.equal(task.steps.at(-1)[0],'Ответ',task.id+' final answer');
+  assert.ok(task.steps.at(-1)[1].length>20,task.id+' final answer is nonempty');
+  assert.equal(task.steps.filter(step=>step[0]==='Ответ').length,1,task.id+' unique result');
+ }
+
  const parsed=cards.scan(bank,'diffeq');
  assert.equal(parsed.filter(c=>c.key.startsWith('К')||c.key.startsWith('СДО ')).length,(block.html.match(/<article class="q"/g)||[]).length);
 });

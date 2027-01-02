@@ -389,11 +389,10 @@ function readable(text){
   });
 }
 
-// Select the canonical result steps, without adding or rewriting any mathematical content.
+// The bank stores the complete canonical answer as its final named step.
 function problemAnswerMarkup(item){
- const last=item.steps.length-1, special={D1:[0,last],D2:[0,2,last],D3:[0,last],D4:[0,1,last],F5:[0,2,last]};
- const indices=special[item.id]||((item.tr==='C'||item.tr==='F')?[last-1,last]:[last]);
- const answer=indices.map(i=>'<div class="stage"><h4>'+item.steps[i][0]+'</h4>'+readable(item.steps[i][1])+'</div>').join('');
+ const result=item.steps.at(-1);
+ const answer='<div class="stage"><h4>'+result[0]+'</h4>'+readable(result[1])+'</div>';
  return TrainerCard.fold('answer',answer,{className:'ticket-answer problem-answer u-details',bodyClass:'answer',copy:true});
 }
 const problemSolutionMarkup=p=>TrainerCard.fold('solution',`<ol class="steps">${p.steps.map(s=>`<li><div class="sh"><span class="answer-heading">${s[0]}</span></div><div class="body"><div>${readable(s[1])}</div>${s[2]?'<p class="why">'+s[2]+'</p>':''}</div></li>`).join('')}</ol>`,{className:'u-details problem-solution',copy:true});
