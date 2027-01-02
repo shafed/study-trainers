@@ -273,3 +273,22 @@ test('frequency diagrams distinguish limits from attained points and keep labels
   const quartic=FrequencyPlot.render(...frequencyCases[6]);
   assert.equal((quartic.match(/<circle /g)||[]).length,4);
 });
+
+test('MOTS Ford graphs reproduce the lecture and fixed task-4 edge order',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const graphs=JSON.parse(JSON.stringify(vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../mots/bank.js'),'utf8')+';fordGraphs')));
+  const expected={'s>1':4,'s>6':7,'s>8':4,'1>2':6,'1>6':3,'2>3':5,'2>4':6,'6>4':7,'4>3':4,'4>5':4,'4>7':4,'3>5':6,'6>7':8,'6>9':3,'8>6':2,'8>9':6,'8>11':7,'11>9':9,'11>12':8,'9>7':2,'9>12':3,'7>5':3,'7>t':9,'7>10':5,'5>t':7,'12>10':4,'10>t':6};
+  assert.equal(graphs.ford3.edges.length,27);
+  assert.deepEqual(Object.fromEntries(graphs.ford3.edges.map(([a,b,w])=>[a+'>'+b,w])),expected);
+  assert.deepEqual(graphs.ford4.edges.map(([a,b,w])=>[a,b,w]),[['B','T',2],['A','B',1],['S','A',3],['S','T',9]]);
+  function enumerate(g){
+    let best=Infinity,paths=[];
+    function visit(u,route,length){
+      if(u===g.target){if(length<best){best=length;paths=[]}if(length===best)paths.push(route);return}
+      for(const [a,b,w] of g.edges)if(a===u&&!route.includes(b))visit(b,[...route,b],length+w);
+    }
+    visit(g.start,[g.start],0);return {best,paths};
+  }
+  assert.deepEqual(enumerate(graphs.ford3),{best:20,paths:[['s','8','6','9','7','t']]});
+  assert.deepEqual(enumerate(graphs.ford4),{best:6,paths:[['S','A','B','T']]});
+});

@@ -171,6 +171,21 @@ const server=http.createServer((req,res)=>{
   await go('mots/');await p.locator('#tabs button').filter({hasText:'Задачи'}).click();await p.locator('#search').fill('40');const m=p.locator('#view article');await compact(m,'mots-practice');
   assert.equal(await fold(m,'hint').evaluate(e=>e.open),false);assert.ok(await fold(m,'solution').locator('.work').count()>0);await shot(m,'mots-breakdown');
   // Check every real practice answer, including a named concluding section.
+  const checkFordGraph=async(card,n,mode)=>{
+    const condition=card.locator('svg.mots-ford-graph').first(),a=fold(card,'answer'),s=fold(card,'solution');
+    assert.ok(await condition.isVisible(),'Ford #'+n+' visible directed graph in condition');
+    const edges=condition.locator('g[data-from]');
+    assert.equal(await edges.count(),n===3?27:4,'Ford graph source edge count');
+    assert.equal(await condition.locator('g.shortest[data-from],rect').count(),0,'no answer leak or rectangular backgrounds');
+    await open(a);await open(s);
+    const answer=a.locator('svg.mots-ford-graph'),solution=s.locator('svg.mots-ford-graph');
+    assert.equal(await answer.innerHTML(),await solution.innerHTML(),'identical highlighted Ford paths');
+    assert.equal(await answer.locator('g.shortest[data-from]').count(),n===3?5:3);
+    const length=await answer.locator('g.shortest[data-from]').evaluateAll(nodes=>nodes.reduce((sum,node)=>sum+Number(node.dataset.weight),0));
+    assert.equal(length,n===3?20:6,'highlighted Ford path length');
+    assert.equal(await answer.locator('g[data-from]').count(),await edges.count(),'answer retains all edges');
+    await shot(condition,'mots-'+mode+'-ford-condition-'+n);await shot(answer,'mots-'+mode+'-ford-answer-'+n);
+  };
   const answerPlots={37:'locus',39:'phase',45:'nyquist'};
   const checkAnswerPlot=async(card,name)=>{
     const a=fold(card,'answer'),s=fold(card,'solution'),canvas=a.locator('canvas[data-plot="'+name+'"]');
@@ -233,7 +248,8 @@ const server=http.createServer((req,res)=>{
   for(let n=1;n<=59;n++){
     await p.locator('#search').fill(String(n));
     const a=fold(p.locator('#view article'),'answer');
-    if(answerPlots[n])await checkAnswerPlot(p.locator('#view article'),answerPlots[n]);
+    if(n===3||n===4)await checkFordGraph(p.locator('#view article'),n,'practice');
+    else if(answerPlots[n])await checkAnswerPlot(p.locator('#view article'),answerPlots[n]);
     else if(freqKinds[n])await checkFrequencyPlot(p.locator('#view article'),n,'practice');
     else await open(a);
     assert.ok((await a.locator('.trainer-fold-body').innerText()).trim(),'МОТС №'+n+' visible answer');
@@ -253,6 +269,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await practiceCard.locator('.katex-error').count(),0,'МОТС №'+n+' valid KaTeX');
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'МОТС №'+n+' page fits viewport');
   }
+  for(const n of [3,4]){await go('mots/?ticket=Z'+n);await checkFordGraph(p.locator('#paper article').first(),n,'variant')};
   for(const [n,name] of Object.entries(answerPlots)){
     await go('mots/?ticket=Z'+n);
     await checkAnswerPlot(p.locator('#paper article').first(),name);
