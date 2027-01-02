@@ -327,3 +327,14 @@ test('MOTS exam diagrams have valid renderers and original task conditions',()=>
  assert.match(context.MotsExamStructures.render('observer-loop'),/G\(y/);
  assert.doesNotMatch(context.MotsExamStructures.render('observer-loop'),/Lₒ/);
 });
+
+test('MOTS and TAU remain separate syllabuses with verified original practice pools',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const model=JSON.parse(JSON.stringify(vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../mots/bank.js'),'utf8')+';({rows,examPracticeByQuestion,motsOriginalTaskIds})')));
+ assert.equal(model.rows.filter(r=>r[0].startsWith('Т')).length,40);
+ assert.equal(model.rows.filter(r=>r[0].startsWith('Э')).length,36);
+ assert.equal(model.rows.filter(r=>r[0].startsWith('Д')).length,16);
+ const tau=new Set(Object.values(model.examPracticeByQuestion).flat()),mots=new Set(model.motsOriginalTaskIds);
+ assert.equal(tau.size,27);assert.equal(mots.size,18);assert.ok(mots.has('З3'));assert.ok(!tau.has('З3'));
+ assert.ok(!mots.has('З36'));assert.ok(!tau.has('З36'));assert.ok(!mots.has('З67'));assert.ok(tau.has('З67'));
+});
