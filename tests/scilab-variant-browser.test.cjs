@@ -6,7 +6,7 @@ const site=path.join(temp,"site"),session=path.join(site,"study-trainers","sessi
 fs.mkdirSync(session,{recursive:true});
 const revision=cp.execFileSync("git",["rev-parse","HEAD"],{cwd:repo,encoding:"utf8"}).trim();
 const archive=path.join(temp,"session.tar");
-cp.execFileSync("git",["archive","--output="+archive,revision],{cwd:repo});
+cp.execFileSync("git",["archive","--output="+archive,revision,"index.html","shared","account","matan","diffeq","mots","java","electrical","scilab","glossary"],{cwd:repo});
 cp.execFileSync("tar",["-xf",archive,"-C",session]);fs.unlinkSync(archive);
 // The subject branch may be tested with the sibling shared-component commit
 // before the final integration merge; after merging this overlay is not needed.
@@ -127,6 +127,30 @@ const server=http.createServer((req,res)=>{
   const latest=(await canonical(q)).assessmentRevisionV1["th:В1"];assert.notEqual(stale,latest);
   await th.locator("[data-undo-grade]").click();assert.equal((await canonical(p)).assessmentRevisionV1["th:В1"],latest);assert.equal((await canonical(p)).th["В1"],"help");await q.close();
   await p.goto(root+"scilab/?ticket=INVALID",{waitUntil:"domcontentloaded"});await ready(p);assert.equal(await p.locator("#ticket-code-error").isVisible(),true);assert.deepEqual(await headings(),[]);
-  assert.deepEqual(errors,[]);console.log("Scilab ticket lifecycle: desktop+390px mobile, refresh, link, grading, reveal, validation, history and back/forward passed");
+  // Every practical card has an independently usable, fully rendered solution.
+  const ids=["M1","M2","M3","G1","G2","G3","S1","S2","S3","L1","L2","L3","L4","T1","T2","T3","T4","X1","X2","X3","X4","X5"];
+  for (const page of [p,mobile]) {
+    await page.goto(root+"scilab/",{waitUntil:"domcontentloaded"});await ready(page);
+    await page.locator("#t2").click();
+    for(const id of ids) {
+      await page.getByRole("button",{name:new RegExp("^"+id+" ·")}).click();
+      const card=page.locator("#tkcard");
+      const a=card.locator("[data-trainer-fold=answer]"),s=card.locator("[data-trainer-fold=solution]");
+      assert.equal(await a.evaluate(el=>el.open),false,id+" answer defaults closed");
+      assert.equal(await s.evaluate(el=>el.open),false,id+" solution defaults closed");
+      await s.locator("summary").click();
+      assert.equal(await a.evaluate(el=>el.open),false,id+" folds independent");
+      assert.ok(await s.locator("pre").isVisible(),id+" full code/diagram");
+      assert.equal(await s.locator("h4").last().innerText(),"Ответ",id+" explicit conclusion");
+      assert.equal(await card.locator(".katex-error").count(),0,id+" valid math");
+      assert.equal(await s.locator(".out").innerHTML(),await a.locator(".out").innerHTML(),id+" same final result");
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,id+" no page overflow");
+      if(id==="L2") {
+        assert.match(await s.locator("pre").innerText(),/while 1\/n\^2 >= 1e-4/);
+        assert.match(await s.locator(".out").innerText(),/100 слагаемых/);
+      }
+    }
+  }
+  assert.deepEqual(errors,[]);console.log("Scilab ticket lifecycle and all 22 exercises: desktop+390px mobile, code/diagram, conclusion, formula rendering, refresh, link, grading, reveal, validation, history and back/forward passed");
  }finally{await browser?.close();server.close();fs.rmSync(temp,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
