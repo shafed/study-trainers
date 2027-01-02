@@ -338,3 +338,21 @@ test('MOTS and TAU remain separate syllabuses with verified original practice po
  assert.equal(tau.size,30);assert.equal(mots.size,33);assert.ok(mots.has('З3'));assert.ok(!tau.has('З3'));
  assert.ok(!mots.has('З36'));assert.ok(!tau.has('З36'));assert.ok(!mots.has('З67'));assert.ok(tau.has('З67'));
 });
+
+
+test('MOTS frequency graphs accept the exact current Pevzner task conditions',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const rows=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../mots/bank.js'),'utf8')+';rows');
+ const types={44:'mikhailov',54:'inertial',55:'bode',56:'allpass',57:'integral',58:'delay',59:'mikhailov'};
+ for(const [number,kind] of Object.entries(types)){
+  const row=rows.find(r=>r[0]==='З'+number);
+  assert.ok(row,'task #'+number);
+  const condition=Array.from(row[2]);
+  assert.ok(FrequencyPlot.parseCondition(kind,condition),'exact original condition #'+number);
+  assert.match(FrequencyPlot.render(kind,condition),/class="trainer-frequency-plots"/,'graph #'+number);
+  const edited=[condition[0],condition[1]+' + 1'];
+  assert.equal(FrequencyPlot.parseCondition(kind,edited),null,'reject changed formula #'+number);
+  assert.equal(FrequencyPlot.render(kind,edited),'');
+ }
+ assert.equal(FrequencyPlot.parseCondition('inertial',['Другое условие',Array.from(rows.find(r=>r[0]==='З54')[2])[1]]),null);
+});

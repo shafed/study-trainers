@@ -25,7 +25,9 @@
     for(const k of kinds){
       const [heading,formula]=formulas[k],f=norm(lines[1]),expected=norm(formula);
       const statement=lines[0].trim();
-      const headingMatches=statement===heading||(k==='inertial'&&statement===heading+' Дополнительно найди логарифмическую амплитудную характеристику.');
+      const headingMatches=statement===heading||
+        (k==='inertial'&&(statement===heading+' Дополнительно найди логарифмическую амплитудную характеристику.'||statement==='Найти частотные характеристики инерционного звена.'))||
+        (k==='delay'&&statement==='Построить годограф Найквиста.');
       if(headingMatches&&(f===expected||(k==='mikhailov3'&&f===expected+'$')))return k;
     }
     return null;
